@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.Flow
 
 class FilesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-     * `order` to control the results; the response includes cursor metadata.
+     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID,
+     * and `limit` and `order` to control the results; the response includes cursor metadata.
      *
      * Returns a list of files.
      */
@@ -23,14 +23,21 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFilesResponse {
-        return dev.octri.showcase.openai.methods.Files.listFiles(clientConfig, purpose, limit, order, after, options)
+        return dev.octri.showcase.openai.methods.Files.listFiles(
+            clientConfig,
+            purpose,
+            limit,
+            order,
+            after,
+            options,
+        )
     }
 
     /**
-     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-     * `order` to control the results; the response includes cursor metadata.
+     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID,
+     * and `limit` and `order` to control the results; the response includes cursor metadata.
      *
      * Returns a list of files.
      */
@@ -39,7 +46,7 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OpenAIFile> {
         return dev.octri.showcase.openai.methods.Files.listFilesPaginated(
             clientConfig,
@@ -47,13 +54,13 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-     * `order` to control the results; the response includes cursor metadata.
+     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID,
+     * and `limit` and `order` to control the results; the response includes cursor metadata.
      *
      * Returns a list of files.
      */
@@ -62,7 +69,7 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListFilesResponse, OpenAIFile>> {
         return dev.octri.showcase.openai.methods.Files.listFilesPages(
             clientConfig,
@@ -70,32 +77,40 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Uploads a file for use across supported endpoints. Send the file and its `purpose` as multipart form data;
-     * individual files can be up to 512 MB, and each project can store up to 2.5 TB. Use the returned file ID to
-     * reference the upload in other requests.
+     * Uploads a file for use across supported endpoints. Send the file and its `purpose` as
+     * multipart form data; individual files can be up to 512 MB, and each project can store up to
+     * 2.5 TB. Use the returned file ID to reference the upload in other requests.
      *
-     * Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each project
-     * can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to this endpoint
-     * are rate-limited to 1,000 requests per minute per authenticated user. - To use a PDF as file input in the
-     * Responses API, set `purpose` to `user_data`. Pass the returned `id` as the `file_id` of an `input_file` content
-     * item. By default, `user_data` files…
+     * Upload a file that can be used across various endpoints. Individual files can be up to 512
+     * MB, and each project can store up to 2.5 TB of files in total. There is no organization-wide
+     * storage limit. Uploads to this endpoint are rate-limited to 1,000 requests per minute per
+     * authenticated user. - To use a PDF as file input in the Responses API, set `purpose` to
+     * `user_data`. Pass the returned `id` as the `file_id` of an `input_file` content item. By
+     * default, `user_data` files…
      */
     suspend fun create(
         file: SdkClient.UploadFile,
         purpose: CreateFileRequestPurposeEnum,
         expiresAfter: FileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OpenAIFile {
-        return dev.octri.showcase.openai.methods.Files.createFile(clientConfig, file, purpose, expiresAfter, options)
+        return dev.octri.showcase.openai.methods.Files.createFile(
+            clientConfig,
+            file,
+            purpose,
+            expiresAfter,
+            options,
+        )
     }
 
     /**
-     * Deletes a file and removes it from all vector stores. Use the file ID to identify the upload you want to remove.
+     * Deletes a file and removes it from all vector stores. Use the file ID to identify the upload
+     * you want to remove.
      *
      * Delete a file and remove it from all vector stores.
      */
@@ -104,8 +119,8 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Retrieves information about a specific uploaded file. Use the file ID to look up its metadata, including its
-     * filename, purpose, and creation time.
+     * Retrieves information about a specific uploaded file. Use the file ID to look up its
+     * metadata, including its filename, purpose, and creation time.
      *
      * Returns information about a specific file.
      */
@@ -114,8 +129,8 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you need to download a
-     * file whose purpose and account permissions allow access to its contents.
+     * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you
+     * need to download a file whose purpose and account permissions allow access to its contents.
      *
      * Returns a response containing the contents of the specified file.
      */
@@ -123,14 +138,20 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.openai.methods.Files.downloadFile(clientConfig, fileId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FilesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FilesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-         * `order` to control the results; the response includes cursor metadata.
+         * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file
+         * ID, and `limit` and `order` to control the results; the response includes cursor
+         * metadata.
          *
          * Returns a list of files.
          */
@@ -139,7 +160,7 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: ListFilesOrder? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListFilesResponse> {
             return dev.octri.showcase.openai.methods.Files.listFilesWithRawResponse(
                 clientConfig,
@@ -147,65 +168,87 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 order,
                 after,
-                options
+                options,
             )
         }
 
         /**
-         * Uploads a file for use across supported endpoints. Send the file and its `purpose` as multipart form data;
-         * individual files can be up to 512 MB, and each project can store up to 2.5 TB. Use the returned file ID to
-         * reference the upload in other requests.
+         * Uploads a file for use across supported endpoints. Send the file and its `purpose` as
+         * multipart form data; individual files can be up to 512 MB, and each project can store up
+         * to 2.5 TB. Use the returned file ID to reference the upload in other requests.
          *
-         * Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each
-         * project can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to
-         * this endpoint are rate-limited to 1,000 requests per minute per authenticated user. - To use a PDF as file
-         * input in the Responses API, set `purpose` to `user_data`. Pass the returned `id` as the `file_id` of an
+         * Upload a file that can be used across various endpoints. Individual files can be up to
+         * 512 MB, and each project can store up to 2.5 TB of files in total. There is no
+         * organization-wide storage limit. Uploads to this endpoint are rate-limited to 1,000
+         * requests per minute per authenticated user. - To use a PDF as file input in the Responses
+         * API, set `purpose` to `user_data`. Pass the returned `id` as the `file_id` of an
          * `input_file` content item. By default, `user_data` files…
          */
         suspend fun create(
             file: SdkClient.UploadFile,
             purpose: CreateFileRequestPurposeEnum,
             expiresAfter: FileExpirationAfter? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OpenAIFile> {
             return dev.octri.showcase.openai.methods.Files.createFileWithRawResponse(
                 clientConfig,
                 file,
                 purpose,
                 expiresAfter,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a file and removes it from all vector stores. Use the file ID to identify the upload you want to
-         * remove.
+         * Deletes a file and removes it from all vector stores. Use the file ID to identify the
+         * upload you want to remove.
          *
          * Delete a file and remove it from all vector stores.
          */
-        suspend fun delete(fileId: String, options: RequestOptions? = null): SdkResponse<DeleteFileResponse> {
-            return dev.octri.showcase.openai.methods.Files.deleteFileWithRawResponse(clientConfig, fileId, options)
+        suspend fun delete(
+            fileId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeleteFileResponse> {
+            return dev.octri.showcase.openai.methods.Files.deleteFileWithRawResponse(
+                clientConfig,
+                fileId,
+                options,
+            )
         }
 
         /**
-         * Retrieves information about a specific uploaded file. Use the file ID to look up its metadata, including its
-         * filename, purpose, and creation time.
+         * Retrieves information about a specific uploaded file. Use the file ID to look up its
+         * metadata, including its filename, purpose, and creation time.
          *
          * Returns information about a specific file.
          */
-        suspend fun retrieve(fileId: String, options: RequestOptions? = null): SdkResponse<OpenAIFile> {
-            return dev.octri.showcase.openai.methods.Files.retrieveFileWithRawResponse(clientConfig, fileId, options)
+        suspend fun retrieve(
+            fileId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<OpenAIFile> {
+            return dev.octri.showcase.openai.methods.Files.retrieveFileWithRawResponse(
+                clientConfig,
+                fileId,
+                options,
+            )
         }
 
         /**
-         * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you need to download
-         * a file whose purpose and account permissions allow access to its contents.
+         * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when
+         * you need to download a file whose purpose and account permissions allow access to its
+         * contents.
          *
          * Returns a response containing the contents of the specified file.
          */
-        suspend fun download(fileId: String, options: RequestOptions? = null): SdkResponse<ByteArray> {
-            return dev.octri.showcase.openai.methods.Files.downloadFileWithRawResponse(clientConfig, fileId, options)
+        suspend fun download(
+            fileId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ByteArray> {
+            return dev.octri.showcase.openai.methods.Files.downloadFileWithRawResponse(
+                clientConfig,
+                fileId,
+                options,
+            )
         }
-
     }
 }

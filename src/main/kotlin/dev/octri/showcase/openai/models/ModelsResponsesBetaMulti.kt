@@ -6,20 +6,17 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Configuration for server-hosted multi-agent execution.
- */
+/** Configuration for server-hosted multi-agent execution. */
 data class BetaMultiAgentParam(
-    /**
-     * Whether to enable server-hosted multi-agent execution for this response.
-     */
+    /** Whether to enable server-hosted multi-agent execution for this response. */
     val enabled: Boolean,
     /**
-     * `max_concurrent_subagents` sets the maximum number of subagents that can be active simultaneously across the
-     * entire agent tree. It includes all descendants—children, grandchildren, and deeper subagents—but excludes the
-     * root agent. The API does not impose a fixed upper bound on this setting. The default is `3`, which is recommended
-     * for most workloads. Multi-agent runs also have no fixed limit on tree depth or the total number of subagents
-     * created during a run.
+     * `max_concurrent_subagents` sets the maximum number of subagents that can be active
+     * simultaneously across the entire agent tree. It includes all descendants—children,
+     * grandchildren, and deeper subagents—but excludes the root agent. The API does not impose a
+     * fixed upper bound on this setting. The default is `3`, which is recommended for most
+     * workloads. Multi-agent runs also have no fixed limit on tree depth or the total number of
+     * subagents created during a run.
      */
-    @JsonProperty("max_concurrent_subagents") val maxConcurrentSubagents: Long? = null
+    @JsonProperty("max_concurrent_subagents") val maxConcurrentSubagents: Long? = null,
 ) : SdkResource()

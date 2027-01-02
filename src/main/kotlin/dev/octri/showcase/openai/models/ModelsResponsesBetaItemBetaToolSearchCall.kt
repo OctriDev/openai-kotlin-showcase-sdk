@@ -16,42 +16,27 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolSearchCall(
-    /**
-     * The type of the item. Always `tool_search_call`.
-     */
+    /** The type of the item. Always `tool_search_call`. */
     val type: BetaToolSearchCallTypeEnum,
-    /**
-     * The unique ID of the tool search call item.
-     */
+    /** The unique ID of the tool search call item. */
     val id: String,
     @get:JsonInclude @JsonProperty("call_id") val callId: String?,
-    /**
-     * Whether tool search was executed by the server or by the client.
-     */
+    /** Whether tool search was executed by the server or by the client. */
     val execution: BetaToolSearchExecutionType,
-    /**
-     * Arguments used for the tool search call.
-     */
+    /** Arguments used for the tool search call. */
     @get:JsonInclude val arguments: Any?,
-    /**
-     * The status of the tool search call item that was recorded.
-     */
+    /** The status of the tool search call item that was recorded. */
     val status: BetaFunctionCallStatus,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The identifier of the actor that created the item.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The identifier of the actor that created the item. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the item. Always `tool_search_call`.
- */
+/** The type of the item. Always `tool_search_call`. */
 enum class BetaToolSearchCallTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_CALL("tool_search_call");
 
@@ -60,40 +45,35 @@ enum class BetaToolSearchCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolSearchCallItemParam(
-    /**
-     * The item type. Always `tool_search_call`.
-     */
+    /** The item type. Always `tool_search_call`. */
     val type: BetaToolSearchCallItemParamTypeEnum,
-    /**
-     * The arguments supplied to the tool search call.
-     */
+    /** The arguments supplied to the tool search call. */
     val arguments: BetaEmptyModelParam,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
     @JsonProperty("call_id") val callId: String? = null,
-    /**
-     * Whether tool search was executed by the server or by the client.
-     */
+    /** Whether tool search was executed by the server or by the client. */
     val execution: BetaToolSearchExecutionType? = null,
     val status: BetaFunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `BetaToolSearchCallItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaToolSearchCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaToolSearchCallItemParam::agent`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaToolSearchCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `tool_search_call`.
- */
+/** The item type. Always `tool_search_call`. */
 enum class BetaToolSearchCallItemParamTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_CALL("tool_search_call");
 
@@ -102,47 +82,33 @@ enum class BetaToolSearchCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolSearchOutput(
-    /**
-     * The type of the item. Always `tool_search_output`.
-     */
+    /** The type of the item. Always `tool_search_output`. */
     val type: BetaToolSearchOutputTypeEnum,
-    /**
-     * The unique ID of the tool search output item.
-     */
+    /** The unique ID of the tool search output item. */
     val id: String,
     @get:JsonInclude @JsonProperty("call_id") val callId: String?,
-    /**
-     * Whether tool search was executed by the server or by the client.
-     */
+    /** Whether tool search was executed by the server or by the client. */
     val execution: BetaToolSearchExecutionType,
-    /**
-     * The loaded tool definitions returned by tool search.
-     */
+    /** The loaded tool definitions returned by tool search. */
     val tools: List<BetaReplayTool>,
-    /**
-     * The status of the tool search output item that was recorded.
-     */
+    /** The status of the tool search output item that was recorded. */
     val status: BetaFunctionCallOutputStatusEnum,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The identifier of the actor that created the item.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The identifier of the actor that created the item. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the item. Always `tool_search_output`.
- */
+/** The type of the item. Always `tool_search_output`. */
 enum class BetaToolSearchOutputTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_OUTPUT("tool_search_output");
 
@@ -151,40 +117,35 @@ enum class BetaToolSearchOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolSearchOutputItemParam(
-    /**
-     * The item type. Always `tool_search_output`.
-     */
+    /** The item type. Always `tool_search_output`. */
     val type: BetaToolSearchOutputItemParamTypeEnum,
-    /**
-     * The loaded tool definitions returned by the tool search output.
-     */
+    /** The loaded tool definitions returned by the tool search output. */
     val tools: List<BetaToolSearchOutputTool>,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
     @JsonProperty("call_id") val callId: String? = null,
-    /**
-     * Whether tool search was executed by the server or by the client.
-     */
+    /** Whether tool search was executed by the server or by the client. */
     val execution: BetaToolSearchExecutionType? = null,
     val status: BetaFunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `BetaToolSearchOutputItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaToolSearchOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaToolSearchOutputItemParam::agent`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaToolSearchOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `tool_search_output`.
- */
+/** The item type. Always `tool_search_output`. */
 enum class BetaToolSearchOutputItemParamTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_OUTPUT("tool_search_output");
 
@@ -193,29 +154,25 @@ enum class BetaToolSearchOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A request to return the source video's metadata.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to return the source video's metadata. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadataCall(
     val type: BetaVideoMetadataCallTypeEnum,
     val id: String,
     @JsonProperty("call_id") val callId: String,
     val execution: BetaVideoExecution,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The uploaded video file ID for a server read.
-     */
+    /** The uploaded video file ID for a server read. */
     @JsonProperty("file_id") val fileId: String? = null,
-    @JsonProperty("video_id") val videoId: String? = null
+    @JsonProperty("video_id") val videoId: String? = null,
 ) : SdkResource(), BetaItemResource, BetaOutputItem
 
 enum class BetaVideoMetadataCallTypeEnum(@JsonValue val value: String) {
@@ -226,25 +183,23 @@ enum class BetaVideoMetadataCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Metadata returned in response to a video call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Metadata returned in response to a video call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadataCallOutput(
     val type: BetaVideoMetadataCallOutputTypeEnum,
     val id: String,
     @JsonProperty("call_id") val callId: String,
     val execution: BetaVideoExecution,
     val output: BetaVideoMetadataCallOutputOutput,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaOutputItem
 
 enum class BetaVideoMetadataCallOutputTypeEnum(@JsonValue val value: String) {
@@ -255,38 +210,32 @@ enum class BetaVideoMetadataCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A request to read an interval of video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to read an interval of video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoReadCall(
     val type: BetaVideoReadCallTypeEnum,
     val id: String,
     @JsonProperty("call_id") val callId: String,
     val status: BetaFunctionCallStatus,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     val execution: BetaVideoExecution? = null,
-    /**
-     * The uploaded video file ID for a server read.
-     */
+    /** The uploaded video file ID for a server read. */
     @JsonProperty("file_id") val fileId: String? = null,
     @JsonProperty("video_id") val videoId: String? = null,
     @JsonProperty("start_seconds") val startSeconds: Double? = null,
     @JsonProperty("end_seconds") val endSeconds: Double? = null,
     val compression: Double? = null,
     val modalities: List<BetaVideoModality>? = null,
-    /**
-     * Frame sampling, resizing, and crop options for a video read.
-     */
-    val frames: BetaVideoFrameOptions? = null
+    /** Frame sampling, resizing, and crop options for a video read. */
+    val frames: BetaVideoFrameOptions? = null,
 ) : SdkResource(), BetaItemResource, BetaOutputItem
 
 enum class BetaVideoReadCallTypeEnum(@JsonValue val value: String) {
@@ -297,16 +246,17 @@ enum class BetaVideoReadCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaVideoModality private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaVideoModality private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaVideoModality && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -315,25 +265,23 @@ class BetaVideoModality private constructor(
         @JvmField val AUDIO = BetaVideoModality("audio")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaVideoModality(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaVideoModality(value)
     }
 }
 
-/**
- * Frames, audio, or a diagnostic returned in response to a video read call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Frames, audio, or a diagnostic returned in response to a video read call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoReadCallOutput(
     val type: BetaVideoReadCallOutputTypeEnum,
     val id: String,
     @JsonProperty("call_id") val callId: String,
     val execution: BetaVideoExecution,
     val status: BetaFunctionCallStatus,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    val output: BetaVideoReadCallOutputOutput? = null
+    val output: BetaVideoReadCallOutputOutput? = null,
 ) : SdkResource(), BetaItemResource, BetaOutputItem
 
 enum class BetaVideoReadCallOutputTypeEnum(@JsonValue val value: String) {
@@ -344,49 +292,40 @@ enum class BetaVideoReadCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The results of a web search tool call. See the web search guide for more information.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The results of a web search tool call. See the web search guide for more information. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchToolCall(
-    /**
-     * The unique ID of the web search tool call.
-     */
+    /** The unique ID of the web search tool call. */
     val id: String,
-    /**
-     * The type of the web search tool call. Always `web_search_call`.
-     */
+    /** The type of the web search tool call. Always `web_search_call`. */
     val type: BetaWebSearchToolCallTypeEnum,
-    /**
-     * The status of the web search tool call.
-     */
+    /** The status of the web search tool call. */
     val status: BetaWebSearchCallStatus,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     /**
-     * An object describing the specific action taken in this web search call. Includes details on how the model used
-     * the web (search, open_page, find_in_page).
+     * An object describing the specific action taken in this web search call. Includes details on
+     * how the model used the web (search, open_page, find_in_page).
      */
     val action: BetaWebSearchToolCallAction? = null,
     val results: Betaresults? = null,
-    /** The fields to send as null, such as `BetaWebSearchToolCall::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchToolCall, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchToolCall::agent`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchToolCall, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaItemField, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the web search tool call. Always `web_search_call`.
- */
+/** The type of the web search tool call. Always `web_search_call`. */
 enum class BetaWebSearchToolCallTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_CALL("web_search_call");
 
@@ -395,16 +334,18 @@ enum class BetaWebSearchToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaWebSearchCallStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaWebSearchCallStatus && value == other.value
+class BetaWebSearchCallStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaWebSearchCallStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -416,6 +357,7 @@ class BetaWebSearchCallStatus private constructor(
         @JvmField val INCOMPLETE = BetaWebSearchCallStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWebSearchCallStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWebSearchCallStatus(value)
     }
 }

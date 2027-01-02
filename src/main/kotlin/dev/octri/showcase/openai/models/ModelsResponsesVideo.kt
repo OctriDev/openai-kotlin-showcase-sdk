@@ -23,149 +23,142 @@ import kotlin.reflect.KProperty1
 
 data class VideoAudioParam(
     /**
-     * The recording's start time in source seconds. For a client-executed read, match the requested start. A server
-     * read may start at the first available sample.
+     * The recording's start time in source seconds. For a client-executed read, match the requested
+     * start. A server read may start at the first available sample.
      */
     @JsonProperty("start_seconds") val startSeconds: Double,
     /**
-     * For a client read, supply one WAV or M4A recording at least 12.5 milliseconds long as an inline base64 data URL.
-     * When replaying a server read, pass back the original `audio/pcm` data URL unchanged. It contains mono 24 kHz
-     * PCM16 audio.
+     * For a client read, supply one WAV or M4A recording at least 12.5 milliseconds long as an
+     * inline base64 data URL. When replaying a server read, pass back the original `audio/pcm` data
+     * URL unchanged. It contains mono 24 kHz PCM16 audio.
      */
-    @JsonProperty("audio_url") val audioUrl: String
+    @JsonProperty("audio_url") val audioUrl: String,
 ) : SdkResource()
 
 /**
- * A rectangle in full-resolution display pixels measured from the top-left corner of the source. Apply the crop before
- * resizing.
+ * A rectangle in full-resolution display pixels measured from the top-left corner of the source.
+ * Apply the crop before resizing.
  */
 data class VideoCropParam(
     val width: Long,
     val height: Long,
     val x: Long,
-    val y: Long
+    val y: Long,
 ) : SdkResource()
 
 data class VideoFrameParam(
     /**
-     * The decoded frame's timestamp in source seconds. It must fall in the requested interval, inclusive of the start
-     * and exclusive of the end, with the end capped at the source duration.
+     * The decoded frame's timestamp in source seconds. It must fall in the requested interval,
+     * inclusive of the start and exclusive of the end, with the end capped at the source duration.
      */
     @JsonProperty("timestamp_seconds") val timestampSeconds: Double,
     /**
-     * A PNG or JPEG frame as an inline base64 data URL. Each image may be up to 50 MiB before base64 encoding.
+     * A PNG or JPEG frame as an inline base64 data URL. Each image may be up to 50 MiB before
+     * base64 encoding.
      */
-    @JsonProperty("image_url") val imageUrl: String
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource()
 
 data class VideoAudio(
     @JsonProperty("start_seconds") val startSeconds: Double,
-    @JsonProperty("audio_url") val audioUrl: String? = null
+    @JsonProperty("audio_url") val audioUrl: String? = null,
 ) : SdkResource()
 
 data class VideoCrop(
     val width: Long,
     val height: Long,
     val x: Long,
-    val y: Long
+    val y: Long,
 ) : SdkResource()
 
 data class VideoDimensions(
     val width: Long,
-    val height: Long
+    val height: Long,
 ) : SdkResource()
 
-/**
- * The output frame dimensions in pixels after cropping.
- */
+/** The output frame dimensions in pixels after cropping. */
 data class VideoDimensionsParam(
     val width: Long,
-    val height: Long
+    val height: Long,
 ) : SdkResource()
 
 data class VideoFrame(
     @JsonProperty("timestamp_seconds") val timestampSeconds: Double,
-    @JsonProperty("image_url") val imageUrl: String? = null
+    @JsonProperty("image_url") val imageUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Frame sampling, resizing, and crop options for a video read.
- */
+/** Frame sampling, resizing, and crop options for a video read. */
 data class VideoFrameOptions(
     val fps: Double,
     val size: VideoDimensions? = null,
-    val crop: VideoCrop? = null
+    val crop: VideoCrop? = null,
 ) : SdkResource()
 
-/**
- * Frame sampling, resizing, and crop options for a video read.
- */
+/** Frame sampling, resizing, and crop options for a video read. */
 data class VideoFrameOptionsParam(
-    /**
-     * The requested frame sampling rate in frames per second.
-     */
+    /** The requested frame sampling rate in frames per second. */
     val fps: Double,
     val size: VideoDimensionsParam? = null,
     val crop: VideoCropParam? = null,
-    /** The fields to send as null, such as `VideoFrameOptionsParam::size`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoFrameOptionsParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoFrameOptionsParam::size`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoFrameOptionsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Timestamped frames and audio for a requested video interval.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Timestamped frames and audio for a requested video interval. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMedia(
     val frames: List<VideoFrame>? = null,
     val audio: VideoAudio? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
 ) : SdkResource(), VideoReadCallOutputOutput
 
-/**
- * Timestamped frames and audio for a requested video interval.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Timestamped frames and audio for a requested video interval. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMediaParam(
     /**
-     * Frames in strictly increasing timestamp order. For a client read, supply at least one frame if frames were
-     * requested. For a server read, replay the returned media unchanged. The requested interval may contain only audio
-     * or only frames, even when both were requested.
+     * Frames in strictly increasing timestamp order. For a client read, supply at least one frame
+     * if frames were requested. For a server read, replay the returned media unchanged. The
+     * requested interval may contain only audio or only frames, even when both were requested.
      */
     val frames: List<VideoFrameParam>? = null,
     val audio: VideoAudioParam? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
-    /** The fields to send as null, such as `VideoMediaParam::frames`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoMediaParam, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    /**
+     * The fields to send as null, such as `VideoMediaParam::frames`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoMediaParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoReadCallOutputItemParamOutput {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Properties of the source video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Properties of the source video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMetadata(
     val width: Long,
     val height: Long,
     @JsonProperty("duration_seconds") val durationSeconds: Double,
     @JsonProperty("has_audio") val hasAudio: Boolean,
-    @JsonProperty("source_fps") val sourceFps: Double? = null
+    @JsonProperty("source_fps") val sourceFps: Double? = null,
 ) : SdkResource(), VideoMetadataCallOutputOutput
 
-/**
- * A request to return the source video's metadata.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to return the source video's metadata. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMetadataCallItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: VideoMetadataCallItemParamTypeEnum,
@@ -173,12 +166,13 @@ data class VideoMetadataCallItemParam(
     val execution: VideoExecution,
     @JsonProperty("video_id") val videoId: String? = null,
     @JsonProperty("file_id") val fileId: String? = null,
-    /** The fields to send as null, such as `VideoMetadataCallItemParam::videoId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoMetadataCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoMetadataCallItemParam::videoId`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoMetadataCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class VideoMetadataCallItemParamTypeEnum(@JsonValue val value: String) {
@@ -189,27 +183,28 @@ enum class VideoMetadataCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Source video metadata or a diagnostic from a server metadata call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Source video metadata or a diagnostic from a server metadata call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMetadataCallOutputItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: VideoMetadataCallOutputItemParamTypeEnum,
     val output: VideoMetadataCallOutputItemParamOutput,
     val id: String? = null,
     val execution: VideoExecution? = null,
-    /** The fields to send as null, such as `VideoMetadataCallOutputItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoMetadataCallOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoMetadataCallOutputItemParam::id`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoMetadataCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class VideoMetadataCallOutputItemParamTypeEnum(@JsonValue val value: String) {
@@ -220,8 +215,9 @@ enum class VideoMetadataCallOutputItemParamTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -245,17 +241,22 @@ sealed interface VideoMetadataCallOutputItemParamOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    VideoMetadataCallOutputItemParamOutput::class.java,
-                    "no VideoMetadataCallOutputItemParamOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VideoMetadataCallOutputItemParamOutput::class.java,
+                        "no VideoMetadataCallOutputItemParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : VideoMetadataCallOutputItemParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        VideoMetadataCallOutputItemParamOutput
 
     companion object {
         fun of(value: String): VideoMetadataCallOutputItemParamOutput = StringValue(value)
@@ -272,7 +273,8 @@ sealed interface VideoMetadataCallOutputOutput {
         ): VideoMetadataCallOutputOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out VideoMetadataCallOutputOutput>> = listOf(VideoMetadata::class.java)
+            val objectTypes: List<Class<out VideoMetadataCallOutputOutput>> =
+                listOf(VideoMetadata::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -281,16 +283,20 @@ sealed interface VideoMetadataCallOutputOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    VideoMetadataCallOutputOutput::class.java,
-                    "no VideoMetadataCallOutputOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VideoMetadataCallOutputOutput::class.java,
+                        "no VideoMetadataCallOutputOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : VideoMetadataCallOutputOutput
 
     companion object {
@@ -298,28 +304,27 @@ sealed interface VideoMetadataCallOutputOutput {
     }
 }
 
-/**
- * Properties of the source video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Properties of the source video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoMetadataParam(
     val width: Long,
     val height: Long,
     @JsonProperty("duration_seconds") val durationSeconds: Double,
     @JsonProperty("has_audio") val hasAudio: Boolean,
     @JsonProperty("source_fps") val sourceFps: Double? = null,
-    /** The fields to send as null, such as `VideoMetadataParam::sourceFps`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoMetadataParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoMetadataParam::sourceFps`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoMetadataParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoMetadataCallOutputItemParamOutput {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A request to read an interval of video. Only completed calls can be replayed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to read an interval of video. Only completed calls can be replayed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoReadCallItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: VideoReadCallItemParamTypeEnum,
@@ -333,12 +338,13 @@ data class VideoReadCallItemParam(
     @JsonProperty("file_id") val fileId: String? = null,
     val compression: Double? = null,
     val frames: VideoFrameOptionsParam? = null,
-    /** The fields to send as null, such as `VideoReadCallItemParam::videoId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoReadCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoReadCallItemParam::videoId`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoReadCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class VideoReadCallItemParamTypeEnum(@JsonValue val value: String) {
@@ -349,8 +355,9 @@ enum class VideoReadCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -362,34 +369,31 @@ enum class VideoReadCallItemParamStatusEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Media or a diagnostic supplied in response to a video read call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Media or a diagnostic supplied in response to a video read call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoReadCallOutputItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: VideoReadCallOutputItemParamTypeEnum,
     val execution: VideoExecution,
-    /**
-     * The tool finished processing the call and returned media or a diagnostic.
-     */
+    /** The tool finished processing the call and returned media or a diagnostic. */
     val status: VideoReadCallOutputItemParamStatusEnum,
-    /**
-     * Return a diagnostic string if the requested media could not be read.
-     */
+    /** Return a diagnostic string if the requested media could not be read. */
     val output: VideoReadCallOutputItemParamOutput,
     val id: String? = null,
-    /** The fields to send as null, such as `VideoReadCallOutputItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<VideoReadCallOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `VideoReadCallOutputItemParam::id`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<VideoReadCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class VideoReadCallOutputItemParamTypeEnum(@JsonValue val value: String) {
@@ -400,14 +404,13 @@ enum class VideoReadCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The tool finished processing the call and returned media or a diagnostic.
- */
+/** The tool finished processing the call and returned media or a diagnostic. */
 enum class VideoReadCallOutputItemParamStatusEnum(@JsonValue val value: String) {
     COMPLETED("completed");
 
@@ -416,14 +419,13 @@ enum class VideoReadCallOutputItemParamStatusEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Return a diagnostic string if the requested media could not be read.
- */
+/** Return a diagnostic string if the requested media could not be read. */
 @JsonDeserialize(using = VideoReadCallOutputItemParamOutput.Deserializer::class)
 sealed interface VideoReadCallOutputItemParamOutput {
     /** Chooses the branch this payload is shaped like. */
@@ -434,7 +436,8 @@ sealed interface VideoReadCallOutputItemParamOutput {
         ): VideoReadCallOutputItemParamOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out VideoReadCallOutputItemParamOutput>> = listOf(VideoMediaParam::class.java)
+            val objectTypes: List<Class<out VideoReadCallOutputItemParamOutput>> =
+                listOf(VideoMediaParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -443,16 +446,20 @@ sealed interface VideoReadCallOutputItemParamOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    VideoReadCallOutputItemParamOutput::class.java,
-                    "no VideoReadCallOutputItemParamOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VideoReadCallOutputItemParamOutput::class.java,
+                        "no VideoReadCallOutputItemParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : VideoReadCallOutputItemParamOutput
 
     companion object {
@@ -470,7 +477,8 @@ sealed interface VideoReadCallOutputOutput {
         ): VideoReadCallOutputOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out VideoReadCallOutputOutput>> = listOf(VideoMedia::class.java)
+            val objectTypes: List<Class<out VideoReadCallOutputOutput>> =
+                listOf(VideoMedia::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -479,16 +487,20 @@ sealed interface VideoReadCallOutputOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    VideoReadCallOutputOutput::class.java,
-                    "no VideoReadCallOutputOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VideoReadCallOutputOutput::class.java,
+                        "no VideoReadCallOutputOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : VideoReadCallOutputOutput
 
     companion object {

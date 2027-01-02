@@ -16,48 +16,41 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The output format for generated text.
- */
+/** The output format for generated text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = TextFormatParam.Unknown::class
+    defaultImpl = TextFormatParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TextFormatParamText::class, name = "text"),
-    JsonSubTypes.Type(value = TextFormatParamJsonSchema::class, name = "json_schema")
+    JsonSubTypes.Type(value = TextFormatParamJsonSchema::class, name = "json_schema"),
 )
 sealed interface TextFormatParam {
     /** A [TextFormatParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : TextFormatParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : TextFormatParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Constrains generated text to a JSON Schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Constrains generated text to a JSON Schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextFormatParamJsonSchema(
-    /**
-     * The type of the object. Always `json_schema`.
-     */
+    /** The type of the object. Always `json_schema`. */
     val type: TextFormatParamJsonSchemaTypeEnum,
-    /**
-     * The JSON Schema that generated text must match.
-     */
-    val schema: Map<String, Any>
+    /** The JSON Schema that generated text must match. */
+    val schema: Map<String, Any>,
 ) : SdkResource(), TextFormatParam
 
-/**
- * The type of the object. Always `json_schema`.
- */
+/** The type of the object. Always `json_schema`. */
 enum class TextFormatParamJsonSchemaTypeEnum(@JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -66,25 +59,21 @@ enum class TextFormatParamJsonSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Generates ordinary text without a structured-output constraint.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Generates ordinary text without a structured-output constraint. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextFormatParamText(
-    /**
-     * The type of the object. Always `text`.
-     */
+    /** The type of the object. Always `text`. */
     val type: TextFormatParamTextTypeEnum
 ) : SdkResource(), TextFormatParam
 
-/**
- * The type of the object. Always `text`.
- */
+/** The type of the object. Always `text`. */
 enum class TextFormatParamTextTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -93,53 +82,47 @@ enum class TextFormatParamTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The effective output format for generated text.
- */
+/** The effective output format for generated text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = TextFormatResource.Unknown::class
+    defaultImpl = TextFormatResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TextFormatResourceText::class, name = "text"),
-    JsonSubTypes.Type(value = TextFormatResourceJsonSchema::class, name = "json_schema")
+    JsonSubTypes.Type(value = TextFormatResourceJsonSchema::class, name = "json_schema"),
 )
 sealed interface TextFormatResource {
     /** A [TextFormatResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : TextFormatResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : TextFormatResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Constrains generated text to a JSON Schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Constrains generated text to a JSON Schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextFormatResourceJsonSchema(
-    /**
-     * The type of the object. Always `json_schema`.
-     */
+    /** The type of the object. Always `json_schema`. */
     val type: TextFormatResourceJsonSchemaTypeEnum,
-    /**
-     * The JSON Schema that generated text must match.
-     */
-    val schema: Map<String, Any>
+    /** The JSON Schema that generated text must match. */
+    val schema: Map<String, Any>,
 ) : SdkResource(), TextFormatResource
 
-/**
- * The type of the object. Always `json_schema`.
- */
+/** The type of the object. Always `json_schema`. */
 enum class TextFormatResourceJsonSchemaTypeEnum(@JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -148,25 +131,21 @@ enum class TextFormatResourceJsonSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Generates ordinary text without a structured-output constraint.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Generates ordinary text without a structured-output constraint. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextFormatResourceText(
-    /**
-     * The type of the object. Always `text`.
-     */
+    /** The type of the object. Always `text`. */
     val type: TextFormatResourceTextTypeEnum
 ) : SdkResource(), TextFormatResource
 
-/**
- * The type of the object. Always `text`.
- */
+/** The type of the object. Always `text`. */
 enum class TextFormatResourceTextTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -175,39 +154,30 @@ enum class TextFormatResourceTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration for text generated by the agent.
- */
+/** Configuration for text generated by the agent. */
 data class TextParam(
-    /**
-     * The output format. Omission uses ordinary text (`{"type": "text"}`).
-     */
+    /** The output format. Omission uses ordinary text (`{"type": "text"}`). */
     val format: TextFormatParam? = null,
-    /**
-     * The amount of text the model should produce. Defaults to `medium`, matching Responses.
-     */
+    /** The amount of text the model should produce. Defaults to `medium`, matching Responses. */
     val verbosity: VerbosityParam? = null,
     /** The fields to send as null, such as `TextParam::format`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<TextParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<TextParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The amount of text the model should produce.
- */
-class VerbosityParam private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The amount of text the model should produce. */
+class VerbosityParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VerbosityParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -217,32 +187,25 @@ class VerbosityParam private constructor(
         @JvmField val HIGH = VerbosityParam("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerbosityParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerbosityParam(value)
     }
 }
 
-/**
- * The text configuration used by an agent.
- */
+/** The text configuration used by an agent. */
 data class TextResource(
-    /**
-     * The effective output format. Defaults to ordinary text.
-     */
+    /** The effective output format. Defaults to ordinary text. */
     val format: TextFormatResource,
-    /**
-     * The amount of text produced by the agent. Defaults to `medium`.
-     */
-    val verbosity: VerbosityResource
+    /** The amount of text produced by the agent. Defaults to `medium`. */
+    val verbosity: VerbosityResource,
 ) : SdkResource()
 
-/**
- * The amount of text produced by an agent.
- */
-class VerbosityResource private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The amount of text produced by an agent. */
+class VerbosityResource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VerbosityResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -252,6 +215,7 @@ class VerbosityResource private constructor(
         @JvmField val HIGH = VerbosityResource("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerbosityResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerbosityResource(value)
     }
 }

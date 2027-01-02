@@ -28,27 +28,26 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AssistantsListAssistantsOperation {
     /**
-     * Lists assistants available to your account, returning a cursor-paginated collection. Use `limit` to set the page
-     * size, `order` to sort by creation time, and `after` or `before` to navigate the list. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Lists assistants available to your account, returning a cursor-paginated collection. Use
+     * `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to
+     * navigate the list. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of assistants.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of assistants.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -58,12 +57,16 @@ internal object AssistantsListAssistantsOperation {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAssistantsResponse {
-        return listAssistantsWithRawResponse(clientConfig, limit, order, after, before, options).data
+        return listAssistantsWithRawResponse(clientConfig, limit, order, after, before, options)
+            .data
     }
 
-    /** [listAssistants], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAssistants], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listAssistantsWithRawResponse(
         clientConfig: ClientConfig,
@@ -71,48 +74,48 @@ internal object AssistantsListAssistantsOperation {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAssistantsResponse> {
         return SdkClient.request<ListAssistantsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/assistants",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listAssistants",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists assistants available to your account, returning a cursor-paginated collection. Use `limit` to set the page
-     * size, `order` to sort by creation time, and `after` or `before` to navigate the list. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Lists assistants available to your account, returning a cursor-paginated collection. Use
+     * `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to
+     * navigate the list. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of assistants.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of assistants.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -122,7 +125,7 @@ internal object AssistantsListAssistantsOperation {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssistantObject> =
         sdkItems(listAssistantsPages(clientConfig, limit, order, after, before, options))
 
@@ -135,41 +138,39 @@ internal object AssistantsListAssistantsOperation {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAssistantsResponse, AssistantObject>> = sdkPages(after) { position ->
-        val answer = listAssistants(clientConfig, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAssistantsResponse, AssistantObject>> =
+        sdkPages(after) { position ->
+            val answer = listAssistants(clientConfig, limit, order, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AssistantsCreateAssistantOperation {
     /**
-     * Creates an assistant configured with a model and optional instructions, tools, and other settings. Provide
-     * `model` and set any optional configuration fields you need, such as `tools`, `temperature`, or `response_format`.
-     * This operation is closing down and will be removed on August 26, 2026.
+     * Creates an assistant configured with a model and optional instructions, tools, and other
+     * settings. Provide `model` and set any optional configuration fields you need, such as
+     * `tools`, `temperature`, or `response_format`. This operation is closing down and will be
+     * removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create an assistant with a model and instructions.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create an assistant with a model and instructions.
      *
-     * @param model ID of the model to use. You can use the List models API to see
-     *   all of your available models, or see our Model overview for descriptions of
-     *   them.
-     * @param tools A list of tool enabled on the assistant. There can be a maximum
-     *   of 128 tools per assistant. Tools can be of types `code_interpreter`,
-     *   `file_search`, or `function`.
-     * @param toolResources A set of resources that are used by the assistant's
-     *   tools. The resources are specific to the type of tool. For example, the
-     *   `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     *   tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param model ID of the model to use. You can use the List models API to see all of your
+     *   available models, or see our Model overview for descriptions of them.
+     * @param tools A list of tool enabled on the assistant. There can be a maximum of 128 tools per
+     *   assistant. Tools can be of types `code_interpreter`, `file_search`, or `function`.
+     * @param toolResources A set of resources that are used by the assistant's tools. The resources
+     *   are specific to the type of tool. For example, the `code_interpreter` tool requires a list
+     *   of file IDs, while the `file_search` tool requires a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -186,26 +187,30 @@ internal object AssistantsCreateAssistantOperation {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject {
         return createAssistantWithRawResponse(
-            clientConfig,
-            model,
-            name,
-            description,
-            instructions,
-            reasoningEffort,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            responseFormat,
-            options
-        ).data
+                clientConfig,
+                model,
+                name,
+                description,
+                instructions,
+                reasoningEffort,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                responseFormat,
+                options,
+            )
+            .data
     }
 
-    /** [createAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createAssistantWithRawResponse(
         clientConfig: ClientConfig,
@@ -220,7 +225,7 @@ internal object AssistantsCreateAssistantOperation {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> {
         if (tools != null) {
             Validation.validateItems("tools", tools, Validation.LengthOpts(max = 128))
@@ -231,22 +236,23 @@ internal object AssistantsCreateAssistantOperation {
                 "POST",
                 "/assistants",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "model" to model,
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "temperature" to SdkClient.omitIfNull(temperature),
-                    "top_p" to SdkClient.omitIfNull(topP),
-                    "response_format" to SdkClient.omitIfNull(responseFormat)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "model" to model,
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "tool_resources" to SdkClient.omitIfNull(toolResources),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "temperature" to SdkClient.omitIfNull(temperature),
+                        "top_p" to SdkClient.omitIfNull(topP),
+                        "response_format" to SdkClient.omitIfNull(responseFormat),
+                    ),
                 operationId = "createAssistant",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -254,33 +260,35 @@ internal object AssistantsCreateAssistantOperation {
 
 internal object AssistantsGetAssistantOperation {
     /**
-     * Retrieves an assistant by its identifier, including its model, instructions, tools, and configuration. Provide
-     * the `assistant_id` for the assistant you want to inspect. This operation is closing down and will be removed on
-     * August 26, 2026.
+     * Retrieves an assistant by its identifier, including its model, instructions, tools, and
+     * configuration. Provide the `assistant_id` for the assistant you want to inspect. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Retrieves an assistant.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Retrieves an assistant.
      *
      * @param assistantId The ID of the assistant to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getAssistant(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject {
         return getAssistantWithRawResponse(clientConfig, assistantId, options).data
     }
 
-    /** [getAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getAssistantWithRawResponse(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> {
         return SdkClient.request<AssistantObject>(
             SdkClient.RequestSpec(
@@ -289,7 +297,7 @@ internal object AssistantsGetAssistantOperation {
                 config = clientConfig,
                 operationId = "getAssistant",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -297,29 +305,26 @@ internal object AssistantsGetAssistantOperation {
 
 internal object AssistantsModifyAssistantOperation {
     /**
-     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any settings you want to
-     * modify; all body fields are optional. This operation is closing down and will be removed on August 26, 2026.
+     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any
+     * settings you want to modify; all body fields are optional. This operation is closing down and
+     * will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Modifies an assistant.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Modifies an assistant.
      *
      * @param assistantId The ID of the assistant to modify.
-     * @param model ID of the model to use. You can use the List models API to see
-     *   all of your available models, or see our Model overview for descriptions of
-     *   them.
-     * @param tools A list of tool enabled on the assistant. There can be a maximum
-     *   of 128 tools per assistant. Tools can be of types `code_interpreter`,
-     *   `file_search`, or `function`.
-     * @param toolResources A set of resources that are used by the assistant's
-     *   tools. The resources are specific to the type of tool. For example, the
-     *   `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     *   tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param model ID of the model to use. You can use the List models API to see all of your
+     *   available models, or see our Model overview for descriptions of them.
+     * @param tools A list of tool enabled on the assistant. There can be a maximum of 128 tools per
+     *   assistant. Tools can be of types `code_interpreter`, `file_search`, or `function`.
+     * @param toolResources A set of resources that are used by the assistant's tools. The resources
+     *   are specific to the type of tool. For example, the `code_interpreter` tool requires a list
+     *   of file IDs, while the `file_search` tool requires a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -337,27 +342,31 @@ internal object AssistantsModifyAssistantOperation {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject {
         return modifyAssistantWithRawResponse(
-            clientConfig,
-            assistantId,
-            model,
-            reasoningEffort,
-            name,
-            description,
-            instructions,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            responseFormat,
-            options
-        ).data
+                clientConfig,
+                assistantId,
+                model,
+                reasoningEffort,
+                name,
+                description,
+                instructions,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                responseFormat,
+                options,
+            )
+            .data
     }
 
-    /** [modifyAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun modifyAssistantWithRawResponse(
         clientConfig: ClientConfig,
@@ -373,7 +382,7 @@ internal object AssistantsModifyAssistantOperation {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> {
         if (tools != null) {
             Validation.validateItems("tools", tools, Validation.LengthOpts(max = 128))
@@ -384,22 +393,23 @@ internal object AssistantsModifyAssistantOperation {
                 "POST",
                 "/assistants/${SdkClient.encodePathSegment(assistantId, name = "assistant_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "model" to SdkClient.omitIfNull(model),
-                    "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "temperature" to SdkClient.omitIfNull(temperature),
-                    "top_p" to SdkClient.omitIfNull(topP),
-                    "response_format" to SdkClient.omitIfNull(responseFormat)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "model" to SdkClient.omitIfNull(model),
+                        "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "tool_resources" to SdkClient.omitIfNull(toolResources),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "temperature" to SdkClient.omitIfNull(temperature),
+                        "top_p" to SdkClient.omitIfNull(topP),
+                        "response_format" to SdkClient.omitIfNull(responseFormat),
+                    ),
                 operationId = "modifyAssistant",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -407,32 +417,34 @@ internal object AssistantsModifyAssistantOperation {
 
 internal object AssistantsDeleteAssistantOperation {
     /**
-     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to remove. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to
+     * remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Delete an assistant.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Delete an assistant.
      *
      * @param assistantId The ID of the assistant to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteAssistant(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAssistantResponse {
         return deleteAssistantWithRawResponse(clientConfig, assistantId, options).data
     }
 
-    /** [deleteAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAssistant], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteAssistantWithRawResponse(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAssistantResponse> {
         return SdkClient.request<DeleteAssistantResponse>(
             SdkClient.RequestSpec(
@@ -441,7 +453,7 @@ internal object AssistantsDeleteAssistantOperation {
                 config = clientConfig,
                 operationId = "deleteAssistant",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }

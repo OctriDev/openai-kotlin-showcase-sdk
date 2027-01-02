@@ -11,7 +11,7 @@ import dev.octri.showcase.openai.SdkResource
 data class ProjectServiceAccountDeleteResponse(
     @JsonProperty("object") val `object`: ProjectServiceAccountDeleteResponseObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class ProjectServiceAccountDeleteResponseObjectEnum(@JsonValue val value: String) {
@@ -22,7 +22,8 @@ enum class ProjectServiceAccountDeleteResponseObjectEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

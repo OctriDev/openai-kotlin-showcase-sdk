@@ -13,49 +13,42 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A content part in a session message.
- */
+/** A content part in a session message. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageContentResource.Unknown::class
+    defaultImpl = MessageContentResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MessageContentResourceInputText::class, name = "input_text"),
     JsonSubTypes.Type(value = MessageContentResourceInputImage::class, name = "input_image"),
-    JsonSubTypes.Type(value = MessageContentResourceOutputText::class, name = "output_text")
+    JsonSubTypes.Type(value = MessageContentResourceOutputText::class, name = "output_text"),
 )
 sealed interface MessageContentResource {
     /** A [MessageContentResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageContentResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageContentResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * An image supplied by the user.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An image supplied by the user. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageContentResourceInputImage(
-    /**
-     * The type of the object. Always `input_image`.
-     */
+    /** The type of the object. Always `input_image`. */
     val type: MessageContentResourceInputImageTypeEnum,
-    /**
-     * The URL of the image supplied by the user, which may be a base64-encoded data URL.
-     */
-    @JsonProperty("image_url") val imageUrl: String
+    /** The URL of the image supplied by the user, which may be a base64-encoded data URL. */
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource(), MessageContentResource
 
-/**
- * The type of the object. Always `input_image`.
- */
+/** The type of the object. Always `input_image`. */
 enum class MessageContentResourceInputImageTypeEnum(@JsonValue val value: String) {
     INPUT_IMAGE("input_image");
 
@@ -64,29 +57,23 @@ enum class MessageContentResourceInputImageTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text supplied by the user.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text supplied by the user. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageContentResourceInputText(
-    /**
-     * The type of the object. Always `input_text`.
-     */
+    /** The type of the object. Always `input_text`. */
     val type: MessageContentResourceInputTextTypeEnum,
-    /**
-     * The text supplied by the user.
-     */
-    val text: String
+    /** The text supplied by the user. */
+    val text: String,
 ) : SdkResource(), MessageContentResource
 
-/**
- * The type of the object. Always `input_text`.
- */
+/** The type of the object. Always `input_text`. */
 enum class MessageContentResourceInputTextTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -95,29 +82,23 @@ enum class MessageContentResourceInputTextTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text produced by the assistant.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text produced by the assistant. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageContentResourceOutputText(
-    /**
-     * The type of the object. Always `output_text`.
-     */
+    /** The type of the object. Always `output_text`. */
     val type: MessageContentResourceOutputTextTypeEnum,
-    /**
-     * The text produced by the assistant.
-     */
-    val text: String
+    /** The text produced by the assistant. */
+    val text: String,
 ) : SdkResource(), MessageContentResource
 
-/**
- * The type of the object. Always `output_text`.
- */
+/** The type of the object. Always `output_text`. */
 enum class MessageContentResourceOutputTextTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
 
@@ -126,7 +107,8 @@ enum class MessageContentResourceOutputTextTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

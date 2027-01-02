@@ -13,48 +13,41 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Content included in an input message.
- */
+/** Content included in an input message. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = InputContentParam.Unknown::class
+    defaultImpl = InputContentParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputContentParamInputText::class, name = "input_text"),
-    JsonSubTypes.Type(value = InputContentParamInputImage::class, name = "input_image")
+    JsonSubTypes.Type(value = InputContentParamInputImage::class, name = "input_image"),
 )
 sealed interface InputContentParam {
     /** A [InputContentParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : InputContentParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : InputContentParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Image input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Image input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputContentParamInputImage(
-    /**
-     * The type of the object. Always `input_image`.
-     */
+    /** The type of the object. Always `input_image`. */
     val type: InputContentParamInputImageTypeEnum,
-    /**
-     * The URL of the image sent to the model.
-     */
-    @JsonProperty("image_url") val imageUrl: String
+    /** The URL of the image sent to the model. */
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource(), InputContentParam
 
-/**
- * The type of the object. Always `input_image`.
- */
+/** The type of the object. Always `input_image`. */
 enum class InputContentParamInputImageTypeEnum(@JsonValue val value: String) {
     INPUT_IMAGE("input_image");
 
@@ -63,29 +56,23 @@ enum class InputContentParamInputImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputContentParamInputText(
-    /**
-     * The type of the object. Always `input_text`.
-     */
+    /** The type of the object. Always `input_text`. */
     val type: InputContentParamInputTextTypeEnum,
-    /**
-     * The text sent to the model.
-     */
-    val text: String
+    /** The text sent to the model. */
+    val text: String,
 ) : SdkResource(), InputContentParam
 
-/**
- * The type of the object. Always `input_text`.
- */
+/** The type of the object. Always `input_text`. */
 enum class InputContentParamInputTextTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -94,53 +81,47 @@ enum class InputContentParamInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * User-provided content recorded in a session item.
- */
+/** User-provided content recorded in a session item. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = InputContentResource.Unknown::class
+    defaultImpl = InputContentResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputContentResourceInputText::class, name = "input_text"),
-    JsonSubTypes.Type(value = InputContentResourceInputImage::class, name = "input_image")
+    JsonSubTypes.Type(value = InputContentResourceInputImage::class, name = "input_image"),
 )
 sealed interface InputContentResource {
     /** A [InputContentResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : InputContentResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : InputContentResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Image input recorded in a session item.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Image input recorded in a session item. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputContentResourceInputImage(
-    /**
-     * The type of the object. Always `input_image`.
-     */
+    /** The type of the object. Always `input_image`. */
     val type: InputContentResourceInputImageTypeEnum,
-    /**
-     * The URL of the image supplied to the agent, which may be a base64-encoded data URL.
-     */
-    @JsonProperty("image_url") val imageUrl: String
+    /** The URL of the image supplied to the agent, which may be a base64-encoded data URL. */
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource(), InputContentResource
 
-/**
- * The type of the object. Always `input_image`.
- */
+/** The type of the object. Always `input_image`. */
 enum class InputContentResourceInputImageTypeEnum(@JsonValue val value: String) {
     INPUT_IMAGE("input_image");
 
@@ -149,29 +130,23 @@ enum class InputContentResourceInputImageTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text input recorded in a session item.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text input recorded in a session item. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputContentResourceInputText(
-    /**
-     * The type of the object. Always `input_text`.
-     */
+    /** The type of the object. Always `input_text`. */
     val type: InputContentResourceInputTextTypeEnum,
-    /**
-     * The text supplied to the agent.
-     */
-    val text: String
+    /** The text supplied to the agent. */
+    val text: String,
 ) : SdkResource(), InputContentResource
 
-/**
- * The type of the object. Always `input_text`.
- */
+/** The type of the object. Always `input_text`. */
 enum class InputContentResourceInputTextTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -180,32 +155,23 @@ enum class InputContentResourceInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A user message submitted to a session.
- */
+/** A user message submitted to a session. */
 data class InputMessageParam(
-    /**
-     * The role of the message author. Always `user`.
-     */
+    /** The role of the message author. Always `user`. */
     val role: InputMessageParamRoleEnum,
-    /**
-     * The content of the message.
-     */
+    /** The content of the message. */
     val content: List<InputContentParam>,
-    /**
-     * The type of the input item. Always `message`.
-     */
-    val type: InputMessageParamTypeEnum? = null
+    /** The type of the input item. Always `message`. */
+    val type: InputMessageParamTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * The role of the message author. Always `user`.
- */
+/** The role of the message author. Always `user`. */
 enum class InputMessageParamRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -214,14 +180,13 @@ enum class InputMessageParamRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of the input item. Always `message`.
- */
+/** The type of the input item. Always `message`. */
 enum class InputMessageParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -230,32 +195,23 @@ enum class InputMessageParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A user message recorded in a session.
- */
+/** A user message recorded in a session. */
 data class InputMessageResource2(
-    /**
-     * The type of the input item. Always `message`.
-     */
+    /** The type of the input item. Always `message`. */
     val type: InputMessageResource2TypeEnum,
-    /**
-     * The role of the message author. Always `user`.
-     */
+    /** The role of the message author. Always `user`. */
     val role: InputMessageResource2RoleEnum,
-    /**
-     * The content of the message.
-     */
-    val content: List<InputContentResource>
+    /** The content of the message. */
+    val content: List<InputContentResource>,
 ) : SdkResource()
 
-/**
- * The type of the input item. Always `message`.
- */
+/** The type of the input item. Always `message`. */
 enum class InputMessageResource2TypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -264,14 +220,13 @@ enum class InputMessageResource2TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the message author. Always `user`.
- */
+/** The role of the message author. Always `user`. */
 enum class InputMessageResource2RoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -280,17 +235,14 @@ enum class InputMessageResource2RoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A breakdown of input token usage for a session or turn.
- */
+/** A breakdown of input token usage for a session or turn. */
 data class InputTokensDetailsResource2(
-    /**
-     * The number of input tokens retrieved from the prompt cache.
-     */
+    /** The number of input tokens retrieved from the prompt cache. */
     @JsonProperty("cached_tokens") val cachedTokens: Long
 ) : SdkResource()

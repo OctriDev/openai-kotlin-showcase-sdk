@@ -15,42 +15,38 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Configuration options for reasoning models.
- */
+/** Configuration options for reasoning models. */
 data class Reasoning(
     /**
-     * Controls the reasoning execution mode for the request. Some models support only `standard`. With those models,
-     * omit `reasoning.mode` to use the default. See reasoning modes. When returned on a response, this is the effective
-     * execution mode.
+     * Controls the reasoning execution mode for the request. Some models support only `standard`.
+     * With those models, omit `reasoning.mode` to use the default. See reasoning modes. When
+     * returned on a response, this is the effective execution mode.
      */
     val mode: ReasoningModeEnum? = null,
     val effort: ReasoningEffort? = null,
-    /**
-     * Experimental reasoning capabilities.
-     */
+    /** Experimental reasoning capabilities. */
     val experimental: ExperimentalReasoningParam? = null,
     val summary: ReasoningSummaryPresetEnum? = null,
     val context: ReasoningContextPresetEnum? = null,
-    @JsonProperty("generate_summary") val generateSummary: ReasoningGenerateSummaryPresetEnum? = null,
+    @JsonProperty("generate_summary")
+    val generateSummary: ReasoningGenerateSummaryPresetEnum? = null,
     /** The fields to send as null, such as `Reasoning::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<Reasoning, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<Reasoning, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's
- * reasoning process. One of `auto`, `concise`, or `detailed`. Summary formats vary by model. Use `auto` to select the
- * most detailed supported summary.
+ * A summary of the reasoning performed by the model. This can be useful for debugging and
+ * understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`. Summary
+ * formats vary by model. Use `auto` to select the most detailed supported summary.
  */
-class ReasoningSummaryPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningSummaryPresetEnum && value == other.value
+class ReasoningSummaryPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningSummaryPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,20 +56,23 @@ class ReasoningSummaryPresetEnum private constructor(
         @JvmField val DETAILED = ReasoningSummaryPresetEnum("detailed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningSummaryPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningSummaryPresetEnum(value)
     }
 }
 
 /**
- * Controls which reasoning items are rendered back to the model on later turns. If omitted or set to `auto`, the model
- * determines the context mode. The `gpt-5.6` model family defaults to `all_turns`; earlier models default to
- * `current_turn`. When returned on a response, this is the effective reasoning context mode used for the response.
+ * Controls which reasoning items are rendered back to the model on later turns. If omitted or set
+ * to `auto`, the model determines the context mode. The `gpt-5.6` model family defaults to
+ * `all_turns`; earlier models default to `current_turn`. When returned on a response, this is the
+ * effective reasoning context mode used for the response.
  */
-class ReasoningContextPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningContextPresetEnum && value == other.value
+class ReasoningContextPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningContextPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,19 +82,22 @@ class ReasoningContextPresetEnum private constructor(
         @JvmField val ALL_TURNS = ReasoningContextPresetEnum("all_turns")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningContextPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningContextPresetEnum(value)
     }
 }
 
 /**
- * **Deprecated:** use `summary` instead. A summary of the reasoning performed by the model. This can be useful for
- * debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.
+ * **Deprecated:** use `summary` instead. A summary of the reasoning performed by the model. This
+ * can be useful for debugging and understanding the model's reasoning process. One of `auto`,
+ * `concise`, or `detailed`.
  */
-class ReasoningGenerateSummaryPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningGenerateSummaryPresetEnum && value == other.value
+class ReasoningGenerateSummaryPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningGenerateSummaryPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,19 +107,19 @@ class ReasoningGenerateSummaryPresetEnum private constructor(
         @JvmField val DETAILED = ReasoningGenerateSummaryPresetEnum("detailed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningGenerateSummaryPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningGenerateSummaryPresetEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReasoningDeadlineItemParam(
     val type: ReasoningDeadlineItemParamTypeEnum,
     val id: String,
-    /**
-     * RFC 3339 timestamp in UTC.
-     */
+    /** RFC 3339 timestamp in UTC. */
     val deadline: String,
-    val reason: ReasoningDeadlineReason
+    val reason: ReasoningDeadlineReason,
 ) : SdkResource(), Item, ItemRequest
 
 enum class ReasoningDeadlineItemParamTypeEnum(@JsonValue val value: String) {
@@ -128,19 +130,18 @@ enum class ReasoningDeadlineItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ReasoningInputTransformation(
     val type: ReasoningInputTransformationTypeEnum,
-    /**
-     * The original reasoning item ID.
-     */
+    /** The original reasoning item ID. */
     val id: String,
     val action: ReasoningInputTransformationActionEnum,
-    val reason: InputRemovalReason
+    val reason: InputRemovalReason,
 ) : SdkResource()
 
 enum class ReasoningInputTransformationTypeEnum(@JsonValue val value: String) {
@@ -151,8 +152,9 @@ enum class ReasoningInputTransformationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -164,16 +166,17 @@ enum class ReasoningInputTransformationActionEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class InputRemovalReason private constructor(
-    @get:JsonValue val value: String,
-) {
+class InputRemovalReason private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InputRemovalReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -185,7 +188,8 @@ class InputRemovalReason private constructor(
         @JvmField val TURN_BOUNDARY = InputRemovalReason("turn_boundary")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InputRemovalReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = InputRemovalReason(value)
     }
 }
 

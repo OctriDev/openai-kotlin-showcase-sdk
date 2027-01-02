@@ -22,7 +22,7 @@ data class DecisionsUsageBucket(
     @JsonProperty("object") val `object`: DecisionsUsageBucketObjectEnum,
     @JsonProperty("start_time") val startTime: Long,
     @JsonProperty("end_time") val endTime: Long,
-    val results: List<DecisionsUsageResult>
+    val results: List<DecisionsUsageResult>,
 ) : SdkResource()
 
 enum class DecisionsUsageBucketObjectEnum(@JsonValue val value: String) {
@@ -33,33 +33,30 @@ enum class DecisionsUsageBucketObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionsUsageErrorDetails(
     @get:JsonInclude val code: String?,
     val message: String,
     @get:JsonInclude val param: String?,
-    val type: String
+    val type: String,
 ) : SdkResource(), DecisionsUsagePermissionErrorResponseError
 
-data class DecisionsUsageErrorResponse(
-    val error: DecisionsUsageErrorDetails
-) : SdkResource(), dev.octri.showcase.openai.ErrorBody
+data class DecisionsUsageErrorResponse(val error: DecisionsUsageErrorDetails) :
+    SdkResource(), dev.octri.showcase.openai.ErrorBody
 
 data class DecisionsUsagePermissionErrorResponse(
-    /**
-     * Details about the permission error.
-     */
+    /** Details about the permission error. */
     val error: DecisionsUsagePermissionErrorResponseError
 ) : SdkResource(), dev.octri.showcase.openai.ErrorBody
 
-/**
- * Details about the permission error.
- */
+/** Details about the permission error. */
 @JsonDeserialize(using = DecisionsUsagePermissionErrorResponseError.Deserializer::class)
 sealed interface DecisionsUsagePermissionErrorResponseError {
     /** Chooses the branch this payload is shaped like. */
@@ -80,41 +77,43 @@ sealed interface DecisionsUsagePermissionErrorResponseError {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DecisionsUsagePermissionErrorResponseError::class.java,
-                    "no DecisionsUsagePermissionErrorResponseError branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionsUsagePermissionErrorResponseError::class.java,
+                        "no DecisionsUsagePermissionErrorResponseError branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DecisionsUsagePermissionErrorResponseError
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DecisionsUsagePermissionErrorResponseError
 
     companion object {
         fun of(value: String): DecisionsUsagePermissionErrorResponseError = StringValue(value)
     }
 }
 
-/**
- * The aggregated Decisions API usage details of the specific time bucket.
- */
+/** The aggregated Decisions API usage details of the specific time bucket. */
 data class DecisionsUsageResult(
     @JsonProperty("object") val `object`: DecisionsUsageResultObjectEnum,
     /**
-     * The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio,
-     * and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+     * The aggregated number of input tokens used, including cached and cache-write tokens. This
+     * includes text, audio, and image tokens. For customers subscribed to Scale Tier, this includes
+     * Scale Tier tokens.
      */
     @JsonProperty("input_tokens") val inputTokens: Long,
     /**
-     * The aggregated number of output tokens used across text, audio, and image outputs. For customers subscribed to
-     * Scale Tier, this includes Scale Tier tokens.
+     * The aggregated number of output tokens used across text, audio, and image outputs. For
+     * customers subscribed to Scale Tier, this includes Scale Tier tokens.
      */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("api_source") val apiSource: DecisionsUsageApiSource? = null,
     @JsonProperty("input_cached_tokens") val inputCachedTokens: Long? = null,
@@ -136,7 +135,7 @@ data class DecisionsUsageResult(
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
     val model: String? = null,
     val batch: Boolean? = null,
-    @JsonProperty("service_tier") val serviceTier: String? = null
+    @JsonProperty("service_tier") val serviceTier: String? = null,
 ) : SdkResource()
 
 enum class DecisionsUsageResultObjectEnum(@JsonValue val value: String) {
@@ -147,16 +146,18 @@ enum class DecisionsUsageResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class DecisionsUsageApiSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DecisionsUsageApiSource && value == other.value
+class DecisionsUsageApiSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DecisionsUsageApiSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,6 +166,7 @@ class DecisionsUsageApiSource private constructor(
         @JvmField val UNLABELED = DecisionsUsageApiSource("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DecisionsUsageApiSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = DecisionsUsageApiSource(value)
     }
 }

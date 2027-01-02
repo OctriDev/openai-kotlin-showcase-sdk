@@ -15,19 +15,21 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = OutputMessageContent.Unknown::class
+    defaultImpl = OutputMessageContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = OutputTextContent::class, name = "output_text"),
-    JsonSubTypes.Type(value = RefusalContent::class, name = "refusal")
+    JsonSubTypes.Type(value = RefusalContent::class, name = "refusal"),
 )
 sealed interface OutputMessageContent {
     /** A [OutputMessageContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : OutputMessageContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : OutputMessageContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

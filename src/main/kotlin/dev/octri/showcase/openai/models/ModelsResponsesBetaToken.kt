@@ -31,33 +31,38 @@ sealed interface BetaInputItemRequest : BetaTokenCountsBodyInputItemRequest {
         ): BetaInputItemRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaInputItemRequest>> = listOf(
-                BetaEasyInputMessage::class.java,
-                BetaCompactionTriggerItemParam::class.java,
-                BetaItemReferenceParam::class.java,
-                BetaProgramItemParam::class.java,
-                BetaProgramOutputItemParam::class.java,
-                BetaItemRequest::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaInputItemRequest>> =
+                listOf(
+                    BetaEasyInputMessage::class.java,
+                    BetaCompactionTriggerItemParam::class.java,
+                    BetaItemReferenceParam::class.java,
+                    BetaProgramItemParam::class.java,
+                    BetaProgramOutputItemParam::class.java,
+                    BetaItemRequest::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, BetaInputItemRequest::class.java, "no BetaInputItemRequest branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaInputItemRequest::class.java,
+                        "no BetaInputItemRequest branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * Access-program settings to use when counting input tokens.
- */
+/** Access-program settings to use when counting input tokens. */
 data class BetaTokenCountAccessProgramsParam(
     /**
-     * The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values
-     * are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not
-     * automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not
-     * authorize generation or grant access to that mode. A generation request independently applies its model and
-     * access requirements.
+     * The Cyber mode to use when counting input tokens. Use the same mode as your generation
+     * request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted,
+     * counting uses Standard and does not automatically select a Daybreak mode from the model or
+     * workspace access. Selecting a mode for counting does not authorize generation or grant access
+     * to that mode. A generation request independently applies its model and access requirements.
      */
     val cyber: BetaCyberAccessProgramEnum? = null
 ) : SdkResource()
@@ -72,74 +77,82 @@ sealed interface BetaTokenCountsBodyInputItemRequest {
         ): BetaTokenCountsBodyInputItemRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaTokenCountsBodyInputItemRequest>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
-                "custom_tool_call_output" -> BetaResponsesCustomToolCallOutputItemParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaTokenCountsBodyInputItemRequest>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
+                    "custom_tool_call_output" ->
+                        BetaResponsesCustomToolCallOutputItemParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out BetaTokenCountsBodyInputItemRequest>> = listOf(
-                BetaResponsesFunctionCallOutputItemParam::class.java,
-                BetaResponsesCustomToolCallOutputItemParam::class.java,
-                BetaInputItemRequest::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaTokenCountsBodyInputItemRequest>> =
+                listOf(
+                    BetaResponsesFunctionCallOutputItemParam::class.java,
+                    BetaResponsesCustomToolCallOutputItemParam::class.java,
+                    BetaInputItemRequest::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [BetaTokenCountsBodyInputItemRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaTokenCountsBodyInputItemRequest {
+    /**
+     * A [BetaTokenCountsBodyInputItemRequest] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaTokenCountsBodyInputItemRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class BetaTokenCountsBodyRequest(
     val model: String? = null,
-    /**
-     * Access-program settings to use when counting input tokens.
-     */
+    /** Access-program settings to use when counting input tokens. */
     @JsonProperty("access_programs") val accessPrograms: BetaTokenCountAccessProgramsParam? = null,
     val input: BetaTokenCountsBodyRequestInput? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     /**
-     * An array of tools the model may call while generating a response. You can specify which tool to use by setting
-     * the `tool_choice` parameter.
+     * An array of tools the model may call while generating a response. You can specify which tool
+     * to use by setting the `tool_choice` parameter.
      */
     val tools: List<BetaResponseContextTool>? = null,
     val text: BetaResponseTextParam? = null,
     val reasoning: BetaReasoning? = null,
     /**
-     * The truncation strategy to use for the model response. - `auto`: If the input to this Response exceeds the
-     * model's context window size, the model will truncate the response to fit the context window by dropping items
-     * from the beginning of the conversation. On some models, trimming can begin earlier because the API subtracts the
-     * model's maximum output allowance from its input limit before counting tokens. - `disabled` (default): If the
-     * input size will exceed the context…
+     * The truncation strategy to use for the model response. - `auto`: If the input to this
+     * Response exceeds the model's context window size, the model will truncate the response to fit
+     * the context window by dropping items from the beginning of the conversation. On some models,
+     * trimming can begin earlier because the API subtracts the model's maximum output allowance
+     * from its input limit before counting tokens. - `disabled` (default): If the input size will
+     * exceed the context…
      */
     val truncation: BetaTruncationEnum? = null,
     val instructions: String? = null,
     /**
-     * A model-owned style preset to apply to this request. Omit this parameter to use the model's default style.
-     * Supported values may expand over time. Values must be at most 64 characters.
+     * A model-owned style preset to apply to this request. Omit this parameter to use the model's
+     * default style. Supported values may expand over time. Values must be at most 64 characters.
      */
     val personality: BetaPersonalityEnum? = null,
     val conversation: BetaConversationParam? = null,
     @JsonProperty("tool_choice") val toolChoice: BetaToolChoiceParam? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
-    /** The fields to send as null, such as `BetaTokenCountsBodyRequest::model`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaTokenCountsBodyRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaTokenCountsBodyRequest::model`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaTokenCountsBodyRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = BetaTokenCountsBodyRequestInput.Deserializer::class)
@@ -153,35 +166,45 @@ sealed interface BetaTokenCountsBodyRequestInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaTokenCountsBodyInputItemRequest>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaTokenCountsBodyRequestInput::class.java,
-                    "no BetaTokenCountsBodyRequestInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaTokenCountsBodyInputItemRequest>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaTokenCountsBodyRequestInput::class.java,
+                        "no BetaTokenCountsBodyRequestInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaTokenCountsBodyRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<BetaTokenCountsBodyInputItemRequest>
-    ) : BetaTokenCountsBodyRequestInput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaTokenCountsBodyInputItemRequest>) :
+        BetaTokenCountsBodyRequestInput
 
     companion object {
         fun of(value: String): BetaTokenCountsBodyRequestInput = StringValue(value)
-        fun of(value: List<BetaTokenCountsBodyInputItemRequest>): BetaTokenCountsBodyRequestInput = ListValue(value)
+
+        fun of(value: List<BetaTokenCountsBodyInputItemRequest>): BetaTokenCountsBodyRequestInput =
+            ListValue(value)
     }
 }
 
 data class BetaTokenCountsResource(
     @JsonProperty("object") val `object`: BetaTokenCountsResourceObjectEnum,
-    @JsonProperty("input_tokens") val inputTokens: Long
+    @JsonProperty("input_tokens") val inputTokens: Long,
 ) : SdkResource()
 
 enum class BetaTokenCountsResourceObjectEnum(@JsonValue val value: String) {
@@ -192,7 +215,8 @@ enum class BetaTokenCountsResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

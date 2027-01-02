@@ -12,46 +12,36 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Reference to a prompt template and its variables. This field is deprecated in favor of prompts in application code.
- * OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+ * Reference to a prompt template and its variables. This field is deprecated in favor of prompts in
+ * application code. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
  */
 data class Prompt(
-    /**
-     * The unique identifier of the prompt template to use.
-     */
+    /** The unique identifier of the prompt template to use. */
     val id: String,
     val version: String? = null,
     /**
-     * Optional map of values to substitute in for variables in your prompt. The substitution values can either be
-     * strings, or other Response input types like images or files.
+     * Optional map of values to substitute in for variables in your prompt. The substitution values
+     * can either be strings, or other Response input types like images or files.
      */
     val variables: ResponsePromptVariables? = null,
     /** The fields to send as null, such as `Prompt::version`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<Prompt, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<Prompt, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits
+ * the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class PromptCacheBreakpointConfig(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: PromptCacheBreakpointConfigModeEnum,
-    /**
-     * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
-     */
-    val ttl: PromptCacheBreakpointConfigTtlEnum? = null
+    /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+    val ttl: PromptCacheBreakpointConfigTtlEnum? = null,
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class PromptCacheBreakpointConfigModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -60,19 +50,19 @@ enum class PromptCacheBreakpointConfigModeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
- */
-class PromptCacheBreakpointConfigTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromptCacheBreakpointConfigTtlEnum && value == other.value
+/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+class PromptCacheBreakpointConfigTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromptCacheBreakpointConfigTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,28 +71,23 @@ class PromptCacheBreakpointConfigTtlEnum private constructor(
         @JvmField val V12H = PromptCacheBreakpointConfigTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheBreakpointConfigTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheBreakpointConfigTtlEnum(value)
     }
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits
+ * the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class PromptCacheBreakpointParam(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: PromptCacheBreakpointParamModeEnum,
-    /**
-     * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
-     */
-    val ttl: PromptCacheBreakpointParamTtlEnum? = null
+    /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+    val ttl: PromptCacheBreakpointParamTtlEnum? = null,
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class PromptCacheBreakpointParamModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -111,19 +96,19 @@ enum class PromptCacheBreakpointParamModeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
- */
-class PromptCacheBreakpointParamTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromptCacheBreakpointParamTtlEnum && value == other.value
+/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+class PromptCacheBreakpointParamTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromptCacheBreakpointParamTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -132,37 +117,41 @@ class PromptCacheBreakpointParamTtlEnum private constructor(
         @JvmField val V12H = PromptCacheBreakpointParamTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheBreakpointParamTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheBreakpointParamTtlEnum(value)
     }
 }
 
 /**
- * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
- * implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each
- * request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in the
- * conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint.
- * The `ttl`…
+ * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+ * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to content
+ * blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints. For cache
+ * matching, OpenAI considers up to the latest 80 breakpoints in the conversation, without a
+ * content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint. The
+ * `ttl`…
  */
 data class PromptCacheOptionsParam(
     /**
-     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
-     * `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
+     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+     * request. Defaults to `30m`, which is currently the only supported value. The backend may
+     * retain cache entries for longer.
      */
     val ttl: PromptCacheTTLEnum? = null,
     /**
-     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
-     * `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
-     * request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
-     * breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
+     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to
+     * `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the
+     * latest three explicit breakpoints in the request. With `explicit`, OpenAI does not create an
+     * implicit breakpoint and writes up to the latest four explicit breakpoints. If there are no
+     * explicit breakpoints, the request does not use prompt caching.
      */
-    val mode: PromptCacheModeEnum? = null
+    val mode: PromptCacheModeEnum? = null,
 ) : SdkResource()
 
-class PromptCacheTTLEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PromptCacheTTLEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PromptCacheTTLEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -170,6 +159,7 @@ class PromptCacheTTLEnum private constructor(
         @JvmField val V30M = PromptCacheTTLEnum("30m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheTTLEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheTTLEnum(value)
     }
 }

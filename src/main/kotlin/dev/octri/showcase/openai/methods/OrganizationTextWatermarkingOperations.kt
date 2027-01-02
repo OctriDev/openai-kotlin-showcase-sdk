@@ -11,24 +11,24 @@ import dev.octri.showcase.openai.models.OrganizationTextWatermarkingResource
 
 internal object OrganizationGetorganizationtextwatermarkingsettingsOperation {
     /**
-     * Get the organization's default text watermarking model selection. Available only to organizations enabled for
-     * text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin
-     * API key.
+     * Get the organization's default text watermarking model selection. Available only to
+     * organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code
+     * text_watermarking_unavailable, even with a valid Admin API key.
      */
     suspend fun getorganizationtextwatermarkingsettings(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationTextWatermarkingResource {
         return getorganizationtextwatermarkingsettingsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getorganizationtextwatermarkingsettings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [getorganizationtextwatermarkingsettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getorganizationtextwatermarkingsettingsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationTextWatermarkingResource> {
         return SdkClient.request<OrganizationTextWatermarkingResource>(
             SdkClient.RequestSpec(
@@ -36,7 +36,7 @@ internal object OrganizationGetorganizationtextwatermarkingsettingsOperation {
                 "/organization/text_watermarking",
                 config = clientConfig,
                 operationId = "getorganizationtextwatermarkingsettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -44,40 +44,47 @@ internal object OrganizationGetorganizationtextwatermarkingsettingsOperation {
 
 internal object OrganizationUpdateorganizationtextwatermarkingsettingsOperation {
     /**
-     * Replace the organization's default text watermarking model selection. The bare model ID covers every
-     * `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved
-     * tier determines the selection. To enable both regular and ultrafast requests where supported, send
-     * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
-     * settings. Keep the bare model ID in generation requests.…
+     * Replace the organization's default text watermarking model selection. The bare model ID
+     * covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and
+     * `priority`. For `auto`, the resolved tier determines the selection. To enable both regular
+     * and ultrafast requests where supported, send `{"enabled_model_ids":
+     * ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings.
+     * Keep the bare model ID in generation requests.…
      *
-     * @param enabledModelIds Replace the selected model IDs. An empty list disables
-     *   watermarking. Accepts at most 100 distinct model IDs; duplicates are ignored.
+     * @param enabledModelIds Replace the selected model IDs. An empty list disables watermarking.
+     *   Accepts at most 100 distinct model IDs; duplicates are ignored.
      */
     suspend fun updateorganizationtextwatermarkingsettings(
         clientConfig: ClientConfig,
         enabledModelIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationTextWatermarkingResource {
-        return updateorganizationtextwatermarkingsettingsWithRawResponse(clientConfig, enabledModelIds, options).data
+        return updateorganizationtextwatermarkingsettingsWithRawResponse(
+                clientConfig,
+                enabledModelIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateorganizationtextwatermarkingsettings], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [updateorganizationtextwatermarkingsettings], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun updateorganizationtextwatermarkingsettingsWithRawResponse(
         clientConfig: ClientConfig,
         enabledModelIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationTextWatermarkingResource> {
         return SdkClient.request<OrganizationTextWatermarkingResource>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/text_watermarking",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled_model_ids" to SdkClient.omitIfNull(enabledModelIds)),
+                body =
+                    SdkClient.bodyMap("enabled_model_ids" to SdkClient.omitIfNull(enabledModelIds)),
                 operationId = "updateorganizationtextwatermarkingsettings",
-                options = options
+                options = options,
             )
         )
     }

@@ -7,17 +7,17 @@ import dev.octri.showcase.openai.SdkResource
 
 data class BetaExperimentalReasoning(
     /**
-     * The active deadline setting is `"24h"`. The latest `reasoning_deadline` item in the conversation gives the exact
-     * UTC cutoff.
+     * The active deadline setting is `"24h"`. The latest `reasoning_deadline` item in the
+     * conversation gives the exact UTC cutoff.
      */
     val persistent: BetaPersistentReasoning
 ) : SdkResource()
 
 data class BetaExperimentalReasoningParam(
     /**
-     * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort`
-     * or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a
-     * final answer starts another 24 hours.
+     * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit
+     * `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the
+     * existing deadline. A new user turn after a final answer starts another 24 hours.
      */
     val persistent: BetaPersistentReasoningParam? = null
 ) : SdkResource()

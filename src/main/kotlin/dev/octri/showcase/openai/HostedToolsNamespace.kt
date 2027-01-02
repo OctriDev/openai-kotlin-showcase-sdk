@@ -8,24 +8,27 @@ import dev.octri.showcase.openai.models.ProjectHostedToolPermissions
 
 class HostedToolsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the hosted tool permission settings for a project. Use the project identifier to inspect whether each
-     * supported hosted tool is enabled. The response includes settings for code interpreter, file search, image
-     * generation, MCP, and web search.
+     * Retrieves the hosted tool permission settings for a project. Use the project identifier to
+     * inspect whether each supported hosted tool is enabled. The response includes settings for
+     * code interpreter, file search, image generation, MCP, and web search.
      *
      * Returns hosted tool permissions for a project.
      */
-    suspend fun retrievePermissions(projectId: String, options: RequestOptions? = null): ProjectHostedToolPermissions {
+    suspend fun retrievePermissions(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectHostedToolPermissions {
         return dev.octri.showcase.openai.methods.HostedTools.retrieveProjectHostedToolPermissions(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates one or more hosted tool permission settings for a project. Include only the tools whose permissions you
-     * want to change, with an `enabled` value for each supplied tool. The response returns the project’s hosted tool
-     * permission settings.
+     * Updates one or more hosted tool permission settings for a project. Include only the tools
+     * whose permissions you want to change, with an `enabled` value for each supplied tool. The
+     * response returns the project’s hosted tool permission settings.
      *
      * Updates hosted tool permissions for a project.
      */
@@ -36,7 +39,7 @@ class HostedToolsNamespace(private val clientConfig: ClientConfig) {
         imageGeneration: HostedToolPermissionUpdate? = null,
         mcp: HostedToolPermissionUpdate? = null,
         codeInterpreter: HostedToolPermissionUpdate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectHostedToolPermissions {
         return dev.octri.showcase.openai.methods.HostedTools.updateProjectHostedToolPermissions(
             clientConfig,
@@ -46,37 +49,44 @@ class HostedToolsNamespace(private val clientConfig: ClientConfig) {
             imageGeneration,
             mcp,
             codeInterpreter,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [HostedToolsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [HostedToolsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the hosted tool permission settings for a project. Use the project identifier to inspect whether
-         * each supported hosted tool is enabled. The response includes settings for code interpreter, file search,
-         * image generation, MCP, and web search.
+         * Retrieves the hosted tool permission settings for a project. Use the project identifier
+         * to inspect whether each supported hosted tool is enabled. The response includes settings
+         * for code interpreter, file search, image generation, MCP, and web search.
          *
          * Returns hosted tool permissions for a project.
          */
         suspend fun retrievePermissions(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectHostedToolPermissions> {
-            return dev.octri.showcase.openai.methods.HostedTools.retrieveProjectHostedToolPermissionsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.HostedTools
+                .retrieveProjectHostedToolPermissionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates one or more hosted tool permission settings for a project. Include only the tools whose permissions
-         * you want to change, with an `enabled` value for each supplied tool. The response returns the project’s hosted
-         * tool permission settings.
+         * Updates one or more hosted tool permission settings for a project. Include only the tools
+         * whose permissions you want to change, with an `enabled` value for each supplied tool. The
+         * response returns the project’s hosted tool permission settings.
          *
          * Updates hosted tool permissions for a project.
          */
@@ -87,19 +97,19 @@ class HostedToolsNamespace(private val clientConfig: ClientConfig) {
             imageGeneration: HostedToolPermissionUpdate? = null,
             mcp: HostedToolPermissionUpdate? = null,
             codeInterpreter: HostedToolPermissionUpdate? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectHostedToolPermissions> {
-            return dev.octri.showcase.openai.methods.HostedTools.updateProjectHostedToolPermissionsWithRawResponse(
-                clientConfig,
-                projectId,
-                fileSearch,
-                webSearch,
-                imageGeneration,
-                mcp,
-                codeInterpreter,
-                options
-            )
+            return dev.octri.showcase.openai.methods.HostedTools
+                .updateProjectHostedToolPermissionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    fileSearch,
+                    webSearch,
+                    imageGeneration,
+                    mcp,
+                    codeInterpreter,
+                    options,
+                )
         }
-
     }
 }

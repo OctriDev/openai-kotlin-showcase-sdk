@@ -21,31 +21,37 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveMCPRequireApprovalFilterParam(
     val always: LiveMCPToolFilterParam? = null,
     val never: LiveMCPToolFilterParam? = null,
-    /** The fields to send as null, such as `LiveMCPRequireApprovalFilterParam::always`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `LiveMCPRequireApprovalFilterParam::always`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveMCPRequireApprovalFilterParam, Any?>> = emptySet()
-) : SdkResource(), LiveMCPToolInputParamRequireApproval, LiveMCPToolInputParamRequestRequireApproval {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    val clear: Set<KProperty1<LiveMCPRequireApprovalFilterParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveMCPToolInputParamRequireApproval,
+    LiveMCPToolInputParamRequestRequireApproval {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveMCPToolFilterParam(
-    /**
-     * A list of tool names to match against.
-     */
+    /** A list of tool names to match against. */
     @JsonProperty("tool_names") val toolNames: List<String>? = null,
     @JsonProperty("read_only") val readOnly: Boolean? = null,
-    /** The fields to send as null, such as `LiveMCPToolFilterParam::toolNames`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveMCPToolFilterParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `LiveMCPToolFilterParam::toolNames`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveMCPToolFilterParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveMCPToolInputParamAllowedTools, LiveMCPToolInputParamRequestAllowedTools {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = LiveMCPToolInputParamAllowedTools.Deserializer::class)
@@ -68,16 +74,20 @@ sealed interface LiveMCPToolInputParamAllowedTools {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveMCPToolInputParamAllowedTools::class.java,
-                    "no LiveMCPToolInputParamAllowedTools branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveMCPToolInputParamAllowedTools::class.java,
+                        "no LiveMCPToolInputParamAllowedTools branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : LiveMCPToolInputParamAllowedTools
 
     companion object {
@@ -105,17 +115,22 @@ sealed interface LiveMCPToolInputParamRequestAllowedTools {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveMCPToolInputParamRequestAllowedTools::class.java,
-                    "no LiveMCPToolInputParamRequestAllowedTools branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveMCPToolInputParamRequestAllowedTools::class.java,
+                        "no LiveMCPToolInputParamRequestAllowedTools branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : LiveMCPToolInputParamRequestAllowedTools
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        LiveMCPToolInputParamRequestAllowedTools
 
     companion object {
         fun of(value: List<String>): LiveMCPToolInputParamRequestAllowedTools = ListValue(value)
@@ -132,39 +147,49 @@ sealed interface LiveMCPToolInputParamRequestRequireApproval {
         ): LiveMCPToolInputParamRequestRequireApproval {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = LiveMCPToolInputParamRequestRequireApprovalOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out LiveMCPToolInputParamRequestRequireApproval>> = listOf(
-                LiveMCPRequireApprovalFilterParam::class.java,
-                LiveMCPRequireApprovalApiEnum::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                LiveMCPToolInputParamRequestRequireApprovalOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out LiveMCPToolInputParamRequestRequireApproval>> =
+                listOf(
+                    LiveMCPRequireApprovalFilterParam::class.java,
+                    LiveMCPRequireApprovalApiEnum::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveMCPToolInputParamRequestRequireApproval::class.java,
-                    "no LiveMCPToolInputParamRequestRequireApproval branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveMCPToolInputParamRequestRequireApproval::class.java,
+                        "no LiveMCPToolInputParamRequestRequireApproval branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val LiveMCPToolInputParamRequestRequireApprovalOwnedTypes: List<Pair<List<String>, Class<out LiveMCPToolInputParamRequestRequireApproval>>> =
-    listOf(
-    listOf("always", "never") to LiveMCPRequireApprovalFilterParam::class.java,
-)
+internal val LiveMCPToolInputParamRequestRequireApprovalOwnedTypes:
+    List<Pair<List<String>, Class<out LiveMCPToolInputParamRequestRequireApproval>>> =
+    listOf(listOf("always", "never") to LiveMCPRequireApprovalFilterParam::class.java)
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class LiveMCPRequireApprovalApiEnum private constructor(
-    @get:JsonValue val value: String,
-) : LiveMCPToolInputParamRequestRequireApproval, LiveMCPToolInputParamRequireApproval {
-    override fun equals(other: Any?): Boolean = other is LiveMCPRequireApprovalApiEnum && value == other.value
+class LiveMCPRequireApprovalApiEnum private constructor(@get:JsonValue val value: String) :
+    LiveMCPToolInputParamRequestRequireApproval, LiveMCPToolInputParamRequireApproval {
+    override fun equals(other: Any?): Boolean =
+        other is LiveMCPRequireApprovalApiEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,7 +198,8 @@ class LiveMCPRequireApprovalApiEnum private constructor(
         @JvmField val NEVER = LiveMCPRequireApprovalApiEnum("never")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveMCPRequireApprovalApiEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveMCPRequireApprovalApiEnum(value)
     }
 }
 
@@ -187,29 +213,37 @@ sealed interface LiveMCPToolInputParamRequireApproval {
         ): LiveMCPToolInputParamRequireApproval {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = LiveMCPToolInputParamRequireApprovalOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out LiveMCPToolInputParamRequireApproval>> = listOf(
-                LiveMCPRequireApprovalFilterParam::class.java,
-                LiveMCPRequireApprovalApiEnum::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                LiveMCPToolInputParamRequireApprovalOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out LiveMCPToolInputParamRequireApproval>> =
+                listOf(
+                    LiveMCPRequireApprovalFilterParam::class.java,
+                    LiveMCPRequireApprovalApiEnum::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveMCPToolInputParamRequireApproval::class.java,
-                    "no LiveMCPToolInputParamRequireApproval branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveMCPToolInputParamRequireApproval::class.java,
+                        "no LiveMCPToolInputParamRequireApproval branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val LiveMCPToolInputParamRequireApprovalOwnedTypes: List<Pair<List<String>, Class<out LiveMCPToolInputParamRequireApproval>>> =
-    listOf(
-    listOf("always", "never") to LiveMCPRequireApprovalFilterParam::class.java,
-)
+internal val LiveMCPToolInputParamRequireApprovalOwnedTypes:
+    List<Pair<List<String>, Class<out LiveMCPToolInputParamRequireApproval>>> =
+    listOf(listOf("always", "never") to LiveMCPRequireApprovalFilterParam::class.java)

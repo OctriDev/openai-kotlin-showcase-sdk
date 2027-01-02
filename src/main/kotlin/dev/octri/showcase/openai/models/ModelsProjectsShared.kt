@@ -18,32 +18,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Represents a hard spend limit configured for a project API key.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Represents a hard spend limit configured for a project API key. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApiKeySpendLimitBody(
-    /**
-     * The monthly hard spend limit amount, in USD cents.
-     */
+    /** The monthly hard spend limit amount, in USD cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: ApiKeySpendLimitBodyCurrencyEnum,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
     val interval: ApiKeySpendLimitBodyIntervalEnum,
-    /**
-     * The current enforcement state of the hard spend limit.
-     */
-    val enforcement: ApiKeySpendLimitEnforcementBody
+    /** The current enforcement state of the hard spend limit. */
+    val enforcement: ApiKeySpendLimitEnforcementBody,
 ) : SdkResource(), SpendLimit
 
-/**
- * The currency for the threshold amount. Currently, only `USD` is supported.
- */
+/** The currency for the threshold amount. Currently, only `USD` is supported. */
 enum class ApiKeySpendLimitBodyCurrencyEnum(@JsonValue val value: String) {
     USD("USD");
 
@@ -52,13 +44,15 @@ enum class ApiKeySpendLimitBodyCurrencyEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+ * The time interval for evaluating spend against the threshold. Currently, only `month` is
+ * supported.
  */
 enum class ApiKeySpendLimitBodyIntervalEnum(@JsonValue val value: String) {
     MONTH("month");
@@ -68,33 +62,28 @@ enum class ApiKeySpendLimitBodyIntervalEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The monthly hard spend limit to set on the API key.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The monthly hard spend limit to set on the API key. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSpendLimitParams(
-    /**
-     * The monthly hard spend limit amount, in USD cents.
-     */
+    /** The monthly hard spend limit amount, in USD cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: CreateSpendLimitParamsCurrencyEnum,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
-    val interval: CreateSpendLimitParamsIntervalEnum
+    val interval: CreateSpendLimitParamsIntervalEnum,
 ) : SdkResource(), PropertiesSpendLimit
 
-/**
- * The currency for the threshold amount. Currently, only `USD` is supported.
- */
+/** The currency for the threshold amount. Currently, only `USD` is supported. */
 enum class CreateSpendLimitParamsCurrencyEnum(@JsonValue val value: String) {
     USD("USD");
 
@@ -103,13 +92,15 @@ enum class CreateSpendLimitParamsCurrencyEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+ * The time interval for evaluating spend against the threshold. Currently, only `month` is
+ * supported.
  */
 enum class CreateSpendLimitParamsIntervalEnum(@JsonValue val value: String) {
     MONTH("month");
@@ -119,8 +110,9 @@ enum class CreateSpendLimitParamsIntervalEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -135,14 +127,20 @@ sealed interface DeletedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, DeletedAt::class.java, "no DeletedAt branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeletedAt::class.java,
+                        "no DeletedAt branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : DeletedAt
 
     companion object {
@@ -150,49 +148,32 @@ sealed interface DeletedAt {
     }
 }
 
-/**
- * Represents an individual project.
- */
+/** Represents an individual project. */
 data class Project(
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The object type, which is always `organization.project`
-     */
+    /** The object type, which is always `organization.project` */
     @JsonProperty("object") val `object`: ProjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) of when the project was created.
-     */
+    /** The Unix timestamp (in seconds) of when the project was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The name of the project. This appears in reporting.
-     */
+    /** The name of the project. This appears in reporting. */
     val name: String? = null,
     @JsonProperty("archived_at") val archivedAt: Long? = null,
-    /**
-     * `active` or `archived`
-     */
+    /** `active` or `archived` */
     val status: String? = null,
-    /**
-     * The external key associated with the project.
-     */
+    /** The external key associated with the project. */
     @JsonProperty("external_key_id") val externalKeyId: String? = null,
-    /**
-     * The residency configuration for the project.
-     */
+    /** The residency configuration for the project. */
     val residency: PublicProjectResidency? = null,
     /**
-     * The project's saved access settings. For the default project and projects where the organization manages Daybreak
-     * access, `cyber` is read-only and returns `organization_managed`.
+     * The project's saved access settings. For the default project and projects where the
+     * organization manages Daybreak access, `cyber` is read-only and returns
+     * `organization_managed`.
      */
-    @JsonProperty("access_programs") val accessPrograms: PublicProjectAccessPrograms? = null
+    @JsonProperty("access_programs") val accessPrograms: PublicProjectAccessPrograms? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project`
- */
+/** The object type, which is always `organization.project` */
 enum class ProjectObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT("organization.project");
 
@@ -201,16 +182,18 @@ enum class ProjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class PublicProjectResidency private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PublicProjectResidency && value == other.value
+class PublicProjectResidency private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PublicProjectResidency && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,33 +215,27 @@ class PublicProjectResidency private constructor(
         @JvmField val AE_STORAGE_PROCESSING = PublicProjectResidency("AE_STORAGE_PROCESSING")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PublicProjectResidency(value)
+        @JvmStatic
+        fun fromValue(value: String) = PublicProjectResidency(value)
     }
 }
 
 data class ProjectApiKeyOwner(
-    /**
-     * `user` or `service_account`
-     */
+    /** `user` or `service_account` */
     val type: ProjectApiKeyOwnerTypeEnum? = null,
-    /**
-     * The user that owns a project API key.
-     */
+    /** The user that owns a project API key. */
     val user: ProjectApiKeyOwnerUser? = null,
-    /**
-     * The service account that owns a project API key.
-     */
-    @JsonProperty("service_account") val serviceAccount: ProjectApiKeyOwnerServiceAccount? = null
+    /** The service account that owns a project API key. */
+    @JsonProperty("service_account") val serviceAccount: ProjectApiKeyOwnerServiceAccount? = null,
 ) : SdkResource()
 
-/**
- * `user` or `service_account`
- */
-class ProjectApiKeyOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectApiKeyOwnerTypeEnum && value == other.value
+/** `user` or `service_account` */
+class ProjectApiKeyOwnerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectApiKeyOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -267,55 +244,37 @@ class ProjectApiKeyOwnerTypeEnum private constructor(
         @JvmField val SERVICE_ACCOUNT = ProjectApiKeyOwnerTypeEnum("service_account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectApiKeyOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectApiKeyOwnerTypeEnum(value)
     }
 }
 
-/**
- * Represents an individual API key in a project.
- */
+/** Represents an individual API key in a project. */
 data class ProjectApiKey(
-    /**
-     * The object type, which is always `organization.project.api_key`
-     */
+    /** The object type, which is always `organization.project.api_key` */
     @JsonProperty("object") val `object`: ProjectApiKeyObjectEnum,
-    /**
-     * The redacted value of the API key
-     */
+    /** The redacted value of the API key */
     @JsonProperty("redacted_value") val redactedValue: String,
-    /**
-     * The name of the API key
-     */
+    /** The name of the API key */
     val name: String,
-    /**
-     * The Unix timestamp (in seconds) of when the API key was created
-     */
+    /** The Unix timestamp (in seconds) of when the API key was created */
     @JsonProperty("created_at") val createdAt: Long,
     val status: ProjectApiKeyStatus,
-    /**
-     * The Unix timestamp (in seconds) of when the API key was last used.
-     */
+    /** The Unix timestamp (in seconds) of when the API key was last used. */
     @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Long?,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * Whether the API key's owner currently has effective access to the project.
-     */
-    @JsonProperty("owner_project_access") val ownerProjectAccess: ProjectApiKeyOwnerProjectAccessEnum,
+    /** Whether the API key's owner currently has effective access to the project. */
+    @JsonProperty("owner_project_access")
+    val ownerProjectAccess: ProjectApiKeyOwnerProjectAccessEnum,
     val owner: ProjectApiKeyOwner,
     @JsonProperty("spend_limit") val spendLimit: SpendLimit? = null,
     @JsonProperty("deleted_at") val deletedAt: DeletedAt? = null,
-    /**
-     * The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** The Unix timestamp (in seconds) when the API key expires, or null if it does not expire. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.api_key`
- */
+/** The object type, which is always `organization.project.api_key` */
 enum class ProjectApiKeyObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_API_KEY("organization.project.api_key");
 
@@ -324,16 +283,17 @@ enum class ProjectApiKeyObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ProjectApiKeyStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class ProjectApiKeyStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ProjectApiKeyStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -342,18 +302,18 @@ class ProjectApiKeyStatus private constructor(
         @JvmField val INACTIVE = ProjectApiKeyStatus("inactive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectApiKeyStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectApiKeyStatus(value)
     }
 }
 
-/**
- * Whether the API key's owner currently has effective access to the project.
- */
-class ProjectApiKeyOwnerProjectAccessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectApiKeyOwnerProjectAccessEnum && value == other.value
+/** Whether the API key's owner currently has effective access to the project. */
+class ProjectApiKeyOwnerProjectAccessEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectApiKeyOwnerProjectAccessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -362,79 +322,48 @@ class ProjectApiKeyOwnerProjectAccessEnum private constructor(
         @JvmField val INACTIVE = ProjectApiKeyOwnerProjectAccessEnum("inactive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectApiKeyOwnerProjectAccessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectApiKeyOwnerProjectAccessEnum(value)
     }
 }
 
-/**
- * The service account that owns a project API key.
- */
+/** The service account that owns a project API key. */
 data class ProjectApiKeyOwnerServiceAccount(
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the service account.
-     */
+    /** The name of the service account. */
     val name: String,
-    /**
-     * The Unix timestamp (in seconds) of when the service account was created.
-     */
+    /** The Unix timestamp (in seconds) of when the service account was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The service account's project role.
-     */
-    val role: String
+    /** The service account's project role. */
+    val role: String,
 ) : SdkResource()
 
-/**
- * The user that owns a project API key.
- */
+/** The user that owns a project API key. */
 data class ProjectApiKeyOwnerUser(
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The email address of the user.
-     */
+    /** The email address of the user. */
     val email: String,
-    /**
-     * The name of the user.
-     */
+    /** The name of the user. */
     val name: String,
-    /**
-     * The Unix timestamp (in seconds) of when the user was created.
-     */
+    /** The Unix timestamp (in seconds) of when the user was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The user's project role.
-     */
-    val role: String
+    /** The user's project role. */
+    val role: String,
 ) : SdkResource()
 
-/**
- * Represents the model allowlist or denylist policy for a project.
- */
+/** Represents the model allowlist or denylist policy for a project. */
 data class ProjectModelPermissions(
-    /**
-     * The object type, which is always `project.model_permissions`.
-     */
+    /** The object type, which is always `project.model_permissions`. */
     @JsonProperty("object") val `object`: ProjectModelPermissionsObjectEnum,
-    /**
-     * Whether the project uses an allowlist or a denylist.
-     */
+    /** Whether the project uses an allowlist or a denylist. */
     val mode: ProjectModelPermissionsModeEnum,
-    /**
-     * The model IDs included in the model permissions policy.
-     */
-    @JsonProperty("model_ids") val modelIds: List<String>
+    /** The model IDs included in the model permissions policy. */
+    @JsonProperty("model_ids") val modelIds: List<String>,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.model_permissions`.
- */
+/** The object type, which is always `project.model_permissions`. */
 enum class ProjectModelPermissionsObjectEnum(@JsonValue val value: String) {
     PROJECT_MODEL_PERMISSIONS("project.model_permissions");
 
@@ -443,19 +372,19 @@ enum class ProjectModelPermissionsObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Whether the project uses an allowlist or a denylist.
- */
-class ProjectModelPermissionsModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectModelPermissionsModeEnum && value == other.value
+/** Whether the project uses an allowlist or a denylist. */
+class ProjectModelPermissionsModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectModelPermissionsModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -464,55 +393,34 @@ class ProjectModelPermissionsModeEnum private constructor(
         @JvmField val DENY_LIST = ProjectModelPermissionsModeEnum("deny_list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectModelPermissionsModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectModelPermissionsModeEnum(value)
     }
 }
 
-/**
- * Represents a project rate limit config.
- */
+/** Represents a project rate limit config. */
 data class ProjectRateLimit(
-    /**
-     * The object type, which is always `project.rate_limit`
-     */
+    /** The object type, which is always `project.rate_limit` */
     @JsonProperty("object") val `object`: ProjectRateLimitObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The model this rate limit applies to.
-     */
+    /** The model this rate limit applies to. */
     val model: String,
-    /**
-     * The maximum requests per minute.
-     */
+    /** The maximum requests per minute. */
     @JsonProperty("max_requests_per_1_minute") val maxRequestsPer1Minute: Long,
-    /**
-     * The maximum tokens per minute.
-     */
+    /** The maximum tokens per minute. */
     @JsonProperty("max_tokens_per_1_minute") val maxTokensPer1Minute: Long,
-    /**
-     * The maximum images per minute. Only present for relevant models.
-     */
+    /** The maximum images per minute. Only present for relevant models. */
     @JsonProperty("max_images_per_1_minute") val maxImagesPer1Minute: Long? = null,
-    /**
-     * The maximum audio megabytes per minute. Only present for relevant models.
-     */
+    /** The maximum audio megabytes per minute. Only present for relevant models. */
     @JsonProperty("max_audio_megabytes_per_1_minute") val maxAudioMegabytesPer1Minute: Long? = null,
-    /**
-     * The maximum requests per day. Only present for relevant models.
-     */
+    /** The maximum requests per day. Only present for relevant models. */
     @JsonProperty("max_requests_per_1_day") val maxRequestsPer1Day: Long? = null,
-    /**
-     * The maximum batch input tokens per day. Only present for relevant models.
-     */
-    @JsonProperty("batch_1_day_max_input_tokens") val batch1DayMaxInputTokens: Long? = null
+    /** The maximum batch input tokens per day. Only present for relevant models. */
+    @JsonProperty("batch_1_day_max_input_tokens") val batch1DayMaxInputTokens: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.rate_limit`
- */
+/** The object type, which is always `project.rate_limit` */
 enum class ProjectRateLimitObjectEnum(@JsonValue val value: String) {
     PROJECT_RATE_LIMIT("project.rate_limit");
 
@@ -521,40 +429,27 @@ enum class ProjectRateLimitObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents an individual service account in a project.
- */
+/** Represents an individual service account in a project. */
 data class ProjectServiceAccount(
-    /**
-     * The object type, which is always `organization.project.service_account`
-     */
+    /** The object type, which is always `organization.project.service_account` */
     @JsonProperty("object") val `object`: ProjectServiceAccountObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the service account
-     */
+    /** The name of the service account */
     val name: String,
-    /**
-     * `owner`, `member`, or `none`
-     */
+    /** `owner`, `member`, or `none` */
     val role: ProjectServiceAccountRoleEnum,
-    /**
-     * The Unix timestamp (in seconds) of when the service account was created
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** The Unix timestamp (in seconds) of when the service account was created */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.service_account`
- */
+/** The object type, which is always `organization.project.service_account` */
 enum class ProjectServiceAccountObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_SERVICE_ACCOUNT("organization.project.service_account");
 
@@ -563,19 +458,19 @@ enum class ProjectServiceAccountObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * `owner`, `member`, or `none`
- */
-class ProjectServiceAccountRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectServiceAccountRoleEnum && value == other.value
+/** `owner`, `member`, or `none` */
+class ProjectServiceAccountRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectServiceAccountRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,43 +480,28 @@ class ProjectServiceAccountRoleEnum private constructor(
         @JvmField val NONE = ProjectServiceAccountRoleEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectServiceAccountRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectServiceAccountRoleEnum(value)
     }
 }
 
-/**
- * Represents an individual user in a project.
- */
+/** Represents an individual user in a project. */
 data class ProjectUser(
-    /**
-     * The object type, which is always `organization.project.user`
-     */
+    /** The object type, which is always `organization.project.user` */
     @JsonProperty("object") val `object`: ProjectUserObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * `owner` or `member`
-     */
+    /** `owner` or `member` */
     val role: String,
-    /**
-     * The Unix timestamp (in seconds) of when the project was added.
-     */
+    /** The Unix timestamp (in seconds) of when the project was added. */
     @JsonProperty("added_at") val addedAt: Long,
-    /**
-     * The name of the user
-     */
+    /** The name of the user */
     val name: String? = null,
-    /**
-     * The email address of the user
-     */
-    val email: String? = null
+    /** The email address of the user */
+    val email: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.user`
- */
+/** The object type, which is always `organization.project.user` */
 enum class ProjectUserObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_USER("organization.project.user");
 
@@ -630,7 +510,8 @@ enum class ProjectUserObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The value to compare against the attribute key; supports string, number, or boolean types.
- */
+/** The value to compare against the attribute key; supports string, number, or boolean types. */
 @JsonDeserialize(using = BetaComparisonFilterValue.Deserializer::class)
 sealed interface BetaComparisonFilterValue {
     /** Chooses the branch this payload is shaped like. */
@@ -28,37 +26,55 @@ sealed interface BetaComparisonFilterValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaComparisonFilterValueItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaComparisonFilterValue::class.java,
-                    "no BetaComparisonFilterValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaComparisonFilterValueItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaComparisonFilterValue::class.java,
+                        "no BetaComparisonFilterValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaComparisonFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : BetaComparisonFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : BetaComparisonFilterValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaComparisonFilterValueItem>) : BetaComparisonFilterValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaComparisonFilterValueItem>) :
+        BetaComparisonFilterValue
 
     companion object {
         fun of(value: String): BetaComparisonFilterValue = StringValue(value)
+
         fun of(value: Double): BetaComparisonFilterValue = DoubleValue(value)
+
         fun of(value: Boolean): BetaComparisonFilterValue = BooleanValue(value)
-        fun of(value: List<BetaComparisonFilterValueItem>): BetaComparisonFilterValue = ListValue(value)
+
+        fun of(value: List<BetaComparisonFilterValueItem>): BetaComparisonFilterValue =
+            ListValue(value)
     }
 }
 
@@ -73,24 +89,31 @@ sealed interface BetaComparisonFilterValueItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaComparisonFilterValueItem::class.java,
-                    "no BetaComparisonFilterValueItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaComparisonFilterValueItem::class.java,
+                        "no BetaComparisonFilterValueItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaComparisonFilterValueItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : BetaComparisonFilterValueItem
 
     companion object {
         fun of(value: String): BetaComparisonFilterValueItem = StringValue(value)
+
         fun of(value: Double): BetaComparisonFilterValueItem = DoubleValue(value)
     }
 }

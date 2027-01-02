@@ -18,64 +18,38 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Fields shared by periodic and one-time automations.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Fields shared by periodic and one-time automations. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationResourcePeriodic(
-    /**
-     * The type of the object. Always `periodic`.
-     */
+    /** The type of the object. Always `periodic`. */
     val type: AutomationResourcePeriodicTypeEnum,
-    /**
-     * The automation ID.
-     */
+    /** The automation ID. */
     val id: String,
-    /**
-     * Always `agent.automation`.
-     */
+    /** Always `agent.automation`. */
     @JsonProperty("object") val `object`: AutomationResourcePeriodicObjectEnum,
-    /**
-     * The creation time as a Unix timestamp in seconds.
-     */
+    /** The creation time as a Unix timestamp in seconds. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The automation's display name.
-     */
+    /** The automation's display name. */
     val name: String,
-    /**
-     * The session configuration or existing session receiving invocations.
-     */
+    /** The session configuration or existing session receiving invocations. */
     val target: AutomationTargetResource,
-    /**
-     * Custom string key-value pairs attached to the automation.
-     */
+    /** Custom string key-value pairs attached to the automation. */
     val metadata: Map<String, String>,
-    /**
-     * Service-recorded provenance; callers cannot supply this field.
-     */
+    /** Service-recorded provenance; callers cannot supply this field. */
     @JsonProperty("created_by") val createdBy: AutomationCreatedByResource,
-    /**
-     * The cron expression determining scheduled occurrences.
-     */
+    /** The cron expression determining scheduled occurrences. */
     val expression: String,
-    /**
-     * The timezone used to interpret the expression.
-     */
+    /** The timezone used to interpret the expression. */
     val timezone: String,
-    /**
-     * Whether scheduled delivery is active or paused.
-     */
+    /** Whether scheduled delivery is active or paused. */
     val status: PeriodicAutomationStatusResource,
-    /**
-     * Why the service paused this schedule, or null for other schedules.
-     */
-    @JsonProperty("pause_reason") val pauseReason: AutomationResourcePeriodicPauseReasonTargetSessionFailedEnum? = null
+    /** Why the service paused this schedule, or null for other schedules. */
+    @JsonProperty("pause_reason")
+    val pauseReason: AutomationResourcePeriodicPauseReasonTargetSessionFailedEnum? = null,
 ) : SdkResource(), AutomationResource
 
-/**
- * The type of the object. Always `periodic`.
- */
+/** The type of the object. Always `periodic`. */
 enum class AutomationResourcePeriodicTypeEnum(@JsonValue val value: String) {
     PERIODIC("periodic");
 
@@ -84,14 +58,13 @@ enum class AutomationResourcePeriodicTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Always `agent.automation`.
- */
+/** Always `agent.automation`. */
 enum class AutomationResourcePeriodicObjectEnum(@JsonValue val value: String) {
     AGENT_AUTOMATION("agent.automation");
 
@@ -100,16 +73,18 @@ enum class AutomationResourcePeriodicObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class PeriodicAutomationStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PeriodicAutomationStatusResource && value == other.value
+class PeriodicAutomationStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PeriodicAutomationStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -118,11 +93,14 @@ class PeriodicAutomationStatusResource private constructor(
         @JvmField val PAUSED = PeriodicAutomationStatusResource("paused")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PeriodicAutomationStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = PeriodicAutomationStatusResource(value)
     }
 }
 
-enum class AutomationResourcePeriodicPauseReasonTargetSessionFailedEnum(@JsonValue val value: String) {
+enum class AutomationResourcePeriodicPauseReasonTargetSessionFailedEnum(
+    @JsonValue val value: String
+) {
     TARGET_SESSION_FAILED("target_session_failed");
 
     override fun toString() = value
@@ -130,57 +108,52 @@ enum class AutomationResourcePeriodicPauseReasonTargetSessionFailedEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The session an automation invocation targets.
- */
+/** The session an automation invocation targets. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationTargetParam.Unknown::class
+    defaultImpl = AutomationTargetParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationTargetParamNewSession::class, name = "new_session"),
-    JsonSubTypes.Type(value = AutomationTargetParamExistingSession::class, name = "existing_session")
+    JsonSubTypes.Type(
+        value = AutomationTargetParamExistingSession::class,
+        name = "existing_session",
+    ),
 )
 sealed interface AutomationTargetParam {
     /** A [AutomationTargetParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationTargetParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationTargetParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Deliver instructions to an existing session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Deliver instructions to an existing session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationTargetParamExistingSession(
-    /**
-     * The type of the object. Always `existing_session`.
-     */
+    /** The type of the object. Always `existing_session`. */
     val type: AutomationTargetParamExistingSessionTypeEnum,
-    /**
-     * The session receiving each invocation.
-     */
+    /** The session receiving each invocation. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * Instructions delivered as an automation notification.
-     */
-    val instructions: String
+    /** Instructions delivered as an automation notification. */
+    val instructions: String,
 ) : SdkResource(), AutomationTargetParam
 
-/**
- * The type of the object. Always `existing_session`.
- */
+/** The type of the object. Always `existing_session`. */
 enum class AutomationTargetParamExistingSessionTypeEnum(@JsonValue val value: String) {
     EXISTING_SESSION("existing_session");
 
@@ -189,55 +162,40 @@ enum class AutomationTargetParamExistingSessionTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Create a session for each invocation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Create a session for each invocation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationTargetParamNewSession(
-    /**
-     * The type of the object. Always `new_session`.
-     */
+    /** The type of the object. Always `new_session`. */
     val type: AutomationTargetParamNewSessionTypeEnum,
-    /**
-     * The execution environment for each new session.
-     */
+    /** The execution environment for each new session. */
     val environment: EnvironmentParam,
-    /**
-     * Initial user messages submitted with each new session.
-     */
+    /** Initial user messages submitted with each new session. */
     val input: List<InputMessageParam>,
-    /**
-     * Inline agent configuration. Provide exactly one of agent and agent_id.
-     */
+    /** Inline agent configuration. Provide exactly one of agent and agent_id. */
     val agent: SessionAgentConfigParam? = null,
-    /**
-     * A saved agent ID. Provide exactly one of agent and agent_id.
-     */
+    /** A saved agent ID. Provide exactly one of agent and agent_id. */
     @JsonProperty("agent_id") val agentId: String? = null,
-    /**
-     * The IDs of vaults made available to each new session.
-     */
+    /** The IDs of vaults made available to each new session. */
     @JsonProperty("vault_ids") val vaultIds: List<String>? = null,
-    /**
-     * Metadata attached to each new session.
-     */
+    /** Metadata attached to each new session. */
     val metadata: Map<String, String>? = null,
-    /** The fields to send as null, such as `AutomationTargetParamNewSession::vaultIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AutomationTargetParamNewSession, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AutomationTargetParamNewSession::vaultIds`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AutomationTargetParamNewSession, Any?>> = emptySet(),
 ) : SdkResource(), AutomationTargetParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `new_session`.
- */
+/** The type of the object. Always `new_session`. */
 enum class AutomationTargetParamNewSessionTypeEnum(@JsonValue val value: String) {
     NEW_SESSION("new_session");
 
@@ -246,54 +204,53 @@ enum class AutomationTargetParamNewSessionTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Saved target configuration, excluding confidential request-only values.
- */
+/** Saved target configuration, excluding confidential request-only values. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationTargetResource.Unknown::class
+    defaultImpl = AutomationTargetResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationTargetResourceNewSession::class, name = "new_session"),
-    JsonSubTypes.Type(value = AutomationTargetResourceExistingSession::class, name = "existing_session")
+    JsonSubTypes.Type(
+        value = AutomationTargetResourceExistingSession::class,
+        name = "existing_session",
+    ),
 )
 sealed interface AutomationTargetResource {
-    /** A [AutomationTargetResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationTargetResource {
+    /**
+     * A [AutomationTargetResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationTargetResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationTargetResourceExistingSession(
-    /**
-     * The type of the object. Always `existing_session`.
-     */
+    /** The type of the object. Always `existing_session`. */
     val type: AutomationTargetResourceExistingSessionTypeEnum,
-    /**
-     * The session receiving each invocation.
-     */
+    /** The session receiving each invocation. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * Saved instructions delivered as an automation notification.
-     */
-    val instructions: String
+    /** Saved instructions delivered as an automation notification. */
+    val instructions: String,
 ) : SdkResource(), AutomationTargetResource
 
-/**
- * The type of the object. Always `existing_session`.
- */
+/** The type of the object. Always `existing_session`. */
 enum class AutomationTargetResourceExistingSessionTypeEnum(@JsonValue val value: String) {
     EXISTING_SESSION("existing_session");
 
@@ -302,46 +259,32 @@ enum class AutomationTargetResourceExistingSessionTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationTargetResourceNewSession(
-    /**
-     * The type of the object. Always `new_session`.
-     */
+    /** The type of the object. Always `new_session`. */
     val type: AutomationTargetResourceNewSessionTypeEnum,
-    /**
-     * The saved agent reference, or null when an inline agent is configured.
-     */
+    /** The saved agent reference, or null when an inline agent is configured. */
     @get:JsonInclude @JsonProperty("agent_id") val agentId: String?,
-    /**
-     * The inline agent configuration, or null when agent_id is configured.
-     */
+    /** The inline agent configuration, or null when agent_id is configured. */
     @get:JsonInclude val agent: AutomationAgentConfigResource?,
-    /**
-     * Configuration or references used to select the execution environment.
-     */
+    /** Configuration or references used to select the execution environment. */
     val environment: AutomationEnvironmentResource,
-    /**
-     * Initial input delivered to each new session.
-     */
+    /** Initial input delivered to each new session. */
     val input: List<InputMessageResource2>,
-    /**
-     * Vaults made available to each new session.
-     */
+    /** Vaults made available to each new session. */
     @JsonProperty("vault_ids") val vaultIds: List<String>,
-    /**
-     * Metadata attached to each new session.
-     */
-    val metadata: Map<String, String>
+    /** Metadata attached to each new session. */
+    val metadata: Map<String, String>,
 ) : SdkResource(), AutomationTargetResource
 
-/**
- * The type of the object. Always `new_session`.
- */
+/** The type of the object. Always `new_session`. */
 enum class AutomationTargetResourceNewSessionTypeEnum(@JsonValue val value: String) {
     NEW_SESSION("new_session");
 
@@ -350,7 +293,8 @@ enum class AutomationTargetResourceNewSessionTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

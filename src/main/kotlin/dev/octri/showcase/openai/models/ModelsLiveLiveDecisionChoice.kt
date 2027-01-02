@@ -24,7 +24,7 @@ import kotlin.reflect.KProperty1
 
 data class LiveDecisionChoiceParam(
     val value: LiveDecisionChoiceParamValue,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = LiveDecisionChoiceParamValue.Deserializer::class)
@@ -38,24 +38,31 @@ sealed interface LiveDecisionChoiceParamValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionChoiceParamValue::class.java,
-                    "no LiveDecisionChoiceParamValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionChoiceParamValue::class.java,
+                        "no LiveDecisionChoiceParamValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : LiveDecisionChoiceParamValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : LiveDecisionChoiceParamValue
 
     companion object {
         fun of(value: String): LiveDecisionChoiceParamValue = StringValue(value)
+
         fun of(value: Boolean): LiveDecisionChoiceParamValue = BooleanValue(value)
     }
 }
@@ -71,31 +78,42 @@ sealed interface LiveDecisionChoiceQuestionParamInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionChoiceQuestionParamInstructionsItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionChoiceQuestionParamInstructionsItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionChoiceQuestionParamInstructions::class.java,
-                    "no LiveDecisionChoiceQuestionParamInstructions branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionChoiceQuestionParamInstructions::class.java,
+                        "no LiveDecisionChoiceQuestionParamInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionChoiceQuestionParamInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionChoiceQuestionParamInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionChoiceQuestionParamInstructionsItem>
     ) : LiveDecisionChoiceQuestionParamInstructions
 
     companion object {
         fun of(value: String): LiveDecisionChoiceQuestionParamInstructions = StringValue(value)
+
         fun of(
             value: List<LiveDecisionChoiceQuestionParamInstructionsItem>
         ): LiveDecisionChoiceQuestionParamInstructions = ListValue(value)
@@ -106,48 +124,52 @@ sealed interface LiveDecisionChoiceQuestionParamInstructions {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionChoiceQuestionParamInstructionsItem.Unknown::class
+    defaultImpl = LiveDecisionChoiceQuestionParamInstructionsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionInputTextParam::class, name = "input_text"),
     JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json")
+    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json"),
 )
 sealed interface LiveDecisionChoiceQuestionParamInstructionsItem {
     /**
-     * A [LiveDecisionChoiceQuestionParamInstructionsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveDecisionChoiceQuestionParamInstructionsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionChoiceQuestionParamInstructionsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveDecisionChoiceQuestionParamInstructionsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionInputImageParam(
     val type: LiveDecisionInputImageParamTypeEnum,
-    /**
-     * A base64-encoded image data URL or a publicly accessible HTTP(S) image URL.
-     */
+    /** A base64-encoded image data URL or a publicly accessible HTTP(S) image URL. */
     @JsonProperty("image_url") val imageUrl: String,
     val detail: LiveDetailEnum? = null,
-    /** The fields to send as null, such as `LiveDecisionInputImageParam::detail`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveDecisionInputImageParam, Any?>> = emptySet()
-) : SdkResource(),
-LiveDecisionChoiceQuestionParamInstructionsItem,
-LiveDecisionPredicateQuestionParamInstructionsItem,
-LiveDecisionScoreQuestionParamInstructionsItem,
-LiveDecisionFunctionCallOutputParamOutputItem,
-LiveDecisionCustomToolCallOutputParamOutputItem,
-LiveDecisionStoredFunctionCallOutputParamOutputItem,
-LiveDecisionStoredCustomToolCallOutputParamOutputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `LiveDecisionInputImageParam::detail`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveDecisionInputImageParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveDecisionChoiceQuestionParamInstructionsItem,
+    LiveDecisionPredicateQuestionParamInstructionsItem,
+    LiveDecisionScoreQuestionParamInstructionsItem,
+    LiveDecisionFunctionCallOutputParamOutputItem,
+    LiveDecisionCustomToolCallOutputParamOutputItem,
+    LiveDecisionStoredFunctionCallOutputParamOutputItem,
+    LiveDecisionStoredCustomToolCallOutputParamOutputItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class LiveDecisionInputImageParamTypeEnum(@JsonValue val value: String) {
@@ -158,16 +180,17 @@ enum class LiveDecisionInputImageParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveDetailEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LiveDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,20 +201,23 @@ class LiveDetailEnum private constructor(
         @JvmField val ORIGINAL = LiveDetailEnum("original")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveDetailEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionInputJsonParam(
     val type: LiveDecisionInputJsonParamTypeEnum,
-    val data: LiveDecisionInputJsonParamData
-) : SdkResource(),
-LiveDecisionChoiceQuestionParamInstructionsItem,
-LiveDecisionPredicateQuestionParamInstructionsItem,
-LiveDecisionScoreQuestionParamInstructionsItem,
-LiveDecisionUserMessageParamContentItem,
-LiveDecisionStoredUserMessageParamContentItem
+    val data: LiveDecisionInputJsonParamData,
+) :
+    SdkResource(),
+    LiveDecisionChoiceQuestionParamInstructionsItem,
+    LiveDecisionPredicateQuestionParamInstructionsItem,
+    LiveDecisionScoreQuestionParamInstructionsItem,
+    LiveDecisionUserMessageParamContentItem,
+    LiveDecisionStoredUserMessageParamContentItem
 
 enum class LiveDecisionInputJsonParamTypeEnum(@JsonValue val value: String) {
     INPUT_JSON("input_json");
@@ -201,26 +227,27 @@ enum class LiveDecisionInputJsonParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionInputTextParam(
     val type: LiveDecisionInputTextParamTypeEnum,
-    /**
-     * The text input to the model.
-     */
-    val text: String
-) : SdkResource(),
-LiveDecisionChoiceQuestionParamInstructionsItem,
-LiveDecisionPredicateQuestionParamInstructionsItem,
-LiveDecisionScoreQuestionParamInstructionsItem,
-LiveDecisionFunctionCallOutputParamOutputItem,
-LiveDecisionCustomToolCallOutputParamOutputItem,
-LiveDecisionStoredFunctionCallOutputParamOutputItem,
-LiveDecisionStoredCustomToolCallOutputParamOutputItem
+    /** The text input to the model. */
+    val text: String,
+) :
+    SdkResource(),
+    LiveDecisionChoiceQuestionParamInstructionsItem,
+    LiveDecisionPredicateQuestionParamInstructionsItem,
+    LiveDecisionScoreQuestionParamInstructionsItem,
+    LiveDecisionFunctionCallOutputParamOutputItem,
+    LiveDecisionCustomToolCallOutputParamOutputItem,
+    LiveDecisionStoredFunctionCallOutputParamOutputItem,
+    LiveDecisionStoredCustomToolCallOutputParamOutputItem
 
 enum class LiveDecisionInputTextParamTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
@@ -230,7 +257,8 @@ enum class LiveDecisionInputTextParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

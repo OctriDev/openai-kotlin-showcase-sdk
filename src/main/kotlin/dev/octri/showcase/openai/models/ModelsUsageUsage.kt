@@ -19,38 +19,33 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CostModelFamily @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(@get:JsonValue val value: String) : UsageCostsModelFamilies
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CostModelFamily
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: String) : UsageCostsModelFamilies
 
-/**
- * The monetary value in its associated currency.
- */
+/** The monetary value in its associated currency. */
 data class CostsResultAmount(
-    /**
-     * The numeric value of the cost.
-     */
+    /** The numeric value of the cost. */
     val value: Double? = null,
-    /**
-     * Lowercase ISO-4217 currency e.g. "usd"
-     */
-    val currency: String? = null
+    /** Lowercase ISO-4217 currency e.g. "usd" */
+    val currency: String? = null,
 ) : SdkResource()
 
-/**
- * The aggregated costs details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated costs details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CostsResult(
     @JsonProperty("object") val `object`: CostsResultObjectEnum,
     /**
-     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all
-     * records without published source attribution, including historical and unknown origins. Unlabeled does not imply
-     * direct API usage. Without source grouping, this field is null.
+     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and
+     * `unlabeled` includes all records without published source attribution, including historical
+     * and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this
+     * field is null.
      */
     @JsonProperty("api_source") val apiSource: CostsResultApiSourcePresetEnum? = null,
-    /**
-     * The monetary value in its associated currency.
-     */
+    /** The monetary value in its associated currency. */
     val amount: CostsResultAmount? = null,
     @JsonProperty("line_item") val lineItem: String? = null,
     @JsonProperty("project_id") val projectId: String? = null,
@@ -58,9 +53,10 @@ data class CostsResult(
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
     val quantity: Double? = null,
     /**
-     * The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
+     * The unit of the `quantity` value. If no single supported unit applies to the result, this
+     * field is `null`.
      */
-    @JsonProperty("quantity_unit") val quantityUnit: String? = null
+    @JsonProperty("quantity_unit") val quantityUnit: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class CostsResultObjectEnum(@JsonValue val value: String) {
@@ -71,16 +67,18 @@ enum class CostsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CostsResultApiSourcePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CostsResultApiSourcePresetEnum && value == other.value
+class CostsResultApiSourcePresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CostsResultApiSourcePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,28 +87,24 @@ class CostsResultApiSourcePresetEnum private constructor(
         @JvmField val UNLABELED = CostsResultApiSourcePresetEnum("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CostsResultApiSourcePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CostsResultApiSourcePresetEnum(value)
     }
 }
 
-/**
- * The aggregated audio speeches usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated audio speeches usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageAudioSpeechesResult(
     @JsonProperty("object") val `object`: UsageAudioSpeechesResultObjectEnum,
-    /**
-     * The number of characters processed.
-     */
+    /** The number of characters processed. */
     val characters: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageAudioSpeechesResultObjectEnum(@JsonValue val value: String) {
@@ -121,104 +115,103 @@ enum class UsageAudioSpeechesResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated audio transcriptions usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated audio transcriptions usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageAudioTranscriptionsResult(
     @JsonProperty("object") val `object`: UsageAudioTranscriptionsResultObjectEnum,
-    /**
-     * The number of seconds processed.
-     */
+    /** The number of seconds processed. */
     val seconds: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageAudioTranscriptionsResultObjectEnum(@JsonValue val value: String) {
-    ORGANIZATION_USAGE_AUDIO_TRANSCRIPTIONS_RESULT("organization.usage.audio_transcriptions.result");
+    ORGANIZATION_USAGE_AUDIO_TRANSCRIPTIONS_RESULT(
+        "organization.usage.audio_transcriptions.result"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated code interpreter sessions usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated code interpreter sessions usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageCodeInterpreterSessionsResult(
     @JsonProperty("object") val `object`: UsageCodeInterpreterSessionsResultObjectEnum,
-    /**
-     * The number of code interpreter sessions.
-     */
+    /** The number of code interpreter sessions. */
     @JsonProperty("num_sessions") val numSessions: Long,
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageCodeInterpreterSessionsResultObjectEnum(@JsonValue val value: String) {
-    ORGANIZATION_USAGE_CODE_INTERPRETER_SESSIONS_RESULT("organization.usage.code_interpreter_sessions.result");
+    ORGANIZATION_USAGE_CODE_INTERPRETER_SESSIONS_RESULT(
+        "organization.usage.code_interpreter_sessions.result"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated completions usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated completions usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageCompletionsResult(
     @JsonProperty("object") val `object`: UsageCompletionsResultObjectEnum,
     /**
-     * The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio,
-     * and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+     * The aggregated number of input tokens used, including cached and cache-write tokens. This
+     * includes text, audio, and image tokens. For customers subscribed to Scale Tier, this includes
+     * Scale Tier tokens.
      */
     @JsonProperty("input_tokens") val inputTokens: Long,
     /**
-     * The aggregated number of output tokens used across text, audio, and image outputs. For customers subscribed to
-     * Scale Tier, this includes Scale Tier tokens.
+     * The aggregated number of output tokens used across text, audio, and image outputs. For
+     * customers subscribed to Scale Tier, this includes Scale Tier tokens.
      */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("completion_window") val completionWindow: CompletionWindow? = null,
     /**
-     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all
-     * records without published source attribution, including historical and unknown origins. Unlabeled does not imply
-     * direct API usage. Without source grouping, this field is null.
+     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and
+     * `unlabeled` includes all records without published source attribution, including historical
+     * and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this
+     * field is null.
      */
     @JsonProperty("api_source") val apiSource: UsageCompletionsResultApiSourcePresetEnum? = null,
     /**
-     * The aggregated number of cached input tokens used across text, audio, and image inputs. For customers subscribed
-     * to Scale Tier, this includes Scale Tier tokens.
+     * The aggregated number of cached input tokens used across text, audio, and image inputs. For
+     * customers subscribed to Scale Tier, this includes Scale Tier tokens.
      */
     @JsonProperty("input_cached_tokens") val inputCachedTokens: Long? = null,
     /**
-     * The aggregated number of input tokens written to the cache across 30-minute and 12-hour retention periods.
+     * The aggregated number of input tokens written to the cache across 30-minute and 12-hour
+     * retention periods.
      */
     @JsonProperty("input_cache_write_tokens") val inputCacheWriteTokens: Long? = null,
     @JsonProperty("input_cache_write_30m_tokens") val inputCacheWrite30mTokens: Long? = null,
@@ -227,52 +220,34 @@ data class UsageCompletionsResult(
      */
     @JsonProperty("input_cache_write_12h_tokens") val inputCacheWrite12hTokens: Long? = null,
     /**
-     * The aggregated number of uncached input tokens used across text, audio, and image inputs, excluding cache-write
-     * tokens.
+     * The aggregated number of uncached input tokens used across text, audio, and image inputs,
+     * excluding cache-write tokens.
      */
     @JsonProperty("input_uncached_tokens") val inputUncachedTokens: Long? = null,
-    /**
-     * The aggregated number of uncached text input tokens used, excluding cache-write tokens.
-     */
+    /** The aggregated number of uncached text input tokens used, excluding cache-write tokens. */
     @JsonProperty("input_text_tokens") val inputTextTokens: Long? = null,
-    /**
-     * The aggregated number of text output tokens used.
-     */
+    /** The aggregated number of text output tokens used. */
     @JsonProperty("output_text_tokens") val outputTextTokens: Long? = null,
-    /**
-     * The aggregated number of cached text input tokens used.
-     */
+    /** The aggregated number of cached text input tokens used. */
     @JsonProperty("input_cached_text_tokens") val inputCachedTextTokens: Long? = null,
-    /**
-     * The aggregated number of uncached audio input tokens used.
-     */
+    /** The aggregated number of uncached audio input tokens used. */
     @JsonProperty("input_audio_tokens") val inputAudioTokens: Long? = null,
-    /**
-     * The aggregated number of cached audio input tokens used.
-     */
+    /** The aggregated number of cached audio input tokens used. */
     @JsonProperty("input_cached_audio_tokens") val inputCachedAudioTokens: Long? = null,
-    /**
-     * The aggregated number of audio output tokens used.
-     */
+    /** The aggregated number of audio output tokens used. */
     @JsonProperty("output_audio_tokens") val outputAudioTokens: Long? = null,
-    /**
-     * The aggregated number of uncached image input tokens used.
-     */
+    /** The aggregated number of uncached image input tokens used. */
     @JsonProperty("input_image_tokens") val inputImageTokens: Long? = null,
-    /**
-     * The aggregated number of cached image input tokens used.
-     */
+    /** The aggregated number of cached image input tokens used. */
     @JsonProperty("input_cached_image_tokens") val inputCachedImageTokens: Long? = null,
-    /**
-     * The aggregated number of image output tokens used.
-     */
+    /** The aggregated number of image output tokens used. */
     @JsonProperty("output_image_tokens") val outputImageTokens: Long? = null,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
     val model: String? = null,
     val batch: Boolean? = null,
-    @JsonProperty("service_tier") val serviceTier: String? = null
+    @JsonProperty("service_tier") val serviceTier: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageCompletionsResultObjectEnum(@JsonValue val value: String) {
@@ -283,17 +258,19 @@ enum class UsageCompletionsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class UsageCompletionsResultApiSourcePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageCompletionsResultApiSourcePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UsageCompletionsResultApiSourcePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -302,15 +279,16 @@ class UsageCompletionsResultApiSourcePresetEnum private constructor(
         @JvmField val UNLABELED = UsageCompletionsResultApiSourcePresetEnum("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCompletionsResultApiSourcePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCompletionsResultApiSourcePresetEnum(value)
     }
 }
 
 /**
- * Filter by exact billing reporting-family names. Pass one name or repeat model_families\[\] for multiple names; any
- * listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for all families.
- * Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the null
- * family are not supported.
+ * Filter by exact billing reporting-family names. Pass one name or repeat model_families\[\] for
+ * multiple names; any listed name may match, and other filters still apply. Unknown nonempty names
+ * match no records. Omit for all families. Empty strings, empty arrays, and empty array entries are
+ * invalid. Wildcards, aliases, and a selector for the null family are not supported.
  */
 @JsonDeserialize(using = UsageCostsModelFamilies.Deserializer::class)
 sealed interface UsageCostsModelFamilies {
@@ -322,7 +300,8 @@ sealed interface UsageCostsModelFamilies {
         ): UsageCostsModelFamilies {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UsageCostsModelFamilies>> = listOf(CostModelFamily::class.java)
+            val objectTypes: List<Class<out UsageCostsModelFamilies>> =
+                listOf(CostModelFamily::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -331,16 +310,25 @@ sealed interface UsageCostsModelFamilies {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<CostModelFamily>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UsageCostsModelFamilies::class.java,
-                    "no UsageCostsModelFamilies branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<CostModelFamily>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UsageCostsModelFamilies::class.java,
+                        "no UsageCostsModelFamilies branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<CostModelFamily>) : UsageCostsModelFamilies
 
     companion object {
@@ -348,24 +336,19 @@ sealed interface UsageCostsModelFamilies {
     }
 }
 
-/**
- * The aggregated embeddings usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated embeddings usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageEmbeddingsResult(
     @JsonProperty("object") val `object`: UsageEmbeddingsResultObjectEnum,
-    /**
-     * The aggregated number of input tokens used.
-     */
+    /** The aggregated number of input tokens used. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageEmbeddingsResultObjectEnum(@JsonValue val value: String) {
@@ -376,25 +359,23 @@ enum class UsageEmbeddingsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated file search calls usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated file search calls usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageFileSearchCallsResult(
     @JsonProperty("object") val `object`: UsageFileSearchCallsResultObjectEnum,
-    /**
-     * The count of file search calls.
-     */
+    /** The count of file search calls. */
     @JsonProperty("num_requests") val numRequests: Long,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    @JsonProperty("vector_store_id") val vectorStoreId: String? = null
+    @JsonProperty("vector_store_id") val vectorStoreId: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageFileSearchCallsResultObjectEnum(@JsonValue val value: String) {
@@ -405,31 +386,27 @@ enum class UsageFileSearchCallsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated images usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated images usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageImagesResult(
     @JsonProperty("object") val `object`: UsageImagesResultObjectEnum,
-    /**
-     * The number of images processed.
-     */
+    /** The number of images processed. */
     val images: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     val source: String? = null,
     val size: String? = null,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageImagesResultObjectEnum(@JsonValue val value: String) {
@@ -440,29 +417,25 @@ enum class UsageImagesResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated moderations usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated moderations usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageModerationsResult(
     @JsonProperty("object") val `object`: UsageModerationsResultObjectEnum,
-    /**
-     * The aggregated number of input tokens used.
-     */
+    /** The aggregated number of input tokens used. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * The count of requests made to the model.
-     */
+    /** The count of requests made to the model. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageModerationsResultObjectEnum(@JsonValue val value: String) {
@@ -473,8 +446,9 @@ enum class UsageModerationsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -482,7 +456,7 @@ data class UsageResponse(
     @JsonProperty("object") val `object`: UsageResponseObjectEnum,
     val data: List<UsageTimeBucket>,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 enum class UsageResponseObjectEnum(@JsonValue val value: String) {
@@ -493,8 +467,9 @@ enum class UsageResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -502,7 +477,7 @@ data class UsageTimeBucket(
     @JsonProperty("object") val `object`: UsageTimeBucketObjectEnum,
     @JsonProperty("start_time") val startTime: Long,
     @JsonProperty("end_time") val endTime: Long,
-    val results: List<UsageTimeBucketResultsItem>
+    val results: List<UsageTimeBucketResultsItem>,
 ) : SdkResource()
 
 enum class UsageTimeBucketObjectEnum(@JsonValue val value: String) {
@@ -513,8 +488,9 @@ enum class UsageTimeBucketObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -522,49 +498,72 @@ enum class UsageTimeBucketObjectEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = UsageTimeBucketResultsItem.Unknown::class
+    defaultImpl = UsageTimeBucketResultsItem.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = UsageCompletionsResult::class, name = "organization.usage.completions.result"),
-    JsonSubTypes.Type(value = UsageEmbeddingsResult::class, name = "organization.usage.embeddings.result"),
-    JsonSubTypes.Type(value = UsageModerationsResult::class, name = "organization.usage.moderations.result"),
+    JsonSubTypes.Type(
+        value = UsageCompletionsResult::class,
+        name = "organization.usage.completions.result",
+    ),
+    JsonSubTypes.Type(
+        value = UsageEmbeddingsResult::class,
+        name = "organization.usage.embeddings.result",
+    ),
+    JsonSubTypes.Type(
+        value = UsageModerationsResult::class,
+        name = "organization.usage.moderations.result",
+    ),
     JsonSubTypes.Type(value = UsageImagesResult::class, name = "organization.usage.images.result"),
-    JsonSubTypes.Type(value = UsageAudioSpeechesResult::class, name = "organization.usage.audio_speeches.result"),
+    JsonSubTypes.Type(
+        value = UsageAudioSpeechesResult::class,
+        name = "organization.usage.audio_speeches.result",
+    ),
     JsonSubTypes.Type(
         value = UsageAudioTranscriptionsResult::class,
-        name = "organization.usage.audio_transcriptions.result"
+        name = "organization.usage.audio_transcriptions.result",
     ),
-    JsonSubTypes.Type(value = UsageVectorStoresResult::class, name = "organization.usage.vector_stores.result"),
+    JsonSubTypes.Type(
+        value = UsageVectorStoresResult::class,
+        name = "organization.usage.vector_stores.result",
+    ),
     JsonSubTypes.Type(
         value = UsageCodeInterpreterSessionsResult::class,
-        name = "organization.usage.code_interpreter_sessions.result"
+        name = "organization.usage.code_interpreter_sessions.result",
     ),
-    JsonSubTypes.Type(value = UsageFileSearchCallsResult::class, name = "organization.usage.file_searches.result"),
-    JsonSubTypes.Type(value = UsageWebSearchCallsResult::class, name = "organization.usage.web_searches.result"),
-    JsonSubTypes.Type(value = CostsResult::class, name = "organization.costs.result")
+    JsonSubTypes.Type(
+        value = UsageFileSearchCallsResult::class,
+        name = "organization.usage.file_searches.result",
+    ),
+    JsonSubTypes.Type(
+        value = UsageWebSearchCallsResult::class,
+        name = "organization.usage.web_searches.result",
+    ),
+    JsonSubTypes.Type(value = CostsResult::class, name = "organization.costs.result"),
 )
 sealed interface UsageTimeBucketResultsItem {
-    /** A [UsageTimeBucketResultsItem] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UsageTimeBucketResultsItem {
+    /**
+     * A [UsageTimeBucketResultsItem] whose `object` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UsageTimeBucketResultsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
-/**
- * The aggregated vector stores usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated vector stores usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageVectorStoresResult(
     @JsonProperty("object") val `object`: UsageVectorStoresResultObjectEnum,
-    /**
-     * The vector stores usage in bytes.
-     */
+    /** The vector stores usage in bytes. */
     @JsonProperty("usage_bytes") val usageBytes: Long,
-    @JsonProperty("project_id") val projectId: String? = null
+    @JsonProperty("project_id") val projectId: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageVectorStoresResultObjectEnum(@JsonValue val value: String) {
@@ -575,36 +574,33 @@ enum class UsageVectorStoresResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The aggregated web search calls usage details of the specific time bucket.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The aggregated web search calls usage details of the specific time bucket. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsageWebSearchCallsResult(
     @JsonProperty("object") val `object`: UsageWebSearchCallsResultObjectEnum,
-    /**
-     * The count of model requests.
-     */
+    /** The count of model requests. */
     @JsonProperty("num_model_requests") val numModelRequests: Long,
-    /**
-     * The count of web search calls.
-     */
+    /** The count of web search calls. */
     @JsonProperty("num_requests") val numRequests: Long,
     /**
-     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all
-     * records without published source attribution, including historical and unknown origins. Unlabeled does not imply
-     * direct API usage. Without source grouping, this field is null.
+     * When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and
+     * `unlabeled` includes all records without published source attribution, including historical
+     * and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this
+     * field is null.
      */
     @JsonProperty("api_source") val apiSource: UsageWebSearchCallsResultApiSourcePresetEnum? = null,
     @JsonProperty("project_id") val projectId: String? = null,
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
     val model: String? = null,
-    @JsonProperty("context_level") val contextLevel: String? = null
+    @JsonProperty("context_level") val contextLevel: String? = null,
 ) : SdkResource(), UsageTimeBucketResultsItem
 
 enum class UsageWebSearchCallsResultObjectEnum(@JsonValue val value: String) {
@@ -615,17 +611,19 @@ enum class UsageWebSearchCallsResultObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class UsageWebSearchCallsResultApiSourcePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageWebSearchCallsResultApiSourcePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UsageWebSearchCallsResultApiSourcePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -634,6 +632,7 @@ class UsageWebSearchCallsResultApiSourcePresetEnum private constructor(
         @JvmField val UNLABELED = UsageWebSearchCallsResultApiSourcePresetEnum("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageWebSearchCallsResultApiSourcePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageWebSearchCallsResultApiSourcePresetEnum(value)
     }
 }

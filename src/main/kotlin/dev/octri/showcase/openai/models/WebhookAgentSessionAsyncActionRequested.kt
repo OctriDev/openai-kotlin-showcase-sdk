@@ -9,32 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Sent when an agent requests an asynchronous action. The session continues running. For a function call, use the turn
- * and call IDs in `data.requested_action` to retrieve the function name and arguments.
+ * Sent when an agent requests an asynchronous action. The session continues running. For a function
+ * call, use the turn and call IDs in `data.requested_action` to retrieve the function name and
+ * arguments.
  */
 data class WebhookAgentSessionAsyncActionRequested(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.session.async_action_requested`.
-     */
+    /** The event type. Always `agent.session.async_action_requested`. */
     val type: WebhookAgentSessionAsyncActionRequestedTypeEnum,
-    val data: AgentSessionAsyncActionRequestedPayloadResource
+    val data: AgentSessionAsyncActionRequestedPayloadResource,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.session.async_action_requested`.
- */
+/** The event type. Always `agent.session.async_action_requested`. */
 enum class WebhookAgentSessionAsyncActionRequestedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_ASYNC_ACTION_REQUESTED("agent.session.async_action_requested");
 
@@ -43,7 +34,8 @@ enum class WebhookAgentSessionAsyncActionRequestedTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

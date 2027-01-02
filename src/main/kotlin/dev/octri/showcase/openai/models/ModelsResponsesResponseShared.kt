@@ -16,37 +16,32 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Allows the assistant to create, delete, or update files using unified diffs.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Allows the assistant to create, delete, or update files using unified diffs. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApplyPatchToolParam(
-    /**
-     * The type of the tool. Always `apply_patch`.
-     */
+    /** The type of the tool. Always `apply_patch`. */
     val type: ApplyPatchToolParamTypeEnum,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `ApplyPatchToolParam::allowedCallers`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ApplyPatchToolParam, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `ApplyPatchToolParam::allowedCallers`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ApplyPatchToolParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the tool. Always `apply_patch`.
- */
+/** The type of the tool. Always `apply_patch`. */
 enum class ApplyPatchToolParamTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH("apply_patch");
 
@@ -55,22 +50,20 @@ enum class ApplyPatchToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ClockToolParam(
-    /**
-     * The tool type. Always `clock`.
-     */
+    /** The tool type. Always `clock`. */
     val type: ClockToolParamTypeEnum
 ) : SdkResource(), Tool, ConfigurationToolDefinition, ResponseContextTool, ToolRequest
 
-/**
- * The tool type. Always `clock`.
- */
+/** The tool type. Always `clock`. */
 enum class ClockToolParamTypeEnum(@JsonValue val value: String) {
     CLOCK("clock");
 
@@ -79,47 +72,43 @@ enum class ClockToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool that runs Python code to help generate a response to a prompt.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool that runs Python code to help generate a response to a prompt. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeInterpreterTool(
-    /**
-     * The type of the code interpreter tool. Always `code_interpreter`.
-     */
+    /** The type of the code interpreter tool. Always `code_interpreter`. */
     val type: CodeInterpreterToolTypeEnum,
     /**
-     * The code interpreter container. Can be a container ID or an object that specifies uploaded file IDs to make
-     * available to your code, along with an optional `memory_limit` setting.
+     * The code interpreter container. Can be a container ID or an object that specifies uploaded
+     * file IDs to make available to your code, along with an optional `memory_limit` setting.
      */
     val container: CodeInterpreterToolContainer,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `CodeInterpreterTool::allowedCallers`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CodeInterpreterTool, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `CodeInterpreterTool::allowedCallers`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CodeInterpreterTool, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the code interpreter tool. Always `code_interpreter`.
- */
+/** The type of the code interpreter tool. Always `code_interpreter`. */
 enum class CodeInterpreterToolTypeEnum(@JsonValue val value: String) {
     CODE_INTERPRETER("code_interpreter");
 
@@ -128,32 +117,29 @@ enum class CodeInterpreterToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool that controls a virtual computer. Learn more about the computer tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool that controls a virtual computer. Learn more about the computer tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerTool(
-    /**
-     * The type of the computer tool. Always `computer`.
-     */
+    /** The type of the computer tool. Always `computer`. */
     val type: ComputerToolTypeEnum
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest
 
-/**
- * The type of the computer tool. Always `computer`.
- */
+/** The type of the computer tool. Always `computer`. */
 enum class ComputerToolTypeEnum(@JsonValue val value: String) {
     COMPUTER("computer");
 
@@ -162,44 +148,35 @@ enum class ComputerToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool that controls a virtual computer. Learn more about the computer tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool that controls a virtual computer. Learn more about the computer tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUsePreviewTool(
-    /**
-     * The type of the computer use tool. Always `computer_use_preview`.
-     */
+    /** The type of the computer use tool. Always `computer_use_preview`. */
     val type: ComputerUsePreviewToolTypeEnum,
-    /**
-     * The type of computer environment to control.
-     */
+    /** The type of computer environment to control. */
     val environment: ComputerEnvironment,
-    /**
-     * The width of the computer display.
-     */
+    /** The width of the computer display. */
     @JsonProperty("display_width") val displayWidth: Long,
-    /**
-     * The height of the computer display.
-     */
-    @JsonProperty("display_height") val displayHeight: Long
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest
+    /** The height of the computer display. */
+    @JsonProperty("display_height") val displayHeight: Long,
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest
 
-/**
- * The type of the computer use tool. Always `computer_use_preview`.
- */
+/** The type of the computer use tool. Always `computer_use_preview`. */
 enum class ComputerUsePreviewToolTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE_PREVIEW("computer_use_preview");
 
@@ -208,16 +185,17 @@ enum class ComputerUsePreviewToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ComputerEnvironment private constructor(
-    @get:JsonValue val value: String,
-) {
+class ComputerEnvironment private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ComputerEnvironment && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,63 +207,52 @@ class ComputerEnvironment private constructor(
         @JvmField val BROWSER = ComputerEnvironment("browser")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ComputerEnvironment(value)
+        @JvmStatic
+        fun fromValue(value: String) = ComputerEnvironment(value)
     }
 }
 
-/**
- * A custom tool that processes input using a specified format. Learn more about custom tools
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A custom tool that processes input using a specified format. Learn more about custom tools */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomToolParam(
-    /**
-     * The type of the custom tool. Always `custom`.
-     */
+    /** The type of the custom tool. Always `custom`. */
     val type: CustomToolParamTypeEnum,
-    /**
-     * The name of the custom tool, used to identify it in tool calls.
-     */
+    /** The name of the custom tool, used to identify it in tool calls. */
     val name: String,
     /**
-     * Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
+     * Whether the tool response can be returned asynchronously versus immediately returned on next
+     * response creation.
      */
     val async: Boolean? = null,
-    /**
-     * Optional description of the custom tool, used to provide more context.
-     */
+    /** Optional description of the custom tool, used to provide more context. */
     val description: String? = null,
-    /**
-     * The input format for the custom tool. Default is unconstrained text.
-     */
+    /** The input format for the custom tool. Default is unconstrained text. */
     val format: CustomToolParamFormat? = null,
-    /**
-     * Whether this tool should be deferred and discovered via tool search.
-     */
+    /** Whether this tool should be deferred and discovered via tool search. */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `CustomToolParam::allowedCallers`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CustomToolParam, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-NamespaceToolParamToolsItem,
-ToolSearchOutputNamespaceToolParamToolsItem,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `CustomToolParam::allowedCallers`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CustomToolParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    NamespaceToolParamToolsItem,
+    ToolSearchOutputNamespaceToolParamToolsItem,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the custom tool. Always `custom`.
- */
+/** The type of the custom tool. Always `custom`. */
 enum class CustomToolParamTypeEnum(@JsonValue val value: String) {
     CUSTOM("custom");
 
@@ -294,51 +261,47 @@ enum class CustomToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A tool that searches for relevant content from uploaded files. Learn more about the file search tool.
+ * A tool that searches for relevant content from uploaded files. Learn more about the file search
+ * tool.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileSearchTool(
-    /**
-     * The type of the file search tool. Always `file_search`.
-     */
+    /** The type of the file search tool. Always `file_search`. */
     val type: FileSearchToolTypeEnum,
-    /**
-     * The IDs of the vector stores to search.
-     */
+    /** The IDs of the vector stores to search. */
     @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>,
     /**
      * The maximum number of results to return. This number should be between 1 and 50 inclusive.
      */
     @JsonProperty("max_num_results") val maxNumResults: Long? = null,
-    /**
-     * Ranking options for search.
-     */
+    /** Ranking options for search. */
     @JsonProperty("ranking_options") val rankingOptions: RankingOptions? = null,
     val filters: Filters? = null,
-    /** The fields to send as null, such as `FileSearchTool::filters`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FileSearchTool, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `FileSearchTool::filters`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FileSearchTool, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the file search tool. Always `file_search`.
- */
+/** The type of the file search tool. Always `file_search`. */
 enum class FileSearchToolTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search");
 
@@ -347,43 +310,39 @@ enum class FileSearchToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool that allows the model to execute shell commands.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool that allows the model to execute shell commands. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionShellToolParam(
-    /**
-     * The type of the shell tool. Always `shell`.
-     */
+    /** The type of the shell tool. Always `shell`. */
     val type: FunctionShellToolParamTypeEnum,
     val environment: FunctionShellToolParamEnvironment? = null,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `FunctionShellToolParam::environment`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionShellToolParam, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `FunctionShellToolParam::environment`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionShellToolParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the shell tool. Always `shell`.
- */
+/** The type of the shell tool. Always `shell`. */
 enum class FunctionShellToolParamTypeEnum(@JsonValue val value: String) {
     SHELL("shell");
 
@@ -392,27 +351,24 @@ enum class FunctionShellToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Defines a function in your own code the model can choose to call. Learn more about function calling.
+ * Defines a function in your own code the model can choose to call. Learn more about function
+ * calling.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionTool(
-    /**
-     * The type of the function tool. Always `function`.
-     */
+    /** The type of the function tool. Always `function`. */
     val type: FunctionToolTypeEnum,
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String,
-    /**
-     * A JSON schema object describing the parameters of the function.
-     */
+    /** A JSON schema object describing the parameters of the function. */
     @get:JsonInclude val parameters: Map<String, Any>?,
     @get:JsonInclude val strict: Boolean?,
     val async: Boolean? = null,
@@ -421,31 +377,26 @@ data class FunctionTool(
      * A JSON schema object describing the JSON value encoded in string outputs for this function.
      */
     @JsonProperty("output_schema") val outputSchema: Map<String, Any>? = null,
-    /**
-     * Whether this function is deferred and loaded via tool search.
-     */
+    /** Whether this function is deferred and loaded via tool search. */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `FunctionTool::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionTool, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `FunctionTool::description`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionTool, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the function tool. Always `function`.
- */
+/** The type of the function tool. Always `function`. */
 enum class FunctionToolTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -454,119 +405,110 @@ enum class FunctionToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Optional mask for inpainting. Contains `image_url` (string, optional) and `file_id` (string, optional).
+ * Optional mask for inpainting. Contains `image_url` (string, optional) and `file_id` (string,
+ * optional).
  */
 data class ImageGenToolInputImageMask(
-    /**
-     * Base64-encoded mask image.
-     */
+    /** Base64-encoded mask image. */
     @JsonProperty("image_url") val imageUrl: String? = null,
-    /**
-     * File ID for the mask image.
-     */
-    @JsonProperty("file_id") val fileId: String? = null
+    /** File ID for the mask image. */
+    @JsonProperty("file_id") val fileId: String? = null,
 ) : SdkResource()
 
-/**
- * A tool that generates images using the GPT image models.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool that generates images using the GPT image models. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageGenTool(
-    /**
-     * The type of the image generation tool. Always `image_generation`.
-     */
+    /** The type of the image generation tool. Always `image_generation`. */
     val type: ImageGenToolTypeEnum,
     val model: String? = null,
     /**
-     * Computation spent planning the image, independently of rendering quality. Overrides the outer response's
-     * `reasoning.effort` for image generation. When omitted, inherits a supported outer reasoning effort or uses the
-     * image model's configured default. For SVG output, controls the reference image, not the SVG author's reasoning.
+     * Computation spent planning the image, independently of rendering quality. Overrides the outer
+     * response's `reasoning.effort` for image generation. When omitted, inherits a supported outer
+     * reasoning effort or uses the image model's configured default. For SVG output, controls the
+     * reference image, not the SVG author's reasoning.
      */
     val complexity: ImageGenToolComplexityEnum? = null,
     /**
-     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare
-     * also support `xhigh` and `max`.
+     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5
+     * Sunburst and Flare also support `xhigh` and `max`.
      */
     val quality: ImageGenToolQualityEnum? = null,
     /**
-     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`. Sunburst and Flare also
-     * support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21`
-     * models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of
-     * 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
+     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+     * Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The
+     * deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their
+     * scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840
+     * pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
      * total. For GPT Image 2.5,…
      */
     val size: String? = null,
     /**
-     * The output format of the generated image. One of `png`, `webp`, `jpeg`, `gif`, or `svg`. Default: `png`. GIF and
-     * SVG output require a model that supports the selected format. GIF output does not support partial image streaming
-     * (`partial_images` greater than `0`), `input_image_mask`, or custom `output_compression`. Responses lifecycle
-     * events can still be streamed for GIF output.
+     * The output format of the generated image. One of `png`, `webp`, `jpeg`, `gif`, or `svg`.
+     * Default: `png`. GIF and SVG output require a model that supports the selected format. GIF
+     * output does not support partial image streaming (`partial_images` greater than `0`),
+     * `input_image_mask`, or custom `output_compression`. Responses lifecycle events can still be
+     * streamed for GIF output.
      */
     @JsonProperty("output_format") val outputFormat: ImageGenToolOutputFormatEnum? = null,
-    /**
-     * Number of GIF frames. Requires `output_format` to be `gif`. Default: 9.
-     */
+    /** Number of GIF frames. Requires `output_format` to be `gif`. Default: 9. */
     @JsonProperty("frame_count") val frameCount: Long? = null,
     /**
-     * Duration of each GIF frame in milliseconds, rounded to 10 ms. Requires `output_format` to be `gif`. Default: 200.
+     * Duration of each GIF frame in milliseconds, rounded to 10 ms. Requires `output_format` to be
+     * `gif`. Default: 200.
      */
     @JsonProperty("frame_duration_ms") val frameDurationMs: Long? = null,
     /**
-     * SVG author model settings. Requires `output_format` to be `svg`. When SVG model selection is enabled, omitting
-     * this object uses the outer response model. Otherwise, the default SVG author is used and explicit model overrides
-     * are unavailable.
+     * SVG author model settings. Requires `output_format` to be `svg`. When SVG model selection is
+     * enabled, omitting this object uses the outer response model. Otherwise, the default SVG
+     * author is used and explicit model overrides are unavailable.
      */
     val svg: SvgParam? = null,
-    /**
-     * Compression level for the output image. Default: 100.
-     */
+    /** Compression level for the output image. Default: 100. */
     @JsonProperty("output_compression") val outputCompression: Long? = null,
-    /**
-     * Moderation level for the generated image. Default: `auto`.
-     */
+    /** Moderation level for the generated image. Default: `auto`. */
     val moderation: ImageGenToolModerationEnum? = null,
     /**
-     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as
-     * GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
+     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a
+     * supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or
+     * `webp`.
      */
     val background: ImageGenToolBackgroundEnum? = null,
     @JsonProperty("input_fidelity") val inputFidelity: InputFidelity? = null,
     /**
-     * Optional mask for inpainting. Contains `image_url` (string, optional) and `file_id` (string, optional).
+     * Optional mask for inpainting. Contains `image_url` (string, optional) and `file_id` (string,
+     * optional).
      */
     @JsonProperty("input_image_mask") val inputImageMask: ImageGenToolInputImageMask? = null,
-    /**
-     * Number of partial images to generate in streaming mode, from 0 (default value) to 3.
-     */
+    /** Number of partial images to generate in streaming mode, from 0 (default value) to 3. */
     @JsonProperty("partial_images") val partialImages: Long? = null,
-    /**
-     * Whether to generate a new image or edit an existing image. Default: `auto`.
-     */
+    /** Whether to generate a new image or edit an existing image. Default: `auto`. */
     val action: ImageGenActionEnum? = null,
-    /** The fields to send as null, such as `ImageGenTool::inputFidelity`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ImageGenTool, Any?>> = emptySet()
-) : SdkResource(),
-Tool,
-ToolSearchOutputTool,
-ReplayTool,
-ConfigurationToolDefinition,
-ResponseContextTool,
-ToolSearchOutputToolRequest,
-ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `ImageGenTool::inputFidelity`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ImageGenTool, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Tool,
+    ToolSearchOutputTool,
+    ReplayTool,
+    ConfigurationToolDefinition,
+    ResponseContextTool,
+    ToolSearchOutputToolRequest,
+    ToolRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the image generation tool. Always `image_generation`.
- */
+/** The type of the image generation tool. Always `image_generation`. */
 enum class ImageGenToolTypeEnum(@JsonValue val value: String) {
     IMAGE_GENERATION("image_generation");
 
@@ -575,21 +517,24 @@ enum class ImageGenToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Computation spent planning the image, independently of rendering quality. Overrides the outer response's
- * `reasoning.effort` for image generation. When omitted, inherits a supported outer reasoning effort or uses the image
- * model's configured default. For SVG output, controls the reference image, not the SVG author's reasoning.
+ * Computation spent planning the image, independently of rendering quality. Overrides the outer
+ * response's `reasoning.effort` for image generation. When omitted, inherits a supported outer
+ * reasoning effort or uses the image model's configured default. For SVG output, controls the
+ * reference image, not the SVG author's reasoning.
  */
-class ImageGenToolComplexityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenToolComplexityEnum && value == other.value
+class ImageGenToolComplexityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenToolComplexityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -599,19 +544,21 @@ class ImageGenToolComplexityEnum private constructor(
         @JvmField val HIGH = ImageGenToolComplexityEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenToolComplexityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenToolComplexityEnum(value)
     }
 }
 
 /**
- * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also
- * support `xhigh` and `max`.
+ * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5
+ * Sunburst and Flare also support `xhigh` and `max`.
  */
-class ImageGenToolQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenToolQualityEnum && value == other.value
+class ImageGenToolQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenToolQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -624,21 +571,23 @@ class ImageGenToolQualityEnum private constructor(
         @JvmField val AUTO = ImageGenToolQualityEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenToolQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenToolQualityEnum(value)
     }
 }
 
 /**
- * The output format of the generated image. One of `png`, `webp`, `jpeg`, `gif`, or `svg`. Default: `png`. GIF and SVG
- * output require a model that supports the selected format. GIF output does not support partial image streaming
- * (`partial_images` greater than `0`), `input_image_mask`, or custom `output_compression`. Responses lifecycle events
- * can still be streamed for GIF output.
+ * The output format of the generated image. One of `png`, `webp`, `jpeg`, `gif`, or `svg`. Default:
+ * `png`. GIF and SVG output require a model that supports the selected format. GIF output does not
+ * support partial image streaming (`partial_images` greater than `0`), `input_image_mask`, or
+ * custom `output_compression`. Responses lifecycle events can still be streamed for GIF output.
  */
-class ImageGenToolOutputFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenToolOutputFormatEnum && value == other.value
+class ImageGenToolOutputFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenToolOutputFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -650,18 +599,18 @@ class ImageGenToolOutputFormatEnum private constructor(
         @JvmField val SVG = ImageGenToolOutputFormatEnum("svg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenToolOutputFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenToolOutputFormatEnum(value)
     }
 }
 
-/**
- * Moderation level for the generated image. Default: `auto`.
- */
-class ImageGenToolModerationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenToolModerationEnum && value == other.value
+/** Moderation level for the generated image. Default: `auto`. */
+class ImageGenToolModerationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenToolModerationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -670,19 +619,21 @@ class ImageGenToolModerationEnum private constructor(
         @JvmField val LOW = ImageGenToolModerationEnum("low")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenToolModerationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenToolModerationEnum(value)
     }
 }
 
 /**
- * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT
- * Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
+ * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported
+ * model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
  */
-class ImageGenToolBackgroundEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenToolBackgroundEnum && value == other.value
+class ImageGenToolBackgroundEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenToolBackgroundEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -692,29 +643,21 @@ class ImageGenToolBackgroundEnum private constructor(
         @JvmField val AUTO = ImageGenToolBackgroundEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenToolBackgroundEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenToolBackgroundEnum(value)
     }
 }
 
-/**
- * Groups function/custom tools under a shared namespace.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Groups function/custom tools under a shared namespace. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NamespaceToolParam(
-    /**
-     * The type of the tool. Always `namespace`.
-     */
+    /** The type of the tool. Always `namespace`. */
     val type: NamespaceToolParamTypeEnum,
-    /**
-     * The namespace name used in tool calls (for example, `crm`).
-     */
+    /** The namespace name used in tool calls (for example, `crm`). */
     val name: String,
-    /**
-     * A description of the namespace shown to the model.
-     */
+    /** A description of the namespace shown to the model. */
     val description: String,
-    /**
-     * The function/custom tools available inside this namespace.
-     */
-    val tools: List<NamespaceToolParamToolsItem>
+    /** The function/custom tools available inside this namespace. */
+    val tools: List<NamespaceToolParamToolsItem>,
 ) : SdkResource(), Tool, ReplayTool, ConfigurationToolDefinition, ResponseContextTool, ToolRequest

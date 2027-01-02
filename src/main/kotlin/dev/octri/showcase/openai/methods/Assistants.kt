@@ -75,208 +75,222 @@ import kotlinx.coroutines.flow.Flow
 object Assistants {
     data class CreateAssistantRequestToolResourcesCodeInterpreter(
         /**
-         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files
-         * associated with the tool.
+         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum
+         * of 20 files associated with the tool.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null
     ) : SdkResource()
 
     data class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
         /**
-         * A list of file IDs to add to the vector store. For vector stores created before Nov 2025, there can be a
-         * maximum of 10,000 files in a vector store. For vector stores created starting in Nov 2025, the limit is
-         * 100,000,000 files.
+         * A list of file IDs to add to the vector store. For vector stores created before Nov 2025,
+         * there can be a maximum of 10,000 files in a vector store. For vector stores created
+         * starting in Nov 2025, the limit is 100,000,000 files.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null,
         /**
-         * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
+         * The chunking strategy used to chunk the file(s). If not set, will use the `auto`
+         * strategy.
          */
         @JsonProperty("chunking_strategy")
-        val chunkingStrategy: CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? = null,
+        val chunkingStrategy:
+            CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? =
+            null,
         /**
-         * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-         * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-         * Values are strings with a maximum length of 512 characters.
+         * Set of 16 key-value pairs that can be attached to an object. This can be useful for
+         * storing additional information about the object in a structured format. Keys are strings
+         * with a maximum length of 64 characters. Values are strings with a maximum length of 512
+         * characters.
          */
         val metadata: Metadata? = null,
         /**
          * The fields to send as null, such as
-         * `CreateAssistantRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any other null is left out.
+         * `CreateAssistantRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any other null
+         * is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem, Any?>> = emptySet()
+        val clear:
+            Set<KProperty1<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateAssistantRequestToolResourcesFileSearch(
         /**
-         * The vector store attached to this assistant. There can be a maximum of 1 vector store attached to the
-         * assistant.
+         * The vector store attached to this assistant. There can be a maximum of 1 vector store
+         * attached to the assistant.
          */
         @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null,
         /**
-         * A helper to create a vector store with file_ids and attach it to this assistant. There can be a maximum of 1
-         * vector store attached to the assistant.
+         * A helper to create a vector store with file_ids and attach it to this assistant. There
+         * can be a maximum of 1 vector store attached to the assistant.
          */
         @JsonProperty("vector_stores")
-        val vectorStores: List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? = null
+        val vectorStores: List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? =
+            null,
     ) : SdkResource()
 
     /**
-     * A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
-     * example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
-     * vector store IDs.
+     * A set of resources that are used by the assistant's tools. The resources are specific to the
+     * type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the
+     * `file_search` tool requires a list of vector store IDs.
      */
     data class CreateAssistantRequestToolResources(
         @JsonProperty("code_interpreter")
         val codeInterpreter: CreateAssistantRequestToolResourcesCodeInterpreter? = null,
-        @JsonProperty("file_search") val fileSearch: CreateAssistantRequestToolResourcesFileSearch? = null
+        @JsonProperty("file_search")
+        val fileSearch: CreateAssistantRequestToolResourcesFileSearch? = null,
     ) : SdkResource()
 
     data class ModifyAssistantRequestToolResourcesCodeInterpreter(
         /**
-         * Overrides the list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20
-         * files associated with the tool.
+         * Overrides the list of file IDs made available to the `code_interpreter` tool. There can
+         * be a maximum of 20 files associated with the tool.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null
     ) : SdkResource()
 
     data class ModifyAssistantRequestToolResourcesFileSearch(
         /**
-         * Overrides the vector store attached to this assistant. There can be a maximum of 1 vector store attached to
-         * the assistant.
+         * Overrides the vector store attached to this assistant. There can be a maximum of 1 vector
+         * store attached to the assistant.
          */
         @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null
     ) : SdkResource()
 
     /**
-     * A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
-     * example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
-     * vector store IDs.
+     * A set of resources that are used by the assistant's tools. The resources are specific to the
+     * type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the
+     * `file_search` tool requires a list of vector store IDs.
      */
     data class ModifyAssistantRequestToolResources(
         @JsonProperty("code_interpreter")
         val codeInterpreter: ModifyAssistantRequestToolResourcesCodeInterpreter? = null,
-        @JsonProperty("file_search") val fileSearch: ModifyAssistantRequestToolResourcesFileSearch? = null
+        @JsonProperty("file_search")
+        val fileSearch: ModifyAssistantRequestToolResourcesFileSearch? = null,
     ) : SdkResource()
 
     data class CreateThreadRequestToolResourcesCodeInterpreter(
         /**
-         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files
-         * associated with the tool.
+         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum
+         * of 20 files associated with the tool.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null
     ) : SdkResource()
 
     data class CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
         /**
-         * A list of file IDs to add to the vector store. For vector stores created before Nov 2025, there can be a
-         * maximum of 10,000 files in a vector store. For vector stores created starting in Nov 2025, the limit is
-         * 100,000,000 files.
+         * A list of file IDs to add to the vector store. For vector stores created before Nov 2025,
+         * there can be a maximum of 10,000 files in a vector store. For vector stores created
+         * starting in Nov 2025, the limit is 100,000,000 files.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null,
         /**
-         * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
+         * The chunking strategy used to chunk the file(s). If not set, will use the `auto`
+         * strategy.
          */
         @JsonProperty("chunking_strategy")
-        val chunkingStrategy: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? = null,
+        val chunkingStrategy:
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? =
+            null,
         /**
-         * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-         * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-         * Values are strings with a maximum length of 512 characters.
+         * Set of 16 key-value pairs that can be attached to an object. This can be useful for
+         * storing additional information about the object in a structured format. Keys are strings
+         * with a maximum length of 64 characters. Values are strings with a maximum length of 512
+         * characters.
          */
         val metadata: Metadata? = null,
         /**
-         * The fields to send as null, such as `CreateThreadRequestToolResourcesFileSearchVectorStoresItem::metadata`.
-         * Any other null is left out.
+         * The fields to send as null, such as
+         * `CreateThreadRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any other null is
+         * left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateThreadRequestToolResourcesFileSearchVectorStoresItem, Any?>> = emptySet()
+        val clear:
+            Set<KProperty1<CreateThreadRequestToolResourcesFileSearchVectorStoresItem, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateThreadRequestToolResourcesFileSearch(
         /**
-         * The vector store attached to this thread. There can be a maximum of 1 vector store attached to the thread.
+         * The vector store attached to this thread. There can be a maximum of 1 vector store
+         * attached to the thread.
          */
         @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null,
         /**
-         * A helper to create a vector store with file_ids and attach it to this thread. There can be a maximum of 1
-         * vector store attached to the thread.
+         * A helper to create a vector store with file_ids and attach it to this thread. There can
+         * be a maximum of 1 vector store attached to the thread.
          */
         @JsonProperty("vector_stores")
-        val vectorStores: List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? = null
+        val vectorStores: List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? = null,
     ) : SdkResource()
 
     /**
-     * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
-     * the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     * tool requires a list of vector store IDs.
+     * A set of resources that are made available to the assistant's tools in this thread. The
+     * resources are specific to the type of tool. For example, the `code_interpreter` tool requires
+     * a list of file IDs, while the `file_search` tool requires a list of vector store IDs.
      */
     data class CreateThreadRequestToolResources(
-        @JsonProperty("code_interpreter") val codeInterpreter: CreateThreadRequestToolResourcesCodeInterpreter? = null,
-        @JsonProperty("file_search") val fileSearch: CreateThreadRequestToolResourcesFileSearch? = null
+        @JsonProperty("code_interpreter")
+        val codeInterpreter: CreateThreadRequestToolResourcesCodeInterpreter? = null,
+        @JsonProperty("file_search")
+        val fileSearch: CreateThreadRequestToolResourcesFileSearch? = null,
     ) : SdkResource()
 
     data class ModifyThreadRequestToolResourcesCodeInterpreter(
         /**
-         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files
-         * associated with the tool.
+         * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum
+         * of 20 files associated with the tool.
          */
         @JsonProperty("file_ids") val fileIds: List<String>? = null
     ) : SdkResource()
 
     data class ModifyThreadRequestToolResourcesFileSearch(
         /**
-         * The vector store attached to this thread. There can be a maximum of 1 vector store attached to the thread.
+         * The vector store attached to this thread. There can be a maximum of 1 vector store
+         * attached to the thread.
          */
         @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null
     ) : SdkResource()
 
     /**
-     * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
-     * the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     * tool requires a list of vector store IDs.
+     * A set of resources that are made available to the assistant's tools in this thread. The
+     * resources are specific to the type of tool. For example, the `code_interpreter` tool requires
+     * a list of file IDs, while the `file_search` tool requires a list of vector store IDs.
      */
     data class ModifyThreadRequestToolResources(
-        @JsonProperty("code_interpreter") val codeInterpreter: ModifyThreadRequestToolResourcesCodeInterpreter? = null,
-        @JsonProperty("file_search") val fileSearch: ModifyThreadRequestToolResourcesFileSearch? = null
+        @JsonProperty("code_interpreter")
+        val codeInterpreter: ModifyThreadRequestToolResourcesCodeInterpreter? = null,
+        @JsonProperty("file_search")
+        val fileSearch: ModifyThreadRequestToolResourcesFileSearch? = null,
     ) : SdkResource()
 
     data class CreateMessageRequestAttachmentsItem(
-        /**
-         * The ID of the file to attach to the message.
-         */
+        /** The ID of the file to attach to the message. */
         @JsonProperty("file_id") val fileId: String? = null,
-        /**
-         * The tools to add this file to.
-         */
-        val tools: List<CreateMessageRequestAttachmentsItemToolsItem>? = null
+        /** The tools to add this file to. */
+        val tools: List<CreateMessageRequestAttachmentsItemToolsItem>? = null,
     ) : SdkResource()
 
     data class SubmitToolOutputsRunRequestToolOutputsItem(
         /**
-         * The ID of the tool call in the `required_action` object within the run object the output is being submitted
-         * for.
+         * The ID of the tool call in the `required_action` object within the run object the output
+         * is being submitted for.
          */
         @JsonProperty("tool_call_id") val toolCallId: String? = null,
-        /**
-         * The output of the tool call to be submitted to continue the run.
-         */
-        val output: String? = null
+        /** The output of the tool call to be submitted to continue the run. */
+        val output: String? = null,
     ) : SdkResource()
 
     /**
-     * Lists assistants available to your account, returning a cursor-paginated collection. Use `limit` to set the page
-     * size, `order` to sort by creation time, and `after` or `before` to navigate the list. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Lists assistants available to your account, returning a cursor-paginated collection. Use
+     * `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to
+     * navigate the list. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -286,7 +300,7 @@ object Assistants {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAssistantsResponse =
         dev.octri.showcase.openai.methods.AssistantsListAssistantsOperation.listAssistants(
             clientConfig,
@@ -298,12 +312,11 @@ object Assistants {
         )
 
     /**
-     * Lists assistants available to your account, returning a cursor-paginated collection. Use `limit` to set the page
-     * size, `order` to sort by creation time, and `after` or `before` to navigate the list. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Lists assistants available to your account, returning a cursor-paginated collection. Use
+     * `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to
+     * navigate the list. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -313,24 +326,25 @@ object Assistants {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAssistantsResponse> =
-        dev.octri.showcase.openai.methods.AssistantsListAssistantsOperation.listAssistantsWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsListAssistantsOperation
+            .listAssistantsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists assistants available to your account, returning a cursor-paginated collection.
-     * Use `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to navigate the list.
-     * This operation is closing down and will be removed on August 26, 2026.
+     * Iterates through all pages: Lists assistants available to your account, returning a
+     * cursor-paginated collection. Use `limit` to set the page size, `order` to sort by creation
+     * time, and `after` or `before` to navigate the list. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -340,7 +354,7 @@ object Assistants {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssistantObject> =
         dev.octri.showcase.openai.methods.AssistantsListAssistantsOperation.listAssistantsPaginated(
             clientConfig,
@@ -352,12 +366,11 @@ object Assistants {
         )
 
     /**
-     * Lists assistants available to your account, returning a cursor-paginated collection. Use `limit` to set the page
-     * size, `order` to sort by creation time, and `after` or `before` to navigate the list. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Lists assistants available to your account, returning a cursor-paginated collection. Use
+     * `limit` to set the page size, `order` to sort by creation time, and `after` or `before` to
+     * navigate the list. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -367,7 +380,7 @@ object Assistants {
         order: ListAssistantsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAssistantsResponse, AssistantObject>> =
         dev.octri.showcase.openai.methods.AssistantsListAssistantsOperation.listAssistantsPages(
             clientConfig,
@@ -379,12 +392,12 @@ object Assistants {
         )
 
     /**
-     * Creates an assistant configured with a model and optional instructions, tools, and other settings. Provide
-     * `model` and set any optional configuration fields you need, such as `tools`, `temperature`, or `response_format`.
-     * This operation is closing down and will be removed on August 26, 2026.
+     * Creates an assistant configured with a model and optional instructions, tools, and other
+     * settings. Provide `model` and set any optional configuration fields you need, such as
+     * `tools`, `temperature`, or `response_format`. This operation is closing down and will be
+     * removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -401,7 +414,7 @@ object Assistants {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject =
         dev.octri.showcase.openai.methods.AssistantsCreateAssistantOperation.createAssistant(
             clientConfig,
@@ -420,12 +433,12 @@ object Assistants {
         )
 
     /**
-     * Creates an assistant configured with a model and optional instructions, tools, and other settings. Provide
-     * `model` and set any optional configuration fields you need, such as `tools`, `temperature`, or `response_format`.
-     * This operation is closing down and will be removed on August 26, 2026.
+     * Creates an assistant configured with a model and optional instructions, tools, and other
+     * settings. Provide `model` and set any optional configuration fields you need, such as
+     * `tools`, `temperature`, or `response_format`. This operation is closing down and will be
+     * removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -442,38 +455,38 @@ object Assistants {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> =
-        dev.octri.showcase.openai.methods.AssistantsCreateAssistantOperation.createAssistantWithRawResponse(
-            clientConfig,
-            model,
-            name,
-            description,
-            instructions,
-            reasoningEffort,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            responseFormat,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsCreateAssistantOperation
+            .createAssistantWithRawResponse(
+                clientConfig,
+                model,
+                name,
+                description,
+                instructions,
+                reasoningEffort,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                responseFormat,
+                options,
+            )
 
     /**
-     * Retrieves an assistant by its identifier, including its model, instructions, tools, and configuration. Provide
-     * the `assistant_id` for the assistant you want to inspect. This operation is closing down and will be removed on
-     * August 26, 2026.
+     * Retrieves an assistant by its identifier, including its model, instructions, tools, and
+     * configuration. Provide the `assistant_id` for the assistant you want to inspect. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getAssistant(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject =
         dev.octri.showcase.openai.methods.AssistantsGetAssistantOperation.getAssistant(
             clientConfig,
@@ -482,32 +495,32 @@ object Assistants {
         )
 
     /**
-     * Retrieves an assistant by its identifier, including its model, instructions, tools, and configuration. Provide
-     * the `assistant_id` for the assistant you want to inspect. This operation is closing down and will be removed on
-     * August 26, 2026.
+     * Retrieves an assistant by its identifier, including its model, instructions, tools, and
+     * configuration. Provide the `assistant_id` for the assistant you want to inspect. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getAssistantWithRawResponse(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> =
-        dev.octri.showcase.openai.methods.AssistantsGetAssistantOperation.getAssistantWithRawResponse(
-            clientConfig,
-            assistantId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsGetAssistantOperation
+            .getAssistantWithRawResponse(
+                clientConfig,
+                assistantId,
+                options,
+            )
 
     /**
-     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any settings you want to
-     * modify; all body fields are optional. This operation is closing down and will be removed on August 26, 2026.
+     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any
+     * settings you want to modify; all body fields are optional. This operation is closing down and
+     * will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -525,7 +538,7 @@ object Assistants {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssistantObject =
         dev.octri.showcase.openai.methods.AssistantsModifyAssistantOperation.modifyAssistant(
             clientConfig,
@@ -545,11 +558,11 @@ object Assistants {
         )
 
     /**
-     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any settings you want to
-     * modify; all body fields are optional. This operation is closing down and will be removed on August 26, 2026.
+     * Updates the configuration of an existing assistant. Supply the `assistant_id` and any
+     * settings you want to modify; all body fields are optional. This operation is closing down and
+     * will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -567,38 +580,38 @@ object Assistants {
         temperature: Double? = null,
         topP: Double? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssistantObject> =
-        dev.octri.showcase.openai.methods.AssistantsModifyAssistantOperation.modifyAssistantWithRawResponse(
-            clientConfig,
-            assistantId,
-            model,
-            reasoningEffort,
-            name,
-            description,
-            instructions,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            responseFormat,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsModifyAssistantOperation
+            .modifyAssistantWithRawResponse(
+                clientConfig,
+                assistantId,
+                model,
+                reasoningEffort,
+                name,
+                description,
+                instructions,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                responseFormat,
+                options,
+            )
 
     /**
-     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to remove. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to
+     * remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteAssistant(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAssistantResponse =
         dev.octri.showcase.openai.methods.AssistantsDeleteAssistantOperation.deleteAssistant(
             clientConfig,
@@ -607,32 +620,31 @@ object Assistants {
         )
 
     /**
-     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to remove. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Deletes an assistant by its identifier. Provide the `assistant_id` of the assistant to
+     * remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteAssistantWithRawResponse(
         clientConfig: ClientConfig,
         assistantId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAssistantResponse> =
-        dev.octri.showcase.openai.methods.AssistantsDeleteAssistantOperation.deleteAssistantWithRawResponse(
-            clientConfig,
-            assistantId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsDeleteAssistantOperation
+            .deleteAssistantWithRawResponse(
+                clientConfig,
+                assistantId,
+                options,
+            )
 
     /**
-     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply `messages` to start
-     * the thread with content; each message requires a `role` and `content`. This operation is closing down and will be
-     * removed on August 26, 2026.
+     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply
+     * `messages` to start the thread with content; each message requires a `role` and `content`.
+     * This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -641,7 +653,7 @@ object Assistants {
         messages: List<CreateMessageRequest>? = null,
         toolResources: CreateThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadObject =
         dev.octri.showcase.openai.methods.AssistantsCreateThreadOperation.createThread(
             clientConfig,
@@ -652,12 +664,11 @@ object Assistants {
         )
 
     /**
-     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply `messages` to start
-     * the thread with content; each message requires a `role` and `content`. This operation is closing down and will be
-     * removed on August 26, 2026.
+     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply
+     * `messages` to start the thread with content; each message requires a `role` and `content`.
+     * This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -666,23 +677,23 @@ object Assistants {
         messages: List<CreateMessageRequest>? = null,
         toolResources: CreateThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> =
-        dev.octri.showcase.openai.methods.AssistantsCreateThreadOperation.createThreadWithRawResponse(
-            clientConfig,
-            messages,
-            toolResources,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsCreateThreadOperation
+            .createThreadWithRawResponse(
+                clientConfig,
+                messages,
+                toolResources,
+                metadata,
+                options,
+            )
 
     /**
-     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and optionally configure
-     * the thread, model, instructions, tools, token limits, and generation settings. This operation is closing down and
-     * will be removed on August 26, 2026.
+     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and
+     * optionally configure the thread, model, instructions, tools, token limits, and generation
+     * settings. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -704,7 +715,7 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
         dev.octri.showcase.openai.methods.AssistantsCreateThreadAndRunOperation.createThreadAndRun(
             clientConfig,
@@ -728,12 +739,11 @@ object Assistants {
         )
 
     /**
-     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and optionally configure
-     * the thread, model, instructions, tools, token limits, and generation settings. This operation is closing down and
-     * will be removed on August 26, 2026.
+     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and
+     * optionally configure the thread, model, instructions, tools, token limits, and generation
+     * settings. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -755,36 +765,36 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
-        dev.octri.showcase.openai.methods.AssistantsCreateThreadAndRunOperation.createThreadAndRunWithRawResponse(
-            clientConfig,
-            assistantId,
-            thread,
-            model,
-            instructions,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            stream,
-            maxPromptTokens,
-            maxCompletionTokens,
-            truncationStrategy,
-            toolChoice,
-            parallelToolCalls,
-            responseFormat,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsCreateThreadAndRunOperation
+            .createThreadAndRunWithRawResponse(
+                clientConfig,
+                assistantId,
+                thread,
+                model,
+                instructions,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                stream,
+                maxPromptTokens,
+                maxCompletionTokens,
+                truncationStrategy,
+                toolChoice,
+                parallelToolCalls,
+                responseFormat,
+                options,
+            )
 
     /**
-     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and optionally configure
-     * the thread, model, instructions, tools, token limits, and generation settings. This operation is closing down and
-     * will be removed on August 26, 2026.
+     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and
+     * optionally configure the thread, model, instructions, tools, token limits, and generation
+     * settings. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -805,38 +815,43 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<AssistantStreamEvent> =
-        dev.octri.showcase.openai.methods.AssistantsCreateThreadAndRunStreamOperation.createThreadAndRunStream(
-            clientConfig,
-            assistantId,
-            thread,
-            model,
-            instructions,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            maxPromptTokens,
-            maxCompletionTokens,
-            truncationStrategy,
-            toolChoice,
-            parallelToolCalls,
-            responseFormat,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsCreateThreadAndRunStreamOperation
+            .createThreadAndRunStream(
+                clientConfig,
+                assistantId,
+                thread,
+                model,
+                instructions,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                maxPromptTokens,
+                maxCompletionTokens,
+                truncationStrategy,
+                toolChoice,
+                parallelToolCalls,
+                responseFormat,
+                options,
+            )
 
     /**
-     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool resources. Use
-     * `thread_id` to select the thread to retrieve. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool
+     * resources. Use `thread_id` to select the thread to retrieve. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun getThread(clientConfig: ClientConfig, threadId: String, options: RequestOptions? = null): ThreadObject =
+    suspend fun getThread(
+        clientConfig: ClientConfig,
+        threadId: String,
+        options: RequestOptions? = null,
+    ): ThreadObject =
         dev.octri.showcase.openai.methods.AssistantsGetThreadOperation.getThread(
             clientConfig,
             threadId,
@@ -844,18 +859,18 @@ object Assistants {
         )
 
     /**
-     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool resources. Use
-     * `thread_id` to select the thread to retrieve. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool
+     * resources. Use `thread_id` to select the thread to retrieve. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> =
         dev.octri.showcase.openai.methods.AssistantsGetThreadOperation.getThreadWithRawResponse(
             clientConfig,
@@ -864,11 +879,11 @@ object Assistants {
         )
 
     /**
-     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and provide the settings to
-     * update in the request body. This operation is closing down and will be removed on August 26, 2026.
+     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and
+     * provide the settings to update in the request body. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -877,7 +892,7 @@ object Assistants {
         threadId: String,
         toolResources: ModifyThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadObject =
         dev.octri.showcase.openai.methods.AssistantsModifyThreadOperation.modifyThread(
             clientConfig,
@@ -888,11 +903,11 @@ object Assistants {
         )
 
     /**
-     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and provide the settings to
-     * update in the request body. This operation is closing down and will be removed on August 26, 2026.
+     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and
+     * provide the settings to update in the request body. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -901,29 +916,29 @@ object Assistants {
         threadId: String,
         toolResources: ModifyThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> =
-        dev.octri.showcase.openai.methods.AssistantsModifyThreadOperation.modifyThreadWithRawResponse(
-            clientConfig,
-            threadId,
-            toolResources,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsModifyThreadOperation
+            .modifyThreadWithRawResponse(
+                clientConfig,
+                threadId,
+                toolResources,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteThread(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteThreadResponse =
         dev.octri.showcase.openai.methods.AssistantsDeleteThreadOperation.deleteThread(
             clientConfig,
@@ -932,32 +947,31 @@ object Assistants {
         )
 
     /**
-     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteThreadResponse> =
-        dev.octri.showcase.openai.methods.AssistantsDeleteThreadOperation.deleteThreadWithRawResponse(
-            clientConfig,
-            threadId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsDeleteThreadOperation
+            .deleteThreadWithRawResponse(
+                clientConfig,
+                threadId,
+                options,
+            )
 
     /**
-     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the results
-     * using cursors. Use `limit`, `order`, `after`, and `before` to control the returned page. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and
+     * navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control
+     * the returned page. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -969,7 +983,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListMessagesResponse =
         dev.octri.showcase.openai.methods.AssistantsListMessagesOperation.listMessages(
             clientConfig,
@@ -983,12 +997,11 @@ object Assistants {
         )
 
     /**
-     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the results
-     * using cursors. Use `limit`, `order`, `after`, and `before` to control the returned page. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and
+     * navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control
+     * the returned page. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1000,26 +1013,27 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListMessagesResponse> =
-        dev.octri.showcase.openai.methods.AssistantsListMessagesOperation.listMessagesWithRawResponse(
-            clientConfig,
-            threadId,
-            limit,
-            order,
-            after,
-            before,
-            runId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsListMessagesOperation
+            .listMessagesWithRawResponse(
+                clientConfig,
+                threadId,
+                limit,
+                order,
+                after,
+                before,
+                runId,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists messages belonging to a thread, with options to filter by run, set the sort
-     * order, and navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control the
-     * returned page. This operation is closing down and will be removed on August 26, 2026.
+     * Iterates through all pages: Lists messages belonging to a thread, with options to filter by
+     * run, set the sort order, and navigate the results using cursors. Use `limit`, `order`,
+     * `after`, and `before` to control the returned page. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1031,7 +1045,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MessageObject> =
         dev.octri.showcase.openai.methods.AssistantsListMessagesOperation.listMessagesPaginated(
             clientConfig,
@@ -1045,12 +1059,11 @@ object Assistants {
         )
 
     /**
-     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the results
-     * using cursors. Use `limit`, `order`, `after`, and `before` to control the returned page. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and
+     * navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control
+     * the returned page. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1062,7 +1075,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListMessagesResponse, MessageObject>> =
         dev.octri.showcase.openai.methods.AssistantsListMessagesOperation.listMessagesPages(
             clientConfig,
@@ -1076,12 +1089,11 @@ object Assistants {
         )
 
     /**
-     * Creates a message in a thread, with optional file attachments and metadata. Provide `role` and `content`; use
-     * `user` for user-generated messages or `assistant` to insert an assistant message. This operation is closing down
-     * and will be removed on August 26, 2026.
+     * Creates a message in a thread, with optional file attachments and metadata. Provide `role`
+     * and `content`; use `user` for user-generated messages or `assistant` to insert an assistant
+     * message. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1092,7 +1104,7 @@ object Assistants {
         content: CreateMessageRequestContent,
         attachments: List<CreateMessageRequestAttachmentsItem>? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject =
         dev.octri.showcase.openai.methods.AssistantsCreateMessageOperation.createMessage(
             clientConfig,
@@ -1105,12 +1117,11 @@ object Assistants {
         )
 
     /**
-     * Creates a message in a thread, with optional file attachments and metadata. Provide `role` and `content`; use
-     * `user` for user-generated messages or `assistant` to insert an assistant message. This operation is closing down
-     * and will be removed on August 26, 2026.
+     * Creates a message in a thread, with optional file attachments and metadata. Provide `role`
+     * and `content`; use `user` for user-generated messages or `assistant` to insert an assistant
+     * message. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1121,24 +1132,25 @@ object Assistants {
         content: CreateMessageRequestContent,
         attachments: List<CreateMessageRequestAttachmentsItem>? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> =
-        dev.octri.showcase.openai.methods.AssistantsCreateMessageOperation.createMessageWithRawResponse(
-            clientConfig,
-            threadId,
-            role,
-            content,
-            attachments,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsCreateMessageOperation
+            .createMessageWithRawResponse(
+                clientConfig,
+                threadId,
+                role,
+                content,
+                attachments,
+                metadata,
+                options,
+            )
 
     /**
-     * Retrieves a message from a thread, including its role, content, status, and attachments. Use `thread_id` and
-     * `message_id` to identify the message. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a message from a thread, including its role, content, status, and attachments. Use
+     * `thread_id` and `message_id` to identify the message. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1146,7 +1158,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject =
         dev.octri.showcase.openai.methods.AssistantsGetMessageOperation.getMessage(
             clientConfig,
@@ -1156,11 +1168,11 @@ object Assistants {
         )
 
     /**
-     * Retrieves a message from a thread, including its role, content, status, and attachments. Use `thread_id` and
-     * `message_id` to identify the message. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a message from a thread, including its role, content, status, and attachments. Use
+     * `thread_id` and `message_id` to identify the message. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1168,7 +1180,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> =
         dev.octri.showcase.openai.methods.AssistantsGetMessageOperation.getMessageWithRawResponse(
             clientConfig,
@@ -1178,11 +1190,11 @@ object Assistants {
         )
 
     /**
-     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the message, and provide
-     * the metadata key-value pairs to attach. This operation is closing down and will be removed on August 26, 2026.
+     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the
+     * message, and provide the metadata key-value pairs to attach. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1191,7 +1203,7 @@ object Assistants {
         threadId: String,
         messageId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject =
         dev.octri.showcase.openai.methods.AssistantsModifyMessageOperation.modifyMessage(
             clientConfig,
@@ -1202,11 +1214,11 @@ object Assistants {
         )
 
     /**
-     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the message, and provide
-     * the metadata key-value pairs to attach. This operation is closing down and will be removed on August 26, 2026.
+     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the
+     * message, and provide the metadata key-value pairs to attach. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1215,22 +1227,22 @@ object Assistants {
         threadId: String,
         messageId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> =
-        dev.octri.showcase.openai.methods.AssistantsModifyMessageOperation.modifyMessageWithRawResponse(
-            clientConfig,
-            threadId,
-            messageId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsModifyMessageOperation
+            .modifyMessageWithRawResponse(
+                clientConfig,
+                threadId,
+                messageId,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and the message to
-     * remove. This operation is closing down and will be removed on August 26, 2026.
+     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and
+     * the message to remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1238,7 +1250,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteMessageResponse =
         dev.octri.showcase.openai.methods.AssistantsDeleteMessageOperation.deleteMessage(
             clientConfig,
@@ -1248,11 +1260,10 @@ object Assistants {
         )
 
     /**
-     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and the message to
-     * remove. This operation is closing down and will be removed on August 26, 2026.
+     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and
+     * the message to remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1260,22 +1271,22 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteMessageResponse> =
-        dev.octri.showcase.openai.methods.AssistantsDeleteMessageOperation.deleteMessageWithRawResponse(
-            clientConfig,
-            threadId,
-            messageId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsDeleteMessageOperation
+            .deleteMessageWithRawResponse(
+                clientConfig,
+                threadId,
+                messageId,
+                options,
+            )
 
     /**
-     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the page size, sort
-     * order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the
+     * page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026;
+     * migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1286,7 +1297,7 @@ object Assistants {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRunsResponse =
         dev.octri.showcase.openai.methods.AssistantsListRunsOperation.listRuns(
             clientConfig,
@@ -1299,12 +1310,11 @@ object Assistants {
         )
 
     /**
-     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the page size, sort
-     * order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the
+     * page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026;
+     * migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1315,7 +1325,7 @@ object Assistants {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRunsResponse> =
         dev.octri.showcase.openai.methods.AssistantsListRunsOperation.listRunsWithRawResponse(
             clientConfig,
@@ -1328,12 +1338,11 @@ object Assistants {
         )
 
     /**
-     * Iterates through all pages: Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to
-     * control the page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026; migrate
-     * to Responses and Conversations.
+     * Iterates through all pages: Lists runs belonging to a thread. Use `limit`, `order`, `after`,
+     * and `before` to control the page size, sort order, and cursor position. The Assistants API
+     * shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1344,7 +1353,7 @@ object Assistants {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RunObject> =
         dev.octri.showcase.openai.methods.AssistantsListRunsOperation.listRunsPaginated(
             clientConfig,
@@ -1357,12 +1366,11 @@ object Assistants {
         )
 
     /**
-     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the page size, sort
-     * order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the
+     * page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026;
+     * migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1373,7 +1381,7 @@ object Assistants {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListRunsResponse, RunObject>> =
         dev.octri.showcase.openai.methods.AssistantsListRunsOperation.listRunsPages(
             clientConfig,
@@ -1386,12 +1394,11 @@ object Assistants {
         )
 
     /**
-     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and optionally configure
-     * instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
-     * 2026; migrate to Responses and Conversations.
+     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and
+     * optionally configure instructions, tools, sampling, or additional messages for this run. The
+     * Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1416,7 +1423,7 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
         dev.octri.showcase.openai.methods.AssistantsCreateRunOperation.createRun(
             clientConfig,
@@ -1443,12 +1450,11 @@ object Assistants {
         )
 
     /**
-     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and optionally configure
-     * instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
-     * 2026; migrate to Responses and Conversations.
+     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and
+     * optionally configure instructions, tools, sampling, or additional messages for this run. The
+     * Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1473,7 +1479,7 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
         dev.octri.showcase.openai.methods.AssistantsCreateRunOperation.createRunWithRawResponse(
             clientConfig,
@@ -1500,12 +1506,11 @@ object Assistants {
         )
 
     /**
-     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and optionally configure
-     * instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
-     * 2026; migrate to Responses and Conversations.
+     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and
+     * optionally configure instructions, tools, sampling, or additional messages for this run. The
+     * Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1529,7 +1534,7 @@ object Assistants {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<AssistantStreamEvent> =
         dev.octri.showcase.openai.methods.AssistantsCreateRunStreamOperation.createRunStream(
             clientConfig,
@@ -1555,12 +1560,11 @@ object Assistants {
         )
 
     /**
-     * Retrieves a run associated with a thread. Use the thread and run IDs to identify the run and inspect its current
-     * status and execution details. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Retrieves a run associated with a thread. Use the thread and run IDs to identify the run and
+     * inspect its current status and execution details. The Assistants API shut down on August 26,
+     * 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1568,7 +1572,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
         dev.octri.showcase.openai.methods.AssistantsGetRunOperation.getRun(
             clientConfig,
@@ -1578,12 +1582,11 @@ object Assistants {
         )
 
     /**
-     * Retrieves a run associated with a thread. Use the thread and run IDs to identify the run and inspect its current
-     * status and execution details. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Retrieves a run associated with a thread. Use the thread and run IDs to identify the run and
+     * inspect its current status and execution details. The Assistants API shut down on August 26,
+     * 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1591,7 +1594,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
         dev.octri.showcase.openai.methods.AssistantsGetRunOperation.getRunWithRawResponse(
             clientConfig,
@@ -1601,12 +1604,11 @@ object Assistants {
         )
 
     /**
-     * Updates the metadata attached to a run. Send the metadata object to replace the run's current metadata; keys can
-     * be up to 64 characters and values up to 512 characters. The Assistants API shut down on August 26, 2026; migrate
-     * to Responses and Conversations.
+     * Updates the metadata attached to a run. Send the metadata object to replace the run's current
+     * metadata; keys can be up to 64 characters and values up to 512 characters. The Assistants API
+     * shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1615,7 +1617,7 @@ object Assistants {
         threadId: String,
         runId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
         dev.octri.showcase.openai.methods.AssistantsModifyRunOperation.modifyRun(
             clientConfig,
@@ -1626,12 +1628,11 @@ object Assistants {
         )
 
     /**
-     * Updates the metadata attached to a run. Send the metadata object to replace the run's current metadata; keys can
-     * be up to 64 characters and values up to 512 characters. The Assistants API shut down on August 26, 2026; migrate
-     * to Responses and Conversations.
+     * Updates the metadata attached to a run. Send the metadata object to replace the run's current
+     * metadata; keys can be up to 64 characters and values up to 512 characters. The Assistants API
+     * shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1640,7 +1641,7 @@ object Assistants {
         threadId: String,
         runId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
         dev.octri.showcase.openai.methods.AssistantsModifyRunOperation.modifyRunWithRawResponse(
             clientConfig,
@@ -1651,12 +1652,11 @@ object Assistants {
         )
 
     /**
-     * Cancels a run that is currently in progress. Provide the thread and run IDs to identify the run; runs in other
-     * states cannot be cancelled through this operation. The Assistants API shut down on August 26, 2026; migrate to
-     * Responses and Conversations.
+     * Cancels a run that is currently in progress. Provide the thread and run IDs to identify the
+     * run; runs in other states cannot be cancelled through this operation. The Assistants API shut
+     * down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1664,7 +1664,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
         dev.octri.showcase.openai.methods.AssistantsCancelRunOperation.cancelRun(
             clientConfig,
@@ -1674,12 +1674,11 @@ object Assistants {
         )
 
     /**
-     * Cancels a run that is currently in progress. Provide the thread and run IDs to identify the run; runs in other
-     * states cannot be cancelled through this operation. The Assistants API shut down on August 26, 2026; migrate to
-     * Responses and Conversations.
+     * Cancels a run that is currently in progress. Provide the thread and run IDs to identify the
+     * run; runs in other states cannot be cancelled through this operation. The Assistants API shut
+     * down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1687,7 +1686,7 @@ object Assistants {
         clientConfig: ClientConfig,
         threadId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
         dev.octri.showcase.openai.methods.AssistantsCancelRunOperation.cancelRunWithRawResponse(
             clientConfig,
@@ -1697,12 +1696,12 @@ object Assistants {
         )
 
     /**
-     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to control the page
-     * size, sort order, and cursor position; `include[]` can request file search result content. The Assistants API
-     * shut down on August 26, 2026; migrate to Responses and Conversations.
+     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to
+     * control the page size, sort order, and cursor position; `include[]` can request file search
+     * result content. The Assistants API shut down on August 26, 2026; migrate to Responses and
+     * Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1715,7 +1714,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         include: List<ListRunStepsInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRunStepsResponse =
         dev.octri.showcase.openai.methods.AssistantsListRunStepsOperation.listRunSteps(
             clientConfig,
@@ -1730,12 +1729,12 @@ object Assistants {
         )
 
     /**
-     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to control the page
-     * size, sort order, and cursor position; `include[]` can request file search result content. The Assistants API
-     * shut down on August 26, 2026; migrate to Responses and Conversations.
+     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to
+     * control the page size, sort order, and cursor position; `include[]` can request file search
+     * result content. The Assistants API shut down on August 26, 2026; migrate to Responses and
+     * Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1748,27 +1747,28 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         include: List<ListRunStepsInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRunStepsResponse> =
-        dev.octri.showcase.openai.methods.AssistantsListRunStepsOperation.listRunStepsWithRawResponse(
-            clientConfig,
-            threadId,
-            runId,
-            limit,
-            order,
-            after,
-            before,
-            include,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsListRunStepsOperation
+            .listRunStepsWithRawResponse(
+                clientConfig,
+                threadId,
+                runId,
+                limit,
+                order,
+                after,
+                before,
+                include,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and
-     * `before` to control the page size, sort order, and cursor position; `include[]` can request file search result
-     * content. The Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
+     * Iterates through all pages: Lists the execution steps belonging to a run. Use `limit`,
+     * `order`, `after`, and `before` to control the page size, sort order, and cursor position;
+     * `include[]` can request file search result content. The Assistants API shut down on August
+     * 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1781,7 +1781,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         include: List<ListRunStepsInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RunStepObject> =
         dev.octri.showcase.openai.methods.AssistantsListRunStepsOperation.listRunStepsPaginated(
             clientConfig,
@@ -1796,12 +1796,12 @@ object Assistants {
         )
 
     /**
-     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to control the page
-     * size, sort order, and cursor position; `include[]` can request file search result content. The Assistants API
-     * shut down on August 26, 2026; migrate to Responses and Conversations.
+     * Lists the execution steps belonging to a run. Use `limit`, `order`, `after`, and `before` to
+     * control the page size, sort order, and cursor position; `include[]` can request file search
+     * result content. The Assistants API shut down on August 26, 2026; migrate to Responses and
+     * Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1814,7 +1814,7 @@ object Assistants {
         after: String? = null,
         before: String? = null,
         include: List<ListRunStepsInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListRunStepsResponse, RunStepObject>> =
         dev.octri.showcase.openai.methods.AssistantsListRunStepsOperation.listRunStepsPages(
             clientConfig,
@@ -1829,12 +1829,11 @@ object Assistants {
         )
 
     /**
-     * Retrieves an execution step from a run. Use the thread, run, and step IDs to identify the step, and include file
-     * search result content with `include[]` when needed. The Assistants API shut down on August 26, 2026; migrate to
-     * Responses and Conversations.
+     * Retrieves an execution step from a run. Use the thread, run, and step IDs to identify the
+     * step, and include file search result content with `include[]` when needed. The Assistants API
+     * shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1844,7 +1843,7 @@ object Assistants {
         runId: String,
         stepId: String,
         include: List<GetRunStepInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunStepObject =
         dev.octri.showcase.openai.methods.AssistantsGetRunStepOperation.getRunStep(
             clientConfig,
@@ -1856,12 +1855,11 @@ object Assistants {
         )
 
     /**
-     * Retrieves an execution step from a run. Use the thread, run, and step IDs to identify the step, and include file
-     * search result content with `include[]` when needed. The Assistants API shut down on August 26, 2026; migrate to
-     * Responses and Conversations.
+     * Retrieves an execution step from a run. Use the thread, run, and step IDs to identify the
+     * step, and include file search result content with `include[]` when needed. The Assistants API
+     * shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1871,7 +1869,7 @@ object Assistants {
         runId: String,
         stepId: String,
         include: List<GetRunStepInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunStepObject> =
         dev.octri.showcase.openai.methods.AssistantsGetRunStepOperation.getRunStepWithRawResponse(
             clientConfig,
@@ -1883,12 +1881,11 @@ object Assistants {
         )
 
     /**
-     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every output in one
-     * request, using the tool call IDs from the run's required action. The Assistants API shut down on August 26, 2026;
-     * migrate to Responses and Conversations.
+     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every
+     * output in one request, using the tool call IDs from the run's required action. The Assistants
+     * API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1898,24 +1895,24 @@ object Assistants {
         runId: String,
         toolOutputs: List<SubmitToolOutputsRunRequestToolOutputsItem>,
         stream: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject =
-        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunOperation.submitAssistantsToolOutputsToRun(
-            clientConfig,
-            threadId,
-            runId,
-            toolOutputs,
-            stream,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunOperation
+            .submitAssistantsToolOutputsToRun(
+                clientConfig,
+                threadId,
+                runId,
+                toolOutputs,
+                stream,
+                options,
+            )
 
     /**
-     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every output in one
-     * request, using the tool call IDs from the run's required action. The Assistants API shut down on August 26, 2026;
-     * migrate to Responses and Conversations.
+     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every
+     * output in one request, using the tool call IDs from the run's required action. The Assistants
+     * API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1925,24 +1922,24 @@ object Assistants {
         runId: String,
         toolOutputs: List<SubmitToolOutputsRunRequestToolOutputsItem>,
         stream: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> =
-        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunOperation.submitAssistantsToolOutputsToRunWithRawResponse(
-            clientConfig,
-            threadId,
-            runId,
-            toolOutputs,
-            stream,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunOperation
+            .submitAssistantsToolOutputsToRunWithRawResponse(
+                clientConfig,
+                threadId,
+                runId,
+                toolOutputs,
+                stream,
+                options,
+            )
 
     /**
-     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every output in one
-     * request, using the tool call IDs from the run's required action. The Assistants API shut down on August 26, 2026;
-     * migrate to Responses and Conversations.
+     * Submits completed tool call outputs to a run that is waiting for tool results. Submit every
+     * output in one request, using the tool call IDs from the run's required action. The Assistants
+     * API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1951,13 +1948,14 @@ object Assistants {
         threadId: String,
         runId: String,
         toolOutputs: List<SubmitToolOutputsRunRequestToolOutputsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<AssistantStreamEvent> =
-        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunStreamOperation.submitAssistantsToolOutputsToRunStream(
-            clientConfig,
-            threadId,
-            runId,
-            toolOutputs,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AssistantsSubmitAssistantsToolOutputsToRunStreamOperation
+            .submitAssistantsToolOutputsToRunStream(
+                clientConfig,
+                threadId,
+                runId,
+                toolOutputs,
+                options,
+            )
 }

@@ -22,10 +22,11 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Specifies the format that the model must output. Compatible with GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models
- * since `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema", "json_schema": {...} }` enables Structured Outputs
- * which ensures the model will match your supplied JSON schema. Learn more in the Structured Outputs guide. Setting to
- * `{ "type": "json_object" }` enables JSON mode, which ensures the message the model generates is valid JSON.
+ * Specifies the format that the model must output. Compatible with GPT-4o, GPT-4 Turbo, and all
+ * GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema",
+ * "json_schema": {...} }` enables Structured Outputs which ensures the model will match your
+ * supplied JSON schema. Learn more in the Structured Outputs guide. Setting to `{ "type":
+ * "json_object" }` enables JSON mode, which ensures the message the model generates is valid JSON.
  * **Important:** when…
  */
 @JsonDeserialize(using = AssistantsApiResponseFormatOption.Deserializer::class)
@@ -38,52 +39,62 @@ sealed interface AssistantsApiResponseFormatOption {
         ): AssistantsApiResponseFormatOption {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out AssistantsApiResponseFormatOption>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "text" -> ResponseFormatText::class.java
-                "json_object" -> ResponseFormatJsonObject::class.java
-                "json_schema" -> ResponseFormatJsonSchema::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out AssistantsApiResponseFormatOption>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "text" -> ResponseFormatText::class.java
+                    "json_object" -> ResponseFormatJsonObject::class.java
+                    "json_schema" -> ResponseFormatJsonSchema::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out AssistantsApiResponseFormatOption>> = listOf(
-                ResponseFormatText::class.java,
-                ResponseFormatJsonObject::class.java,
-                ResponseFormatJsonSchema::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out AssistantsApiResponseFormatOption>> =
+                listOf(
+                    ResponseFormatText::class.java,
+                    ResponseFormatJsonObject::class.java,
+                    ResponseFormatJsonSchema::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
                 else -> Unknown(node)
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AssistantsApiResponseFormatOption
 
     companion object {
         fun of(value: String): AssistantsApiResponseFormatOption = StringValue(value)
     }
 
-    /** A [AssistantsApiResponseFormatOption] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AssistantsApiResponseFormatOption {
+    /**
+     * A [AssistantsApiResponseFormatOption] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AssistantsApiResponseFormatOption {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Controls which (if any) tool is called by the model. `none` means the model will not call any tools and instead
- * generates a message. `auto` is the default value and means the model can pick between generating a message or calling
- * one or more tools. `required` means the model must call one or more tools before responding to the user. Specifying a
- * particular tool like `{"type": "file_search"}` or `{"type": "function", "function": {"name": "my_function"}}` forces
- * the model to…
+ * Controls which (if any) tool is called by the model. `none` means the model will not call any
+ * tools and instead generates a message. `auto` is the default value and means the model can pick
+ * between generating a message or calling one or more tools. `required` means the model must call
+ * one or more tools before responding to the user. Specifying a particular tool like `{"type":
+ * "file_search"}` or `{"type": "function", "function": {"name": "my_function"}}` forces the model
+ * to…
  */
 @JsonDeserialize(using = AssistantsApiToolChoiceOption.Deserializer::class)
 sealed interface AssistantsApiToolChoiceOption {
@@ -105,16 +116,20 @@ sealed interface AssistantsApiToolChoiceOption {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    AssistantsApiToolChoiceOption::class.java,
-                    "no AssistantsApiToolChoiceOption branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AssistantsApiToolChoiceOption::class.java,
+                        "no AssistantsApiToolChoiceOption branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : AssistantsApiToolChoiceOption
 
     companion object {
@@ -123,32 +138,26 @@ sealed interface AssistantsApiToolChoiceOption {
 }
 
 data class AssistantsNamedToolChoiceFunction(
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String
 ) : SdkResource()
 
-/**
- * Specifies a tool the model should use. Use to force the model to call a specific tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Specifies a tool the model should use. Use to force the model to call a specific tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantsNamedToolChoice(
-    /**
-     * The type of the tool. If type is `function`, the function name must be set
-     */
+    /** The type of the tool. If type is `function`, the function name must be set */
     val type: AssistantsNamedToolChoiceTypeEnum,
-    val function: AssistantsNamedToolChoiceFunction? = null
+    val function: AssistantsNamedToolChoiceFunction? = null,
 ) : SdkResource(), AssistantsApiToolChoiceOption
 
-/**
- * The type of the tool. If type is `function`, the function name must be set
- */
-class AssistantsNamedToolChoiceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AssistantsNamedToolChoiceTypeEnum && value == other.value
+/** The type of the tool. If type is `function`, the function name must be set */
+class AssistantsNamedToolChoiceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AssistantsNamedToolChoiceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,30 +167,29 @@ class AssistantsNamedToolChoiceTypeEnum private constructor(
         @JvmField val FILE_SEARCH = AssistantsNamedToolChoiceTypeEnum("file_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AssistantsNamedToolChoiceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AssistantsNamedToolChoiceTypeEnum(value)
     }
 }
 
 /**
- * JSON object response format. An older method of generating JSON responses. Using `json_schema` is recommended for
- * models that support it. Note that the model will not generate JSON without a system or user message instructing it to
- * do so.
+ * JSON object response format. An older method of generating JSON responses. Using `json_schema` is
+ * recommended for models that support it. Note that the model will not generate JSON without a
+ * system or user message instructing it to do so.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseFormatJsonObject(
-    /**
-     * The type of response format being defined. Always `json_object`.
-     */
+    /** The type of response format being defined. Always `json_object`. */
     val type: ResponseFormatJsonObjectTypeEnum
-) : SdkResource(),
-AssistantsApiResponseFormatOption,
-TextResponseFormatConfiguration,
-CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
-CreateChatCompletionRequestResponseFormat
+) :
+    SdkResource(),
+    AssistantsApiResponseFormatOption,
+    TextResponseFormatConfiguration,
+    CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
+    CreateChatCompletionRequestResponseFormat
 
-/**
- * The type of response format being defined. Always `json_object`.
- */
+/** The type of response format being defined. Always `json_object`. */
 enum class ResponseFormatJsonObjectTypeEnum(@JsonValue val value: String) {
     JSON_OBJECT("json_object");
 
@@ -190,58 +198,58 @@ enum class ResponseFormatJsonObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Structured Outputs configuration options, including a JSON Schema.
- */
+/** Structured Outputs configuration options, including a JSON Schema. */
 data class ResponseFormatJsonSchemaJsonSchema(
     /**
-     * The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length
-     * of 64.
+     * The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes,
+     * with a maximum length of 64.
      */
     val name: String,
     /**
-     * A description of what the response format is for, used by the model to determine how to respond in the format.
+     * A description of what the response format is for, used by the model to determine how to
+     * respond in the format.
      */
     val description: String? = null,
     /**
-     * The schema for the response format, described as a JSON Schema object. Learn how to build JSON schemas here.
+     * The schema for the response format, described as a JSON Schema object. Learn how to build
+     * JSON schemas here.
      */
     val schema: ResponseFormatJsonSchemaSchema? = null,
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `ResponseFormatJsonSchemaJsonSchema::strict`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `ResponseFormatJsonSchemaJsonSchema::strict`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ResponseFormatJsonSchemaJsonSchema, Any?>> = emptySet()
+    val clear: Set<KProperty1<ResponseFormatJsonSchemaJsonSchema, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * JSON Schema response format. Used to generate structured JSON responses. Learn more about Structured Outputs.
+ * JSON Schema response format. Used to generate structured JSON responses. Learn more about
+ * Structured Outputs.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseFormatJsonSchema(
-    /**
-     * The type of response format being defined. Always `json_schema`.
-     */
+    /** The type of response format being defined. Always `json_schema`. */
     val type: ResponseFormatJsonSchemaTypeEnum,
-    /**
-     * Structured Outputs configuration options, including a JSON Schema.
-     */
-    @JsonProperty("json_schema") val jsonSchema: ResponseFormatJsonSchemaJsonSchema
-) : SdkResource(),
-AssistantsApiResponseFormatOption,
-CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
-CreateChatCompletionRequestResponseFormat
+    /** Structured Outputs configuration options, including a JSON Schema. */
+    @JsonProperty("json_schema") val jsonSchema: ResponseFormatJsonSchemaJsonSchema,
+) :
+    SdkResource(),
+    AssistantsApiResponseFormatOption,
+    CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
+    CreateChatCompletionRequestResponseFormat
 
-/**
- * The type of response format being defined. Always `json_schema`.
- */
+/** The type of response format being defined. Always `json_schema`. */
 enum class ResponseFormatJsonSchemaTypeEnum(@JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -250,31 +258,28 @@ enum class ResponseFormatJsonSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Default response format. Used to generate text responses.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Default response format. Used to generate text responses. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseFormatText(
-    /**
-     * The type of response format being defined. Always `text`.
-     */
+    /** The type of response format being defined. Always `text`. */
     val type: ResponseFormatTextTypeEnum
-) : SdkResource(),
-AssistantsApiResponseFormatOption,
-TextResponseFormatConfiguration,
-ResponseConfigurationUpdateTextFormat,
-CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
-ResponseConfigurationUpdateItemParamTextFormat,
-CreateChatCompletionRequestResponseFormat
+) :
+    SdkResource(),
+    AssistantsApiResponseFormatOption,
+    TextResponseFormatConfiguration,
+    ResponseConfigurationUpdateTextFormat,
+    CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
+    ResponseConfigurationUpdateItemParamTextFormat,
+    CreateChatCompletionRequestResponseFormat
 
-/**
- * The type of response format being defined. Always `text`.
- */
+/** The type of response format being defined. Always `text`. */
 enum class ResponseFormatTextTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -283,7 +288,8 @@ enum class ResponseFormatTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -13,7 +13,7 @@ data class ProjectServiceAccountListResponse(
     val data: List<ProjectServiceAccount>,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class ProjectServiceAccountListResponseObjectEnum(@JsonValue val value: String) {
@@ -24,7 +24,8 @@ enum class ProjectServiceAccountListResponseObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

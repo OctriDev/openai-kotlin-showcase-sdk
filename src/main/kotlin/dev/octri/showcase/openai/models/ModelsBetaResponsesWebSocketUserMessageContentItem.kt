@@ -28,266 +28,178 @@ sealed interface BetaResponsesWebSocketUserMessageContentItem {
         ): BetaResponsesWebSocketUserMessageContentItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaResponsesWebSocketUserMessageContentItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out BetaResponsesWebSocketUserMessageContentItem>> = listOf(
-                BetaContentPartBufferReference::class.java,
-                BetaResponsesUserInputContent::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                BetaResponsesWebSocketUserMessageContentItemOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out BetaResponsesWebSocketUserMessageContentItem>> =
+                listOf(
+                    BetaContentPartBufferReference::class.java,
+                    BetaResponsesUserInputContent::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaResponsesWebSocketUserMessageContentItem::class.java,
-                    "no BetaResponsesWebSocketUserMessageContentItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaResponsesWebSocketUserMessageContentItem::class.java,
+                        "no BetaResponsesWebSocketUserMessageContentItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val BetaResponsesWebSocketUserMessageContentItemOwnedTypes: List<Pair<List<String>, Class<out BetaResponsesWebSocketUserMessageContentItem>>> =
-    listOf(
-    listOf("type", "buffer_id") to BetaContentPartBufferReference::class.java,
-)
+internal val BetaResponsesWebSocketUserMessageContentItemOwnedTypes:
+    List<Pair<List<String>, Class<out BetaResponsesWebSocketUserMessageContentItem>>> =
+    listOf(listOf("type", "buffer_id") to BetaContentPartBufferReference::class.java)
 
-/**
- * Emitted when there is an additional text delta.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when there is an additional text delta. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextDeltaEvent(
-    /**
-     * The type of the event. Always `response.output_text.delta`.
-     */
+    /** The type of the event. Always `response.output_text.delta`. */
     val type: BetaResponseTextDeltaEventTypeEnum,
-    /**
-     * The ID of the output item that the text delta was added to.
-     */
+    /** The ID of the output item that the text delta was added to. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the text delta was added to.
-     */
+    /** The index of the output item that the text delta was added to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the text delta was added to.
-     */
+    /** The index of the content part that the text delta was added to. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text delta that was added.
-     */
+    /** The text delta that was added. */
     val delta: String,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The log probabilities of the tokens in the delta.
-     */
+    /** The log probabilities of the tokens in the delta. */
     val logprobs: List<BetaResponseLogProb>,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * Emitted when text content is finalized.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when text content is finalized. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextDoneEvent(
-    /**
-     * The type of the event. Always `response.output_text.done`.
-     */
+    /** The type of the event. Always `response.output_text.done`. */
     val type: BetaResponseTextDoneEventTypeEnum,
-    /**
-     * The ID of the output item that the text content is finalized.
-     */
+    /** The ID of the output item that the text content is finalized. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the text content is finalized.
-     */
+    /** The index of the output item that the text content is finalized. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the text content is finalized.
-     */
+    /** The index of the content part that the text content is finalized. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text content that is finalized.
-     */
+    /** The text content that is finalized. */
     val text: String,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The log probabilities of the tokens in the delta.
-     */
+    /** The log probabilities of the tokens in the delta. */
     val logprobs: List<BetaResponseLogProb>,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * Emitted when a web search call is completed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is completed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWebSearchCallCompletedEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.completed`.
-     */
+    /** The type of the event. Always `response.web_search_call.completed`. */
     val type: BetaResponseWebSearchCallCompletedEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
+    /** The sequence number of the web search call being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * Emitted when a web search call is initiated.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is initiated. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWebSearchCallInProgressEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.in_progress`.
-     */
+    /** The type of the event. Always `response.web_search_call.in_progress`. */
     val type: BetaResponseWebSearchCallInProgressEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
+    /** The sequence number of the web search call being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * Emitted when a web search call is executing.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is executing. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWebSearchCallSearchingEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.searching`.
-     */
+    /** The type of the event. Always `response.web_search_call.searching`. */
     val type: BetaResponseWebSearchCallSearchingEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
+    /** The sequence number of the web search call being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * Optional context for a content buffer error.
- */
+/** Optional context for a content buffer error. */
 data class BetaResponseWsErrorErrorDetails(
-    /**
-     * The affected buffer, when known.
-     */
+    /** The affected buffer, when known. */
     @JsonProperty("buffer_id") val bufferId: String? = null,
-    /**
-     * Unix expiration timestamp, present only if the buffer remains live.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** Unix expiration timestamp, present only if the buffer remains live. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * Details about the error.
- */
+/** Details about the error. */
 data class BetaResponseWsErrorError(
-    /**
-     * The error type that was emitted.
-     */
+    /** The error type that was emitted. */
     val type: String,
     @get:JsonInclude val code: String?,
-    /**
-     * The human-readable error message that was emitted.
-     */
+    /** The human-readable error message that was emitted. */
     val message: String,
     @get:JsonInclude val param: String?,
-    /**
-     * The response headers that were emitted with the error, if any.
-     */
+    /** The response headers that were emitted with the error, if any. */
     val headers: Map<String, String>? = null,
     val misalignment: BetaMisalignmentErrorDetailsResource? = null,
-    /**
-     * Optional context for a content buffer error.
-     */
-    val details: BetaResponseWsErrorErrorDetails? = null
+    /** Optional context for a content buffer error. */
+    val details: BetaResponseWsErrorErrorDetails? = null,
 ) : SdkResource()
 
-/**
- * Emitted when an error occurs while processing a Responses WebSocket request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an error occurs while processing a Responses WebSocket request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWsError(
-    /**
-     * The type of the event. Always `error`.
-     */
+    /** The type of the event. Always `error`. */
     val type: BetaResponseWsErrorTypeEnum,
-    /**
-     * Details about the error.
-     */
+    /** Details about the error. */
     val error: BetaResponseWsErrorError,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The HTTP status code associated with a WebSocket protocol error.
-     */
+    /** The HTTP status code associated with a WebSocket protocol error. */
     val status: Long? = null,
-    /**
-     * The sequence number of an error emitted by the response stream.
-     */
+    /** The sequence number of an error emitted by the response stream. */
     @JsonProperty("sequence_number") val sequenceNumber: Long? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating client event supplied a
-     * `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating client
+     * event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The type of the event. Always `error`.
- */
+/** The type of the event. Always `error`. */
 enum class BetaResponseWsErrorTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -296,33 +208,43 @@ enum class BetaResponseWsErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A client or server video call or result in the input history.
- */
+/** A client or server video call or result in the input history. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaVideoInputItemParam.Unknown::class
+    defaultImpl = BetaVideoInputItemParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaVideoMetadataCallItemParam::class, name = "video_metadata_call"),
     JsonSubTypes.Type(value = BetaVideoReadCallItemParam::class, name = "video_read_call"),
-    JsonSubTypes.Type(value = BetaVideoMetadataCallOutputItemParam::class, name = "video_metadata_call_output"),
-    JsonSubTypes.Type(value = BetaVideoReadCallOutputItemParam::class, name = "video_read_call_output")
+    JsonSubTypes.Type(
+        value = BetaVideoMetadataCallOutputItemParam::class,
+        name = "video_metadata_call_output",
+    ),
+    JsonSubTypes.Type(
+        value = BetaVideoReadCallOutputItemParam::class,
+        name = "video_read_call_output",
+    ),
 )
-sealed interface BetaVideoInputItemParam : BetaResponsesAudioInputItem, BetaResponsesWebSocketInputItem {
-    /** A [BetaVideoInputItemParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaVideoInputItemParam {
+sealed interface BetaVideoInputItemParam :
+    BetaResponsesAudioInputItem, BetaResponsesWebSocketInputItem {
+    /**
+     * A [BetaVideoInputItemParam] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaVideoInputItemParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

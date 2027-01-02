@@ -8,45 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookEvalRunSucceededData(
-    /**
-     * The unique ID of the eval run.
-     */
+    /** The unique ID of the eval run. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when an eval run has succeeded.
- */
+/** Sent when an eval run has succeeded. */
 data class WebhookEvalRunSucceeded(
-    /**
-     * The Unix timestamp (in seconds) of when the eval run succeeded.
-     */
+    /** The Unix timestamp (in seconds) of when the eval run succeeded. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookEvalRunSucceededData,
-    /**
-     * The type of the event. Always `eval.run.succeeded`.
-     */
+    /** The type of the event. Always `eval.run.succeeded`. */
     val type: WebhookEvalRunSucceededTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookEvalRunSucceededObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookEvalRunSucceededObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `eval.run.succeeded`.
- */
+/** The type of the event. Always `eval.run.succeeded`. */
 enum class WebhookEvalRunSucceededTypeEnum(@JsonValue val value: String) {
     EVAL_RUN_SUCCEEDED("eval.run.succeeded");
 
@@ -55,14 +37,13 @@ enum class WebhookEvalRunSucceededTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookEvalRunSucceededObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -71,7 +52,8 @@ enum class WebhookEvalRunSucceededObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

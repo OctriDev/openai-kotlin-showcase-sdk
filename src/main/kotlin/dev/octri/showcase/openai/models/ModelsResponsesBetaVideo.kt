@@ -24,62 +24,59 @@ import kotlin.reflect.KProperty1
 
 data class BetaVideoAudioParam(
     /**
-     * The recording's start time in source seconds. For a client-executed read, match the requested start. A server
-     * read may start at the first available sample.
+     * The recording's start time in source seconds. For a client-executed read, match the requested
+     * start. A server read may start at the first available sample.
      */
     @JsonProperty("start_seconds") val startSeconds: Double,
     /**
-     * For a client read, supply one WAV or M4A recording at least 12.5 milliseconds long as an inline base64 data URL.
-     * When replaying a server read, pass back the original `audio/pcm` data URL unchanged. It contains mono 24 kHz
-     * PCM16 audio.
+     * For a client read, supply one WAV or M4A recording at least 12.5 milliseconds long as an
+     * inline base64 data URL. When replaying a server read, pass back the original `audio/pcm` data
+     * URL unchanged. It contains mono 24 kHz PCM16 audio.
      */
-    @JsonProperty("audio_url") val audioUrl: String
+    @JsonProperty("audio_url") val audioUrl: String,
 ) : SdkResource()
 
 /**
- * A rectangle in full-resolution display pixels measured from the top-left corner of the source. Apply the crop before
- * resizing.
+ * A rectangle in full-resolution display pixels measured from the top-left corner of the source.
+ * Apply the crop before resizing.
  */
 data class BetaVideoCropParam(
     val width: Long,
     val height: Long,
     val x: Long,
-    val y: Long
+    val y: Long,
 ) : SdkResource()
 
 data class BetaVideoFrameParam(
     /**
-     * The decoded frame's timestamp in source seconds. It must fall in the requested interval, inclusive of the start
-     * and exclusive of the end, with the end capped at the source duration.
+     * The decoded frame's timestamp in source seconds. It must fall in the requested interval,
+     * inclusive of the start and exclusive of the end, with the end capped at the source duration.
      */
     @JsonProperty("timestamp_seconds") val timestampSeconds: Double,
     /**
-     * A PNG or JPEG frame as an inline base64 data URL. Each image may be up to 50 MiB before base64 encoding.
+     * A PNG or JPEG frame as an inline base64 data URL. Each image may be up to 50 MiB before
+     * base64 encoding.
      */
-    @JsonProperty("image_url") val imageUrl: String
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource()
 
-/**
- * A video the client reads locally.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A video the client reads locally. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClientVideoReferenceParam(
     val type: BetaClientVideoReferenceParamTypeEnum,
     val execution: BetaClientVideoReferenceParamExecutionEnum,
-    /**
-     * The client video ID, 1 to 64 UTF-8 bytes.
-     */
+    /** The client video ID, 1 to 64 UTF-8 bytes. */
     @JsonProperty("video_id") val videoId: String,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `BetaClientVideoReferenceParam::promptCacheBreakpoint`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaClientVideoReferenceParam::promptCacheBreakpoint`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaClientVideoReferenceParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaClientVideoReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoReferenceParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaClientVideoReferenceParamTypeEnum(@JsonValue val value: String) {
@@ -90,8 +87,9 @@ enum class BetaClientVideoReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -103,32 +101,29 @@ enum class BetaClientVideoReferenceParamExecutionEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An uploaded video the server reads through the Files API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An uploaded video the server reads through the Files API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaHostedVideoReferenceParam(
     val type: BetaHostedVideoReferenceParamTypeEnum,
     val execution: BetaHostedVideoReferenceParamExecutionEnum,
-    /**
-     * The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
-     */
+    /** The ID of the uploaded video file, 1 to 64 UTF-8 bytes. */
     @JsonProperty("file_id") val fileId: String,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `BetaHostedVideoReferenceParam::promptCacheBreakpoint`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaHostedVideoReferenceParam::promptCacheBreakpoint`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaHostedVideoReferenceParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaHostedVideoReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoReferenceParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaHostedVideoReferenceParamTypeEnum(@JsonValue val value: String) {
@@ -139,8 +134,9 @@ enum class BetaHostedVideoReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -152,119 +148,113 @@ enum class BetaHostedVideoReferenceParamExecutionEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaVideoAudio(
     @JsonProperty("start_seconds") val startSeconds: Double,
-    @JsonProperty("audio_url") val audioUrl: String? = null
+    @JsonProperty("audio_url") val audioUrl: String? = null,
 ) : SdkResource()
 
 data class BetaVideoCrop(
     val width: Long,
     val height: Long,
     val x: Long,
-    val y: Long
+    val y: Long,
 ) : SdkResource()
 
 data class BetaVideoDimensions(
     val width: Long,
-    val height: Long
+    val height: Long,
 ) : SdkResource()
 
-/**
- * The output frame dimensions in pixels after cropping.
- */
+/** The output frame dimensions in pixels after cropping. */
 data class BetaVideoDimensionsParam(
     val width: Long,
-    val height: Long
+    val height: Long,
 ) : SdkResource()
 
 data class BetaVideoFrame(
     @JsonProperty("timestamp_seconds") val timestampSeconds: Double,
-    @JsonProperty("image_url") val imageUrl: String? = null
+    @JsonProperty("image_url") val imageUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Frame sampling, resizing, and crop options for a video read.
- */
+/** Frame sampling, resizing, and crop options for a video read. */
 data class BetaVideoFrameOptions(
     val fps: Double,
     val size: BetaVideoDimensions? = null,
-    val crop: BetaVideoCrop? = null
+    val crop: BetaVideoCrop? = null,
 ) : SdkResource()
 
-/**
- * Frame sampling, resizing, and crop options for a video read.
- */
+/** Frame sampling, resizing, and crop options for a video read. */
 data class BetaVideoFrameOptionsParam(
-    /**
-     * The requested frame sampling rate in frames per second.
-     */
+    /** The requested frame sampling rate in frames per second. */
     val fps: Double,
     val size: BetaVideoDimensionsParam? = null,
     val crop: BetaVideoCropParam? = null,
-    /** The fields to send as null, such as `BetaVideoFrameOptionsParam::size`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoFrameOptionsParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaVideoFrameOptionsParam::size`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoFrameOptionsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Timestamped frames and audio for a requested video interval.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Timestamped frames and audio for a requested video interval. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMedia(
     val frames: List<BetaVideoFrame>? = null,
     val audio: BetaVideoAudio? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
 ) : SdkResource(), BetaVideoReadCallOutputOutput
 
-/**
- * Timestamped frames and audio for a requested video interval.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Timestamped frames and audio for a requested video interval. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMediaParam(
     /**
-     * Frames in strictly increasing timestamp order. For a client read, supply at least one frame if frames were
-     * requested. For a server read, replay the returned media unchanged. The requested interval may contain only audio
-     * or only frames, even when both were requested.
+     * Frames in strictly increasing timestamp order. For a client read, supply at least one frame
+     * if frames were requested. For a server read, replay the returned media unchanged. The
+     * requested interval may contain only audio or only frames, even when both were requested.
      */
     val frames: List<BetaVideoFrameParam>? = null,
     val audio: BetaVideoAudioParam? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
-    /** The fields to send as null, such as `BetaVideoMediaParam::frames`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoMediaParam, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+    /**
+     * The fields to send as null, such as `BetaVideoMediaParam::frames`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoMediaParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoReadCallOutputItemParamOutput {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Properties of the source video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Properties of the source video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadata(
     val width: Long,
     val height: Long,
     @JsonProperty("duration_seconds") val durationSeconds: Double,
     @JsonProperty("has_audio") val hasAudio: Boolean,
-    @JsonProperty("source_fps") val sourceFps: Double? = null
+    @JsonProperty("source_fps") val sourceFps: Double? = null,
 ) : SdkResource(), BetaVideoMetadataCallOutputOutput
 
-/**
- * A request to return the source video's metadata.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to return the source video's metadata. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadataCallItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: BetaVideoMetadataCallItemParamTypeEnum,
@@ -273,12 +263,13 @@ data class BetaVideoMetadataCallItemParam(
     val agent: BetaAgentTagParam? = null,
     @JsonProperty("video_id") val videoId: String? = null,
     @JsonProperty("file_id") val fileId: String? = null,
-    /** The fields to send as null, such as `BetaVideoMetadataCallItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoMetadataCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaVideoMetadataCallItemParam::agent`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoMetadataCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaVideoMetadataCallItemParamTypeEnum(@JsonValue val value: String) {
@@ -289,15 +280,15 @@ enum class BetaVideoMetadataCallItemParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Source video metadata or a diagnostic from a server metadata call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Source video metadata or a diagnostic from a server metadata call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadataCallOutputItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: BetaVideoMetadataCallOutputItemParamTypeEnum,
@@ -306,13 +297,13 @@ data class BetaVideoMetadataCallOutputItemParam(
     val id: String? = null,
     val execution: BetaVideoExecution? = null,
     /**
-     * The fields to send as null, such as `BetaVideoMetadataCallOutputItemParam::agent`. Any other null is left out.
+     * The fields to send as null, such as `BetaVideoMetadataCallOutputItemParam::agent`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoMetadataCallOutputItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaVideoMetadataCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaVideoMetadataCallOutputItemParamTypeEnum(@JsonValue val value: String) {
@@ -323,8 +314,9 @@ enum class BetaVideoMetadataCallOutputItemParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -348,17 +340,22 @@ sealed interface BetaVideoMetadataCallOutputItemParamOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaVideoMetadataCallOutputItemParamOutput::class.java,
-                    "no BetaVideoMetadataCallOutputItemParamOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaVideoMetadataCallOutputItemParamOutput::class.java,
+                        "no BetaVideoMetadataCallOutputItemParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : BetaVideoMetadataCallOutputItemParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        BetaVideoMetadataCallOutputItemParamOutput
 
     companion object {
         fun of(value: String): BetaVideoMetadataCallOutputItemParamOutput = StringValue(value)
@@ -375,7 +372,8 @@ sealed interface BetaVideoMetadataCallOutputOutput {
         ): BetaVideoMetadataCallOutputOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaVideoMetadataCallOutputOutput>> = listOf(BetaVideoMetadata::class.java)
+            val objectTypes: List<Class<out BetaVideoMetadataCallOutputOutput>> =
+                listOf(BetaVideoMetadata::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -384,16 +382,20 @@ sealed interface BetaVideoMetadataCallOutputOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaVideoMetadataCallOutputOutput::class.java,
-                    "no BetaVideoMetadataCallOutputOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaVideoMetadataCallOutputOutput::class.java,
+                        "no BetaVideoMetadataCallOutputOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaVideoMetadataCallOutputOutput
 
     companion object {
@@ -401,28 +403,27 @@ sealed interface BetaVideoMetadataCallOutputOutput {
     }
 }
 
-/**
- * Properties of the source video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Properties of the source video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoMetadataParam(
     val width: Long,
     val height: Long,
     @JsonProperty("duration_seconds") val durationSeconds: Double,
     @JsonProperty("has_audio") val hasAudio: Boolean,
     @JsonProperty("source_fps") val sourceFps: Double? = null,
-    /** The fields to send as null, such as `BetaVideoMetadataParam::sourceFps`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoMetadataParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaVideoMetadataParam::sourceFps`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoMetadataParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoMetadataCallOutputItemParamOutput {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A request to read an interval of video. Only completed calls can be replayed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to read an interval of video. Only completed calls can be replayed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoReadCallItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: BetaVideoReadCallItemParamTypeEnum,
@@ -437,12 +438,13 @@ data class BetaVideoReadCallItemParam(
     @JsonProperty("file_id") val fileId: String? = null,
     val compression: Double? = null,
     val frames: BetaVideoFrameOptionsParam? = null,
-    /** The fields to send as null, such as `BetaVideoReadCallItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoReadCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaVideoReadCallItemParam::agent`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoReadCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaVideoReadCallItemParamTypeEnum(@JsonValue val value: String) {
@@ -453,8 +455,9 @@ enum class BetaVideoReadCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -466,35 +469,32 @@ enum class BetaVideoReadCallItemParamStatusEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Media or a diagnostic supplied in response to a video read call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Media or a diagnostic supplied in response to a video read call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaVideoReadCallOutputItemParam(
     @JsonProperty("call_id") val callId: String,
     val type: BetaVideoReadCallOutputItemParamTypeEnum,
     val execution: BetaVideoExecution,
-    /**
-     * The tool finished processing the call and returned media or a diagnostic.
-     */
+    /** The tool finished processing the call and returned media or a diagnostic. */
     val status: BetaVideoReadCallOutputItemParamStatusEnum,
-    /**
-     * Return a diagnostic string if the requested media could not be read.
-     */
+    /** Return a diagnostic string if the requested media could not be read. */
     val output: BetaVideoReadCallOutputItemParamOutput,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    /** The fields to send as null, such as `BetaVideoReadCallOutputItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaVideoReadCallOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaVideoReadCallOutputItemParam::agent`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaVideoReadCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaVideoInputItemParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaVideoReadCallOutputItemParamTypeEnum(@JsonValue val value: String) {
@@ -505,14 +505,13 @@ enum class BetaVideoReadCallOutputItemParamTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The tool finished processing the call and returned media or a diagnostic.
- */
+/** The tool finished processing the call and returned media or a diagnostic. */
 enum class BetaVideoReadCallOutputItemParamStatusEnum(@JsonValue val value: String) {
     COMPLETED("completed");
 
@@ -521,14 +520,13 @@ enum class BetaVideoReadCallOutputItemParamStatusEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Return a diagnostic string if the requested media could not be read.
- */
+/** Return a diagnostic string if the requested media could not be read. */
 @JsonDeserialize(using = BetaVideoReadCallOutputItemParamOutput.Deserializer::class)
 sealed interface BetaVideoReadCallOutputItemParamOutput {
     /** Chooses the branch this payload is shaped like. */
@@ -549,17 +547,22 @@ sealed interface BetaVideoReadCallOutputItemParamOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaVideoReadCallOutputItemParamOutput::class.java,
-                    "no BetaVideoReadCallOutputItemParamOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaVideoReadCallOutputItemParamOutput::class.java,
+                        "no BetaVideoReadCallOutputItemParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : BetaVideoReadCallOutputItemParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        BetaVideoReadCallOutputItemParamOutput
 
     companion object {
         fun of(value: String): BetaVideoReadCallOutputItemParamOutput = StringValue(value)
@@ -576,7 +579,8 @@ sealed interface BetaVideoReadCallOutputOutput {
         ): BetaVideoReadCallOutputOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaVideoReadCallOutputOutput>> = listOf(BetaVideoMedia::class.java)
+            val objectTypes: List<Class<out BetaVideoReadCallOutputOutput>> =
+                listOf(BetaVideoMedia::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -585,16 +589,20 @@ sealed interface BetaVideoReadCallOutputOutput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaVideoReadCallOutputOutput::class.java,
-                    "no BetaVideoReadCallOutputOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaVideoReadCallOutputOutput::class.java,
+                        "no BetaVideoReadCallOutputOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaVideoReadCallOutputOutput
 
     companion object {
@@ -602,26 +610,29 @@ sealed interface BetaVideoReadCallOutputOutput {
     }
 }
 
-/**
- * A video source. Match its execution to the video_read tool when introducing it.
- */
+/** A video source. Match its execution to the video_read tool when introducing it. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "execution",
     visible = true,
-    defaultImpl = BetaVideoReferenceParam.Unknown::class
+    defaultImpl = BetaVideoReferenceParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaClientVideoReferenceParam::class, name = "client"),
-    JsonSubTypes.Type(value = BetaHostedVideoReferenceParam::class, name = "server")
+    JsonSubTypes.Type(value = BetaHostedVideoReferenceParam::class, name = "server"),
 )
 sealed interface BetaVideoReferenceParam : BetaResponsesUserInputContent {
-    /** A [BetaVideoReferenceParam] whose `execution` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaVideoReferenceParam {
+    /**
+     * A [BetaVideoReferenceParam] whose `execution` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaVideoReferenceParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("execution").asText()
+        val tag: String
+            get() = raw.path("execution").asText()
     }
 }

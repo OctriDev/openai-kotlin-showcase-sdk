@@ -6,10 +6,10 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The event type, must be `transcription_session.updated`.
- */
-enum class RealtimeBetaServerEventTranscriptionSessionUpdatedTypeEnum(@JsonValue val value: String) {
+/** The event type, must be `transcription_session.updated`. */
+enum class RealtimeBetaServerEventTranscriptionSessionUpdatedTypeEnum(
+    @JsonValue val value: String
+) {
     TRANSCRIPTION_SESSION_UPDATED("transcription_session.updated");
 
     override fun toString() = value
@@ -17,7 +17,8 @@ enum class RealtimeBetaServerEventTranscriptionSessionUpdatedTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

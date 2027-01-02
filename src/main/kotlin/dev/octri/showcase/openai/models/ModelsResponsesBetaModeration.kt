@@ -17,32 +17,22 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Moderation results or errors for the response input and output.
- */
+/** Moderation results or errors for the response input and output. */
 data class BetaModeration(
-    /**
-     * Moderation for the response input.
-     */
+    /** Moderation for the response input. */
     val input: BetaModerationInput,
-    /**
-     * Moderation for the response output.
-     */
-    val output: BetaModerationOutput
+    /** Moderation for the response output. */
+    val output: BetaModerationOutput,
 ) : SdkResource()
 
-/**
- * The moderation policy for the response input.
- */
-data class BetaModerationConfigParam(
-    val mode: BetaModerationMode
-) : SdkResource()
+/** The moderation policy for the response input. */
+data class BetaModerationConfigParam(val mode: BetaModerationMode) : SdkResource()
 
-class BetaModerationMode private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaModerationMode private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaModerationMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,32 +41,24 @@ class BetaModerationMode private constructor(
         @JvmField val BLOCK = BetaModerationMode("block")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaModerationMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaModerationMode(value)
     }
 }
 
-/**
- * An error produced while attempting moderation for the response input or output.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An error produced while attempting moderation for the response input or output. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaModerationErrorBody(
-    /**
-     * The object type, which was always `error` for moderation failures.
-     */
+    /** The object type, which was always `error` for moderation failures. */
     val type: BetaModerationErrorBodyTypeEnum,
-    /**
-     * The error code.
-     */
+    /** The error code. */
     val code: String,
-    /**
-     * The error message.
-     */
-    val message: String
+    /** The error message. */
+    val message: String,
 ) : SdkResource(), BetaModerationInput, BetaModerationOutput
 
-/**
- * The object type, which was always `error` for moderation failures.
- */
+/** The object type, which was always `error` for moderation failures. */
 enum class BetaModerationErrorBodyTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -85,125 +67,110 @@ enum class BetaModerationErrorBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Moderation for the response input.
- */
+/** Moderation for the response input. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaModerationInput.Unknown::class
+    defaultImpl = BetaModerationInput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaModerationResultBody::class, name = "moderation_result"),
-    JsonSubTypes.Type(value = BetaModerationErrorBody::class, name = "error")
+    JsonSubTypes.Type(value = BetaModerationErrorBody::class, name = "error"),
 )
 sealed interface BetaModerationInput {
     /** A [BetaModerationInput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaModerationInput {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaModerationInput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Moderation for the response output.
- */
+/** Moderation for the response output. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaModerationOutput.Unknown::class
+    defaultImpl = BetaModerationOutput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaModerationResultBody::class, name = "moderation_result"),
-    JsonSubTypes.Type(value = BetaModerationErrorBody::class, name = "error")
+    JsonSubTypes.Type(value = BetaModerationErrorBody::class, name = "error"),
 )
 sealed interface BetaModerationOutput {
     /** A [BetaModerationOutput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaModerationOutput {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaModerationOutput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Configuration for running moderation on the input and output of this response.
- */
+/** Configuration for running moderation on the input and output of this response. */
 data class BetaModerationParam(
-    /**
-     * The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'.
-     */
+    /** The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'. */
     val model: String,
     val policy: BetaModerationPolicyParam? = null,
-    /** The fields to send as null, such as `BetaModerationParam::policy`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaModerationParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaModerationParam::policy`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaModerationParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The policy to apply to moderated response input and output.
- */
+/** The policy to apply to moderated response input and output. */
 data class BetaModerationPolicyParam(
     val input: BetaModerationConfigParam? = null,
     val output: BetaModerationConfigParam? = null,
-    /** The fields to send as null, such as `BetaModerationPolicyParam::input`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaModerationPolicyParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaModerationPolicyParam::input`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaModerationPolicyParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A moderation result produced for the response input or output.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A moderation result produced for the response input or output. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaModerationResultBody(
-    /**
-     * The object type, which was always `moderation_result` for successful moderation results.
-     */
+    /** The object type, which was always `moderation_result` for successful moderation results. */
     val type: BetaModerationResultBodyTypeEnum,
-    /**
-     * The moderation model that produced this result.
-     */
+    /** The moderation model that produced this result. */
     val model: String,
-    /**
-     * A boolean indicating whether the content was flagged by any category.
-     */
+    /** A boolean indicating whether the content was flagged by any category. */
     val flagged: Boolean,
     /**
-     * A dictionary of moderation categories to booleans, True if the input is flagged under this category.
+     * A dictionary of moderation categories to booleans, True if the input is flagged under this
+     * category.
      */
     val categories: Map<String, Boolean>,
-    /**
-     * A dictionary of moderation categories to scores.
-     */
+    /** A dictionary of moderation categories to scores. */
     @JsonProperty("category_scores") val categoryScores: Map<String, Double>,
-    /**
-     * Which modalities of input are reflected by the score for each category.
-     */
+    /** Which modalities of input are reflected by the score for each category. */
     @JsonProperty("category_applied_input_types")
-    val categoryAppliedInputTypes: Map<String, List<BetaModerationInputType>>
+    val categoryAppliedInputTypes: Map<String, List<BetaModerationInputType>>,
 ) : SdkResource(), BetaModerationInput, BetaModerationOutput
 
-/**
- * The object type, which was always `moderation_result` for successful moderation results.
- */
+/** The object type, which was always `moderation_result` for successful moderation results. */
 enum class BetaModerationResultBodyTypeEnum(@JsonValue val value: String) {
     MODERATION_RESULT("moderation_result");
 
@@ -212,16 +179,18 @@ enum class BetaModerationResultBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaModerationInputType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaModerationInputType && value == other.value
+class BetaModerationInputType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaModerationInputType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,6 +199,7 @@ class BetaModerationInputType private constructor(
         @JvmField val IMAGE = BetaModerationInputType("image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaModerationInputType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaModerationInputType(value)
     }
 }

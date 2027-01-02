@@ -22,17 +22,17 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * A reference to one temporary content buffer on this WebSocket connection and lane. Only valid inside user-message
- * content in `response.create`. Acceptance consumes the buffer once. A connection accepts at most 16 in-flight buffered
- * responses. The reference contains exactly `type` and `buffer_id`; it is not a stored item or output content.
+ * A reference to one temporary content buffer on this WebSocket connection and lane. Only valid
+ * inside user-message content in `response.create`. Acceptance consumes the buffer once. A
+ * connection accepts at most 16 in-flight buffered responses. The reference contains exactly `type`
+ * and `buffer_id`; it is not a stored item or output content.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentPartBufferReference(
     val type: ContentPartBufferReferenceTypeEnum,
-    /**
-     * The identifier supplied when creating the buffer.
-     */
-    @JsonProperty("buffer_id") val bufferId: String
+    /** The identifier supplied when creating the buffer. */
+    @JsonProperty("buffer_id") val bufferId: String,
 ) : SdkResource(), ResponsesWebSocketUserMessageContentItem
 
 enum class ContentPartBufferReferenceTypeEnum(@JsonValue val value: String) {
@@ -43,54 +43,54 @@ enum class ContentPartBufferReferenceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputAudioUrlParam::class),
-    JsonSubTypes.Type(value = InputAudioFileParam::class)
+    JsonSubTypes.Type(value = InputAudioFileParam::class),
 )
 sealed interface InputAudioParam : ResponsesUserInputContent
 
-/**
- * A file input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputFileContentParam(
-    /**
-     * The type of the input item. Always `input_file`.
-     */
+    /** The type of the input item. Always `input_file`. */
     val type: InputFileContentParamTypeEnum,
     @JsonProperty("file_id") val fileId: String? = null,
     val filename: String? = null,
     @JsonProperty("file_data") val fileData: String? = null,
     @JsonProperty("file_url") val fileUrl: String? = null,
     /**
-     * The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for
-     * GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for
-     * lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.
+     * The detail level of the file to be sent to the model. Use `auto` to let the system select the
+     * detail level; for GPT-5.6 and later models, `auto` uses high-quality rendering, which may
+     * increase input token usage. Use `low` for lower-cost rendering, or `high` to render the file
+     * at higher quality. Defaults to `auto`.
      */
     val detail: FileDetailEnum? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
-    /** The fields to send as null, such as `InputFileContentParam::fileId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<InputFileContentParam, Any?>> = emptySet()
-) : SdkResource(),
-ResponsesUserInputContent,
-FunctionCallOutputItemParamOutputItem,
-ResponsesFunctionCallOutputItemParamOutputItem,
-ResponsesCustomToolCallOutputItemParamOutputItem,
-UserMessageItemParamContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    /**
+     * The fields to send as null, such as `InputFileContentParam::fileId`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<InputFileContentParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ResponsesUserInputContent,
+    FunctionCallOutputItemParamOutputItem,
+    ResponsesFunctionCallOutputItemParamOutputItem,
+    ResponsesCustomToolCallOutputItemParamOutputItem,
+    UserMessageItemParamContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_file`.
- */
+/** The type of the input item. Always `input_file`. */
 enum class InputFileContentParamTypeEnum(@JsonValue val value: String) {
     INPUT_FILE("input_file");
 
@@ -99,16 +99,17 @@ enum class InputFileContentParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class FileDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FileDetailEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FileDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -118,39 +119,38 @@ class FileDetailEnum private constructor(
         @JvmField val HIGH = FileDetailEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FileDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FileDetailEnum(value)
     }
 }
 
-/**
- * An image input to the model. Learn about image inputs
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An image input to the model. Learn about image inputs */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputImageContentParamAutoParam(
-    /**
-     * The type of the input item. Always `input_image`.
-     */
+    /** The type of the input item. Always `input_image`. */
     val type: InputImageContentParamAutoParamTypeEnum,
     @JsonProperty("image_url") val imageUrl: String? = null,
     @JsonProperty("file_id") val fileId: String? = null,
     val detail: DetailEnum? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
-    /** The fields to send as null, such as `InputImageContentParamAutoParam::imageUrl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<InputImageContentParamAutoParam, Any?>> = emptySet()
-) : SdkResource(),
-ResponsesUserInputContent,
-FunctionCallOutputItemParamOutputItem,
-ResponsesFunctionCallOutputItemParamOutputItem,
-ResponsesCustomToolCallOutputItemParamOutputItem,
-UserMessageItemParamContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    /**
+     * The fields to send as null, such as `InputImageContentParamAutoParam::imageUrl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<InputImageContentParamAutoParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ResponsesUserInputContent,
+    FunctionCallOutputItemParamOutputItem,
+    ResponsesFunctionCallOutputItemParamOutputItem,
+    ResponsesCustomToolCallOutputItemParamOutputItem,
+    UserMessageItemParamContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_image`.
- */
+/** The type of the input item. Always `input_image`. */
 enum class InputImageContentParamAutoParamTypeEnum(@JsonValue val value: String) {
     INPUT_IMAGE("input_image");
 
@@ -159,16 +159,17 @@ enum class InputImageContentParamAutoParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class DetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DetailEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,12 +180,14 @@ class DetailEnum private constructor(
         @JvmField val ORIGINAL = DetailEnum("original")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DetailEnum(value)
     }
 }
 
 @JsonDeserialize(using = InputItem.Deserializer::class)
-sealed interface InputItem : ResponsesAudioInputItem, ResponsesWebSocketInputItem, TokenCountsBodyInputItem {
+sealed interface InputItem :
+    ResponsesAudioInputItem, ResponsesWebSocketInputItem, TokenCountsBodyInputItem {
     /** Chooses the branch this payload is shaped like. */
     class Deserializer : JsonDeserializer<InputItem>() {
         override fun deserialize(
@@ -193,55 +196,56 @@ sealed interface InputItem : ResponsesAudioInputItem, ResponsesWebSocketInputIte
         ): InputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out InputItem>> = listOf(
-                EasyInputMessage::class.java,
-                CompactionTriggerItemParam::class.java,
-                ItemReferenceParam::class.java,
-                ProgramItemParam::class.java,
-                ProgramOutputItemParam::class.java,
-                Item::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out InputItem>> =
+                listOf(
+                    EasyInputMessage::class.java,
+                    CompactionTriggerItemParam::class.java,
+                    ItemReferenceParam::class.java,
+                    ProgramItemParam::class.java,
+                    ProgramOutputItemParam::class.java,
+                    Item::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, InputItem::class.java, "no InputItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        InputItem::class.java,
+                        "no InputItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * A text input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A text input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputTextContentParam(
-    /**
-     * The type of the input item. Always `input_text`.
-     */
+    /** The type of the input item. Always `input_text`. */
     val type: InputTextContentParamTypeEnum,
-    /**
-     * The text input to the model.
-     */
+    /** The text input to the model. */
     val text: String,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `InputTextContentParam::promptCacheBreakpoint`. Any other null is left out.
+     * The fields to send as null, such as `InputTextContentParam::promptCacheBreakpoint`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<InputTextContentParam, Any?>> = emptySet()
-) : SdkResource(),
-ResponsesUserInputContent,
-FunctionCallOutputItemParamOutputItem,
-ResponsesFunctionCallOutputItemParamOutputItem,
-ResponsesCustomToolCallOutputItemParamOutputItem,
-UserMessageItemParamContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @get:JsonIgnore val clear: Set<KProperty1<InputTextContentParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ResponsesUserInputContent,
+    FunctionCallOutputItemParamOutputItem,
+    ResponsesFunctionCallOutputItemParamOutputItem,
+    ResponsesCustomToolCallOutputItemParamOutputItem,
+    UserMessageItemParamContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_text`.
- */
+/** The type of the input item. Always `input_text`. */
 enum class InputTextContentParamTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -250,29 +254,23 @@ enum class InputTextContentParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Acknowledges an append and reports the refreshed expiration time.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges an append and reports the refreshed expiration time. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferAppendedEvent(
     val type: ResponseContentPartBufferAppendedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * Unix timestamp in seconds when this unused buffer expires.
-     */
+    /** Unix timestamp in seconds when this unused buffer expires. */
     @JsonProperty("expires_at") val expiresAt: Long,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
 enum class ResponseContentPartBufferAppendedEventTypeEnum(@JsonValue val value: String) {
@@ -283,33 +281,29 @@ enum class ResponseContentPartBufferAppendedEventTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Append successive chunks of one recording in order. Encode each chunk independently as standard base64, without a
- * data URL prefix, and wait for `content_part_buffer.appended` before appending again or creating a response. Each
- * append is limited to 256 KiB of decoded audio and 512 KiB of control-event JSON. The complete clip must be at most 20
- * minutes and fit within the 50 MiB data URL limit after base64 encoding, including its prefix. Do not replay an append
- * after an error…
+ * Append successive chunks of one recording in order. Encode each chunk independently as standard
+ * base64, without a data URL prefix, and wait for `content_part_buffer.appended` before appending
+ * again or creating a response. Each append is limited to 256 KiB of decoded audio and 512 KiB of
+ * control-event JSON. The complete clip must be at most 20 minutes and fit within the 50 MiB data
+ * URL limit after base64 encoding, including its prefix. Do not replay an append after an error…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferAppendEvent(
     val type: ResponseContentPartBufferAppendEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * Independently encoded standard base64 audio bytes, without a data URL prefix.
-     */
+    /** Independently encoded standard base64 audio bytes, without a data URL prefix. */
     val data: ByteArray,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesClientEvent
 
 enum class ResponseContentPartBufferAppendEventTypeEnum(@JsonValue val value: String) {
@@ -320,34 +314,29 @@ enum class ResponseContentPartBufferAppendEventTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Acknowledges buffer creation and reports its expiration time.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges buffer creation and reports its expiration time. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferCreatedEvent(
     val type: ResponseContentPartBufferCreatedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
     /**
-     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
-     * valid file; raw chunks must concatenate into valid samples in the declared format.
+     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+     * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+     * declared format.
      */
     val content: ContentPartBufferAudio,
-    /**
-     * Unix timestamp in seconds when this unused buffer expires.
-     */
+    /** Unix timestamp in seconds when this unused buffer expires. */
     @JsonProperty("expires_at") val expiresAt: Long,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
 enum class ResponseContentPartBufferCreatedEventTypeEnum(@JsonValue val value: String) {
@@ -358,34 +347,33 @@ enum class ResponseContentPartBufferCreatedEventTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Create a temporary audio buffer on this connection and lane. Declare the actual source format and wait for
- * `content_part_buffer.created` before appending. The buffer expires five minutes after creation or the last successful
- * append. At most 16 buffers may be live on one connection. Live buffers and accepted in-flight buffered responses
- * share a 64 MiB audio budget. Closing the connection discards its buffers. Each control event must fit within 512 KiB
- * of JSON.
+ * Create a temporary audio buffer on this connection and lane. Declare the actual source format and
+ * wait for `content_part_buffer.created` before appending. The buffer expires five minutes after
+ * creation or the last successful append. At most 16 buffers may be live on one connection. Live
+ * buffers and accepted in-flight buffered responses share a 64 MiB audio budget. Closing the
+ * connection discards its buffers. Each control event must fit within 512 KiB of JSON.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferCreateEvent(
     val type: ResponseContentPartBufferCreateEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
     /**
-     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
-     * valid file; raw chunks must concatenate into valid samples in the declared format.
+     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+     * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+     * declared format.
      */
     val content: ContentPartBufferAudio,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesClientEvent
 
 enum class ResponseContentPartBufferCreateEventTypeEnum(@JsonValue val value: String) {
@@ -396,25 +384,21 @@ enum class ResponseContentPartBufferCreateEventTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Acknowledges deletion of an unused audio buffer.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges deletion of an unused audio buffer. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferDeletedEvent(
     val type: ResponseContentPartBufferDeletedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
 enum class ResponseContentPartBufferDeletedEventTypeEnum(@JsonValue val value: String) {
@@ -425,25 +409,21 @@ enum class ResponseContentPartBufferDeletedEventTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Discard a live, unused audio buffer on this connection and lane.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Discard a live, unused audio buffer on this connection and lane. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentPartBufferDeleteEvent(
     val type: ResponseContentPartBufferDeleteEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesClientEvent
 
 enum class ResponseContentPartBufferDeleteEventTypeEnum(@JsonValue val value: String) {
@@ -454,14 +434,15 @@ enum class ResponseContentPartBufferDeleteEventTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An input item for response creation or compaction, including user media, tool audio, and replay of client or hosted
- * video reads.
+ * An input item for response creation or compaction, including user media, tool audio, and replay
+ * of client or hosted video reads.
  */
 @JsonDeserialize(using = ResponsesAudioInputItem.Deserializer::class)
 sealed interface ResponsesAudioInputItem {
@@ -473,51 +454,65 @@ sealed interface ResponsesAudioInputItem {
         ): ResponsesAudioInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ResponsesAudioInputItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out ResponsesAudioInputItem>> = listOf(
-                ResponsesAudioUserMessage::class.java,
-                ResponsesFunctionCallOutputItemParam::class.java,
-                ResponsesCustomToolCallOutputItemParam::class.java,
-                EasyInputMessage::class.java,
-                InputItem::class.java,
-                VideoInputItemParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ResponsesAudioInputItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out ResponsesAudioInputItem>> =
+                listOf(
+                    ResponsesAudioUserMessage::class.java,
+                    ResponsesFunctionCallOutputItemParam::class.java,
+                    ResponsesCustomToolCallOutputItemParam::class.java,
+                    EasyInputMessage::class.java,
+                    InputItem::class.java,
+                    VideoInputItemParam::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ResponsesAudioInputItem::class.java,
-                    "no ResponsesAudioInputItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ResponsesAudioInputItem::class.java,
+                        "no ResponsesAudioInputItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ResponsesAudioInputItemOwnedTypes: List<Pair<List<String>, Class<out ResponsesAudioInputItem>>> = listOf(
-    listOf("name", "namespace") to ResponsesFunctionCallOutputItemParam::class.java,
-    listOf("phase") to EasyInputMessage::class.java,
-)
+internal val ResponsesAudioInputItemOwnedTypes:
+    List<Pair<List<String>, Class<out ResponsesAudioInputItem>>> =
+    listOf(
+        listOf("name", "namespace") to ResponsesFunctionCallOutputItemParam::class.java,
+        listOf("phase") to EasyInputMessage::class.java,
+    )
 
 /**
- * A user message containing text, images, files, audio, or video references. Each `input_audio` part requires exactly
- * one source, either a base64 data URL in `audio_url` or an uploaded file ID in `file_id`.
+ * A user message containing text, images, files, audio, or video references. Each `input_audio`
+ * part requires exactly one source, either a base64 data URL in `audio_url` or an uploaded file ID
+ * in `file_id`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesAudioUserMessage(
     val role: ResponsesAudioUserMessageRoleEnum,
     val content: List<ResponsesUserInputContent>,
-    val type: ResponsesAudioUserMessageTypeEnum? = null
+    val type: ResponsesAudioUserMessageTypeEnum? = null,
 ) : SdkResource(), ResponsesAudioInputItem
 
-class ResponsesAudioUserMessageRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ResponsesAudioUserMessageRoleEnum && value == other.value
+class ResponsesAudioUserMessageRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ResponsesAudioUserMessageRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -525,7 +520,8 @@ class ResponsesAudioUserMessageRoleEnum private constructor(
         @JvmField val USER = ResponsesAudioUserMessageRoleEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResponsesAudioUserMessageRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ResponsesAudioUserMessageRoleEnum(value)
     }
 }
 
@@ -537,80 +533,93 @@ enum class ResponsesAudioUserMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Client events accepted by the Responses WebSocket server.
- */
+/** Client events accepted by the Responses WebSocket server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponsesClientEvent.Unknown::class
+    defaultImpl = ResponsesClientEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponsesClientEventResponseCreate::class, name = "response.create"),
     JsonSubTypes.Type(value = ResponseSteerEvent::class, name = "response.steer"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferCreateEvent::class, name = "content_part_buffer.create"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferAppendEvent::class, name = "content_part_buffer.append"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferDeleteEvent::class, name = "content_part_buffer.delete")
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferCreateEvent::class,
+        name = "content_part_buffer.create",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferAppendEvent::class,
+        name = "content_part_buffer.append",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferDeleteEvent::class,
+        name = "content_part_buffer.delete",
+    ),
 )
 sealed interface ResponsesClientEvent {
     /** A [ResponsesClientEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponsesClientEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponsesClientEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level
- * fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and content buffer references in user messages.
- * A referenced buffer must belong to this connection and lane. The server consumes it once when accepting the request;
- * no separate commit event is needed. Do not automatically resend a request after an error or connection loss when
- * acceptance is…
+ * Client event for creating a response over a persistent WebSocket connection. This payload uses
+ * the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and
+ * content buffer references in user messages. A referenced buffer must belong to this connection
+ * and lane. The server consumes it once when accepting the request; no separate commit event is
+ * needed. Do not automatically resend a request after an error or connection loss when acceptance
+ * is…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class ResponsesClientEventResponseCreate(
-    /**
-     * The type of the client event. Always `response.create`.
-     */
+    /** The type of the client event. Always `response.create`. */
     val type: ResponsesClientEventResponseCreateTypeEnum,
     /**
-     * Whether to generate output for this response. Defaults to true when omitted. Set to false to prepare request
-     * state without model output; the response ID can be used as previous_response_id on a later turn.
+     * Whether to generate output for this response. Defaults to true when omitted. Set to false to
+     * prepare request state without model output; the response ID can be used as
+     * previous_response_id on a later turn.
      */
     val generate: Boolean? = null,
     /**
-     * The WebSocket lane for this response. Requests with the same `stream_id` are processed FIFO, and events for the
-     * response echo the same `stream_id`. `stream_id` controls routing; `previous_response_id` controls conversation
-     * lineage, so a new lane can fork from a response created on another lane.
+     * The WebSocket lane for this response. Requests with the same `stream_id` are processed FIFO,
+     * and events for the response echo the same `stream_id`. `stream_id` controls routing;
+     * `previous_response_id` controls conversation lineage, so a new lane can fork from a response
+     * created on another lane.
      */
     @JsonProperty("stream_id") val streamId: String? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     /**
-     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position,
-     * each with an associated log probability. In some cases, the number of returned tokens may be fewer than
-     * requested.
+     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at
+     * each token position, each with an associated log probability. In some cases, the number of
+     * returned tokens may be fewer than requested.
      */
     @JsonProperty("top_logprobs") val topLogprobs: Long? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     /**
-     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
-     * maintain caching optimizations. A stable identifier for your end-users. Used to boost cache hit rates by better
-     * bucketing similar requests and to help OpenAI detect and prevent abuse. Learn more.
+     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use
+     * `prompt_cache_key` instead to maintain caching optimizations. A stable identifier for your
+     * end-users. Used to boost cache hit rates by better bucketing similar requests and to help
+     * OpenAI detect and prevent abuse. Learn more.
      */
     val user: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
@@ -619,70 +628,71 @@ class ResponsesClientEventResponseCreate(
     val promptCacheRetention: ModelResponsePropertiesPromptCacheRetentionPresetEnum? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project. Set `access_programs.cyber`
-     * to match your approved access.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project. Set `access_programs.cyber` to match your approved access.
      */
     val model: ModelIdsResponses? = null,
     val background: Boolean? = null,
     @JsonProperty("max_tool_calls") val maxToolCalls: Long? = null,
     /**
-     * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
-     * Text inputs and outputs - Structured Outputs
+     * Configuration options for a text response from the model. Can be plain text or structured
+     * JSON data. Learn more: - Text inputs and outputs - Structured Outputs
      */
     val text: ResponseTextParam? = null,
     /**
-     * An array of tools the model may call while generating a response. You can specify which tool to use by setting
-     * the `tool_choice` parameter. We support the following categories of tools: - **Built-in tools**: Tools that are
-     * provided by OpenAI that extend the model's capabilities, like web search or file search. Learn more about
-     * built-in tools. - **MCP Tools**: Integrations with third-party systems via custom MCP servers or predefined
+     * An array of tools the model may call while generating a response. You can specify which tool
+     * to use by setting the `tool_choice` parameter. We support the following categories of
+     * tools: - **Built-in tools**: Tools that are provided by OpenAI that extend the model's
+     * capabilities, like web search or file search. Learn more about built-in tools. - **MCP
+     * Tools**: Integrations with third-party systems via custom MCP servers or predefined
      * connectors such as Google Drive and…
      */
     val tools: ToolsArray? = null,
     /**
-     * How the model should select which tool (or tools) to use when generating a response. See the `tools` parameter to
-     * see how to specify which tools the model can call.
+     * How the model should select which tool (or tools) to use when generating a response. See the
+     * `tools` parameter to see how to specify which tools the model can call.
      */
     @JsonProperty("tool_choice") val toolChoice: ToolChoiceParam? = null,
     /**
-     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with `error.code` set to
-     * `saved_prompts_deprecated` and `error.param` set to `prompt`, move the prompt into your application. Remove
-     * `prompt`, fill in the template variables, and send `model` and `input` explicitly. Preserve the message roles,
-     * instructions, tools, and other settings.
+     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with
+     * `error.code` set to `saved_prompts_deprecated` and `error.param` set to `prompt`, move the
+     * prompt into your application. Remove `prompt`, fill in the template variables, and send
+     * `model` and `input` explicitly. Preserve the message roles, instructions, tools, and other
+     * settings.
      */
     val prompt: Prompt? = null,
     /**
-     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows require `background:
-     * true`, Standard processing, and `stream: false` or omitted.
+     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows
+     * require `background: true`, Standard processing, and `stream: false` or omitted.
      */
     @JsonProperty("background_options") val backgroundOptions: BackgroundOptionsParam? = null,
-    /**
-     * Domain-specific access programs to use for this request.
-     */
+    /** Domain-specific access programs to use for this request. */
     @JsonProperty("access_programs") val accessPrograms: AccessProgramsParam? = null,
     @JsonProperty("storage_routing") val storageRouting: StorageRouting? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: ImageOptionsParam? = null,
     /**
-     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses
-     * one implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`.
-     * Each request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80
-     * breakpoints in the conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the
-     * implicit breakpoint. The `ttl`…
+     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+     * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to
+     * content blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints.
+     * For cache matching, OpenAI considers up to the latest 80 breakpoints in the conversation,
+     * without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit
+     * breakpoint. The `ttl`…
      */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: ResponsePromptCacheOptionsParam? = null,
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: ResponsePromptCacheOptionsParam? = null,
     @JsonProperty("service_tier") val serviceTier: ServiceTierResponses? = null,
     val truncation: CreateResponsePropertiesTruncationPresetEnum? = null,
     val reasoning: Reasoning? = null,
     /**
-     * Specify additional output data to include in the model response. Currently supported values are: -
-     * `web_search_call.action.sources`: Include the sources of the web search tool call. -
-     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call
-     * items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. -
-     * `file_search_call.results`: Include the search results of the file search tool call.…
+     * Specify additional output data to include in the model response. Currently supported values
+     * are: - `web_search_call.action.sources`: Include the sources of the web search tool call. -
+     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code
+     * interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls
+     * from the computer call output. - `file_search_call.results`: Include the search results of
+     * the file search tool call.…
      */
     val include: List<IncludeEnum>? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
@@ -690,26 +700,20 @@ class ResponsesClientEventResponseCreate(
     val instructions: String? = null,
     val moderation: ModerationParam? = null,
     val stream: Boolean? = null,
-    /**
-     * Options for streaming responses. Only set this when you set `stream: true`.
-     */
+    /** Options for streaming responses. Only set this when you set `stream: true`. */
     @JsonProperty("stream_options") val streamOptions: ResponseStreamOptions? = null,
     val conversation: ConversationParam? = null,
-    /**
-     * Context management configuration for this request.
-     */
+    /** Context management configuration for this request. */
     @JsonProperty("context_management") val contextManagement: List<ContextManagementParam>? = null,
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
     /**
-     * Input for a response over WebSocket. User messages may reference temporary content buffers on this connection and
-     * lane.
+     * Input for a response over WebSocket. User messages may reference temporary content buffers on
+     * this connection and lane.
      */
-    val input: ResponsesWebSocketInput? = null
+    val input: ResponsesWebSocketInput? = null,
 ) : SdkResource(), ResponsesClientEvent
 
-/**
- * The type of the client event. Always `response.create`.
- */
+/** The type of the client event. Always `response.create`. */
 enum class ResponsesClientEventResponseCreateTypeEnum(@JsonValue val value: String) {
     RESPONSE_CREATE("response.create");
 
@@ -718,12 +722,14 @@ enum class ResponsesClientEventResponseCreateTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesCustomToolCallOutputItemParamOutputItemInputAudio(
     val type: ResponsesCustomToolCallOutputItemParamOutputItemInputAudioTypeEnum
 ) : SdkResource(), ResponsesCustomToolCallOutputItemParamOutputItem

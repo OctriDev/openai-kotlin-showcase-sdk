@@ -8,27 +8,26 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Options for background execution.
- */
+/** Options for background execution. */
 data class BackgroundOptionsParam(
     /**
-     * The completion window for background execution. Defaults to `soonest`; `2h` and `8h` select discounted background
-     * execution.
+     * The completion window for background execution. Defaults to `soonest`; `2h` and `8h` select
+     * discounted background execution.
      */
     @JsonProperty("completion_window") val completionWindow: BackgroundCompletionWindowEnum? = null,
     /**
-     * A customer-provided opaque identifier used to prioritize related background requests. It does not add prior
-     * history to the input.
+     * A customer-provided opaque identifier used to prioritize related background requests. It does
+     * not add prior history to the input.
      */
-    @JsonProperty("continuation_id") val continuationId: String? = null
+    @JsonProperty("continuation_id") val continuationId: String? = null,
 ) : SdkResource()
 
-class BackgroundCompletionWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BackgroundCompletionWindowEnum && value == other.value
+class BackgroundCompletionWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BackgroundCompletionWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,6 +37,7 @@ class BackgroundCompletionWindowEnum private constructor(
         @JvmField val V8H = BackgroundCompletionWindowEnum("8h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BackgroundCompletionWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BackgroundCompletionWindowEnum(value)
     }
 }

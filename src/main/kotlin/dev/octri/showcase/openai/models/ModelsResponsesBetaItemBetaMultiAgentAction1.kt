@@ -15,11 +15,12 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-class BetaMultiAgentAction1 private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMultiAgentAction1 && value == other.value
+class BetaMultiAgentAction1 private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMultiAgentAction1 && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -32,41 +33,29 @@ class BetaMultiAgentAction1 private constructor(
         @JvmField val WAIT_AGENT = BetaMultiAgentAction1("wait_agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMultiAgentAction1(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMultiAgentAction1(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMultiAgentCallOutput(
-    /**
-     * The type of the multi-agent result. Always `multi_agent_call_output`.
-     */
+    /** The type of the multi-agent result. Always `multi_agent_call_output`. */
     val type: BetaMultiAgentCallOutputTypeEnum,
-    /**
-     * The unique ID of the multi-agent call output item.
-     */
+    /** The unique ID of the multi-agent call output item. */
     val id: String,
-    /**
-     * The unique ID of the multi-agent call.
-     */
+    /** The unique ID of the multi-agent call. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The multi-agent action that produced this result.
-     */
+    /** The multi-agent action that produced this result. */
     val action: BetaMultiAgentAction,
-    /**
-     * Text output returned by the multi-agent action.
-     */
+    /** Text output returned by the multi-agent action. */
     val output: List<BetaOutputTextContent>,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the multi-agent result. Always `multi_agent_call_output`.
- */
+/** The type of the multi-agent result. Always `multi_agent_call_output`. */
 enum class BetaMultiAgentCallOutputTypeEnum(@JsonValue val value: String) {
     MULTI_AGENT_CALL_OUTPUT("multi_agent_call_output");
 
@@ -75,42 +64,36 @@ enum class BetaMultiAgentCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMultiAgentCallOutputItemParam(
-    /**
-     * The unique ID of the multi-agent call.
-     */
+    /** The unique ID of the multi-agent call. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The item type. Always `multi_agent_call_output`.
-     */
+    /** The item type. Always `multi_agent_call_output`. */
     val type: BetaMultiAgentCallOutputItemParamTypeEnum,
-    /**
-     * The multi-agent action that produced this result.
-     */
+    /** The multi-agent action that produced this result. */
     val action: BetaMultiAgentAction1,
-    /**
-     * Text output returned by the multi-agent action.
-     */
+    /** Text output returned by the multi-agent action. */
     val output: List<BetaOutputTextContentParam>,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    /** The fields to send as null, such as `BetaMultiAgentCallOutputItemParam::agent`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `BetaMultiAgentCallOutputItemParam::agent`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMultiAgentCallOutputItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaMultiAgentCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `multi_agent_call_output`.
- */
+/** The item type. Always `multi_agent_call_output`. */
 enum class BetaMultiAgentCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     MULTI_AGENT_CALL_OUTPUT("multi_agent_call_output");
 
@@ -119,53 +102,41 @@ enum class BetaMultiAgentCallOutputItemParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An output message from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An output message from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOutputMessage(
-    /**
-     * The unique ID of the output message.
-     */
+    /** The unique ID of the output message. */
     val id: String,
-    /**
-     * The type of the output message. Always `message`.
-     */
+    /** The type of the output message. Always `message`. */
     val type: BetaOutputMessageTypeEnum,
-    /**
-     * The role of the output message. Always `assistant`.
-     */
+    /** The role of the output message. Always `assistant`. */
     val role: BetaOutputMessageRoleEnum,
-    /**
-     * The content of the output message.
-     */
+    /** The content of the output message. */
     val content: List<BetaOutputMessageContent>,
     /**
-     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated when input items
-     * are returned via API.
+     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`.
+     * Populated when input items are returned via API.
      */
     val status: BetaOutputMessageStatusEnum,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     val phase: BetaMessagePhase? = null,
-    /** The fields to send as null, such as `BetaOutputMessage::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaOutputMessage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaOutputMessage::agent`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaOutputMessage, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the output message. Always `message`.
- */
+/** The type of the output message. Always `message`. */
 enum class BetaOutputMessageTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -174,14 +145,13 @@ enum class BetaOutputMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the output message. Always `assistant`.
- */
+/** The role of the output message. Always `assistant`. */
 enum class BetaOutputMessageRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -190,20 +160,22 @@ enum class BetaOutputMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated when input items are
- * returned via API.
+ * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated
+ * when input items are returned via API.
  */
-class BetaOutputMessageStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaOutputMessageStatusEnum && value == other.value
+class BetaOutputMessageStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaOutputMessageStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -213,41 +185,29 @@ class BetaOutputMessageStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaOutputMessageStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaOutputMessageStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaOutputMessageStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaProgram(
-    /**
-     * The type of the item. Always `program`.
-     */
+    /** The type of the item. Always `program`. */
     val type: BetaProgramTypeEnum,
-    /**
-     * The unique ID of the program item.
-     */
+    /** The unique ID of the program item. */
     val id: String,
-    /**
-     * The stable call ID of the program item.
-     */
+    /** The stable call ID of the program item. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The JavaScript source executed by programmatic tool calling.
-     */
+    /** The JavaScript source executed by programmatic tool calling. */
     val code: String,
-    /**
-     * Opaque program replay fingerprint that must be round-tripped.
-     */
+    /** Opaque program replay fingerprint that must be round-tripped. */
     val fingerprint: String,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the item. Always `program`.
- */
+/** The type of the item. Always `program`. */
 enum class BetaProgramTypeEnum(@JsonValue val value: String) {
     PROGRAM("program");
 
@@ -256,42 +216,30 @@ enum class BetaProgramTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaProgramOutput(
-    /**
-     * The type of the item. Always `program_output`.
-     */
+    /** The type of the item. Always `program_output`. */
     val type: BetaProgramOutputTypeEnum,
-    /**
-     * The unique ID of the program output item.
-     */
+    /** The unique ID of the program output item. */
     val id: String,
-    /**
-     * The call ID of the program item.
-     */
+    /** The call ID of the program item. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The result produced by the program item.
-     */
+    /** The result produced by the program item. */
     val result: String,
-    /**
-     * The terminal status of the program output item.
-     */
+    /** The terminal status of the program output item. */
     val status: BetaProgramOutputStatus,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the item. Always `program_output`.
- */
+/** The type of the item. Always `program_output`. */
 enum class BetaProgramOutputTypeEnum(@JsonValue val value: String) {
     PROGRAM_OUTPUT("program_output");
 
@@ -300,16 +248,18 @@ enum class BetaProgramOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaProgramOutputStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaProgramOutputStatus && value == other.value
+class BetaProgramOutputStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaProgramOutputStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -318,30 +268,26 @@ class BetaProgramOutputStatus private constructor(
         @JvmField val INCOMPLETE = BetaProgramOutputStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaProgramOutputStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaProgramOutputStatus(value)
     }
 }
 
-/**
- * The UTC deadline for the current turn of persistent reasoning.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The UTC deadline for the current turn of persistent reasoning. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaReasoningDeadline(
     val type: BetaReasoningDeadlineTypeEnum,
     val id: String,
-    /**
-     * RFC 3339 timestamp in UTC.
-     */
+    /** RFC 3339 timestamp in UTC. */
     val deadline: String,
     /**
-     * `activated` starts persistent reasoning, `turn_start` renews it for a new user turn after a final answer, and
-     * `updated` records an explicit renewal.
+     * `activated` starts persistent reasoning, `turn_start` renews it for a new user turn after a
+     * final answer, and `updated` records an explicit renewal.
      */
     val reason: BetaReasoningDeadlineReason,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaOutputItem
 
 enum class BetaReasoningDeadlineTypeEnum(@JsonValue val value: String) {
@@ -352,16 +298,18 @@ enum class BetaReasoningDeadlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaReasoningDeadlineReason private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningDeadlineReason && value == other.value
+class BetaReasoningDeadlineReason private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningDeadlineReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -371,19 +319,19 @@ class BetaReasoningDeadlineReason private constructor(
         @JvmField val UPDATED = BetaReasoningDeadlineReason("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningDeadlineReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningDeadlineReason(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaReasoningDeadlineItemParam(
     val type: BetaReasoningDeadlineItemParamTypeEnum,
     val id: String,
-    /**
-     * RFC 3339 timestamp in UTC.
-     */
+    /** RFC 3339 timestamp in UTC. */
     val deadline: String,
-    val reason: BetaReasoningDeadlineReason
+    val reason: BetaReasoningDeadlineReason,
 ) : SdkResource(), BetaItem, BetaItemRequest
 
 enum class BetaReasoningDeadlineItemParamTypeEnum(@JsonValue val value: String) {
@@ -394,55 +342,45 @@ enum class BetaReasoningDeadlineItemParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A description of the chain of thought used by a reasoning model while generating a response. Be sure to include these
- * items in your `input` to the Responses API for subsequent turns of a conversation if you are manually managing
- * context.
+ * A description of the chain of thought used by a reasoning model while generating a response. Be
+ * sure to include these items in your `input` to the Responses API for subsequent turns of a
+ * conversation if you are manually managing context.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaReasoningItem(
-    /**
-     * The type of the object. Always `reasoning`.
-     */
+    /** The type of the object. Always `reasoning`. */
     val type: BetaReasoningItemTypeEnum,
-    /**
-     * The unique identifier of the reasoning content.
-     */
+    /** The unique identifier of the reasoning content. */
     val id: String,
-    /**
-     * Reasoning summary content.
-     */
+    /** Reasoning summary content. */
     val summary: List<BetaSummaryTextContent>,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     @JsonProperty("encrypted_content") val encryptedContent: String? = null,
-    /**
-     * Reasoning text content.
-     */
+    /** Reasoning text content. */
     val content: List<BetaReasoningTextContent>? = null,
     /**
-     * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
-     * API.
+     * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when
+     * items are returned via API.
      */
     val status: BetaReasoningItemStatusEnum? = null,
-    /** The fields to send as null, such as `BetaReasoningItem::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaReasoningItem, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaReasoningItem::agent`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaReasoningItem, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaItemField, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `reasoning`.
- */
+/** The type of the object. Always `reasoning`. */
 enum class BetaReasoningItemTypeEnum(@JsonValue val value: String) {
     REASONING("reasoning");
 
@@ -451,20 +389,22 @@ enum class BetaReasoningItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
- * API.
+ * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items
+ * are returned via API.
  */
-class BetaReasoningItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningItemStatusEnum && value == other.value
+class BetaReasoningItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -474,65 +414,49 @@ class BetaReasoningItemStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaReasoningItemStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningItemStatusEnum(value)
     }
 }
 
-/**
- * The reasoning configuration applied by this update.
- */
+/** The reasoning configuration applied by this update. */
 data class BetaResponseConfigurationUpdateReasoning(
     val experimental: BetaExperimentalReasoning? = null,
     /**
-     * The reasoning effort used for subsequent responses until another configuration update replaces it.
+     * The reasoning effort used for subsequent responses until another configuration update
+     * replaces it.
      */
-    val effort: BetaReasoningEffort? = null
+    val effort: BetaReasoningEffort? = null,
 ) : SdkResource()
 
-/**
- * The text output configuration for subsequent responses.
- */
+/** The text output configuration for subsequent responses. */
 data class BetaResponseConfigurationUpdateText(
-    /**
-     * Use a JSON schema for structured output or text to return to plain text.
-     */
+    /** Use a JSON schema for structured output or text to return to plain text. */
     val format: BetaResponseConfigurationUpdateTextFormat
 ) : SdkResource()
 
 /**
- * A configuration update for subsequent responses. Each setting stays in effect until a later update changes it.
+ * A configuration update for subsequent responses. Each setting stays in effect until a later
+ * update changes it.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseConfigurationUpdate(
-    /**
-     * The unique ID of the configuration update item.
-     */
+    /** The unique ID of the configuration update item. */
     val id: String,
-    /**
-     * The item type. Always `configuration_update`.
-     */
+    /** The item type. Always `configuration_update`. */
     val type: BetaResponseConfigurationUpdateTypeEnum,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The reasoning configuration applied by this update.
-     */
+    /** The reasoning configuration applied by this update. */
     val reasoning: BetaResponseConfigurationUpdateReasoning? = null,
-    /**
-     * The text output configuration for subsequent responses.
-     */
+    /** The text output configuration for subsequent responses. */
     val text: BetaResponseConfigurationUpdateText? = null,
-    /**
-     * The tool changes made by this update.
-     */
-    val tools: BetaConfigurationToolUpdate? = null
+    /** The tool changes made by this update. */
+    val tools: BetaConfigurationToolUpdate? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The item type. Always `configuration_update`.
- */
+/** The item type. Always `configuration_update`. */
 enum class BetaResponseConfigurationUpdateTypeEnum(@JsonValue val value: String) {
     CONFIGURATION_UPDATE("configuration_update");
 
@@ -541,82 +465,71 @@ enum class BetaResponseConfigurationUpdateTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Update the reasoning settings.
- */
+/** Update the reasoning settings. */
 data class BetaResponseConfigurationUpdateItemParamReasoning(
     val experimental: BetaExperimentalReasoningParam? = null,
     /**
-     * The reasoning effort to use for subsequent responses until another configuration update replaces it.
+     * The reasoning effort to use for subsequent responses until another configuration update
+     * replaces it.
      */
     val effort: BetaReasoningEffort? = null,
     /**
-     * The fields to send as null, such as `BetaResponseConfigurationUpdateItemParamReasoning::effort`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaResponseConfigurationUpdateItemParamReasoning::effort`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaResponseConfigurationUpdateItemParamReasoning, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaResponseConfigurationUpdateItemParamReasoning, Any?>> =
+        emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The text output configuration for subsequent responses.
- */
+/** The text output configuration for subsequent responses. */
 data class BetaResponseConfigurationUpdateItemParamText(
-    /**
-     * Use a JSON schema for structured output or text to return to plain text.
-     */
+    /** Use a JSON schema for structured output or text to return to plain text. */
     val format: BetaResponseConfigurationUpdateItemParamTextFormat
 ) : SdkResource()
 
 /**
- * An update to the conversation's response configuration. Supply one or more of `reasoning`, `text`, and `tools`. Each
- * setting stays in effect until a later update changes it.
+ * An update to the conversation's response configuration. Supply one or more of `reasoning`,
+ * `text`, and `tools`. Each setting stays in effect until a later update changes it.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseConfigurationUpdateItemParam(
-    /**
-     * The item type. Always `configuration_update`.
-     */
+    /** The item type. Always `configuration_update`. */
     val type: BetaResponseConfigurationUpdateItemParamTypeEnum,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    /**
-     * Update the reasoning settings.
-     */
+    /** Update the reasoning settings. */
     val reasoning: BetaResponseConfigurationUpdateItemParamReasoning? = null,
-    /**
-     * The text output configuration for subsequent responses.
-     */
+    /** The text output configuration for subsequent responses. */
     val text: BetaResponseConfigurationUpdateItemParamText? = null,
     /**
-     * On supported models, change which tools are available from this point in the conversation. Use `add` or `remove`,
-     * or both for different tools. Use `replace` on its own. For an existing MCP server, use references to enable or
-     * disable methods. To change the server configuration, declare a new `server_label`. Keep the top-level `tools` and
-     * earlier input items unchanged so the API can reuse the cached prompt prefix.
+     * On supported models, change which tools are available from this point in the conversation.
+     * Use `add` or `remove`, or both for different tools. Use `replace` on its own. For an existing
+     * MCP server, use references to enable or disable methods. To change the server configuration,
+     * declare a new `server_label`. Keep the top-level `tools` and earlier input items unchanged so
+     * the API can reuse the cached prompt prefix.
      */
     val tools: BetaConfigurationToolUpdate? = null,
     /**
-     * The fields to send as null, such as `BetaResponseConfigurationUpdateItemParam::agent`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaResponseConfigurationUpdateItemParam::agent`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaResponseConfigurationUpdateItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaResponseConfigurationUpdateItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `configuration_update`.
- */
+/** The item type. Always `configuration_update`. */
 enum class BetaResponseConfigurationUpdateItemParamTypeEnum(@JsonValue val value: String) {
     CONFIGURATION_UPDATE("configuration_update");
 
@@ -625,7 +538,8 @@ enum class BetaResponseConfigurationUpdateItemParamTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

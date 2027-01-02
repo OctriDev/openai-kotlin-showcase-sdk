@@ -12,11 +12,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPHTTPError(
     val type: RealtimeMCPHTTPErrorTypeEnum,
     val code: Long,
-    val message: String
+    val message: String,
 ) : SdkResource(), RealtimeMCPToolCallError
 
 enum class RealtimeMCPHTTPErrorTypeEnum(@JsonValue val value: String) {
@@ -27,16 +28,18 @@ enum class RealtimeMCPHTTPErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPProtocolError(
     val type: RealtimeMCPProtocolErrorTypeEnum,
     val code: Long,
-    val message: String
+    val message: String,
 ) : SdkResource(), RealtimeMCPToolCallError
 
 enum class RealtimeMCPProtocolErrorTypeEnum(@JsonValue val value: String) {
@@ -47,8 +50,9 @@ enum class RealtimeMCPProtocolErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -56,28 +60,33 @@ enum class RealtimeMCPProtocolErrorTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeMCPToolCallError.Unknown::class
+    defaultImpl = RealtimeMCPToolCallError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeMCPProtocolError::class, name = "protocol_error"),
     JsonSubTypes.Type(value = RealtimeMCPToolExecutionError::class, name = "tool_execution_error"),
-    JsonSubTypes.Type(value = RealtimeMCPHTTPError::class, name = "http_error")
+    JsonSubTypes.Type(value = RealtimeMCPHTTPError::class, name = "http_error"),
 )
 sealed interface RealtimeMCPToolCallError {
-    /** A [RealtimeMCPToolCallError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeMCPToolCallError {
+    /**
+     * A [RealtimeMCPToolCallError] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeMCPToolCallError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPToolExecutionError(
     val type: RealtimeMCPToolExecutionErrorTypeEnum,
-    val message: String
+    val message: String,
 ) : SdkResource(), RealtimeMCPToolCallError
 
 enum class RealtimeMCPToolExecutionErrorTypeEnum(@JsonValue val value: String) {
@@ -88,7 +97,8 @@ enum class RealtimeMCPToolExecutionErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

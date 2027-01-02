@@ -12,28 +12,19 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Safe metadata for an inline skill archive.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Safe metadata for an inline skill archive. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedTemplateSkillResourceInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedTemplateSkillResourceInlineTypeEnum,
-    /**
-     * The skill name declared in `SKILL.md`.
-     */
+    /** The skill name declared in `SKILL.md`. */
     val name: String,
-    /**
-     * The skill description declared in `SKILL.md`.
-     */
-    val description: String
+    /** The skill description declared in `SKILL.md`. */
+    val description: String,
 ) : SdkResource(), HostedTemplateSkillResource
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedTemplateSkillResourceInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -42,33 +33,25 @@ enum class HostedTemplateSkillResourceInlineTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A skill resolved afresh from the Skills API whenever a session starts.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A skill resolved afresh from the Skills API whenever a session starts. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedTemplateSkillResourceSkillReference(
-    /**
-     * The type of the object. Always `skill_reference`.
-     */
+    /** The type of the object. Always `skill_reference`. */
     val type: HostedTemplateSkillResourceSkillReferenceTypeEnum,
-    /**
-     * The referenced skill ID.
-     */
+    /** The referenced skill ID. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * The requested version selector, including `latest`.
-     */
-    @get:JsonInclude val version: String?
+    /** The requested version selector, including `latest`. */
+    @get:JsonInclude val version: String?,
 ) : SdkResource(), HostedTemplateSkillResource
 
-/**
- * The type of the object. Always `skill_reference`.
- */
+/** The type of the object. Always `skill_reference`. */
 enum class HostedTemplateSkillResourceSkillReferenceTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -77,7 +60,8 @@ enum class HostedTemplateSkillResourceSkillReferenceTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

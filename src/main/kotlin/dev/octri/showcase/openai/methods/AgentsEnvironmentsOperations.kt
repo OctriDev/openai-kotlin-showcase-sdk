@@ -33,10 +33,10 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsListAgentEnvironmentsOperation {
     /**
-     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the
+     * prewarming beta.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      * @param type The hosting type to list. Defaults to `openai_hosted`.
@@ -47,19 +47,30 @@ internal object AgentsListAgentEnvironmentsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentEnvironmentListResource {
-        return listAgentEnvironmentsWithRawResponse(clientConfig, limit, order, after, type, options).data
+        return listAgentEnvironmentsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                type,
+                options,
+            )
+            .data
     }
 
-    /** [listAgentEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgentEnvironments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAgentEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentEnvironmentListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -74,33 +85,35 @@ internal object AgentsListAgentEnvironmentsOperation {
                 "GET",
                 "/agents/environments",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "type" to SdkClient.queryValue(type)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "type" to SdkClient.queryValue(type),
+                    ),
                 operationId = "listAgentEnvironments",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the
+     * prewarming beta.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      * @param type The hosting type to list. Defaults to `openai_hosted`.
@@ -111,7 +124,7 @@ internal object AgentsListAgentEnvironmentsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PublicEnvironmentResource> =
         sdkItems(listAgentEnvironmentsPages(clientConfig, limit, order, after, type, options))
 
@@ -122,55 +135,74 @@ internal object AgentsListAgentEnvironmentsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>> = sdkPages(after) { position ->
-        val answer = listAgentEnvironments(clientConfig, limit, order, position, type, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>> =
+        sdkPages(after) { position ->
+            val answer = listAgentEnvironments(clientConfig, limit, order, position, type, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsCreateAgentEnvironmentOperation {
     /**
-     * Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
+     * Creates an OpenAI-hosted environment before creating a session. Requires access to the
+     * prewarming beta.
      *
      * @param environment The required hosting type and its configuration.
-     * @param idempotencyKey Deduplicates creation for 24 hours within the
-     *   authenticated organization, project, and creator. Retry the same JSON
-     *   parameters with the same key to retrieve the original environment in its
-     *   current state. Different parameters or an incomplete hosted creation return
-     *   409. Deleted environments are not recreated. After retention expires, the key
-     *   may create a new environment. Without this header, each request creates a new
-     *   environment.
-     * @param vaultIds The IDs of up to 10 vaults made available to an OpenAI-hosted
-     *   environment.
+     * @param idempotencyKey Deduplicates creation for 24 hours within the authenticated
+     *   organization, project, and creator. Retry the same JSON parameters with the same key to
+     *   retrieve the original environment in its current state. Different parameters or an
+     *   incomplete hosted creation return
+     *     409. Deleted environments are not recreated. After retention expires, the key may create
+     *          a new environment. Without this header, each request creates a new environment.
+     *
+     * @param vaultIds The IDs of up to 10 vaults made available to an OpenAI-hosted environment.
      */
     suspend fun createAgentEnvironment(
         clientConfig: ClientConfig,
         environment: CreateEnvironmentParam,
         idempotencyKey: String? = null,
         vaultIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicEnvironmentResource {
-        return createAgentEnvironmentWithRawResponse(clientConfig, environment, idempotencyKey, vaultIds, options).data
+        return createAgentEnvironmentWithRawResponse(
+                clientConfig,
+                environment,
+                idempotencyKey,
+                vaultIds,
+                options,
+            )
+            .data
     }
 
-    /** [createAgentEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAgentEnvironment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createAgentEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         environment: CreateEnvironmentParam,
         idempotencyKey: String? = null,
         vaultIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicEnvironmentResource> {
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(min = 1, max = 256),
+            )
         }
 
         if (vaultIds != null) {
-            Validation.validateItems("vault_ids", vaultIds, Validation.LengthOpts(min = 0, max = 10))
+            Validation.validateItems(
+                "vault_ids",
+                vaultIds,
+                Validation.LengthOpts(min = 0, max = 10),
+            )
         }
 
         return SdkClient.request<PublicEnvironmentResource>(
@@ -178,20 +210,28 @@ internal object AgentsCreateAgentEnvironmentOperation {
                 "POST",
                 "/agents/environments",
                 config = clientConfig,
-                body = SdkClient.bodyMap("environment" to environment, "vault_ids" to SdkClient.omitIfNull(vaultIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "environment" to environment,
+                        "vault_ids" to SdkClient.omitIfNull(vaultIds),
+                    ),
                 operationId = "createAgentEnvironment",
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -199,27 +239,33 @@ internal object AgentsCreateAgentEnvironmentOperation {
 
 internal object AgentsRetrieveAgentEnvironmentOperation {
     /**
-     * Retrieves an execution environment's connection status and safe installed metadata. See environment lifecycle.
+     * Retrieves an execution environment's connection status and safe installed metadata. See
+     * environment lifecycle.
      *
      * @param environmentId The ID of the environment.
      */
     suspend fun retrieveAgentEnvironment(
         clientConfig: ClientConfig,
         environmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicEnvironmentResource {
         return retrieveAgentEnvironmentWithRawResponse(clientConfig, environmentId, options).data
     }
 
     /**
-     * [retrieveAgentEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveAgentEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveAgentEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicEnvironmentResource> {
-        Validation.validateLength("environment_id", environmentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "environment_id",
+            environmentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<PublicEnvironmentResource>(
             SdkClient.RequestSpec(
@@ -229,16 +275,17 @@ internal object AgentsRetrieveAgentEnvironmentOperation {
                 config = clientConfig,
                 operationId = "retrieveAgentEnvironment",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -246,15 +293,14 @@ internal object AgentsRetrieveAgentEnvironmentOperation {
 
 internal object AgentsListAgentEnvironmentFilesOperation {
     /**
-     * Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-     * pagination. See environment files.
+     * Lists live files on a connected execution environment with optional directory filtering and
+     * opaque cursor pagination. See environment files.
      *
      * @param environmentId The ID of the environment.
      * @param path Restrict the listing to this absolute workspace directory.
      * @param limit The maximum number of files to return, between 1 and 100.
      * @param order Sort by case-sensitive path components. Defaults to descending.
-     * @param page The opaque token from the previous page. Keep the same path,
-     *   order, and limit.
+     * @param page The opaque token from the previous page. Keep the same path, order, and limit.
      */
     suspend fun listAgentEnvironmentFiles(
         clientConfig: ClientConfig,
@@ -263,21 +309,23 @@ internal object AgentsListAgentEnvironmentFilesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentFileListResource {
         return listAgentEnvironmentFilesWithRawResponse(
-            clientConfig,
-            environmentId,
-            path,
-            limit,
-            order,
-            page,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAgentEnvironmentFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAgentEnvironmentFiles], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAgentEnvironmentFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -286,9 +334,13 @@ internal object AgentsListAgentEnvironmentFilesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentFileListResource> {
-        Validation.validateLength("environment_id", environmentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "environment_id",
+            environmentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (path != null) {
             Validation.validateLength("path", path, Validation.LengthOpts(min = 0, max = 1048576))
@@ -308,38 +360,39 @@ internal object AgentsListAgentEnvironmentFilesOperation {
                 "/agents/environments" +
                     "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/files",
                 config = clientConfig,
-                query = mapOf(
-                    "path" to SdkClient.queryValue(path),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "path" to SdkClient.queryValue(path),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listAgentEnvironmentFiles",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-     * pagination. See environment files.
+     * Lists live files on a connected execution environment with optional directory filtering and
+     * opaque cursor pagination. See environment files.
      *
      * @param environmentId The ID of the environment.
      * @param path Restrict the listing to this absolute workspace directory.
      * @param limit The maximum number of files to return, between 1 and 100.
      * @param order Sort by case-sensitive path components. Defaults to descending.
-     * @param page The opaque token from the previous page. Keep the same path,
-     *   order, and limit.
+     * @param page The opaque token from the previous page. Keep the same path, order, and limit.
      */
     fun listAgentEnvironmentFilesPaginated(
         clientConfig: ClientConfig,
@@ -348,9 +401,19 @@ internal object AgentsListAgentEnvironmentFilesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnvironmentFileResource> =
-        sdkItems(listAgentEnvironmentFilesPages(clientConfig, environmentId, path, limit, order, page, options))
+        sdkItems(
+            listAgentEnvironmentFilesPages(
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [listAgentEnvironmentFilesPaginated], each with the answer it came in. */
     fun listAgentEnvironmentFilesPages(
@@ -360,29 +423,40 @@ internal object AgentsListAgentEnvironmentFilesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EnvironmentFileListResource, EnvironmentFileResource>> = sdkPages(page) { position ->
-        val answer = listAgentEnvironmentFiles(clientConfig, environmentId, path, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EnvironmentFileListResource, EnvironmentFileResource>> =
+        sdkPages(page) { position ->
+            val answer =
+                listAgentEnvironmentFiles(
+                    clientConfig,
+                    environmentId,
+                    path,
+                    limit,
+                    order,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsCreateAgentEnvironmentFileOperation {
     /**
-     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing any regular file
-     * already at the destination path. Supply either `type` `inline` with `data`, or `type` `file_id` with `file_id`,
-     * and provide an absolute `path` inside `/workspace`. Upload between turns and wait for uploads to succeed before
-     * sending input; the next turn waits for accepted files to be installed, and an installation failure fails the
-     * session.
+     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing
+     * any regular file already at the destination path. Supply either `type` `inline` with `data`,
+     * or `type` `file_id` with `file_id`, and provide an absolute `path` inside `/workspace`.
+     * Upload between turns and wait for uploads to succeed before sending input; the next turn
+     * waits for accepted files to be installed, and an installation failure fails the session.
      *
-     * Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a
-     * suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once
-     * their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for
-     * all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If
-     * installation fails after a successful…
+     * Writes inline bytes or a Files API file, replacing an existing regular file at the same path.
+     * Uploading wakes a suspended session-owned sandbox that supports restore. Early in that
+     * restore, uploads can return success once their files are durably saved. Later uploads wait
+     * for the sandbox to connect. Upload between turns and wait for all uploads to succeed before
+     * sending input. The next turn waits for all accepted files to be installed. If installation
+     * fails after a successful…
      *
      * @param environmentId The ID of the environment.
      */
@@ -390,21 +464,27 @@ internal object AgentsCreateAgentEnvironmentFileOperation {
         clientConfig: ClientConfig,
         environmentId: String,
         body: HostedEnvironmentFileParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentFileResource {
-        return createAgentEnvironmentFileWithRawResponse(clientConfig, environmentId, body, options).data
+        return createAgentEnvironmentFileWithRawResponse(clientConfig, environmentId, body, options)
+            .data
     }
 
     /**
-     * [createAgentEnvironmentFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createAgentEnvironmentFile], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAgentEnvironmentFileWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
         body: HostedEnvironmentFileParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentFileResource> {
-        Validation.validateLength("environment_id", environmentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "environment_id",
+            environmentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<EnvironmentFileResource>(
             SdkClient.RequestSpec(
@@ -415,16 +495,17 @@ internal object AgentsCreateAgentEnvironmentFileOperation {
                 body = body,
                 operationId = "createAgentEnvironmentFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -432,10 +513,10 @@ internal object AgentsCreateAgentEnvironmentFileOperation {
 
 internal object AgentsListAgentEnvironmentTemplatesOperation {
     /**
-     * Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
+     * Lists reusable environment templates without returning confidential values. See reusing a
+     * hosted setup.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -444,21 +525,28 @@ internal object AgentsListAgentEnvironmentTemplatesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateListResource {
-        return listAgentEnvironmentTemplatesWithRawResponse(clientConfig, limit, order, after, options).data
+        return listAgentEnvironmentTemplatesWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAgentEnvironmentTemplates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAgentEnvironmentTemplates], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAgentEnvironmentTemplatesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -473,31 +561,33 @@ internal object AgentsListAgentEnvironmentTemplatesOperation {
                 "GET",
                 "/agents/environments/templates",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentEnvironmentTemplates",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
+     * Lists reusable environment templates without returning confidential values. See reusing a
+     * hosted setup.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -506,7 +596,7 @@ internal object AgentsListAgentEnvironmentTemplatesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnvironmentTemplateResource> =
         sdkItems(listAgentEnvironmentTemplatesPages(clientConfig, limit, order, after, options))
 
@@ -516,38 +606,36 @@ internal object AgentsListAgentEnvironmentTemplatesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> = sdkPages(after) { position ->
-        val answer = listAgentEnvironmentTemplates(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentEnvironmentTemplates(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsCreateAgentEnvironmentTemplateOperation {
     /**
-     * Creates reusable environment configuration without returning confidential setup commands or environment values.
-     * See reusing a hosted setup.
+     * Creates reusable environment configuration without returning confidential setup commands or
+     * environment values. See reusing a hosted setup.
      *
-     * @param packages Packages to install in the environment. Defaults to empty
-     *   package lists.
-     * @param setupCommands Ordered, confidential setup commands. Command bodies are
-     *   never returned.
-     * @param network Network access policy for the environment. If omitted, the API
-     *   version determines whether network access is enabled or disabled.
-     * @param desktop Desktop provisioning. Omission or null inherits the template
-     *   setting, or defaults to disabled.
+     * @param packages Packages to install in the environment. Defaults to empty package lists.
+     * @param setupCommands Ordered, confidential setup commands. Command bodies are never returned.
+     * @param network Network access policy for the environment. If omitted, the API version
+     *   determines whether network access is enabled or disabled.
+     * @param desktop Desktop provisioning. Omission or null inherits the template setting, or
+     *   defaults to disabled.
      * @param env Environment variables made available to the agent.
-     * @param capabilityDirectories Directories that contain capabilities exposed to
-     *   the agent. Defaults to an empty list.
-     * @param skills Skills referenced by ID or provided as inline ZIP archives.
+     * @param capabilityDirectories Directories that contain capabilities exposed to the agent.
      *   Defaults to an empty list.
-     * @param plugins Plugins provided as inline ZIP archives. Defaults to an empty
-     *   list.
-     * @param files Files available before the agent starts. Defaults to an empty
-     *   list.
+     * @param skills Skills referenced by ID or provided as inline ZIP archives. Defaults to an
+     *   empty list.
+     * @param plugins Plugins provided as inline ZIP archives. Defaults to an empty list.
+     * @param files Files available before the agent starts. Defaults to an empty list.
      * @param name An optional human-readable display name for the template.
      */
     suspend fun createAgentEnvironmentTemplate(
@@ -562,27 +650,28 @@ internal object AgentsCreateAgentEnvironmentTemplateOperation {
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource {
         return createAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            name,
-            options
-        ).data
+                clientConfig,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -596,17 +685,21 @@ internal object AgentsCreateAgentEnvironmentTemplateOperation {
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> {
         if (setupCommands != null) {
-            Validation.validateItems("setup_commands", setupCommands, Validation.LengthOpts(min = 0, max = 16))
+            Validation.validateItems(
+                "setup_commands",
+                setupCommands,
+                Validation.LengthOpts(min = 0, max = 16),
+            )
         }
 
         if (capabilityDirectories != null) {
             Validation.validateItems(
                 "capability_directories",
                 capabilityDirectories,
-                Validation.LengthOpts(min = 0, max = 16384)
+                Validation.LengthOpts(min = 0, max = 16384),
             )
         }
 
@@ -631,29 +724,31 @@ internal object AgentsCreateAgentEnvironmentTemplateOperation {
                 "POST",
                 "/agents/environments/templates",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "packages" to SdkClient.omitIfNull(packages),
-                    "setup_commands" to SdkClient.omitIfNull(setupCommands),
-                    "network" to SdkClient.omitIfNull(network),
-                    "desktop" to SdkClient.omitIfNull(desktop),
-                    "env" to SdkClient.omitIfNull(env),
-                    "capability_directories" to
-                            SdkClient.omitIfNull(capabilityDirectories),
-                            "skills" to SdkClient.omitIfNull(skills),
-                            "plugins" to SdkClient.omitIfNull(plugins),
-                            "files" to SdkClient.omitIfNull(files),
-                            "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "packages" to SdkClient.omitIfNull(packages),
+                        "setup_commands" to SdkClient.omitIfNull(setupCommands),
+                        "network" to SdkClient.omitIfNull(network),
+                        "desktop" to SdkClient.omitIfNull(desktop),
+                        "env" to SdkClient.omitIfNull(env),
+                        "capability_directories" to SdkClient.omitIfNull(capabilityDirectories),
+                        "skills" to SdkClient.omitIfNull(skills),
+                        "plugins" to SdkClient.omitIfNull(plugins),
+                        "files" to SdkClient.omitIfNull(files),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "createAgentEnvironmentTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -661,31 +756,37 @@ internal object AgentsCreateAgentEnvironmentTemplateOperation {
 
 internal object AgentsRetrieveAgentEnvironmentTemplateOperation {
     /**
-     * Retrieves reusable environment configuration without returning confidential values. See reusing a hosted setup.
+     * Retrieves reusable environment configuration without returning confidential values. See
+     * reusing a hosted setup.
      *
      * @param environmentTemplateId The ID of the reusable environment template.
      */
     suspend fun retrieveAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource {
-        return retrieveAgentEnvironmentTemplateWithRawResponse(clientConfig, environmentTemplateId, options).data
+        return retrieveAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> {
         Validation.validateLength(
             "environment_template_id",
             environmentTemplateId,
-            Validation.LengthOpts(min = 0, max = 1048576)
+            Validation.LengthOpts(min = 0, max = 1048576),
         )
 
         return SdkClient.request<EnvironmentTemplateResource>(
@@ -696,15 +797,16 @@ internal object AgentsRetrieveAgentEnvironmentTemplateOperation {
                 config = clientConfig,
                 operationId = "retrieveAgentEnvironmentTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -712,24 +814,21 @@ internal object AgentsRetrieveAgentEnvironmentTemplateOperation {
 
 internal object AgentsUpdateAgentEnvironmentTemplateOperation {
     /**
-     * Updates reusable environment configuration without returning confidential values. See reusing a hosted setup.
+     * Updates reusable environment configuration without returning confidential values. See reusing
+     * a hosted setup.
      *
      * @param environmentTemplateId The ID of the reusable environment template.
-     * @param name A replacement human-readable display name, or `null` to clear the
-     *   name.
+     * @param name A replacement human-readable display name, or `null` to clear the name.
      * @param packages Packages installed before the runtime network policy applies.
-     * @param setupCommands Replacement confidential setup commands, never included
-     *   in returned resources.
-     * @param network Network access available after setup completes. Omit to
-     *   preserve the current policy, or pass `null` to reset to the default policy.
-     * @param desktop Replacement desktop configuration, or null to disable the
-     *   desktop.
+     * @param setupCommands Replacement confidential setup commands, never included in returned
+     *   resources.
+     * @param network Network access available after setup completes. Omit to preserve the current
+     *   policy, or pass `null` to reset to the default policy.
+     * @param desktop Replacement desktop configuration, or null to disable the desktop.
      * @param env Replacement confidential environment values.
-     * @param capabilityDirectories Directories that expose capabilities to the
-     *   agent.
+     * @param capabilityDirectories Directories that expose capabilities to the agent.
      * @param skills Replacement skill configuration installed for each new session.
-     * @param plugins Replacement plugin configuration installed for each new
-     *   session.
+     * @param plugins Replacement plugin configuration installed for each new session.
      * @param files Replacement file configuration materialized for each new session.
      */
     suspend fun updateAgentEnvironmentTemplate(
@@ -745,28 +844,29 @@ internal object AgentsUpdateAgentEnvironmentTemplateOperation {
         skills: List<HostedSkillParam>? = null,
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource {
         return updateAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            environmentTemplateId,
-            name,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            options
-        ).data
+                clientConfig,
+                environmentTemplateId,
+                name,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -781,12 +881,12 @@ internal object AgentsUpdateAgentEnvironmentTemplateOperation {
         skills: List<HostedSkillParam>? = null,
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> {
         Validation.validateLength(
             "environment_template_id",
             environmentTemplateId,
-            Validation.LengthOpts(min = 0, max = 1048576)
+            Validation.LengthOpts(min = 0, max = 1048576),
         )
 
         if (name != null) {
@@ -794,14 +894,18 @@ internal object AgentsUpdateAgentEnvironmentTemplateOperation {
         }
 
         if (setupCommands != null) {
-            Validation.validateItems("setup_commands", setupCommands, Validation.LengthOpts(min = 0, max = 16))
+            Validation.validateItems(
+                "setup_commands",
+                setupCommands,
+                Validation.LengthOpts(min = 0, max = 16),
+            )
         }
 
         if (capabilityDirectories != null) {
             Validation.validateItems(
                 "capability_directories",
                 capabilityDirectories,
-                Validation.LengthOpts(min = 0, max = 16384)
+                Validation.LengthOpts(min = 0, max = 16384),
             )
         }
 
@@ -823,30 +927,32 @@ internal object AgentsUpdateAgentEnvironmentTemplateOperation {
                 "/agents/environments/templates" +
                     "/${SdkClient.encodePathSegment(environmentTemplateId, name = "environment_template_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "packages" to SdkClient.omitIfNull(packages),
-                    "setup_commands" to SdkClient.omitIfNull(setupCommands),
-                    "network" to SdkClient.omitIfNull(network),
-                    "desktop" to SdkClient.omitIfNull(desktop),
-                    "env" to SdkClient.omitIfNull(env),
-                    "capability_directories" to
-                            SdkClient.omitIfNull(capabilityDirectories),
-                            "skills" to SdkClient.omitIfNull(skills),
-                            "plugins" to SdkClient.omitIfNull(plugins),
-                            "files" to SdkClient.omitIfNull(files)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "packages" to SdkClient.omitIfNull(packages),
+                        "setup_commands" to SdkClient.omitIfNull(setupCommands),
+                        "network" to SdkClient.omitIfNull(network),
+                        "desktop" to SdkClient.omitIfNull(desktop),
+                        "env" to SdkClient.omitIfNull(env),
+                        "capability_directories" to SdkClient.omitIfNull(capabilityDirectories),
+                        "skills" to SdkClient.omitIfNull(skills),
+                        "plugins" to SdkClient.omitIfNull(plugins),
+                        "files" to SdkClient.omitIfNull(files),
+                    ),
                 operationId = "updateAgentEnvironmentTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -854,31 +960,37 @@ internal object AgentsUpdateAgentEnvironmentTemplateOperation {
 
 internal object AgentsDeleteAgentEnvironmentTemplateOperation {
     /**
-     * Deletes reusable environment configuration and all confidential template inputs. See reusing a hosted setup.
+     * Deletes reusable environment configuration and all confidential template inputs. See reusing
+     * a hosted setup.
      *
      * @param environmentTemplateId The ID of the reusable environment template.
      */
     suspend fun deleteAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedEnvironmentTemplateResource {
-        return deleteAgentEnvironmentTemplateWithRawResponse(clientConfig, environmentTemplateId, options).data
+        return deleteAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteAgentEnvironmentTemplate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedEnvironmentTemplateResource> {
         Validation.validateLength(
             "environment_template_id",
             environmentTemplateId,
-            Validation.LengthOpts(min = 0, max = 1048576)
+            Validation.LengthOpts(min = 0, max = 1048576),
         )
 
         return SdkClient.request<DeletedEnvironmentTemplateResource>(
@@ -889,16 +1001,17 @@ internal object AgentsDeleteAgentEnvironmentTemplateOperation {
                 config = clientConfig,
                 operationId = "deleteAgentEnvironmentTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }

@@ -7,15 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-data class BetaPersistentReasoning(
-    val deadline: BetaPersistentReasoningDeadlineEnum
-) : SdkResource()
+data class BetaPersistentReasoning(val deadline: BetaPersistentReasoningDeadlineEnum) :
+    SdkResource()
 
-class BetaPersistentReasoningDeadlineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPersistentReasoningDeadlineEnum && value == other.value
+class BetaPersistentReasoningDeadlineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPersistentReasoningDeadlineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,33 +23,35 @@ class BetaPersistentReasoningDeadlineEnum private constructor(
         @JvmField val V24H = BetaPersistentReasoningDeadlineEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPersistentReasoningDeadlineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPersistentReasoningDeadlineEnum(value)
     }
 }
 
 /**
- * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or
- * set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final
- * answer starts another 24 hours.
+ * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit
+ * `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing
+ * deadline. A new user turn after a final answer starts another 24 hours.
  */
 data class BetaPersistentReasoningParam(
     /**
-     * Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records
-     * the exact UTC cutoff.
+     * Allow up to 24 hours for the turn, including time spent waiting for tools. The
+     * `reasoning_deadline` item records the exact UTC cutoff.
      */
     val deadline: BetaPersistentReasoningParamDeadlineEnum
 ) : SdkResource()
 
 /**
- * Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the
- * exact UTC cutoff.
+ * Allow up to 24 hours for the turn, including time spent waiting for tools. The
+ * `reasoning_deadline` item records the exact UTC cutoff.
  */
-class BetaPersistentReasoningParamDeadlineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaPersistentReasoningParamDeadlineEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaPersistentReasoningParamDeadlineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,6 +59,7 @@ class BetaPersistentReasoningParamDeadlineEnum private constructor(
         @JvmField val V24H = BetaPersistentReasoningParamDeadlineEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPersistentReasoningParamDeadlineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPersistentReasoningParamDeadlineEnum(value)
     }
 }

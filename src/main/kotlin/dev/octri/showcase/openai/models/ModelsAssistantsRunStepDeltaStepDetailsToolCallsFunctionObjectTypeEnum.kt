@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The type of tool call. This is always going to be `function` for this type of tool call.
- */
+/** The type of tool call. This is always going to be `function` for this type of tool call. */
 enum class RunStepDeltaStepDetailsToolCallsFunctionObjectTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -25,30 +23,27 @@ enum class RunStepDeltaStepDetailsToolCallsFunctionObjectTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Details of the tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Details of the tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDeltaStepDetailsToolCallsObject(
-    /**
-     * Always `tool_calls`.
-     */
+    /** Always `tool_calls`. */
     val type: RunStepDeltaStepDetailsToolCallsObjectTypeEnum,
     /**
-     * An array of tool calls the run step was involved in. These can be associated with one of three types of tools:
-     * `code_interpreter`, `file_search`, or `function`.
+     * An array of tool calls the run step was involved in. These can be associated with one of
+     * three types of tools: `code_interpreter`, `file_search`, or `function`.
      */
-    @JsonProperty("tool_calls") val toolCalls: List<RunStepDeltaStepDetailsToolCallsObjectToolCallsItem>? = null
+    @JsonProperty("tool_calls")
+    val toolCalls: List<RunStepDeltaStepDetailsToolCallsObjectToolCallsItem>? = null,
 ) : SdkResource(), RunStepDeltaObjectDeltaStepDetails
 
-/**
- * Always `tool_calls`.
- */
+/** Always `tool_calls`. */
 enum class RunStepDeltaStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: String) {
     TOOL_CALLS("tool_calls");
 
@@ -57,8 +52,9 @@ enum class RunStepDeltaStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -66,49 +62,55 @@ enum class RunStepDeltaStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: 
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RunStepDeltaStepDetailsToolCallsObjectToolCallsItem.Unknown::class
+    defaultImpl = RunStepDeltaStepDetailsToolCallsObjectToolCallsItem.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RunStepDeltaStepDetailsToolCallsCodeObject::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = RunStepDeltaStepDetailsToolCallsFileSearchObject::class, name = "file_search"),
-    JsonSubTypes.Type(value = RunStepDeltaStepDetailsToolCallsFunctionObject::class, name = "function")
+    JsonSubTypes.Type(
+        value = RunStepDeltaStepDetailsToolCallsCodeObject::class,
+        name = "code_interpreter",
+    ),
+    JsonSubTypes.Type(
+        value = RunStepDeltaStepDetailsToolCallsFileSearchObject::class,
+        name = "file_search",
+    ),
+    JsonSubTypes.Type(
+        value = RunStepDeltaStepDetailsToolCallsFunctionObject::class,
+        name = "function",
+    ),
 )
 sealed interface RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
     /**
-     * A [RunStepDeltaStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [RunStepDeltaStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class RunStepDetailsMessageCreationObjectMessageCreation(
-    /**
-     * The ID of the message that was created by this run step.
-     */
+    /** The ID of the message that was created by this run step. */
     @JsonProperty("message_id") val messageId: String
 ) : SdkResource()
 
-/**
- * Details of the message creation by the run step.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Details of the message creation by the run step. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsMessageCreationObject(
-    /**
-     * Always `message_creation`.
-     */
+    /** Always `message_creation`. */
     val type: RunStepDetailsMessageCreationObjectTypeEnum,
-    @JsonProperty("message_creation") val messageCreation: RunStepDetailsMessageCreationObjectMessageCreation
+    @JsonProperty("message_creation")
+    val messageCreation: RunStepDetailsMessageCreationObjectMessageCreation,
 ) : SdkResource(), RunStepObjectStepDetails
 
-/**
- * Always `message_creation`.
- */
+/** Always `message_creation`. */
 enum class RunStepDetailsMessageCreationObjectTypeEnum(@JsonValue val value: String) {
     MESSAGE_CREATION("message_creation");
 
@@ -117,43 +119,38 @@ enum class RunStepDetailsMessageCreationObjectTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The Code Interpreter tool call definition.
- */
+/** The Code Interpreter tool call definition. */
 data class RunStepDetailsToolCallsCodeObjectCodeInterpreter(
-    /**
-     * The input to the Code Interpreter tool call.
-     */
+    /** The input to the Code Interpreter tool call. */
     val input: String,
     /**
-     * The outputs from the Code Interpreter tool call. Code Interpreter can output one or more items, including text
-     * (`logs`) or images (`image`). Each of these are represented by a different object type.
+     * The outputs from the Code Interpreter tool call. Code Interpreter can output one or more
+     * items, including text (`logs`) or images (`image`). Each of these are represented by a
+     * different object type.
      */
-    val outputs: List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>
+    val outputs: List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>,
 ) : SdkResource()
 
-/**
- * Details of the Code Interpreter tool call the run step was involved in.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Details of the Code Interpreter tool call the run step was involved in. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsCodeObject(
-    /**
-     * The ID of the tool call.
-     */
+    /** The ID of the tool call. */
     val id: String,
     /**
-     * The type of tool call. This is always going to be `code_interpreter` for this type of tool call.
+     * The type of tool call. This is always going to be `code_interpreter` for this type of tool
+     * call.
      */
     val type: RunStepDetailsToolCallsCodeObjectTypeEnum,
-    /**
-     * The Code Interpreter tool call definition.
-     */
-    @JsonProperty("code_interpreter") val codeInterpreter: RunStepDetailsToolCallsCodeObjectCodeInterpreter
+    /** The Code Interpreter tool call definition. */
+    @JsonProperty("code_interpreter")
+    val codeInterpreter: RunStepDetailsToolCallsCodeObjectCodeInterpreter,
 ) : SdkResource(), RunStepDetailsToolCallsObjectToolCallsItem
 
 /**
@@ -167,8 +164,9 @@ enum class RunStepDetailsToolCallsCodeObjectTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -176,45 +174,43 @@ enum class RunStepDetailsToolCallsCodeObjectTypeEnum(@JsonValue val value: Strin
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem.Unknown::class
+    defaultImpl = RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RunStepDetailsToolCallsCodeOutputLogsObject::class, name = "logs"),
-    JsonSubTypes.Type(value = RunStepDetailsToolCallsCodeOutputImageObject::class, name = "image")
+    JsonSubTypes.Type(value = RunStepDetailsToolCallsCodeOutputImageObject::class, name = "image"),
 )
 sealed interface RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem {
     /**
-     * A [RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class RunStepDetailsToolCallsCodeOutputImageObjectImage(
-    /**
-     * The file ID of the image.
-     */
+    /** The file ID of the image. */
     @JsonProperty("file_id") val fileId: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsCodeOutputImageObject(
-    /**
-     * Always `image`.
-     */
+    /** Always `image`. */
     val type: RunStepDetailsToolCallsCodeOutputImageObjectTypeEnum,
-    val image: RunStepDetailsToolCallsCodeOutputImageObjectImage
+    val image: RunStepDetailsToolCallsCodeOutputImageObjectImage,
 ) : SdkResource(), RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
 
-/**
- * Always `image`.
- */
+/** Always `image`. */
 enum class RunStepDetailsToolCallsCodeOutputImageObjectTypeEnum(@JsonValue val value: String) {
     IMAGE("image");
 
@@ -223,29 +219,23 @@ enum class RunStepDetailsToolCallsCodeOutputImageObjectTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text output from the Code Interpreter tool call as part of a run step.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text output from the Code Interpreter tool call as part of a run step. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsCodeOutputLogsObject(
-    /**
-     * Always `logs`.
-     */
+    /** Always `logs`. */
     val type: RunStepDetailsToolCallsCodeOutputLogsObjectTypeEnum,
-    /**
-     * The text output from the Code Interpreter tool call.
-     */
-    val logs: String
+    /** The text output from the Code Interpreter tool call. */
+    val logs: String,
 ) : SdkResource(), RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
 
-/**
- * Always `logs`.
- */
+/** Always `logs`. */
 enum class RunStepDetailsToolCallsCodeOutputLogsObjectTypeEnum(@JsonValue val value: String) {
     LOGS("logs");
 
@@ -254,44 +244,35 @@ enum class RunStepDetailsToolCallsCodeOutputLogsObjectTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * For now, this is always going to be an empty object.
- */
+/** For now, this is always going to be an empty object. */
 data class RunStepDetailsToolCallsFileSearchObjectFileSearch(
-    /**
-     * The ranking options for the file search.
-     */
-    @JsonProperty("ranking_options") val rankingOptions: RunStepDetailsToolCallsFileSearchRankingOptionsObject? = null,
-    /**
-     * The results of the file search.
-     */
-    val results: List<RunStepDetailsToolCallsFileSearchResultObject>? = null
+    /** The ranking options for the file search. */
+    @JsonProperty("ranking_options")
+    val rankingOptions: RunStepDetailsToolCallsFileSearchRankingOptionsObject? = null,
+    /** The results of the file search. */
+    val results: List<RunStepDetailsToolCallsFileSearchResultObject>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsFileSearchObject(
-    /**
-     * The ID of the tool call object.
-     */
+    /** The ID of the tool call object. */
     val id: String,
     /**
      * The type of tool call. This is always going to be `file_search` for this type of tool call.
      */
     val type: RunStepDetailsToolCallsFileSearchObjectTypeEnum,
-    /**
-     * For now, this is always going to be an empty object.
-     */
-    @JsonProperty("file_search") val fileSearch: RunStepDetailsToolCallsFileSearchObjectFileSearch
+    /** For now, this is always going to be an empty object. */
+    @JsonProperty("file_search") val fileSearch: RunStepDetailsToolCallsFileSearchObjectFileSearch,
 ) : SdkResource(), RunStepDetailsToolCallsObjectToolCallsItem
 
-/**
- * The type of tool call. This is always going to be `file_search` for this type of tool call.
- */
+/** The type of tool call. This is always going to be `file_search` for this type of tool call. */
 enum class RunStepDetailsToolCallsFileSearchObjectTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search");
 
@@ -300,40 +281,34 @@ enum class RunStepDetailsToolCallsFileSearchObjectTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The ranking options for the file search.
- */
+/** The ranking options for the file search. */
 data class RunStepDetailsToolCallsFileSearchRankingOptionsObject(
-    /**
-     * The ranker to use for the file search. If not specified will use the `auto` ranker.
-     */
+    /** The ranker to use for the file search. If not specified will use the `auto` ranker. */
     val ranker: FileSearchRanker,
     /**
-     * The score threshold for the file search. All values must be a floating point number between 0 and 1.
+     * The score threshold for the file search. All values must be a floating point number between 0
+     * and 1.
      */
-    @JsonProperty("score_threshold") val scoreThreshold: Double
+    @JsonProperty("score_threshold") val scoreThreshold: Double,
 ) : SdkResource()
 
 data class RunStepDetailsToolCallsFileSearchResultObjectContentItem(
-    /**
-     * The type of the content.
-     */
+    /** The type of the content. */
     val type: RunStepDetailsToolCallsFileSearchResultObjectContentItemTypeEnum? = null,
-    /**
-     * The text content of the file.
-     */
-    val text: String? = null
+    /** The text content of the file. */
+    val text: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the content.
- */
-enum class RunStepDetailsToolCallsFileSearchResultObjectContentItemTypeEnum(@JsonValue val value: String) {
+/** The type of the content. */
+enum class RunStepDetailsToolCallsFileSearchResultObjectContentItemTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT("text");
 
     override fun toString() = value
@@ -341,68 +316,48 @@ enum class RunStepDetailsToolCallsFileSearchResultObjectContentItemTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A result instance of the file search.
- */
+/** A result instance of the file search. */
 data class RunStepDetailsToolCallsFileSearchResultObject(
-    /**
-     * The ID of the file that result was found in.
-     */
+    /** The ID of the file that result was found in. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The name of the file that result was found in.
-     */
+    /** The name of the file that result was found in. */
     @JsonProperty("file_name") val fileName: String,
-    /**
-     * The score of the result. All values must be a floating point number between 0 and 1.
-     */
+    /** The score of the result. All values must be a floating point number between 0 and 1. */
     val score: Double,
     /**
-     * The content of the result that was found. The content is only included if requested via the include query
-     * parameter.
+     * The content of the result that was found. The content is only included if requested via the
+     * include query parameter.
      */
-    val content: List<RunStepDetailsToolCallsFileSearchResultObjectContentItem>? = null
+    val content: List<RunStepDetailsToolCallsFileSearchResultObjectContentItem>? = null,
 ) : SdkResource()
 
-/**
- * The definition of the function that was called.
- */
+/** The definition of the function that was called. */
 data class RunStepDetailsToolCallsFunctionObjectFunction(
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String,
-    /**
-     * The arguments passed to the function.
-     */
+    /** The arguments passed to the function. */
     val arguments: String,
-    @get:JsonInclude val output: String?
+    @get:JsonInclude val output: String?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsFunctionObject(
-    /**
-     * The ID of the tool call object.
-     */
+    /** The ID of the tool call object. */
     val id: String,
-    /**
-     * The type of tool call. This is always going to be `function` for this type of tool call.
-     */
+    /** The type of tool call. This is always going to be `function` for this type of tool call. */
     val type: RunStepDetailsToolCallsFunctionObjectTypeEnum,
-    /**
-     * The definition of the function that was called.
-     */
-    val function: RunStepDetailsToolCallsFunctionObjectFunction
+    /** The definition of the function that was called. */
+    val function: RunStepDetailsToolCallsFunctionObjectFunction,
 ) : SdkResource(), RunStepDetailsToolCallsObjectToolCallsItem
 
-/**
- * The type of tool call. This is always going to be `function` for this type of tool call.
- */
+/** The type of tool call. This is always going to be `function` for this type of tool call. */
 enum class RunStepDetailsToolCallsFunctionObjectTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -411,30 +366,26 @@ enum class RunStepDetailsToolCallsFunctionObjectTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Details of the tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Details of the tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStepDetailsToolCallsObject(
-    /**
-     * Always `tool_calls`.
-     */
+    /** Always `tool_calls`. */
     val type: RunStepDetailsToolCallsObjectTypeEnum,
     /**
-     * An array of tool calls the run step was involved in. These can be associated with one of three types of tools:
-     * `code_interpreter`, `file_search`, or `function`.
+     * An array of tool calls the run step was involved in. These can be associated with one of
+     * three types of tools: `code_interpreter`, `file_search`, or `function`.
      */
-    @JsonProperty("tool_calls") val toolCalls: List<RunStepDetailsToolCallsObjectToolCallsItem>
+    @JsonProperty("tool_calls") val toolCalls: List<RunStepDetailsToolCallsObjectToolCallsItem>,
 ) : SdkResource(), RunStepObjectStepDetails
 
-/**
- * Always `tool_calls`.
- */
+/** Always `tool_calls`. */
 enum class RunStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: String) {
     TOOL_CALLS("tool_calls");
 
@@ -443,8 +394,9 @@ enum class RunStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -452,46 +404,44 @@ enum class RunStepDetailsToolCallsObjectTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RunStepDetailsToolCallsObjectToolCallsItem.Unknown::class
+    defaultImpl = RunStepDetailsToolCallsObjectToolCallsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RunStepDetailsToolCallsCodeObject::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = RunStepDetailsToolCallsFileSearchObject::class, name = "file_search"),
-    JsonSubTypes.Type(value = RunStepDetailsToolCallsFunctionObject::class, name = "function")
+    JsonSubTypes.Type(value = RunStepDetailsToolCallsFunctionObject::class, name = "function"),
 )
 sealed interface RunStepDetailsToolCallsObjectToolCallsItem {
-    /** A [RunStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RunStepDetailsToolCallsObjectToolCallsItem {
+    /**
+     * A [RunStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RunStepDetailsToolCallsObjectToolCallsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The last error associated with this run step. Will be `null` if there are no errors.
- */
+/** The last error associated with this run step. Will be `null` if there are no errors. */
 data class RunStepObjectLastError(
-    /**
-     * One of `server_error` or `rate_limit_exceeded`.
-     */
+    /** One of `server_error` or `rate_limit_exceeded`. */
     val code: RunStepObjectLastErrorCodeEnum,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * One of `server_error` or `rate_limit_exceeded`.
- */
-class RunStepObjectLastErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RunStepObjectLastErrorCodeEnum && value == other.value
+/** One of `server_error` or `rate_limit_exceeded`. */
+class RunStepObjectLastErrorCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RunStepObjectLastErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -500,73 +450,54 @@ class RunStepObjectLastErrorCodeEnum private constructor(
         @JvmField val RATE_LIMIT_EXCEEDED = RunStepObjectLastErrorCodeEnum("rate_limit_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunStepObjectLastErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunStepObjectLastErrorCodeEnum(value)
     }
 }
 
-/**
- * Represents a step in execution of a run.
- */
+/** Represents a step in execution of a run. */
 data class RunStepObject(
-    /**
-     * The identifier of the run step, which can be referenced in API endpoints.
-     */
+    /** The identifier of the run step, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `thread.run.step`.
-     */
+    /** The object type, which is always `thread.run.step`. */
     @JsonProperty("object") val `object`: RunStepObjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the run step was created.
-     */
+    /** The Unix timestamp (in seconds) for when the run step was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The ID of the assistant associated with the run step.
-     */
+    /** The ID of the assistant associated with the run step. */
     @JsonProperty("assistant_id") val assistantId: String,
-    /**
-     * The ID of the thread that was run.
-     */
+    /** The ID of the thread that was run. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * The ID of the run that this run step is a part of.
-     */
+    /** The ID of the run that this run step is a part of. */
     @JsonProperty("run_id") val runId: String,
-    /**
-     * The type of run step, which can be either `message_creation` or `tool_calls`.
-     */
+    /** The type of run step, which can be either `message_creation` or `tool_calls`. */
     val type: RunStepObjectTypeEnum,
     /**
-     * The status of the run step, which can be either `in_progress`, `cancelled`, `failed`, `completed`, or `expired`.
+     * The status of the run step, which can be either `in_progress`, `cancelled`, `failed`,
+     * `completed`, or `expired`.
      */
     val status: RunStepObjectStatusEnum,
-    /**
-     * The details of the run step.
-     */
+    /** The details of the run step. */
     @JsonProperty("step_details") val stepDetails: RunStepObjectStepDetails,
-    /**
-     * The last error associated with this run step. Will be `null` if there are no errors.
-     */
+    /** The last error associated with this run step. Will be `null` if there are no errors. */
     @get:JsonInclude @JsonProperty("last_error") val lastError: RunStepObjectLastError?,
     @get:JsonInclude @JsonProperty("expired_at") val expiredAt: Long?,
     @get:JsonInclude @JsonProperty("cancelled_at") val cancelledAt: Long?,
     @get:JsonInclude @JsonProperty("failed_at") val failedAt: Long?,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: Long?,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     @get:JsonInclude val metadata: Metadata?,
     /**
-     * Usage statistics related to the run step. This value will be `null` while the run step's status is `in_progress`.
+     * Usage statistics related to the run step. This value will be `null` while the run step's
+     * status is `in_progress`.
      */
-    @get:JsonInclude val usage: RunStepCompletionUsage?
+    @get:JsonInclude val usage: RunStepCompletionUsage?,
 ) : SdkResource()
 
-/**
- * The object type, which is always `thread.run.step`.
- */
+/** The object type, which is always `thread.run.step`. */
 enum class RunStepObjectObjectEnum(@JsonValue val value: String) {
     THREAD_RUN_STEP("thread.run.step");
 
@@ -575,19 +506,19 @@ enum class RunStepObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of run step, which can be either `message_creation` or `tool_calls`.
- */
-class RunStepObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RunStepObjectTypeEnum && value == other.value
+/** The type of run step, which can be either `message_creation` or `tool_calls`. */
+class RunStepObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RunStepObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -596,18 +527,21 @@ class RunStepObjectTypeEnum private constructor(
         @JvmField val TOOL_CALLS = RunStepObjectTypeEnum("tool_calls")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunStepObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunStepObjectTypeEnum(value)
     }
 }
 
 /**
- * The status of the run step, which can be either `in_progress`, `cancelled`, `failed`, `completed`, or `expired`.
+ * The status of the run step, which can be either `in_progress`, `cancelled`, `failed`,
+ * `completed`, or `expired`.
  */
-class RunStepObjectStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RunStepObjectStatusEnum && value == other.value
+class RunStepObjectStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RunStepObjectStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -619,30 +553,36 @@ class RunStepObjectStatusEnum private constructor(
         @JvmField val EXPIRED = RunStepObjectStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunStepObjectStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunStepObjectStatusEnum(value)
     }
 }
 
-/**
- * The details of the run step.
- */
+/** The details of the run step. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RunStepObjectStepDetails.Unknown::class
+    defaultImpl = RunStepObjectStepDetails.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RunStepDetailsMessageCreationObject::class, name = "message_creation"),
-    JsonSubTypes.Type(value = RunStepDetailsToolCallsObject::class, name = "tool_calls")
+    JsonSubTypes.Type(
+        value = RunStepDetailsMessageCreationObject::class,
+        name = "message_creation",
+    ),
+    JsonSubTypes.Type(value = RunStepDetailsToolCallsObject::class, name = "tool_calls"),
 )
 sealed interface RunStepObjectStepDetails {
-    /** A [RunStepObjectStepDetails] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RunStepObjectStepDetails {
+    /**
+     * A [RunStepObjectStepDetails] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RunStepObjectStepDetails {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

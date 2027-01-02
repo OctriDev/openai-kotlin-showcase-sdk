@@ -31,8 +31,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrganizationListPlatformworkloadidentityprovidersOperation {
     /**
-     * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use `limit`
-     * to control the page size, `order` to choose the sort direction, and `after` to continue from a previous result.
+     * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+     * organization. Use `limit` to control the page size, `order` to choose the sort direction, and
+     * `after` to continue from a previous result.
      *
      * List OIDC providers in the authenticated Admin API key's organization.
      */
@@ -41,21 +42,28 @@ internal object OrganizationListPlatformworkloadidentityprovidersOperation {
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProviderListResource {
-        return listPlatformworkloadidentityprovidersWithRawResponse(clientConfig, limit, order, after, options).data
+        return listPlatformworkloadidentityprovidersWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listPlatformworkloadidentityproviders], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listPlatformworkloadidentityproviders], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listPlatformworkloadidentityprovidersWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformProviderListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -70,20 +78,22 @@ internal object OrganizationListPlatformworkloadidentityprovidersOperation {
                 "GET",
                 "/organization/workload_identity_providers",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listPlatformworkloadidentityproviders",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use `limit`
-     * to control the page size, `order` to choose the sort direction, and `after` to continue from a previous result.
+     * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+     * organization. Use `limit` to control the page size, `order` to choose the sort direction, and
+     * `after` to continue from a previous result.
      *
      * List OIDC providers in the authenticated Admin API key's organization.
      */
@@ -92,31 +102,39 @@ internal object OrganizationListPlatformworkloadidentityprovidersOperation {
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PlatformProvider> =
-        sdkItems(listPlatformworkloadidentityprovidersPages(clientConfig, limit, order, after, options))
+        sdkItems(
+            listPlatformworkloadidentityprovidersPages(clientConfig, limit, order, after, options)
+        )
 
-    /** The pages of [listPlatformworkloadidentityprovidersPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listPlatformworkloadidentityprovidersPaginated], each with the answer it came
+     * in.
+     */
     fun listPlatformworkloadidentityprovidersPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PlatformProviderListResource, PlatformProvider>> = sdkPages(after) { position ->
-        val answer = listPlatformworkloadidentityproviders(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PlatformProviderListResource, PlatformProvider>> =
+        sdkPages(after) { position ->
+            val answer =
+                listPlatformworkloadidentityproviders(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationCreatePlatformworkloadidentityproviderOperation {
     /**
-     * Creates an OIDC workload identity provider for keyless project service-account authentication. Supply `name`,
-     * `type`, `issuer`, and `audience`; `type` must be `oidc`. You can also provide verification settings, attribute
-     * transformations, a description, and an enabled state.
+     * Creates an OIDC workload identity provider for keyless project service-account
+     * authentication. Supply `name`, `type`, `issuer`, and `audience`; `type` must be `oidc`. You
+     * can also provide verification settings, attribute transformations, a description, and an
+     * enabled state.
      *
      * Register an OIDC provider for keyless project service-account authentication.
      */
@@ -130,25 +148,26 @@ internal object OrganizationCreatePlatformworkloadidentityproviderOperation {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
         return createPlatformworkloadidentityproviderWithRawResponse(
-            clientConfig,
-            name,
-            type,
-            issuer,
-            audience,
-            verification,
-            description,
-            attributeTransformations,
-            enabled,
-            options
-        ).data
+                clientConfig,
+                name,
+                type,
+                issuer,
+                audience,
+                verification,
+                description,
+                attributeTransformations,
+                enabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createPlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [createPlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createPlatformworkloadidentityproviderWithRawResponse(
         clientConfig: ClientConfig,
@@ -160,7 +179,7 @@ internal object OrganizationCreatePlatformworkloadidentityproviderOperation {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformProvider> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1))
 
@@ -172,7 +191,7 @@ internal object OrganizationCreatePlatformworkloadidentityproviderOperation {
             Validation.validateItems(
                 "attribute_transformations",
                 attributeTransformations,
-                Validation.LengthOpts(max = 20)
+                Validation.LengthOpts(max = 20),
             )
         }
 
@@ -181,17 +200,20 @@ internal object OrganizationCreatePlatformworkloadidentityproviderOperation {
                 "POST",
                 "/organization/workload_identity_providers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "type" to type,
-                    "issuer" to issuer,
-                    "audience" to audience,
-                    "verification" to SdkClient.omitIfNull(verification),
-                    "description" to SdkClient.omitIfNull(description),
-                    "attribute_transformations" to
-                            SdkClient.omitIfNull(attributeTransformations), "enabled" to SdkClient.omitIfNull(enabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "type" to type,
+                        "issuer" to issuer,
+                        "audience" to audience,
+                        "verification" to SdkClient.omitIfNull(verification),
+                        "description" to SdkClient.omitIfNull(description),
+                        "attribute_transformations" to
+                            SdkClient.omitIfNull(attributeTransformations),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                    ),
                 operationId = "createPlatformworkloadidentityprovider",
-                options = options
+                options = options,
             )
         )
     }
@@ -207,28 +229,29 @@ internal object OrganizationRetrievePlatformworkloadidentityproviderOperation {
     suspend fun retrievePlatformworkloadidentityprovider(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
         return retrievePlatformworkloadidentityproviderWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrievePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [retrievePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun retrievePlatformworkloadidentityproviderWithRawResponse(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformProvider> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         return SdkClient.request<PlatformProvider>(
@@ -238,7 +261,7 @@ internal object OrganizationRetrievePlatformworkloadidentityproviderOperation {
                     "/${SdkClient.encodePathSegment(workloadIdentityProviderId, name = "workload_identity_provider_id")}",
                 config = clientConfig,
                 operationId = "retrievePlatformworkloadidentityprovider",
-                options = options
+                options = options,
             )
         )
     }
@@ -246,9 +269,10 @@ internal object OrganizationRetrievePlatformworkloadidentityproviderOperation {
 
 internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
     /**
-     * Updates supplied fields on a workload identity provider while preserving fields you omit. Provide only the
-     * settings you want to change; string values for `name`, `issuer`, and `audience` must not be empty. You can update
-     * verification settings and attribute transformations as well as the provider metadata and enabled state.
+     * Updates supplied fields on a workload identity provider while preserving fields you omit.
+     * Provide only the settings you want to change; string values for `name`, `issuer`, and
+     * `audience` must not be empty. You can update verification settings and attribute
+     * transformations as well as the provider metadata and enabled state.
      *
      * Update supplied provider fields, preserving omitted fields.
      */
@@ -262,25 +286,26 @@ internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
         return updatePlatformworkloadidentityproviderWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            name,
-            issuer,
-            audience,
-            verification,
-            description,
-            attributeTransformations,
-            enabled,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                name,
+                issuer,
+                audience,
+                verification,
+                description,
+                attributeTransformations,
+                enabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updatePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updatePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updatePlatformworkloadidentityproviderWithRawResponse(
         clientConfig: ClientConfig,
@@ -292,12 +317,12 @@ internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformProvider> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         if (name != null) {
@@ -316,7 +341,7 @@ internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
             Validation.validateItems(
                 "attribute_transformations",
                 attributeTransformations,
-                Validation.LengthOpts(max = 20)
+                Validation.LengthOpts(max = 20),
             )
         }
 
@@ -326,16 +351,19 @@ internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
                 "/organization/workload_identity_providers" +
                     "/${SdkClient.encodePathSegment(workloadIdentityProviderId, name = "workload_identity_provider_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "issuer" to SdkClient.omitIfNull(issuer),
-                    "audience" to SdkClient.omitIfNull(audience),
-                    "verification" to SdkClient.omitIfNull(verification),
-                    "description" to SdkClient.omitIfNull(description),
-                    "attribute_transformations" to
-                            SdkClient.omitIfNull(attributeTransformations), "enabled" to SdkClient.omitIfNull(enabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "issuer" to SdkClient.omitIfNull(issuer),
+                        "audience" to SdkClient.omitIfNull(audience),
+                        "verification" to SdkClient.omitIfNull(verification),
+                        "description" to SdkClient.omitIfNull(description),
+                        "attribute_transformations" to
+                            SdkClient.omitIfNull(attributeTransformations),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                    ),
                 operationId = "updatePlatformworkloadidentityprovider",
-                options = options
+                options = options,
             )
         )
     }
@@ -343,36 +371,38 @@ internal object OrganizationUpdatePlatformworkloadidentityproviderOperation {
 
 internal object OrganizationDeletePlatformworkloadidentityproviderOperation {
     /**
-     * Deletes a workload identity provider from the authenticated organization. Delete all federation rules for the
-     * provider before removing it. The response confirms deletion and identifies the provider.
+     * Deletes a workload identity provider from the authenticated organization. Delete all
+     * federation rules for the provider before removing it. The response confirms deletion and
+     * identifies the provider.
      *
      * Delete a provider after deleting all its federation rules.
      */
     suspend fun deletePlatformworkloadidentityprovider(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProviderDeletedResource {
         return deletePlatformworkloadidentityproviderWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deletePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [deletePlatformworkloadidentityprovider], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deletePlatformworkloadidentityproviderWithRawResponse(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformProviderDeletedResource> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         return SdkClient.request<PlatformProviderDeletedResource>(
@@ -382,7 +412,7 @@ internal object OrganizationDeletePlatformworkloadidentityproviderOperation {
                     "/${SdkClient.encodePathSegment(workloadIdentityProviderId, name = "workload_identity_provider_id")}",
                 config = clientConfig,
                 operationId = "deletePlatformworkloadidentityprovider",
-                options = options
+                options = options,
             )
         )
     }
@@ -390,9 +420,9 @@ internal object OrganizationDeletePlatformworkloadidentityproviderOperation {
 
 internal object OrganizationListPlatformworkloadidentityfederationrulesOperation {
     /**
-     * Lists federation rules associated with a workload identity provider and project service accounts. Use
-     * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control and
-     * continue the listing.
+     * Lists federation rules associated with a workload identity provider and project service
+     * accounts. Use `service_account_id` to filter the rules by service account, and use `limit`,
+     * `order`, and `after` to control and continue the listing.
      *
      * List the provider's federation rules to project service accounts.
      */
@@ -403,22 +433,23 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRuleListResource {
         return listPlatformworkloadidentityfederationrulesWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            limit,
-            order,
-            after,
-            serviceAccountId,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                limit,
+                order,
+                after,
+                serviceAccountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listPlatformworkloadidentityfederationrules], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [listPlatformworkloadidentityfederationrules], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun listPlatformworkloadidentityfederationrulesWithRawResponse(
         clientConfig: ClientConfig,
@@ -427,12 +458,12 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformFederationRuleListResource> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         if (limit != null) {
@@ -444,7 +475,11 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
         }
 
         if (serviceAccountId != null) {
-            Validation.validateLength("service_account_id", serviceAccountId, Validation.LengthOpts(min = 1))
+            Validation.validateLength(
+                "service_account_id",
+                serviceAccountId,
+                Validation.LengthOpts(min = 1),
+            )
         }
 
         return SdkClient.request<PlatformFederationRuleListResource>(
@@ -454,22 +489,23 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
                     "/${SdkClient.encodePathSegment(workloadIdentityProviderId, name = "workload_identity_provider_id")}" +
                     "/federation_rules",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "service_account_id" to
-                            SdkClient.queryValue(serviceAccountId)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "service_account_id" to SdkClient.queryValue(serviceAccountId),
+                    ),
                 operationId = "listPlatformworkloadidentityfederationrules",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists federation rules associated with a workload identity provider and project service accounts. Use
-     * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control and
-     * continue the listing.
+     * Lists federation rules associated with a workload identity provider and project service
+     * accounts. Use `service_account_id` to filter the rules by service account, and use `limit`,
+     * `order`, and `after` to control and continue the listing.
      *
      * List the provider's federation rules to project service accounts.
      */
@@ -480,7 +516,7 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PlatformFederationRule> =
         sdkItems(
             listPlatformworkloadidentityfederationrulesPages(
@@ -490,11 +526,14 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
                 order,
                 after,
                 serviceAccountId,
-                options
+                options,
             )
         )
 
-    /** The pages of [listPlatformworkloadidentityfederationrulesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listPlatformworkloadidentityfederationrulesPaginated], each with the answer it
+     * came in.
+     */
     fun listPlatformworkloadidentityfederationrulesPages(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
@@ -502,29 +541,31 @@ internal object OrganizationListPlatformworkloadidentityfederationrulesOperation
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PlatformFederationRuleListResource, PlatformFederationRule>> = sdkPages(after) { position ->
-        val answer = listPlatformworkloadidentityfederationrules(
-            clientConfig,
-            workloadIdentityProviderId,
-            limit,
-            order,
-            position,
-            serviceAccountId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PlatformFederationRuleListResource, PlatformFederationRule>> =
+        sdkPages(after) { position ->
+            val answer =
+                listPlatformworkloadidentityfederationrules(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    limit,
+                    order,
+                    position,
+                    serviceAccountId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationCreatePlatformworkloadidentityfederationruleOperation {
     /**
-     * Creates a federation rule that maps verified token attributes to an existing project service account. Supply
-     * `project_id`, `service_account_id`, and `attribute_matchers`; you can also set permissions, a name, a
-     * description, and whether the rule is enabled.
+     * Creates a federation rule that maps verified token attributes to an existing project service
+     * account. Supply `project_id`, `service_account_id`, and `attribute_matchers`; you can also
+     * set permissions, a name, a description, and whether the rule is enabled.
      *
      * Bind verified token attributes to an existing project service account.
      */
@@ -533,52 +574,59 @@ internal object OrganizationCreatePlatformworkloadidentityfederationruleOperatio
         workloadIdentityProviderId: String,
         projectId: String,
         serviceAccountId: String,
-        attributeMatchers: Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
+        attributeMatchers:
+            Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
         name: String? = null,
         description: String? = null,
         permissions: CreatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
         return createPlatformworkloadidentityfederationruleWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            projectId,
-            serviceAccountId,
-            attributeMatchers,
-            name,
-            description,
-            permissions,
-            enabled,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                projectId,
+                serviceAccountId,
+                attributeMatchers,
+                name,
+                description,
+                permissions,
+                enabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createPlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [createPlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun createPlatformworkloadidentityfederationruleWithRawResponse(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
         projectId: String,
         serviceAccountId: String,
-        attributeMatchers: Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
+        attributeMatchers:
+            Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
         name: String? = null,
         description: String? = null,
         permissions: CreatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformFederationRule> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1))
 
-        Validation.validateLength("service_account_id", serviceAccountId, Validation.LengthOpts(min = 1))
+        Validation.validateLength(
+            "service_account_id",
+            serviceAccountId,
+            Validation.LengthOpts(min = 1),
+        )
 
         return SdkClient.request<PlatformFederationRule>(
             SdkClient.RequestSpec(
@@ -587,17 +635,18 @@ internal object OrganizationCreatePlatformworkloadidentityfederationruleOperatio
                     "/${SdkClient.encodePathSegment(workloadIdentityProviderId, name = "workload_identity_provider_id")}" +
                     "/federation_rules",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "project_id" to projectId,
-                    "service_account_id" to serviceAccountId,
-                    "attribute_matchers" to attributeMatchers,
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "permissions" to SdkClient.omitIfNull(permissions),
-                    "enabled" to SdkClient.omitIfNull(enabled)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "project_id" to projectId,
+                        "service_account_id" to serviceAccountId,
+                        "attribute_matchers" to attributeMatchers,
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                    ),
                 operationId = "createPlatformworkloadidentityfederationrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -605,9 +654,9 @@ internal object OrganizationCreatePlatformworkloadidentityfederationruleOperatio
 
 internal object OrganizationRetrievePlatformworkloadidentityfederationruleOperation {
     /**
-     * Retrieves a federation rule owned by the authenticated organization and associated with a workload identity
-     * provider. Use both identifiers to select the rule whose project, service account, matchers, and permissions you
-     * need.
+     * Retrieves a federation rule owned by the authenticated organization and associated with a
+     * workload identity provider. Use both identifiers to select the rule whose project, service
+     * account, matchers, and permissions you need.
      *
      * Retrieve a federation rule owned by the authenticated organization and provider.
      */
@@ -615,36 +664,37 @@ internal object OrganizationRetrievePlatformworkloadidentityfederationruleOperat
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
         return retrievePlatformworkloadidentityfederationruleWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrievePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrievePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun retrievePlatformworkloadidentityfederationruleWithRawResponse(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformFederationRule> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         Validation.validateLength(
             "workload_identity_federation_rule_id",
             workloadIdentityFederationRuleId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         return SdkClient.request<PlatformFederationRule>(
@@ -656,7 +706,7 @@ internal object OrganizationRetrievePlatformworkloadidentityfederationruleOperat
                     "/${SdkClient.encodePathSegment(workloadIdentityFederationRuleId, name = "workload_identity_federation_rule_id")}",
                 config = clientConfig,
                 operationId = "retrievePlatformworkloadidentityfederationrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -664,9 +714,9 @@ internal object OrganizationRetrievePlatformworkloadidentityfederationruleOperat
 
 internal object OrganizationUpdatePlatformworkloadidentityfederationruleOperation {
     /**
-     * Updates supplied matcher, permission, and metadata fields on a workload identity federation rule. Send only the
-     * fields you want to change; omitted fields retain their current values. You can also change whether the rule is
-     * enabled.
+     * Updates supplied matcher, permission, and metadata fields on a workload identity federation
+     * rule. Send only the fields you want to change; omitted fields retain their current values.
+     * You can also change whether the rule is enabled.
      *
      * Update supplied matcher, permission, metadata, or enabled fields.
      */
@@ -676,27 +726,30 @@ internal object OrganizationUpdatePlatformworkloadidentityfederationruleOperatio
         workloadIdentityFederationRuleId: String,
         name: String? = null,
         description: String? = null,
-        attributeMatchers: Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? = null,
+        attributeMatchers:
+            Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? =
+            null,
         permissions: UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
         return updatePlatformworkloadidentityfederationruleWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            name,
-            description,
-            attributeMatchers,
-            permissions,
-            enabled,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                name,
+                description,
+                attributeMatchers,
+                permissions,
+                enabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updatePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [updatePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun updatePlatformworkloadidentityfederationruleWithRawResponse(
         clientConfig: ClientConfig,
@@ -704,21 +757,23 @@ internal object OrganizationUpdatePlatformworkloadidentityfederationruleOperatio
         workloadIdentityFederationRuleId: String,
         name: String? = null,
         description: String? = null,
-        attributeMatchers: Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? = null,
+        attributeMatchers:
+            Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? =
+            null,
         permissions: UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformFederationRule> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         Validation.validateLength(
             "workload_identity_federation_rule_id",
             workloadIdentityFederationRuleId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         return SdkClient.request<PlatformFederationRule>(
@@ -729,15 +784,16 @@ internal object OrganizationUpdatePlatformworkloadidentityfederationruleOperatio
                     "/federation_rules" +
                     "/${SdkClient.encodePathSegment(workloadIdentityFederationRuleId, name = "workload_identity_federation_rule_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "attribute_matchers" to
-                            SdkClient.omitIfNull(attributeMatchers),
-                            "permissions" to SdkClient.omitIfNull(permissions),
-                            "enabled" to SdkClient.omitIfNull(enabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "attribute_matchers" to SdkClient.omitIfNull(attributeMatchers),
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                    ),
                 operationId = "updatePlatformworkloadidentityfederationrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -745,8 +801,9 @@ internal object OrganizationUpdatePlatformworkloadidentityfederationruleOperatio
 
 internal object OrganizationDeletePlatformworkloadidentityfederationruleOperation {
     /**
-     * Deletes a federation rule linking a workload identity provider to a project service account. Identify both the
-     * provider and the rule to remove. The response confirms deletion and identifies the rule.
+     * Deletes a federation rule linking a workload identity provider to a project service account.
+     * Identify both the provider and the rule to remove. The response confirms deletion and
+     * identifies the rule.
      *
      * Delete a federation rule to a project service account.
      */
@@ -754,36 +811,37 @@ internal object OrganizationDeletePlatformworkloadidentityfederationruleOperatio
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRuleDeletedResource {
         return deletePlatformworkloadidentityfederationruleWithRawResponse(
-            clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            options
-        ).data
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deletePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [deletePlatformworkloadidentityfederationrule], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun deletePlatformworkloadidentityfederationruleWithRawResponse(
         clientConfig: ClientConfig,
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PlatformFederationRuleDeletedResource> {
         Validation.validateLength(
             "workload_identity_provider_id",
             workloadIdentityProviderId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         Validation.validateLength(
             "workload_identity_federation_rule_id",
             workloadIdentityFederationRuleId,
-            Validation.LengthOpts(min = 1)
+            Validation.LengthOpts(min = 1),
         )
 
         return SdkClient.request<PlatformFederationRuleDeletedResource>(
@@ -795,7 +853,7 @@ internal object OrganizationDeletePlatformworkloadidentityfederationruleOperatio
                     "/${SdkClient.encodePathSegment(workloadIdentityFederationRuleId, name = "workload_identity_federation_rule_id")}",
                 config = clientConfig,
                 operationId = "deletePlatformworkloadidentityfederationrule",
-                options = options
+                options = options,
             )
         )
     }

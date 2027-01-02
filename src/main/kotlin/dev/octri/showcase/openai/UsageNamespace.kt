@@ -42,9 +42,10 @@ import kotlinx.coroutines.flow.Flow
 
 class UsageNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      *
      * Get costs details for the organization.
      */
@@ -60,7 +61,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicOrganizationCostsResource {
         return dev.octri.showcase.openai.methods.Usage.usageCosts(
             clientConfig,
@@ -75,14 +76,15 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiSource,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      *
      * Get costs details for the organization.
      */
@@ -98,7 +100,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PublicOrganizationCostBucketModel> {
         return dev.octri.showcase.openai.methods.Usage.usageCostsPaginated(
             clientConfig,
@@ -113,14 +115,15 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiSource,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      *
      * Get costs details for the organization.
      */
@@ -136,7 +139,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicOrganizationCostsResource, PublicOrganizationCostBucketModel>> {
         return dev.octri.showcase.openai.methods.Usage.usageCostsPages(
             clientConfig,
@@ -151,13 +154,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiSource,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     suspend fun audioSpeeches(
         startTime: Long,
         endTime: Long? = null,
@@ -169,7 +170,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageAudioSpeeches(
             clientConfig,
@@ -183,13 +184,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     fun audioSpeechesPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -201,7 +200,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageAudioSpeechesPaginated(
             clientConfig,
@@ -215,13 +214,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     fun audioSpeechesPages(
         startTime: Long,
         endTime: Long? = null,
@@ -233,7 +230,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageAudioSpeechesPages(
             clientConfig,
@@ -247,13 +244,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     suspend fun audioTranscriptions(
         startTime: Long,
         endTime: Long? = null,
@@ -265,7 +260,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageAudioTranscriptions(
             clientConfig,
@@ -279,13 +274,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     fun audioTranscriptionsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -297,7 +290,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageAudioTranscriptionsPaginated(
             clientConfig,
@@ -311,13 +304,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     fun audioTranscriptionsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -329,7 +320,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageAudioTranscriptionsPages(
             clientConfig,
@@ -343,13 +334,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     suspend fun codeInterpreterSessions(
         startTime: Long,
         endTime: Long? = null,
@@ -358,7 +347,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageCodeInterpreterSessions(
             clientConfig,
@@ -369,13 +358,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     fun codeInterpreterSessionsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -384,7 +371,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageCodeInterpreterSessionsPaginated(
             clientConfig,
@@ -395,13 +382,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     fun codeInterpreterSessionsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -410,7 +395,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageCodeInterpreterSessionsPages(
             clientConfig,
@@ -421,13 +406,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     suspend fun completions(
         startTime: Long,
         endTime: Long? = null,
@@ -441,7 +424,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageCompletions(
             clientConfig,
@@ -457,13 +440,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     fun completionsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -477,7 +458,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageCompletionsPaginated(
             clientConfig,
@@ -493,13 +474,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     fun completionsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -513,7 +492,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageCompletionsPages(
             clientConfig,
@@ -529,13 +508,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     suspend fun embeddings(
         startTime: Long,
         endTime: Long? = null,
@@ -547,7 +524,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageEmbeddings(
             clientConfig,
@@ -561,13 +538,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     fun embeddingsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -579,7 +554,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageEmbeddingsPaginated(
             clientConfig,
@@ -593,13 +568,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     fun embeddingsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -611,7 +584,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageEmbeddingsPages(
             clientConfig,
@@ -625,13 +598,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     suspend fun fileSearchCalls(
         startTime: Long,
         endTime: Long? = null,
@@ -643,7 +614,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageFileSearchCalls(
             clientConfig,
@@ -657,13 +628,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     fun fileSearchCallsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -675,7 +644,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageFileSearchCallsPaginated(
             clientConfig,
@@ -689,13 +658,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     fun fileSearchCallsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -707,7 +674,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageFileSearchCallsPages(
             clientConfig,
@@ -721,14 +688,14 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      *
      * Get images usage details for the organization.
      */
@@ -745,7 +712,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageImages(
             clientConfig,
@@ -761,14 +728,14 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      *
      * Get images usage details for the organization.
      */
@@ -785,7 +752,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageImagesPaginated(
             clientConfig,
@@ -801,14 +768,14 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      *
      * Get images usage details for the organization.
      */
@@ -825,7 +792,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageImagesPages(
             clientConfig,
@@ -841,13 +808,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     suspend fun moderations(
         startTime: Long,
         endTime: Long? = null,
@@ -859,7 +824,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageModerations(
             clientConfig,
@@ -873,13 +838,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     fun moderationsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -891,7 +854,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageModerationsPaginated(
             clientConfig,
@@ -905,13 +868,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     fun moderationsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -923,7 +884,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageModerationsPages(
             clientConfig,
@@ -937,13 +898,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     suspend fun vectorStores(
         startTime: Long,
         endTime: Long? = null,
@@ -952,7 +911,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageVectorStores(
             clientConfig,
@@ -963,13 +922,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     fun vectorStoresPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -978,7 +935,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageVectorStoresPaginated(
             clientConfig,
@@ -989,13 +946,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     fun vectorStoresPages(
         startTime: Long,
         endTime: Long? = null,
@@ -1004,7 +959,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageVectorStoresPages(
             clientConfig,
@@ -1015,13 +970,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     suspend fun webSearchCalls(
         startTime: Long,
         endTime: Long? = null,
@@ -1034,7 +987,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return dev.octri.showcase.openai.methods.Usage.usageWebSearchCalls(
             clientConfig,
@@ -1049,13 +1002,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     fun webSearchCallsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -1068,7 +1019,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> {
         return dev.octri.showcase.openai.methods.Usage.usageWebSearchCallsPaginated(
             clientConfig,
@@ -1083,13 +1034,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     fun webSearchCallsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -1102,7 +1051,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> {
         return dev.octri.showcase.openai.methods.Usage.usageWebSearchCallsPages(
             clientConfig,
@@ -1117,13 +1066,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy,
             limit,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     suspend fun decisions(
         startTime: Long,
         endTime: Long? = null,
@@ -1136,7 +1083,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicDecisionsUsageResponseResource {
         return dev.octri.showcase.openai.methods.Usage.decisionsUsage(
             clientConfig,
@@ -1151,13 +1098,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiKeyIds,
             models,
             batch,
-            options
+            options,
         )
     }
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     fun decisionsPaginated(
         startTime: Long,
         endTime: Long? = null,
@@ -1170,7 +1115,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DecisionsUsageBucket> {
         return dev.octri.showcase.openai.methods.Usage.decisionsUsagePaginated(
             clientConfig,
@@ -1185,13 +1130,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiKeyIds,
             models,
             batch,
-            options
+            options,
         )
     }
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     fun decisionsPages(
         startTime: Long,
         endTime: Long? = null,
@@ -1204,7 +1147,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>> {
         return dev.octri.showcase.openai.methods.Usage.decisionsUsagePages(
             clientConfig,
@@ -1219,19 +1162,25 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiKeyIds,
             models,
             batch,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [UsageNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [UsageNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-         * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the
-         * costs. Pass the response's `next_page` value as `page` to retrieve the next page.
+         * Lists organization costs in time buckets for a requested Unix-time range. Use
+         * `start_time` and optionally `end_time` to set the range, then use the available filters
+         * and grouping fields to scope or break down the costs. Pass the response's `next_page`
+         * value as `page` to retrieve the next page.
          *
          * Get costs details for the organization.
          */
@@ -1247,7 +1196,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiSource: PublicUsageApiSource? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PublicOrganizationCostsResource> {
             return dev.octri.showcase.openai.methods.Usage.usageCostsWithRawResponse(
                 clientConfig,
@@ -1262,13 +1211,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 apiSource,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get audio speeches usage details for the organization.
-         */
+        /** Get audio speeches usage details for the organization. */
         suspend fun audioSpeeches(
             startTime: Long,
             endTime: Long? = null,
@@ -1280,7 +1227,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageAudioSpeechesGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageAudioSpeechesWithRawResponse(
                 clientConfig,
@@ -1294,13 +1241,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get audio transcriptions usage details for the organization.
-         */
+        /** Get audio transcriptions usage details for the organization. */
         suspend fun audioTranscriptions(
             startTime: Long,
             endTime: Long? = null,
@@ -1312,7 +1257,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageAudioTranscriptionsWithRawResponse(
                 clientConfig,
@@ -1326,13 +1271,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get code interpreter sessions usage details for the organization.
-         */
+        /** Get code interpreter sessions usage details for the organization. */
         suspend fun codeInterpreterSessions(
             startTime: Long,
             endTime: Long? = null,
@@ -1341,24 +1284,23 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
-            return dev.octri.showcase.openai.methods.Usage.usageCodeInterpreterSessionsWithRawResponse(
-                clientConfig,
-                startTime,
-                endTime,
-                bucketWidth,
-                projectIds,
-                groupBy,
-                limit,
-                page,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Usage
+                .usageCodeInterpreterSessionsWithRawResponse(
+                    clientConfig,
+                    startTime,
+                    endTime,
+                    bucketWidth,
+                    projectIds,
+                    groupBy,
+                    limit,
+                    page,
+                    options,
+                )
         }
 
-        /**
-         * Get completions usage details for the organization.
-         */
+        /** Get completions usage details for the organization. */
         suspend fun completions(
             startTime: Long,
             endTime: Long? = null,
@@ -1372,7 +1314,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageCompletionsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageCompletionsWithRawResponse(
                 clientConfig,
@@ -1388,13 +1330,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get embeddings usage details for the organization.
-         */
+        /** Get embeddings usage details for the organization. */
         suspend fun embeddings(
             startTime: Long,
             endTime: Long? = null,
@@ -1406,7 +1346,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageEmbeddingsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageEmbeddingsWithRawResponse(
                 clientConfig,
@@ -1420,13 +1360,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get file search calls usage details for the organization.
-         */
+        /** Get file search calls usage details for the organization. */
         suspend fun fileSearchCalls(
             startTime: Long,
             endTime: Long? = null,
@@ -1438,7 +1376,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageFileSearchCallsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageFileSearchCallsWithRawResponse(
                 clientConfig,
@@ -1452,14 +1390,14 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query
-         * range, and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value
-         * to retrieve another page when `has_more` is true.
+         * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to
+         * set the query range, and apply source, size, project, user, API key, or model filters as
+         * needed. Use the `next_page` value to retrieve another page when `has_more` is true.
          *
          * Get images usage details for the organization.
          */
@@ -1476,7 +1414,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageImagesGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageImagesWithRawResponse(
                 clientConfig,
@@ -1492,13 +1430,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get moderations usage details for the organization.
-         */
+        /** Get moderations usage details for the organization. */
         suspend fun moderations(
             startTime: Long,
             endTime: Long? = null,
@@ -1510,7 +1446,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageModerationsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageModerationsWithRawResponse(
                 clientConfig,
@@ -1524,13 +1460,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get vector stores usage details for the organization.
-         */
+        /** Get vector stores usage details for the organization. */
         suspend fun vectorStores(
             startTime: Long,
             endTime: Long? = null,
@@ -1539,7 +1473,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageVectorStoresGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageVectorStoresWithRawResponse(
                 clientConfig,
@@ -1550,13 +1484,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get web search calls usage details for the organization.
-         */
+        /** Get web search calls usage details for the organization. */
         suspend fun webSearchCalls(
             startTime: Long,
             endTime: Long? = null,
@@ -1569,7 +1501,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             groupBy: List<UsageWebSearchCallsGroupBy>? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UsageResponse> {
             return dev.octri.showcase.openai.methods.Usage.usageWebSearchCallsWithRawResponse(
                 clientConfig,
@@ -1584,13 +1516,11 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Get Decisions API usage details for the organization.
-         */
+        /** Get Decisions API usage details for the organization. */
         suspend fun decisions(
             startTime: Long,
             endTime: Long? = null,
@@ -1603,7 +1533,7 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
             apiKeyIds: List<String>? = null,
             models: List<String>? = null,
             batch: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PublicDecisionsUsageResponseResource> {
             return dev.octri.showcase.openai.methods.Usage.decisionsUsageWithRawResponse(
                 clientConfig,
@@ -1618,9 +1548,8 @@ class UsageNamespace(private val clientConfig: ClientConfig) {
                 apiKeyIds,
                 models,
                 batch,
-                options
+                options,
             )
         }
-
     }
 }

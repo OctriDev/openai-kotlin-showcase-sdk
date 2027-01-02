@@ -20,10 +20,12 @@ import dev.octri.showcase.openai.SdkResource
 data class OrganizationServiceTierSettingsResource(
     @JsonProperty("object") val `object`: OrganizationServiceTierSettingsResourceObjectEnum,
     /**
-     * Additional service tiers that requests in this organization can use. Use `"all"` to allow current and future
-     * tiers, or `[]` to allow only Standard. Project settings and tier eligibility still apply.
+     * Additional service tiers that requests in this organization can use. Use `"all"` to allow
+     * current and future tiers, or `[]` to allow only Standard. Project settings and tier
+     * eligibility still apply.
      */
-    @JsonProperty("enabled_tiers") val enabledTiers: OrganizationServiceTierSettingsResourceEnabledTiers
+    @JsonProperty("enabled_tiers")
+    val enabledTiers: OrganizationServiceTierSettingsResourceEnabledTiers,
 ) : SdkResource()
 
 enum class OrganizationServiceTierSettingsResourceObjectEnum(@JsonValue val value: String) {
@@ -34,14 +36,16 @@ enum class OrganizationServiceTierSettingsResourceObjectEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Additional service tiers that requests in this organization can use. Use `"all"` to allow current and future tiers,
- * or `[]` to allow only Standard. Project settings and tier eligibility still apply.
+ * Additional service tiers that requests in this organization can use. Use `"all"` to allow current
+ * and future tiers, or `[]` to allow only Standard. Project settings and tier eligibility still
+ * apply.
  */
 @JsonDeserialize(using = OrganizationServiceTierSettingsResourceEnabledTiers.Deserializer::class)
 sealed interface OrganizationServiceTierSettingsResourceEnabledTiers {
@@ -54,38 +58,51 @@ sealed interface OrganizationServiceTierSettingsResourceEnabledTiers {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<ProjectOptionalServiceTier>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    OrganizationServiceTierSettingsResourceEnabledTiers::class.java,
-                    "no OrganizationServiceTierSettingsResourceEnabledTiers branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<ProjectOptionalServiceTier>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        OrganizationServiceTierSettingsResourceEnabledTiers::class.java,
+                        "no OrganizationServiceTierSettingsResourceEnabledTiers branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : OrganizationServiceTierSettingsResourceEnabledTiers
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        OrganizationServiceTierSettingsResourceEnabledTiers
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<ProjectOptionalServiceTier>
-    ) : OrganizationServiceTierSettingsResourceEnabledTiers
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<ProjectOptionalServiceTier>) :
+        OrganizationServiceTierSettingsResourceEnabledTiers
 
     companion object {
-        fun of(value: String): OrganizationServiceTierSettingsResourceEnabledTiers = StringValue(value)
-        fun of(value: List<ProjectOptionalServiceTier>): OrganizationServiceTierSettingsResourceEnabledTiers =
-            ListValue(value)
+        fun of(value: String): OrganizationServiceTierSettingsResourceEnabledTiers =
+            StringValue(value)
+
+        fun of(
+            value: List<ProjectOptionalServiceTier>
+        ): OrganizationServiceTierSettingsResourceEnabledTiers = ListValue(value)
     }
 }
 
-class ProjectOptionalServiceTier private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectOptionalServiceTier && value == other.value
+class ProjectOptionalServiceTier private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectOptionalServiceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,21 +112,20 @@ class ProjectOptionalServiceTier private constructor(
         @JvmField val ULTRAFAST = ProjectOptionalServiceTier("ultrafast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectOptionalServiceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectOptionalServiceTier(value)
     }
 }
 
 data class ProjectServiceTierSettingsResource(
     @JsonProperty("object") val `object`: ProjectServiceTierSettingsResourceObjectEnum,
-    /**
-     * Default tier for requests that omit service_tier or use auto.
-     */
+    /** Default tier for requests that omit service_tier or use auto. */
     val default: ProjectDefaultServiceTier,
     /**
-     * Additional service tiers enabled for this project. "all" includes future tiers. An empty array allows only
-     * Standard. Organization policy and eligibility still apply.
+     * Additional service tiers enabled for this project. "all" includes future tiers. An empty
+     * array allows only Standard. Organization policy and eligibility still apply.
      */
-    @JsonProperty("enabled_tiers") val enabledTiers: ProjectServiceTierSettingsResourceEnabledTiers
+    @JsonProperty("enabled_tiers") val enabledTiers: ProjectServiceTierSettingsResourceEnabledTiers,
 ) : SdkResource()
 
 enum class ProjectServiceTierSettingsResourceObjectEnum(@JsonValue val value: String) {
@@ -120,16 +136,18 @@ enum class ProjectServiceTierSettingsResourceObjectEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ProjectDefaultServiceTier private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectDefaultServiceTier && value == other.value
+class ProjectDefaultServiceTier private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectDefaultServiceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -139,13 +157,14 @@ class ProjectDefaultServiceTier private constructor(
         @JvmField val SCALE = ProjectDefaultServiceTier("scale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectDefaultServiceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectDefaultServiceTier(value)
     }
 }
 
 /**
- * Additional service tiers enabled for this project. "all" includes future tiers. An empty array allows only Standard.
- * Organization policy and eligibility still apply.
+ * Additional service tiers enabled for this project. "all" includes future tiers. An empty array
+ * allows only Standard. Organization policy and eligibility still apply.
  */
 @JsonDeserialize(using = ProjectServiceTierSettingsResourceEnabledTiers.Deserializer::class)
 sealed interface ProjectServiceTierSettingsResourceEnabledTiers {
@@ -158,49 +177,59 @@ sealed interface ProjectServiceTierSettingsResourceEnabledTiers {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<ProjectOptionalServiceTier>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectServiceTierSettingsResourceEnabledTiers::class.java,
-                    "no ProjectServiceTierSettingsResourceEnabledTiers branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<ProjectOptionalServiceTier>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectServiceTierSettingsResourceEnabledTiers::class.java,
+                        "no ProjectServiceTierSettingsResourceEnabledTiers branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ProjectServiceTierSettingsResourceEnabledTiers
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ProjectServiceTierSettingsResourceEnabledTiers
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<ProjectOptionalServiceTier>
-    ) : ProjectServiceTierSettingsResourceEnabledTiers
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<ProjectOptionalServiceTier>) :
+        ProjectServiceTierSettingsResourceEnabledTiers
 
     companion object {
         fun of(value: String): ProjectServiceTierSettingsResourceEnabledTiers = StringValue(value)
-        fun of(value: List<ProjectOptionalServiceTier>): ProjectServiceTierSettingsResourceEnabledTiers =
-            ListValue(value)
+
+        fun of(
+            value: List<ProjectOptionalServiceTier>
+        ): ProjectServiceTierSettingsResourceEnabledTiers = ListValue(value)
     }
 }
 
 data class UpdateOrganizationServiceTierSettingsBody(
     /**
-     * Additional service tiers that requests in this organization can use. Use `"all"` to allow current and future
-     * tiers, or `[]` to allow only Standard. Project settings and tier eligibility still apply.
+     * Additional service tiers that requests in this organization can use. Use `"all"` to allow
+     * current and future tiers, or `[]` to allow only Standard. Project settings and tier
+     * eligibility still apply.
      */
     @JsonProperty("enabled_tiers") val enabledTiers: List<ProjectOptionalServiceTier>
 ) : SdkResource()
 
 data class UpdateProjectServiceTierSettingsBody(
-    /**
-     * Default tier for requests that omit service_tier or use auto.
-     */
+    /** Default tier for requests that omit service_tier or use auto. */
     val default: ProjectDefaultServiceTier? = null,
     /**
-     * Additional service tiers enabled for this project. "all" includes future tiers. An empty array allows only
-     * Standard. Organization policy and eligibility still apply.
+     * Additional service tiers enabled for this project. "all" includes future tiers. An empty
+     * array allows only Standard. Organization policy and eligibility still apply.
      */
-    @JsonProperty("enabled_tiers") val enabledTiers: List<ProjectOptionalServiceTier>? = null
+    @JsonProperty("enabled_tiers") val enabledTiers: List<ProjectOptionalServiceTier>? = null,
 ) : SdkResource()

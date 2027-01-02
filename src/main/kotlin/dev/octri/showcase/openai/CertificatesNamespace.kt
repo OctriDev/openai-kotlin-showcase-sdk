@@ -20,9 +20,9 @@ import kotlinx.coroutines.flow.Flow
 
 class CertificatesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue from
-     * a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+     * `after` to continue from a certificate ID, and `order` to sort by creation time; the response
+     * includes pagination cursors and a `has_more` indicator.
      *
      * List uploaded certificates for this organization.
      */
@@ -30,21 +30,21 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCertificatesResponse {
         return dev.octri.showcase.openai.methods.Certificates.listCertificatesForOrganization(
             clientConfig,
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue from
-     * a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+     * `after` to continue from a certificate ID, and `order` to sort by creation time; the response
+     * includes pagination cursors and a `has_more` indicator.
      *
      * List uploaded certificates for this organization.
      */
@@ -52,21 +52,22 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationCertificate> {
-        return dev.octri.showcase.openai.methods.Certificates.listCertificatesForOrganizationPaginated(
-            clientConfig,
-            limit,
-            after,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Certificates
+            .listCertificatesForOrganizationPaginated(
+                clientConfig,
+                limit,
+                after,
+                order,
+                options,
+            )
     }
 
     /**
-     * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue from
-     * a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+     * `after` to continue from a certificate ID, and `order` to sort by creation time; the response
+     * includes pagination cursors and a `has_more` indicator.
      *
      * List uploaded certificates for this organization.
      */
@@ -74,109 +75,123 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListCertificatesResponse, OrganizationCertificate>> {
         return dev.octri.showcase.openai.methods.Certificates.listCertificatesForOrganizationPages(
             clientConfig,
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Upload a certificate to the organization. This does **not** automatically activate the certificate. Organizations
-     * can upload up to 50 certificates.
+     * Upload a certificate to the organization. This does **not** automatically activate the
+     * certificate. Organizations can upload up to 50 certificates.
      */
-    suspend fun upload(certificate: String, name: String? = null, options: RequestOptions? = null): Certificate {
+    suspend fun upload(
+        certificate: String,
+        name: String? = null,
+        options: RequestOptions? = null,
+    ): Certificate {
         return dev.octri.showcase.openai.methods.Certificates.uploadCertificate(
             clientConfig,
             certificate,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Activates certificates configured at the organization level. Supply `certificate_ids` to activate between 1 and
-     * 10 certificates in a single atomic, idempotent operation. The response includes the activation result and the
-     * affected certificate records.
+     * Activates certificates configured at the organization level. Supply `certificate_ids` to
+     * activate between 1 and 10 certificates in a single atomic, idempotent operation. The response
+     * includes the activation result and the affected certificate records.
      *
-     * Activate certificates at the organization level. You can atomically and idempotently activate up to 10
-     * certificates at a time.
+     * Activate certificates at the organization level. You can atomically and idempotently activate
+     * up to 10 certificates at a time.
      */
     suspend fun activateForOrganization(
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationCertificateActivationResponse {
         return dev.octri.showcase.openai.methods.Certificates.activateCertificatesForOrganization(
             clientConfig,
             certificateIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deactivates certificates configured at the organization level. Supply `certificate_ids` to deactivate between 1
-     * and 10 certificates in a single atomic, idempotent operation. The response includes the deactivation result and
-     * the affected certificate records.
+     * Deactivates certificates configured at the organization level. Supply `certificate_ids` to
+     * deactivate between 1 and 10 certificates in a single atomic, idempotent operation. The
+     * response includes the deactivation result and the affected certificate records.
      *
-     * Deactivate certificates at the organization level. You can atomically and idempotently deactivate up to 10
-     * certificates at a time.
+     * Deactivate certificates at the organization level. You can atomically and idempotently
+     * deactivate up to 10 certificates at a time.
      */
     suspend fun deactivateForOrganization(
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationCertificateDeactivationResponse {
         return dev.octri.showcase.openai.methods.Certificates.deactivateCertificatesForOrganization(
             clientConfig,
             certificateIds,
-            options
+            options,
         )
     }
 
     /**
-     * Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether it
-     * is active or not.
+     * Get a certificate that has been uploaded to the organization. You can get a certificate
+     * regardless of whether it is active or not.
      */
     suspend fun get(
         certificateId: String,
         include: List<GetCertificateInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Certificate {
         return dev.octri.showcase.openai.methods.Certificates.getCertificate(
             clientConfig,
             certificateId,
             include,
-            options
+            options,
         )
     }
 
-    /**
-     * Modify a certificate. Note that only the name can be modified.
-     */
-    suspend fun modify(certificateId: String, name: String? = null, options: RequestOptions? = null): Certificate {
+    /** Modify a certificate. Note that only the name can be modified. */
+    suspend fun modify(
+        certificateId: String,
+        name: String? = null,
+        options: RequestOptions? = null,
+    ): Certificate {
         return dev.octri.showcase.openai.methods.Certificates.modifyCertificate(
             clientConfig,
             certificateId,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Delete a certificate from the organization. The certificate must be inactive for the organization and all
-     * projects.
+     * Delete a certificate from the organization. The certificate must be inactive for the
+     * organization and all projects.
      */
-    suspend fun delete(certificateId: String, options: RequestOptions? = null): DeleteCertificateResponse {
-        return dev.octri.showcase.openai.methods.Certificates.deleteCertificate(clientConfig, certificateId, options)
+    suspend fun delete(
+        certificateId: String,
+        options: RequestOptions? = null,
+    ): DeleteCertificateResponse {
+        return dev.octri.showcase.openai.methods.Certificates.deleteCertificate(
+            clientConfig,
+            certificateId,
+            options,
+        )
     }
 
     /**
-     * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-     * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes pagination
-     * cursors and indicates whether more results are available.
+     * Lists certificates configured for a project. Use `limit` to control the number of
+     * certificates returned and `after` to continue from a certificate ID; set `order` to sort by
+     * creation time. The response includes pagination cursors and indicates whether more results
+     * are available.
      *
      * List certificates for this project.
      */
@@ -185,7 +200,7 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectCertificatesResponse {
         return dev.octri.showcase.openai.methods.Certificates.listCertificatesForProject(
             clientConfig,
@@ -193,14 +208,15 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-     * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes pagination
-     * cursors and indicates whether more results are available.
+     * Lists certificates configured for a project. Use `limit` to control the number of
+     * certificates returned and `after` to continue from a certificate ID; set `order` to sort by
+     * creation time. The response includes pagination cursors and indicates whether more results
+     * are available.
      *
      * List certificates for this project.
      */
@@ -209,7 +225,7 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationProjectCertificate> {
         return dev.octri.showcase.openai.methods.Certificates.listCertificatesForProjectPaginated(
             clientConfig,
@@ -217,14 +233,15 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-     * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes pagination
-     * cursors and indicates whether more results are available.
+     * Lists certificates configured for a project. Use `limit` to control the number of
+     * certificates returned and `after` to continue from a certificate ID; set `order` to sort by
+     * creation time. The response includes pagination cursors and indicates whether more results
+     * are available.
      *
      * List certificates for this project.
      */
@@ -233,7 +250,7 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>> {
         return dev.octri.showcase.openai.methods.Certificates.listCertificatesForProjectPages(
             clientConfig,
@@ -241,61 +258,67 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can activate up to 10
-     * certificates atomically and idempotently in one request. The response contains the activation result and the
-     * certificates processed.
+     * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`; you
+     * can activate up to 10 certificates atomically and idempotently in one request. The response
+     * contains the activation result and the certificates processed.
      *
-     * Activate certificates at the project level. You can atomically and idempotently activate up to 10 certificates at
-     * a time.
+     * Activate certificates at the project level. You can atomically and idempotently activate up
+     * to 10 certificates at a time.
      */
     suspend fun activateForProject(
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationProjectCertificateActivationResponse {
         return dev.octri.showcase.openai.methods.Certificates.activateCertificatesForProject(
             clientConfig,
             projectId,
             certificateIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can deactivate up
-     * to 10 certificates atomically and idempotently in one request. The response contains the deactivation result and
-     * the certificates processed.
+     * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`; you
+     * can deactivate up to 10 certificates atomically and idempotently in one request. The response
+     * contains the deactivation result and the certificates processed.
      *
-     * Deactivate certificates at the project level. You can atomically and idempotently deactivate up to 10
-     * certificates at a time.
+     * Deactivate certificates at the project level. You can atomically and idempotently deactivate
+     * up to 10 certificates at a time.
      */
     suspend fun deactivateForProject(
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationProjectCertificateDeactivationResponse {
         return dev.octri.showcase.openai.methods.Certificates.deactivateCertificatesForProject(
             clientConfig,
             projectId,
             certificateIds,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CertificatesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CertificatesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue
-         * from a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a
-         * `has_more` indicator.
+         * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+         * `after` to continue from a certificate ID, and `order` to sort by creation time; the
+         * response includes pagination cursors and a `has_more` indicator.
          *
          * List uploaded certificates for this organization.
          */
@@ -303,124 +326,126 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListCertificatesForOrganizationOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListCertificatesResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.listCertificatesForOrganizationWithRawResponse(
-                clientConfig,
-                limit,
-                after,
-                order,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .listCertificatesForOrganizationWithRawResponse(
+                    clientConfig,
+                    limit,
+                    after,
+                    order,
+                    options,
+                )
         }
 
         /**
-         * Upload a certificate to the organization. This does **not** automatically activate the certificate.
-         * Organizations can upload up to 50 certificates.
+         * Upload a certificate to the organization. This does **not** automatically activate the
+         * certificate. Organizations can upload up to 50 certificates.
          */
         suspend fun upload(
             certificate: String,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Certificate> {
             return dev.octri.showcase.openai.methods.Certificates.uploadCertificateWithRawResponse(
                 clientConfig,
                 certificate,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Activates certificates configured at the organization level. Supply `certificate_ids` to activate between 1
-         * and 10 certificates in a single atomic, idempotent operation. The response includes the activation result and
-         * the affected certificate records.
+         * Activates certificates configured at the organization level. Supply `certificate_ids` to
+         * activate between 1 and 10 certificates in a single atomic, idempotent operation. The
+         * response includes the activation result and the affected certificate records.
          *
-         * Activate certificates at the organization level. You can atomically and idempotently activate up to 10
-         * certificates at a time.
+         * Activate certificates at the organization level. You can atomically and idempotently
+         * activate up to 10 certificates at a time.
          */
         suspend fun activateForOrganization(
             certificateIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationCertificateActivationResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.activateCertificatesForOrganizationWithRawResponse(
-                clientConfig,
-                certificateIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .activateCertificatesForOrganizationWithRawResponse(
+                    clientConfig,
+                    certificateIds,
+                    options,
+                )
         }
 
         /**
-         * Deactivates certificates configured at the organization level. Supply `certificate_ids` to deactivate between
-         * 1 and 10 certificates in a single atomic, idempotent operation. The response includes the deactivation result
-         * and the affected certificate records.
+         * Deactivates certificates configured at the organization level. Supply `certificate_ids`
+         * to deactivate between 1 and 10 certificates in a single atomic, idempotent operation. The
+         * response includes the deactivation result and the affected certificate records.
          *
-         * Deactivate certificates at the organization level. You can atomically and idempotently deactivate up to 10
-         * certificates at a time.
+         * Deactivate certificates at the organization level. You can atomically and idempotently
+         * deactivate up to 10 certificates at a time.
          */
         suspend fun deactivateForOrganization(
             certificateIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationCertificateDeactivationResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.deactivateCertificatesForOrganizationWithRawResponse(
-                clientConfig,
-                certificateIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .deactivateCertificatesForOrganizationWithRawResponse(
+                    clientConfig,
+                    certificateIds,
+                    options,
+                )
         }
 
         /**
-         * Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether
-         * it is active or not.
+         * Get a certificate that has been uploaded to the organization. You can get a certificate
+         * regardless of whether it is active or not.
          */
         suspend fun get(
             certificateId: String,
             include: List<GetCertificateInclude>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Certificate> {
             return dev.octri.showcase.openai.methods.Certificates.getCertificateWithRawResponse(
                 clientConfig,
                 certificateId,
                 include,
-                options
+                options,
             )
         }
 
-        /**
-         * Modify a certificate. Note that only the name can be modified.
-         */
+        /** Modify a certificate. Note that only the name can be modified. */
         suspend fun modify(
             certificateId: String,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Certificate> {
             return dev.octri.showcase.openai.methods.Certificates.modifyCertificateWithRawResponse(
                 clientConfig,
                 certificateId,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Delete a certificate from the organization. The certificate must be inactive for the organization and all
-         * projects.
+         * Delete a certificate from the organization. The certificate must be inactive for the
+         * organization and all projects.
          */
         suspend fun delete(
             certificateId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeleteCertificateResponse> {
             return dev.octri.showcase.openai.methods.Certificates.deleteCertificateWithRawResponse(
                 clientConfig,
                 certificateId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-         * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes
-         * pagination cursors and indicates whether more results are available.
+         * Lists certificates configured for a project. Use `limit` to control the number of
+         * certificates returned and `after` to continue from a certificate ID; set `order` to sort
+         * by creation time. The response includes pagination cursors and indicates whether more
+         * results are available.
          *
          * List certificates for this project.
          */
@@ -429,59 +454,61 @@ class CertificatesNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListCertificatesForProjectOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListProjectCertificatesResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.listCertificatesForProjectWithRawResponse(
-                clientConfig,
-                projectId,
-                limit,
-                after,
-                order,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .listCertificatesForProjectWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    after,
+                    order,
+                    options,
+                )
         }
 
         /**
-         * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can activate up
-         * to 10 certificates atomically and idempotently in one request. The response contains the activation result
-         * and the certificates processed.
+         * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`;
+         * you can activate up to 10 certificates atomically and idempotently in one request. The
+         * response contains the activation result and the certificates processed.
          *
-         * Activate certificates at the project level. You can atomically and idempotently activate up to 10
-         * certificates at a time.
+         * Activate certificates at the project level. You can atomically and idempotently activate
+         * up to 10 certificates at a time.
          */
         suspend fun activateForProject(
             projectId: String,
             certificateIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationProjectCertificateActivationResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.activateCertificatesForProjectWithRawResponse(
-                clientConfig,
-                projectId,
-                certificateIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .activateCertificatesForProjectWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    certificateIds,
+                    options,
+                )
         }
 
         /**
-         * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can deactivate
-         * up to 10 certificates atomically and idempotently in one request. The response contains the deactivation
-         * result and the certificates processed.
+         * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`;
+         * you can deactivate up to 10 certificates atomically and idempotently in one request. The
+         * response contains the deactivation result and the certificates processed.
          *
-         * Deactivate certificates at the project level. You can atomically and idempotently deactivate up to 10
-         * certificates at a time.
+         * Deactivate certificates at the project level. You can atomically and idempotently
+         * deactivate up to 10 certificates at a time.
          */
         suspend fun deactivateForProject(
             projectId: String,
             certificateIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationProjectCertificateDeactivationResponse> {
-            return dev.octri.showcase.openai.methods.Certificates.deactivateCertificatesForProjectWithRawResponse(
-                clientConfig,
-                projectId,
-                certificateIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Certificates
+                .deactivateCertificatesForProjectWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    certificateIds,
+                    options,
+                )
         }
-
     }
 }

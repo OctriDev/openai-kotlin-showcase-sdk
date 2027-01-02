@@ -8,27 +8,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Inline skill payload
- */
+/** Inline skill payload */
 data class BetaInlineSkillSourceParam(
-    /**
-     * The type of the inline skill source. Must be `base64`.
-     */
+    /** The type of the inline skill source. Must be `base64`. */
     val type: BetaInlineSkillSourceParamTypeEnum,
-    /**
-     * The media type of the inline skill payload. Must be `application/zip`.
-     */
+    /** The media type of the inline skill payload. Must be `application/zip`. */
     @JsonProperty("media_type") val mediaType: BetaInlineSkillSourceParamMediaTypeEnum,
-    /**
-     * Base64-encoded skill zip bundle.
-     */
-    val data: String
+    /** Base64-encoded skill zip bundle. */
+    val data: String,
 ) : SdkResource()
 
-/**
- * The type of the inline skill source. Must be `base64`.
- */
+/** The type of the inline skill source. Must be `base64`. */
 enum class BetaInlineSkillSourceParamTypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -37,14 +27,13 @@ enum class BetaInlineSkillSourceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The media type of the inline skill payload. Must be `application/zip`.
- */
+/** The media type of the inline skill payload. Must be `application/zip`. */
 enum class BetaInlineSkillSourceParamMediaTypeEnum(@JsonValue val value: String) {
     APPLICATION_ZIP("application/zip");
 
@@ -53,7 +42,8 @@ enum class BetaInlineSkillSourceParamMediaTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

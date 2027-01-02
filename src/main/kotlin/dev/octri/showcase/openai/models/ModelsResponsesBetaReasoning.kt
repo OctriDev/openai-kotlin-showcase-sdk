@@ -21,42 +21,38 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Configuration options for reasoning models.
- */
+/** Configuration options for reasoning models. */
 data class BetaReasoning(
     /**
-     * Controls the reasoning execution mode for the request. Some models support only `standard`. With those models,
-     * omit `reasoning.mode` to use the default. See reasoning modes. When returned on a response, this is the effective
-     * execution mode.
+     * Controls the reasoning execution mode for the request. Some models support only `standard`.
+     * With those models, omit `reasoning.mode` to use the default. See reasoning modes. When
+     * returned on a response, this is the effective execution mode.
      */
     val mode: BetaReasoningModeEnum? = null,
     val effort: BetaReasoningEffort? = null,
-    /**
-     * Experimental reasoning capabilities.
-     */
+    /** Experimental reasoning capabilities. */
     val experimental: BetaExperimentalReasoningParam? = null,
     val summary: BetaReasoningSummaryPresetEnum? = null,
     val context: BetaReasoningContextPresetEnum? = null,
-    @JsonProperty("generate_summary") val generateSummary: BetaReasoningGenerateSummaryPresetEnum? = null,
+    @JsonProperty("generate_summary")
+    val generateSummary: BetaReasoningGenerateSummaryPresetEnum? = null,
     /** The fields to send as null, such as `BetaReasoning::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaReasoning, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaReasoning, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's
- * reasoning process. One of `auto`, `concise`, or `detailed`. Summary formats vary by model. Use `auto` to select the
- * most detailed supported summary.
+ * A summary of the reasoning performed by the model. This can be useful for debugging and
+ * understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`. Summary
+ * formats vary by model. Use `auto` to select the most detailed supported summary.
  */
-class BetaReasoningSummaryPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningSummaryPresetEnum && value == other.value
+class BetaReasoningSummaryPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningSummaryPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,20 +62,23 @@ class BetaReasoningSummaryPresetEnum private constructor(
         @JvmField val DETAILED = BetaReasoningSummaryPresetEnum("detailed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningSummaryPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningSummaryPresetEnum(value)
     }
 }
 
 /**
- * Controls which reasoning items are rendered back to the model on later turns. If omitted or set to `auto`, the model
- * determines the context mode. The `gpt-5.6` model family defaults to `all_turns`; earlier models default to
- * `current_turn`. When returned on a response, this is the effective reasoning context mode used for the response.
+ * Controls which reasoning items are rendered back to the model on later turns. If omitted or set
+ * to `auto`, the model determines the context mode. The `gpt-5.6` model family defaults to
+ * `all_turns`; earlier models default to `current_turn`. When returned on a response, this is the
+ * effective reasoning context mode used for the response.
  */
-class BetaReasoningContextPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningContextPresetEnum && value == other.value
+class BetaReasoningContextPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningContextPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,19 +88,22 @@ class BetaReasoningContextPresetEnum private constructor(
         @JvmField val ALL_TURNS = BetaReasoningContextPresetEnum("all_turns")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningContextPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningContextPresetEnum(value)
     }
 }
 
 /**
- * **Deprecated:** use `summary` instead. A summary of the reasoning performed by the model. This can be useful for
- * debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.
+ * **Deprecated:** use `summary` instead. A summary of the reasoning performed by the model. This
+ * can be useful for debugging and understanding the model's reasoning process. One of `auto`,
+ * `concise`, or `detailed`.
  */
-class BetaReasoningGenerateSummaryPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningGenerateSummaryPresetEnum && value == other.value
+class BetaReasoningGenerateSummaryPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningGenerateSummaryPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,7 +113,8 @@ class BetaReasoningGenerateSummaryPresetEnum private constructor(
         @JvmField val DETAILED = BetaReasoningGenerateSummaryPresetEnum("detailed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningGenerateSummaryPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningGenerateSummaryPresetEnum(value)
     }
 }
 
@@ -126,14 +129,20 @@ sealed interface BetaReasoningEffort {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, BetaReasoningEffort::class.java, "no BetaReasoningEffort branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaReasoningEffort::class.java,
+                        "no BetaReasoningEffort branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaReasoningEffort
 
     companion object {
@@ -143,12 +152,10 @@ sealed interface BetaReasoningEffort {
 
 data class BetaReasoningInputTransformation(
     val type: BetaReasoningInputTransformationTypeEnum,
-    /**
-     * The original reasoning item ID.
-     */
+    /** The original reasoning item ID. */
     val id: String,
     val action: BetaReasoningInputTransformationActionEnum,
-    val reason: BetaInputRemovalReason
+    val reason: BetaInputRemovalReason,
 ) : SdkResource()
 
 enum class BetaReasoningInputTransformationTypeEnum(@JsonValue val value: String) {
@@ -159,8 +166,9 @@ enum class BetaReasoningInputTransformationTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -172,16 +180,18 @@ enum class BetaReasoningInputTransformationActionEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaInputRemovalReason private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputRemovalReason && value == other.value
+class BetaInputRemovalReason private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputRemovalReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,7 +203,8 @@ class BetaInputRemovalReason private constructor(
         @JvmField val TURN_BOUNDARY = BetaInputRemovalReason("turn_boundary")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputRemovalReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputRemovalReason(value)
     }
 }
 

@@ -32,16 +32,19 @@ internal object OrganizationRetrieveahealthalertOperation {
     suspend fun retrieveahealthalert(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertResource {
         return retrieveahealthalertWithRawResponse(clientConfig, alertId, options).data
     }
 
-    /** [retrieveahealthalert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveahealthalert], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveahealthalertWithRawResponse(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertResource> {
         return SdkClient.request<HealthAlertResource>(
             SdkClient.RequestSpec(
@@ -50,7 +53,7 @@ internal object OrganizationRetrieveahealthalertOperation {
                     "/${SdkClient.encodePathSegment(alertId, name = "alert_id")}",
                 config = clientConfig,
                 operationId = "retrieveahealthalert",
-                options = options
+                options = options,
             )
         )
     }
@@ -58,8 +61,9 @@ internal object OrganizationRetrieveahealthalertOperation {
 
 internal object OrganizationCreateahealthalertruleOperation {
     /**
-     * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that defines when the rule is
-     * triggered; you can also configure its enabled state, filters, and notifications.
+     * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that
+     * defines when the rule is triggered; you can also configure its enabled state, filters, and
+     * notifications.
      *
      * Create an organization-owned health alert rule.
      */
@@ -70,20 +74,24 @@ internal object OrganizationCreateahealthalertruleOperation {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return createahealthalertruleWithRawResponse(
-            clientConfig,
-            name,
-            condition,
-            enabled,
-            filters,
-            notifications,
-            options
-        ).data
+                clientConfig,
+                name,
+                condition,
+                enabled,
+                filters,
+                notifications,
+                options,
+            )
+            .data
     }
 
-    /** [createahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createahealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -91,7 +99,7 @@ internal object OrganizationCreateahealthalertruleOperation {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -100,15 +108,16 @@ internal object OrganizationCreateahealthalertruleOperation {
                 "POST",
                 "/organization/health/alert_rules",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "condition" to condition,
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "filters" to SdkClient.omitIfNull(filters),
-                    "notifications" to SdkClient.omitIfNull(notifications)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "condition" to condition,
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "filters" to SdkClient.omitIfNull(filters),
+                        "notifications" to SdkClient.omitIfNull(notifications),
+                    ),
                 operationId = "createahealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -116,8 +125,9 @@ internal object OrganizationCreateahealthalertruleOperation {
 
 internal object OrganizationListhealthalertrulesOperation {
     /**
-     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to control
-     * the page size. Follow the `next` cursor to continue, even when a page contains no data.
+     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use
+     * `limit` to control the page size. Follow the `next` cursor to continue, even when a page
+     * contains no data.
      *
      * List organization-owned health alert rules. Follow next even when a page has no data.
      */
@@ -127,19 +137,30 @@ internal object OrganizationListhealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRulePageResource {
-        return listhealthalertrulesWithRawResponse(clientConfig, type, enabled, limit, page, options).data
+        return listhealthalertrulesWithRawResponse(
+                clientConfig,
+                type,
+                enabled,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [listhealthalertrules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listhealthalertrules], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listhealthalertrulesWithRawResponse(
         clientConfig: ClientConfig,
         type: RuleType? = null,
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRulePageResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -154,21 +175,23 @@ internal object OrganizationListhealthalertrulesOperation {
                 "GET",
                 "/organization/health/alert_rules",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "enabled" to SdkClient.queryValue(enabled),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "enabled" to SdkClient.queryValue(enabled),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listhealthalertrules",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to control
-     * the page size. Follow the `next` cursor to continue, even when a page contains no data.
+     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use
+     * `limit` to control the page size. Follow the `next` cursor to continue, even when a page
+     * contains no data.
      *
      * List organization-owned health alert rules. Follow next even when a page has no data.
      */
@@ -178,7 +201,7 @@ internal object OrganizationListhealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HealthAlertRuleResource> =
         sdkItems(listhealthalertrulesPages(clientConfig, type, enabled, limit, page, options))
 
@@ -189,38 +212,41 @@ internal object OrganizationListhealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> = sdkPages(page) { position ->
-        val answer = listhealthalertrules(clientConfig, type, enabled, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> =
+        sdkPages(page) { position ->
+            val answer = listhealthalertrules(clientConfig, type, enabled, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationRetrieveahealthalertruleOperation {
     /**
-     * Retrieves the current configuration of an organization-owned health alert rule. Use the alert rule identifier to
-     * inspect its condition, filters, notification settings, enabled state, and version.
+     * Retrieves the current configuration of an organization-owned health alert rule. Use the alert
+     * rule identifier to inspect its condition, filters, notification settings, enabled state, and
+     * version.
      *
      * Retrieve the current configuration of an organization-owned health alert rule.
      */
     suspend fun retrieveahealthalertrule(
         clientConfig: ClientConfig,
         alertRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return retrieveahealthalertruleWithRawResponse(clientConfig, alertRuleId, options).data
     }
 
     /**
-     * [retrieveahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveahealthalertrule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveahealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         alertRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
@@ -231,7 +257,7 @@ internal object OrganizationRetrieveahealthalertruleOperation {
                     "/${SdkClient.encodePathSegment(alertRuleId, name = "alert_rule_id")}",
                 config = clientConfig,
                 operationId = "retrieveahealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -239,17 +265,17 @@ internal object OrganizationRetrieveahealthalertruleOperation {
 
 internal object OrganizationUpdateahealthalertruleOperation {
     /**
-     * Updates an organization-owned health alert rule while preserving omitted fields. Supply the current
-     * `expected_version` to apply changes to the version you intend to update; create a new rule to change the
-     * condition type.
+     * Updates an organization-owned health alert rule while preserving omitted fields. Supply the
+     * current `expected_version` to apply changes to the version you intend to update; create a new
+     * rule to change the condition type.
      *
-     * Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+     * Update an organization-owned health alert rule using its current version. Omitted fields are
+     * preserved.
      *
-     * @param condition Update settings for the current condition type. To change the
-     *   type, create a new alert rule.
-     * @param notifications Partially update notification settings. Omitted channels
-     *   and fields retain their current values. An empty object resets both channels
-     *   to disabled.
+     * @param condition Update settings for the current condition type. To change the type, create a
+     *   new alert rule.
+     * @param notifications Partially update notification settings. Omitted channels and fields
+     *   retain their current values. An empty object resets both channels to disabled.
      */
     suspend fun updateahealthalertrule(
         clientConfig: ClientConfig,
@@ -260,22 +286,26 @@ internal object OrganizationUpdateahealthalertruleOperation {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return updateahealthalertruleWithRawResponse(
-            clientConfig,
-            alertRuleId,
-            expectedVersion,
-            name,
-            enabled,
-            condition,
-            filters,
-            notifications,
-            options
-        ).data
+                clientConfig,
+                alertRuleId,
+                expectedVersion,
+                name,
+                enabled,
+                condition,
+                filters,
+                notifications,
+                options,
+            )
+            .data
     }
 
-    /** [updateahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateahealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         alertRuleId: String,
@@ -285,11 +315,15 @@ internal object OrganizationUpdateahealthalertruleOperation {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
-        Validation.validateRange("expected_version", expectedVersion, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "expected_version",
+            expectedVersion,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
@@ -301,16 +335,17 @@ internal object OrganizationUpdateahealthalertruleOperation {
                 "/organization/health/alert_rules" +
                     "/${SdkClient.encodePathSegment(alertRuleId, name = "alert_rule_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "expected_version" to expectedVersion,
-                    "name" to SdkClient.omitIfNull(name),
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "condition" to SdkClient.omitIfNull(condition),
-                    "filters" to SdkClient.omitIfNull(filters),
-                    "notifications" to SdkClient.omitIfNull(notifications)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "expected_version" to expectedVersion,
+                        "name" to SdkClient.omitIfNull(name),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "condition" to SdkClient.omitIfNull(condition),
+                        "filters" to SdkClient.omitIfNull(filters),
+                        "notifications" to SdkClient.omitIfNull(notifications),
+                    ),
                 operationId = "updateahealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -318,8 +353,8 @@ internal object OrganizationUpdateahealthalertruleOperation {
 
 internal object OrganizationDeleteahealthalertruleOperation {
     /**
-     * Deletes an organization-owned health alert rule. Provide its current `expected_version` to apply the deletion
-     * against the version you intend to remove.
+     * Deletes an organization-owned health alert rule. Provide its current `expected_version` to
+     * apply the deletion against the version you intend to remove.
      *
      * Delete an organization-owned health alert rule using its current version.
      */
@@ -327,21 +362,34 @@ internal object OrganizationDeleteahealthalertruleOperation {
         clientConfig: ClientConfig,
         alertRuleId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHealthAlertRuleResource {
-        return deleteahealthalertruleWithRawResponse(clientConfig, alertRuleId, expectedVersion, options).data
+        return deleteahealthalertruleWithRawResponse(
+                clientConfig,
+                alertRuleId,
+                expectedVersion,
+                options,
+            )
+            .data
     }
 
-    /** [deleteahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteahealthalertrule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteahealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         alertRuleId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedHealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
-        Validation.validateRange("expected_version", expectedVersion, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "expected_version",
+            expectedVersion,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         return SdkClient.request<DeletedHealthAlertRuleResource>(
             SdkClient.RequestSpec(
@@ -351,7 +399,7 @@ internal object OrganizationDeleteahealthalertruleOperation {
                 config = clientConfig,
                 query = mapOf("expected_version" to SdkClient.queryValue(expectedVersion)),
                 operationId = "deleteahealthalertrule",
-                options = options
+                options = options,
             )
         )
     }

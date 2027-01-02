@@ -13,37 +13,24 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContainerFileCitationParam(
-    /**
-     * The citation type. Always `container_file_citation`.
-     */
+    /** The citation type. Always `container_file_citation`. */
     val type: BetaContainerFileCitationParamTypeEnum,
-    /**
-     * The index of the first character of the citation in the message.
-     */
+    /** The index of the first character of the citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The index of the last character of the citation in the message.
-     */
+    /** The index of the last character of the citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The ID of the container.
-     */
+    /** The ID of the container. */
     @JsonProperty("container_id") val containerId: String,
-    /**
-     * The ID of the container file.
-     */
+    /** The ID of the container file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The filename of the container file cited.
-     */
-    val filename: String
+    /** The filename of the container file cited. */
+    val filename: String,
 ) : SdkResource(), BetaOutputTextContentParamAnnotationsItem
 
-/**
- * The citation type. Always `container_file_citation`.
- */
+/** The citation type. Always `container_file_citation`. */
 enum class BetaContainerFileCitationParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_FILE_CITATION("container_file_citation");
 
@@ -52,34 +39,26 @@ enum class BetaContainerFileCitationParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFileCitationParam(
-    /**
-     * The citation type. Always `file_citation`.
-     */
+    /** The citation type. Always `file_citation`. */
     val type: BetaFileCitationParamTypeEnum,
-    /**
-     * The index of the file in the list of files.
-     */
+    /** The index of the file in the list of files. */
     val index: Long,
-    /**
-     * The ID of the file.
-     */
+    /** The ID of the file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The filename of the file cited.
-     */
-    val filename: String
+    /** The filename of the file cited. */
+    val filename: String,
 ) : SdkResource(), BetaOutputTextContentParamAnnotationsItem
 
-/**
- * The citation type. Always `file_citation`.
- */
+/** The citation type. Always `file_citation`. */
 enum class BetaFileCitationParamTypeEnum(@JsonValue val value: String) {
     FILE_CITATION("file_citation");
 
@@ -88,8 +67,9 @@ enum class BetaFileCitationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -97,19 +77,25 @@ enum class BetaFileCitationParamTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaOutputItem.Unknown::class
+    defaultImpl = BetaOutputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaOutputMessage::class, name = "message"),
     JsonSubTypes.Type(value = BetaFileSearchToolCall::class, name = "file_search_call"),
     JsonSubTypes.Type(value = BetaFunctionToolCall::class, name = "function_call"),
-    JsonSubTypes.Type(value = BetaFunctionToolCallOutputResource::class, name = "function_call_output"),
+    JsonSubTypes.Type(
+        value = BetaFunctionToolCallOutputResource::class,
+        name = "function_call_output",
+    ),
     JsonSubTypes.Type(value = BetaAgentMessage::class, name = "agent_message"),
     JsonSubTypes.Type(value = BetaMultiAgentCall::class, name = "multi_agent_call"),
     JsonSubTypes.Type(value = BetaMultiAgentCallOutput::class, name = "multi_agent_call_output"),
     JsonSubTypes.Type(value = BetaWebSearchToolCall::class, name = "web_search_call"),
     JsonSubTypes.Type(value = BetaComputerToolCall::class, name = "computer_call"),
-    JsonSubTypes.Type(value = BetaComputerToolCallOutputResource::class, name = "computer_call_output"),
+    JsonSubTypes.Type(
+        value = BetaComputerToolCallOutputResource::class,
+        name = "computer_call_output",
+    ),
     JsonSubTypes.Type(value = BetaReasoningItem::class, name = "reasoning"),
     JsonSubTypes.Type(value = BetaReasoningDeadline::class, name = "reasoning_deadline"),
     JsonSubTypes.Type(value = BetaCurrentTimeReminder::class, name = "current_time_reminder"),
@@ -126,27 +112,44 @@ enum class BetaFileCitationParamTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = BetaFunctionShellCall::class, name = "shell_call"),
     JsonSubTypes.Type(value = BetaFunctionShellCallOutput::class, name = "shell_call_output"),
     JsonSubTypes.Type(value = BetaApplyPatchToolCall::class, name = "apply_patch_call"),
-    JsonSubTypes.Type(value = BetaApplyPatchToolCallOutput::class, name = "apply_patch_call_output"),
+    JsonSubTypes.Type(
+        value = BetaApplyPatchToolCallOutput::class,
+        name = "apply_patch_call_output",
+    ),
     JsonSubTypes.Type(value = BetaMCPToolCall::class, name = "mcp_call"),
     JsonSubTypes.Type(value = BetaMCPListTools::class, name = "mcp_list_tools"),
     JsonSubTypes.Type(value = BetaMCPApprovalRequest::class, name = "mcp_approval_request"),
-    JsonSubTypes.Type(value = BetaMCPApprovalResponseResource::class, name = "mcp_approval_response"),
+    JsonSubTypes.Type(
+        value = BetaMCPApprovalResponseResource::class,
+        name = "mcp_approval_response",
+    ),
     JsonSubTypes.Type(value = BetaCustomToolCall::class, name = "custom_tool_call"),
-    JsonSubTypes.Type(value = BetaCustomToolCallOutputResource::class, name = "custom_tool_call_output"),
+    JsonSubTypes.Type(
+        value = BetaCustomToolCallOutputResource::class,
+        name = "custom_tool_call_output",
+    ),
     JsonSubTypes.Type(value = BetaVideoMetadataCall::class, name = "video_metadata_call"),
-    JsonSubTypes.Type(value = BetaVideoMetadataCallOutput::class, name = "video_metadata_call_output"),
+    JsonSubTypes.Type(
+        value = BetaVideoMetadataCallOutput::class,
+        name = "video_metadata_call_output",
+    ),
     JsonSubTypes.Type(value = BetaVideoReadCall::class, name = "video_read_call"),
     JsonSubTypes.Type(value = BetaVideoReadCallOutput::class, name = "video_read_call_output"),
-    JsonSubTypes.Type(value = BetaResponseConfigurationUpdate::class, name = "configuration_update")
+    JsonSubTypes.Type(
+        value = BetaResponseConfigurationUpdate::class,
+        name = "configuration_update",
+    ),
 )
 sealed interface BetaOutputItem {
     /** A [BetaOutputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaOutputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaOutputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -154,41 +157,37 @@ sealed interface BetaOutputItem {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaOutputMessageContent.Unknown::class
+    defaultImpl = BetaOutputMessageContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaOutputTextContent::class, name = "output_text"),
-    JsonSubTypes.Type(value = BetaRefusalContent::class, name = "refusal")
+    JsonSubTypes.Type(value = BetaRefusalContent::class, name = "refusal"),
 )
 sealed interface BetaOutputMessageContent {
-    /** A [BetaOutputMessageContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaOutputMessageContent {
+    /**
+     * A [BetaOutputMessageContent] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaOutputMessageContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class BetaOutputTextContentParam(
-    /**
-     * The content type. Always `output_text`.
-     */
+    /** The content type. Always `output_text`. */
     val type: BetaOutputTextContentParamTypeEnum,
-    /**
-     * The text content.
-     */
+    /** The text content. */
     val text: String,
-    /**
-     * Citations associated with the text content.
-     */
-    val annotations: List<BetaOutputTextContentParamAnnotationsItem>? = null
+    /** Citations associated with the text content. */
+    val annotations: List<BetaOutputTextContentParamAnnotationsItem>? = null,
 ) : SdkResource()
 
-/**
- * The content type. Always `output_text`.
- */
+/** The content type. Always `output_text`. */
 enum class BetaOutputTextContentParamTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
 
@@ -197,8 +196,9 @@ enum class BetaOutputTextContentParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -206,51 +206,48 @@ enum class BetaOutputTextContentParamTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaOutputTextContentParamAnnotationsItem.Unknown::class
+    defaultImpl = BetaOutputTextContentParamAnnotationsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaFileCitationParam::class, name = "file_citation"),
     JsonSubTypes.Type(value = BetaUrlCitationParam::class, name = "url_citation"),
-    JsonSubTypes.Type(value = BetaContainerFileCitationParam::class, name = "container_file_citation")
+    JsonSubTypes.Type(
+        value = BetaContainerFileCitationParam::class,
+        name = "container_file_citation",
+    ),
 )
 sealed interface BetaOutputTextContentParamAnnotationsItem {
-    /** A [BetaOutputTextContentParamAnnotationsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaOutputTextContentParamAnnotationsItem {
+    /**
+     * A [BetaOutputTextContentParamAnnotationsItem] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaOutputTextContentParamAnnotationsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUrlCitationParam(
-    /**
-     * The citation type. Always `url_citation`.
-     */
+    /** The citation type. Always `url_citation`. */
     val type: BetaUrlCitationParamTypeEnum,
-    /**
-     * The index of the first character of the citation in the message.
-     */
+    /** The index of the first character of the citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The index of the last character of the citation in the message.
-     */
+    /** The index of the last character of the citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The URL of the cited resource.
-     */
+    /** The URL of the cited resource. */
     val url: String,
-    /**
-     * The title of the cited resource.
-     */
-    val title: String
+    /** The title of the cited resource. */
+    val title: String,
 ) : SdkResource(), BetaOutputTextContentParamAnnotationsItem
 
-/**
- * The citation type. Always `url_citation`.
- */
+/** The citation type. Always `url_citation`. */
 enum class BetaUrlCitationParamTypeEnum(@JsonValue val value: String) {
     URL_CITATION("url_citation");
 
@@ -259,7 +256,8 @@ enum class BetaUrlCitationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

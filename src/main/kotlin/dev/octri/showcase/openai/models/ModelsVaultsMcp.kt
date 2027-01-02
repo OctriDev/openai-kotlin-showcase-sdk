@@ -14,72 +14,66 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Configuration used to refresh an MCP OAuth access token, excluding secret values.
- */
+/** Configuration used to refresh an MCP OAuth access token, excluding secret values. */
 data class McpOauthRefreshResource(
-    /**
-     * The HTTPS OAuth token endpoint used for refresh.
-     */
+    /** The HTTPS OAuth token endpoint used for refresh. */
     @JsonProperty("token_endpoint") val tokenEndpoint: String,
-    /**
-     * The OAuth client ID used when requesting a new access token.
-     */
+    /** The OAuth client ID used when requesting a new access token. */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * The resource URI sent to the OAuth token endpoint during refresh, if configured.
-     */
+    /** The resource URI sent to the OAuth token endpoint during refresh, if configured. */
     @get:JsonInclude val resource: String?,
-    /**
-     * Space-separated OAuth scopes requested during refresh, if configured.
-     */
+    /** Space-separated OAuth scopes requested during refresh, if configured. */
     @get:JsonInclude val scope: String?,
-    /**
-     * How the OAuth client authenticates to the token endpoint, excluding its client secret.
-     */
-    @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: McpOauthTokenEndpointAuthResource
+    /** How the OAuth client authenticates to the token endpoint, excluding its client secret. */
+    @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: McpOauthTokenEndpointAuthResource,
 ) : SdkResource()
 
-/**
- * The client authentication method used for OAuth token refresh.
- */
+/** The client authentication method used for OAuth token refresh. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = McpOauthTokenEndpointAuthResource.Unknown::class
+    defaultImpl = McpOauthTokenEndpointAuthResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = McpOauthTokenEndpointAuthResourceNone::class, name = "none"),
-    JsonSubTypes.Type(value = McpOauthTokenEndpointAuthResourceClientSecretBasic::class, name = "client_secret_basic"),
-    JsonSubTypes.Type(value = McpOauthTokenEndpointAuthResourceClientSecretPost::class, name = "client_secret_post")
+    JsonSubTypes.Type(
+        value = McpOauthTokenEndpointAuthResourceClientSecretBasic::class,
+        name = "client_secret_basic",
+    ),
+    JsonSubTypes.Type(
+        value = McpOauthTokenEndpointAuthResourceClientSecretPost::class,
+        name = "client_secret_post",
+    ),
 )
 sealed interface McpOauthTokenEndpointAuthResource {
-    /** A [McpOauthTokenEndpointAuthResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : McpOauthTokenEndpointAuthResource {
+    /**
+     * A [McpOauthTokenEndpointAuthResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : McpOauthTokenEndpointAuthResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Sends the client ID and secret using HTTP Basic authentication.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID and secret using HTTP Basic authentication. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpOauthTokenEndpointAuthResourceClientSecretBasic(
-    /**
-     * The type of the object. Always `client_secret_basic`.
-     */
+    /** The type of the object. Always `client_secret_basic`. */
     val type: McpOauthTokenEndpointAuthResourceClientSecretBasicTypeEnum
 ) : SdkResource(), McpOauthTokenEndpointAuthResource
 
-/**
- * The type of the object. Always `client_secret_basic`.
- */
-enum class McpOauthTokenEndpointAuthResourceClientSecretBasicTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `client_secret_basic`. */
+enum class McpOauthTokenEndpointAuthResourceClientSecretBasicTypeEnum(
+    @JsonValue val value: String
+) {
     CLIENT_SECRET_BASIC("client_secret_basic");
 
     override fun toString() = value
@@ -87,25 +81,21 @@ enum class McpOauthTokenEndpointAuthResourceClientSecretBasicTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Sends the client ID and secret in the token request body.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID and secret in the token request body. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpOauthTokenEndpointAuthResourceClientSecretPost(
-    /**
-     * The type of the object. Always `client_secret_post`.
-     */
+    /** The type of the object. Always `client_secret_post`. */
     val type: McpOauthTokenEndpointAuthResourceClientSecretPostTypeEnum
 ) : SdkResource(), McpOauthTokenEndpointAuthResource
 
-/**
- * The type of the object. Always `client_secret_post`.
- */
+/** The type of the object. Always `client_secret_post`. */
 enum class McpOauthTokenEndpointAuthResourceClientSecretPostTypeEnum(@JsonValue val value: String) {
     CLIENT_SECRET_POST("client_secret_post");
 
@@ -114,25 +104,21 @@ enum class McpOauthTokenEndpointAuthResourceClientSecretPostTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Sends the client ID without a client secret.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID without a client secret. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpOauthTokenEndpointAuthResourceNone(
-    /**
-     * The type of the object. Always `none`.
-     */
+    /** The type of the object. Always `none`. */
     val type: McpOauthTokenEndpointAuthResourceNoneTypeEnum
 ) : SdkResource(), McpOauthTokenEndpointAuthResource
 
-/**
- * The type of the object. Always `none`.
- */
+/** The type of the object. Always `none`. */
 enum class McpOauthTokenEndpointAuthResourceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -141,7 +127,8 @@ enum class McpOauthTokenEndpointAuthResourceNoneTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

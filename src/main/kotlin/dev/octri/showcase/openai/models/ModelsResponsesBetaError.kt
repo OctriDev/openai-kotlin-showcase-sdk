@@ -11,9 +11,8 @@ data class BetaError(
     val message: String,
     @get:JsonInclude val param: String?,
     val type: String,
-    val misalignment: BetaMisalignmentErrorDetailsResource? = null
+    val misalignment: BetaMisalignmentErrorDetailsResource? = null,
 ) : SdkResource()
 
-data class BetaErrorResponse(
-    val error: BetaError
-) : SdkResource(), dev.octri.showcase.openai.ErrorBody
+data class BetaErrorResponse(val error: BetaError) :
+    SdkResource(), dev.octri.showcase.openai.ErrorBody

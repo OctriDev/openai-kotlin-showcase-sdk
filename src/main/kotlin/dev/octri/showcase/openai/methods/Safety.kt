@@ -15,8 +15,8 @@ import dev.octri.showcase.openai.models.SafetyCaseResource
 object Safety {
 
     /**
-     * Retrieves a safety case by its identifier. Use `id` to select the case; the identifier must be no longer than 128
-     * characters and the case must be accessible to the caller.
+     * Retrieves a safety case by its identifier. Use `id` to select the case; the identifier must
+     * be no longer than 128 characters and the case must be accessible to the caller.
      *
      * Get a safety case by ID.
      *
@@ -25,16 +25,19 @@ object Safety {
     suspend fun retrieveSafetyCase(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SafetyCaseResource {
         return retrieveSafetyCaseWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [retrieveSafetyCase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveSafetyCase], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveSafetyCaseWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SafetyCaseResource> {
         Validation.validateLength("id", id, Validation.LengthOpts(max = 128))
 
@@ -45,13 +48,14 @@ object Safety {
                 config = clientConfig,
                 operationId = "retrieveSafetyCase",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -64,16 +68,19 @@ object Safety {
     suspend fun retrieveSafetyAlert(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SafetyAlertResource {
         return retrieveSafetyAlertWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [retrieveSafetyAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveSafetyAlert], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveSafetyAlertWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SafetyAlertResource> {
         Validation.validateLength("id", id, Validation.LengthOpts(max = 38))
 
@@ -84,14 +91,14 @@ object Safety {
                 config = clientConfig,
                 operationId = "retrieveSafetyAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

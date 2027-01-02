@@ -14,59 +14,61 @@ import kotlin.reflect.KProperty1
 
 data class SubmitToolOutputsRunRequestToolOutputsItem(
     /**
-     * The ID of the tool call in the `required_action` object within the run object the output is being submitted for.
+     * The ID of the tool call in the `required_action` object within the run object the output is
+     * being submitted for.
      */
     @JsonProperty("tool_call_id") val toolCallId: String? = null,
-    /**
-     * The output of the tool call to be submitted to continue the run.
-     */
-    val output: String? = null
+    /** The output of the tool call to be submitted to continue the run. */
+    val output: String? = null,
 ) : SdkResource()
 
 data class SubmitToolOutputsRunRequest(
-    /**
-     * A list of tools for which the outputs are being submitted.
-     */
+    /** A list of tools for which the outputs are being submitted. */
     @JsonProperty("tool_outputs") val toolOutputs: List<SubmitToolOutputsRunRequestToolOutputsItem>,
     val stream: Boolean? = null,
-    /** The fields to send as null, such as `SubmitToolOutputsRunRequest::stream`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SubmitToolOutputsRunRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `SubmitToolOutputsRunRequest::stream`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<SubmitToolOutputsRunRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Controls for how a thread will be truncated prior to the run. Use this to control the initial context window of the
- * run.
+ * Controls for how a thread will be truncated prior to the run. Use this to control the initial
+ * context window of the run.
  */
 data class TruncationObject(
     /**
-     * The truncation strategy to use for the thread. The default is `auto`. If set to `last_messages`, the thread will
-     * be truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the
-     * thread will be dropped to fit the context length of the model, `max_prompt_tokens`.
+     * The truncation strategy to use for the thread. The default is `auto`. If set to
+     * `last_messages`, the thread will be truncated to the n most recent messages in the thread.
+     * When set to `auto`, messages in the middle of the thread will be dropped to fit the context
+     * length of the model, `max_prompt_tokens`.
      */
     val type: TruncationObjectTypeEnum,
     @JsonProperty("last_messages") val lastMessages: Long? = null,
-    /** The fields to send as null, such as `TruncationObject::lastMessages`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<TruncationObject, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `TruncationObject::lastMessages`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<TruncationObject, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The truncation strategy to use for the thread. The default is `auto`. If set to `last_messages`, the thread will be
- * truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the thread will
- * be dropped to fit the context length of the model, `max_prompt_tokens`.
+ * The truncation strategy to use for the thread. The default is `auto`. If set to `last_messages`,
+ * the thread will be truncated to the n most recent messages in the thread. When set to `auto`,
+ * messages in the middle of the thread will be dropped to fit the context length of the model,
+ * `max_prompt_tokens`.
  */
-class TruncationObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TruncationObjectTypeEnum && value == other.value
+class TruncationObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TruncationObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,6 +77,7 @@ class TruncationObjectTypeEnum private constructor(
         @JvmField val LAST_MESSAGES = TruncationObjectTypeEnum("last_messages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TruncationObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TruncationObjectTypeEnum(value)
     }
 }

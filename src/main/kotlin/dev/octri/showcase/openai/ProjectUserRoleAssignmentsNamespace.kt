@@ -11,93 +11,88 @@ import dev.octri.showcase.openai.models.UserRoleAssignment
 import kotlinx.coroutines.flow.Flow
 
 class ProjectUserRoleAssignmentsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Lists the project roles assigned to a user within a project.
-     */
+    /** Lists the project roles assigned to a user within a project. */
     suspend fun list(
         projectId: String,
         userId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleListResource {
-        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.listProjectUserRoleAssignments(
-            clientConfig,
-            projectId,
-            userId,
-            limit,
-            after,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+            .listProjectUserRoleAssignments(
+                clientConfig,
+                projectId,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
     }
 
-    /**
-     * Lists the project roles assigned to a user within a project.
-     */
+    /** Lists the project roles assigned to a user within a project. */
     fun listPaginated(
         projectId: String,
         userId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssignedRoleDetails> {
-        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.listProjectUserRoleAssignmentsPaginated(
-            clientConfig,
-            projectId,
-            userId,
-            limit,
-            after,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+            .listProjectUserRoleAssignmentsPaginated(
+                clientConfig,
+                projectId,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
     }
 
-    /**
-     * Lists the project roles assigned to a user within a project.
-     */
+    /** Lists the project roles assigned to a user within a project. */
     fun listPages(
         projectId: String,
         userId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> {
-        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.listProjectUserRoleAssignmentsPages(
-            clientConfig,
-            projectId,
-            userId,
-            limit,
-            after,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+            .listProjectUserRoleAssignmentsPages(
+                clientConfig,
+                projectId,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
     }
 
-    /**
-     * Assigns a project role to a user within a project.
-     */
+    /** Assigns a project role to a user within a project. */
     suspend fun assignProjectUserRole(
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserRoleAssignment {
         return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.assignProjectUserRole(
             clientConfig,
             projectId,
             userId,
             roleId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and `role_id` to identify the
-     * assignment and inspect its permissions and assignment details.
+     * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and `role_id` to
+     * identify the assignment and inspect its permissions and assignment details.
      *
      * Retrieves a project role assigned to a user.
      */
@@ -105,85 +100,85 @@ class ProjectUserRoleAssignmentsNamespace(private val clientConfig: ClientConfig
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedRoleDetails {
         return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.retrieveProjectUserRole(
             clientConfig,
             projectId,
             userId,
             roleId,
-            options
+            options,
         )
     }
 
-    /**
-     * Unassigns a project role from a user within a project.
-     */
+    /** Unassigns a project role from a user within a project. */
     suspend fun unassignProjectUserRole(
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedRoleAssignmentResource {
         return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.unassignProjectUserRole(
             clientConfig,
             projectId,
             userId,
             roleId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [ProjectUserRoleAssignmentsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [ProjectUserRoleAssignmentsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Lists the project roles assigned to a user within a project.
-         */
+        /** Lists the project roles assigned to a user within a project. */
         suspend fun list(
             projectId: String,
             userId: String,
             limit: Long? = null,
             after: String? = null,
             order: ListProjectUserRoleAssignmentsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleListResource> {
-            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.listProjectUserRoleAssignmentsWithRawResponse(
-                clientConfig,
-                projectId,
-                userId,
-                limit,
-                after,
-                order,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+                .listProjectUserRoleAssignmentsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    userId,
+                    limit,
+                    after,
+                    order,
+                    options,
+                )
         }
 
-        /**
-         * Assigns a project role to a user within a project.
-         */
+        /** Assigns a project role to a user within a project. */
         suspend fun assignProjectUserRole(
             projectId: String,
             userId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UserRoleAssignment> {
-            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.assignProjectUserRoleWithRawResponse(
-                clientConfig,
-                projectId,
-                userId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+                .assignProjectUserRoleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    userId,
+                    roleId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and `role_id` to identify the
-         * assignment and inspect its permissions and assignment details.
+         * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and
+         * `role_id` to identify the assignment and inspect its permissions and assignment details.
          *
          * Retrieves a project role assigned to a user.
          */
@@ -191,34 +186,33 @@ class ProjectUserRoleAssignmentsNamespace(private val clientConfig: ClientConfig
             projectId: String,
             userId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AssignedRoleDetails> {
-            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.retrieveProjectUserRoleWithRawResponse(
-                clientConfig,
-                projectId,
-                userId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+                .retrieveProjectUserRoleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    userId,
+                    roleId,
+                    options,
+                )
         }
 
-        /**
-         * Unassigns a project role from a user within a project.
-         */
+        /** Unassigns a project role from a user within a project. */
         suspend fun unassignProjectUserRole(
             projectId: String,
             userId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedRoleAssignmentResource> {
-            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments.unassignProjectUserRoleWithRawResponse(
-                clientConfig,
-                projectId,
-                userId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectUserRoleAssignments
+                .unassignProjectUserRoleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    userId,
+                    roleId,
+                    options,
+                )
         }
-
     }
 }

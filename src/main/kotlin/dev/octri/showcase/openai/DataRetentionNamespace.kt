@@ -10,35 +10,41 @@ import dev.octri.showcase.openai.models.UpdateProjectDataRetentionBodyRetentionT
 
 class DataRetentionNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the data retention controls configured for the organization. Use this operation to inspect the
-     * organization's current retention setting when reviewing its data handling configuration.
+     * Retrieves the data retention controls configured for the organization. Use this operation to
+     * inspect the organization's current retention setting when reviewing its data handling
+     * configuration.
      *
      * Retrieves organization data retention controls.
      */
     suspend fun retrieveOrganization(options: RequestOptions? = null): OrganizationDataRetention {
-        return dev.octri.showcase.openai.methods.DataRetention.retrieveOrganizationDataRetention(clientConfig, options)
+        return dev.octri.showcase.openai.methods.DataRetention.retrieveOrganizationDataRetention(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Updates the data retention controls configured for the organization. Supply `retention_type` to set the desired
-     * retention mode from the supported options. The response returns the updated organization data retention setting.
+     * Updates the data retention controls configured for the organization. Supply `retention_type`
+     * to set the desired retention mode from the supported options. The response returns the
+     * updated organization data retention setting.
      *
      * Updates organization data retention controls.
      */
     suspend fun updateOrganization(
         retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDataRetention {
         return dev.octri.showcase.openai.methods.DataRetention.updateOrganizationDataRetention(
             clientConfig,
             retentionType,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the data retention controls configured for a project. Use `project_id` to identify the project whose
-     * setting you want to inspect. The response includes the configured retention type.
+     * Retrieves the data retention controls configured for a project. Use `project_id` to identify
+     * the project whose setting you want to inspect. The response includes the configured retention
+     * type.
      *
      * Retrieves project data retention controls.
      */
@@ -46,97 +52,115 @@ class DataRetentionNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.openai.methods.DataRetention.retrieveProjectDataRetention(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the data retention controls for a project. Set `retention_type` to the desired retention setting; the
-     * value must be one of the supported types. The response returns the project's configured retention type.
+     * Updates the data retention controls for a project. Set `retention_type` to the desired
+     * retention setting; the value must be one of the supported types. The response returns the
+     * project's configured retention type.
      *
      * Updates project data retention controls.
      */
     suspend fun update(
         projectId: String,
         retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectDataRetention {
         return dev.octri.showcase.openai.methods.DataRetention.updateProjectDataRetention(
             clientConfig,
             projectId,
             retentionType,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DataRetentionNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DataRetentionNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the data retention controls configured for the organization. Use this operation to inspect the
-         * organization's current retention setting when reviewing its data handling configuration.
+         * Retrieves the data retention controls configured for the organization. Use this operation
+         * to inspect the organization's current retention setting when reviewing its data handling
+         * configuration.
          *
          * Retrieves organization data retention controls.
          */
-        suspend fun retrieveOrganization(options: RequestOptions? = null): SdkResponse<OrganizationDataRetention> {
-            return dev.octri.showcase.openai.methods.DataRetention.retrieveOrganizationDataRetentionWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun retrieveOrganization(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationDataRetention> {
+            return dev.octri.showcase.openai.methods.DataRetention
+                .retrieveOrganizationDataRetentionWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Updates the data retention controls configured for the organization. Supply `retention_type` to set the
-         * desired retention mode from the supported options. The response returns the updated organization data
-         * retention setting.
+         * Updates the data retention controls configured for the organization. Supply
+         * `retention_type` to set the desired retention mode from the supported options. The
+         * response returns the updated organization data retention setting.
          *
          * Updates organization data retention controls.
          */
         suspend fun updateOrganization(
             retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDataRetention> {
-            return dev.octri.showcase.openai.methods.DataRetention.updateOrganizationDataRetentionWithRawResponse(
-                clientConfig,
-                retentionType,
-                options
-            )
+            return dev.octri.showcase.openai.methods.DataRetention
+                .updateOrganizationDataRetentionWithRawResponse(
+                    clientConfig,
+                    retentionType,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the data retention controls configured for a project. Use `project_id` to identify the project
-         * whose setting you want to inspect. The response includes the configured retention type.
+         * Retrieves the data retention controls configured for a project. Use `project_id` to
+         * identify the project whose setting you want to inspect. The response includes the
+         * configured retention type.
          *
          * Retrieves project data retention controls.
          */
-        suspend fun retrieve(projectId: String, options: RequestOptions? = null): SdkResponse<ProjectDataRetention> {
-            return dev.octri.showcase.openai.methods.DataRetention.retrieveProjectDataRetentionWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+        suspend fun retrieve(
+            projectId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ProjectDataRetention> {
+            return dev.octri.showcase.openai.methods.DataRetention
+                .retrieveProjectDataRetentionWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates the data retention controls for a project. Set `retention_type` to the desired retention setting; the
-         * value must be one of the supported types. The response returns the project's configured retention type.
+         * Updates the data retention controls for a project. Set `retention_type` to the desired
+         * retention setting; the value must be one of the supported types. The response returns the
+         * project's configured retention type.
          *
          * Updates project data retention controls.
          */
         suspend fun update(
             projectId: String,
             retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectDataRetention> {
-            return dev.octri.showcase.openai.methods.DataRetention.updateProjectDataRetentionWithRawResponse(
-                clientConfig,
-                projectId,
-                retentionType,
-                options
-            )
+            return dev.octri.showcase.openai.methods.DataRetention
+                .updateProjectDataRetentionWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    retentionType,
+                    options,
+                )
         }
-
     }
 }

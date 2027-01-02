@@ -12,39 +12,33 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Network access for an OpenAI-hosted environment.
- */
+/** Network access for an OpenAI-hosted environment. */
 data class NetworkPolicyParam(
-    /**
-     * The environment's network access mode.
-     */
+    /** The environment's network access mode. */
     val access: NetworkAccessParam,
-    /**
-     * Domains the environment may access when network access is restricted.
-     */
+    /** Domains the environment may access when network access is restricted. */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access:
-     * restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
+     * Domains blocked for both executor and browser when access is restricted. A nonempty list
+     * requires `access: restricted` and cannot be combined with nonempty `allowed_domains`.
+     * Wildcard domains are not supported.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /** The fields to send as null, such as `NetworkPolicyParam::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<NetworkPolicyParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `NetworkPolicyParam::allowedDomains`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<NetworkPolicyParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The network access mode for an OpenAI-hosted environment.
- */
-class NetworkAccessParam private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The network access mode for an OpenAI-hosted environment. */
+class NetworkAccessParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is NetworkAccessParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,32 +48,26 @@ class NetworkAccessParam private constructor(
         @JvmField val RESTRICTED = NetworkAccessParam("restricted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NetworkAccessParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = NetworkAccessParam(value)
     }
 }
 
-/**
- * Network access for an OpenAI-hosted environment.
- */
+/** Network access for an OpenAI-hosted environment. */
 data class NetworkPolicyResource(
-    /**
-     * The environment's network access mode.
-     */
+    /** The environment's network access mode. */
     val access: NetworkAccessResource,
-    /**
-     * Domains the environment may access when network access is restricted.
-     */
-    @JsonProperty("allowed_domains") val allowedDomains: List<String>
+    /** Domains the environment may access when network access is restricted. */
+    @JsonProperty("allowed_domains") val allowedDomains: List<String>,
 ) : SdkResource()
 
-/**
- * The network access mode for an OpenAI-hosted environment.
- */
-class NetworkAccessResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NetworkAccessResource && value == other.value
+/** The network access mode for an OpenAI-hosted environment. */
+class NetworkAccessResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NetworkAccessResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,6 +77,7 @@ class NetworkAccessResource private constructor(
         @JvmField val RESTRICTED = NetworkAccessResource("restricted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NetworkAccessResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = NetworkAccessResource(value)
     }
 }

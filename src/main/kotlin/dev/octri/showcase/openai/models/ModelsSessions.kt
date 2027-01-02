@@ -17,80 +17,62 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Controls whether ChatKit automatically generates thread titles.
- */
+/** Controls whether ChatKit automatically generates thread titles. */
 data class AutomaticThreadTitlingParam(
-    /**
-     * Enable automatic thread title generation. Defaults to true.
-     */
+    /** Enable automatic thread title generation. Defaults to true. */
     val enabled: Boolean? = null
 ) : SdkResource()
 
-/**
- * Optional per-session configuration settings for ChatKit behavior.
- */
+/** Optional per-session configuration settings for ChatKit behavior. */
 data class ChatkitConfigurationParam(
     /**
-     * Configuration for automatic thread titling. When omitted, automatic thread titling is enabled by default.
+     * Configuration for automatic thread titling. When omitted, automatic thread titling is enabled
+     * by default.
      */
-    @JsonProperty("automatic_thread_titling") val automaticThreadTitling: AutomaticThreadTitlingParam? = null,
+    @JsonProperty("automatic_thread_titling")
+    val automaticThreadTitling: AutomaticThreadTitlingParam? = null,
     /**
-     * Configuration for upload enablement and limits. When omitted, uploads are disabled by default (max_files 10,
-     * max_file_size 512 MB).
+     * Configuration for upload enablement and limits. When omitted, uploads are disabled by default
+     * (max_files 10, max_file_size 512 MB).
      */
     @JsonProperty("file_upload") val fileUpload: FileUploadParam? = null,
     /**
-     * Configuration for chat history retention. When omitted, history is enabled by default with no limit on
-     * recent_threads (null).
+     * Configuration for chat history retention. When omitted, history is enabled by default with no
+     * limit on recent_threads (null).
      */
-    val history: HistoryParam? = null
+    val history: HistoryParam? = null,
 ) : SdkResource()
 
-/**
- * Parameters for provisioning a new ChatKit session.
- */
+/** Parameters for provisioning a new ChatKit session. */
 data class CreateChatSessionBody(
-    /**
-     * Workflow that powers the session.
-     */
+    /** Workflow that powers the session. */
     val workflow: WorkflowParam,
     /**
-     * A free-form string that identifies your end user; ensures this Session can access other objects that have the
-     * same `user` scope.
+     * A free-form string that identifies your end user; ensures this Session can access other
+     * objects that have the same `user` scope.
      */
     val user: String,
     /**
-     * Optional override for session expiration timing in seconds from creation. Defaults to 10 minutes.
+     * Optional override for session expiration timing in seconds from creation. Defaults to 10
+     * minutes.
      */
     @JsonProperty("expires_after") val expiresAfter: ExpiresAfterParam? = null,
-    /**
-     * Optional override for per-minute request limits. When omitted, defaults to 10.
-     */
+    /** Optional override for per-minute request limits. When omitted, defaults to 10. */
     @JsonProperty("rate_limits") val rateLimits: RateLimitsParam? = null,
-    /**
-     * Optional overrides for ChatKit runtime configuration features
-     */
-    @JsonProperty("chatkit_configuration") val chatkitConfiguration: ChatkitConfigurationParam? = null
+    /** Optional overrides for ChatKit runtime configuration features */
+    @JsonProperty("chatkit_configuration")
+    val chatkitConfiguration: ChatkitConfigurationParam? = null,
 ) : SdkResource()
 
-/**
- * Controls when the session expires relative to an anchor timestamp.
- */
+/** Controls when the session expires relative to an anchor timestamp. */
 data class ExpiresAfterParam(
-    /**
-     * Base timestamp used to calculate expiration. Currently fixed to `created_at`.
-     */
+    /** Base timestamp used to calculate expiration. Currently fixed to `created_at`. */
     val anchor: ExpiresAfterParamAnchorEnum,
-    /**
-     * Number of seconds after the anchor when the session expires.
-     */
-    val seconds: Long
+    /** Number of seconds after the anchor when the session expires. */
+    val seconds: Long,
 ) : SdkResource()
 
-/**
- * Base timestamp used to calculate expiration. Currently fixed to `created_at`.
- */
+/** Base timestamp used to calculate expiration. Currently fixed to `created_at`. */
 enum class ExpiresAfterParamAnchorEnum(@JsonValue val value: String) {
     CREATED_AT("created_at");
 
@@ -99,74 +81,56 @@ enum class ExpiresAfterParamAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Controls whether users can upload files.
- */
+/** Controls whether users can upload files. */
 data class FileUploadParam(
-    /**
-     * Enable uploads for this session. Defaults to false.
-     */
+    /** Enable uploads for this session. Defaults to false. */
     val enabled: Boolean? = null,
     /**
-     * Maximum size in megabytes for each uploaded file. Defaults to 512 MB, which is the maximum allowable size.
+     * Maximum size in megabytes for each uploaded file. Defaults to 512 MB, which is the maximum
+     * allowable size.
      */
     @JsonProperty("max_file_size") val maxFileSize: Long? = null,
-    /**
-     * Maximum number of files that can be uploaded to the session. Defaults to 10.
-     */
-    @JsonProperty("max_files") val maxFiles: Long? = null
+    /** Maximum number of files that can be uploaded to the session. Defaults to 10. */
+    @JsonProperty("max_files") val maxFiles: Long? = null,
 ) : SdkResource()
 
-/**
- * Controls how much historical context is retained for the session.
- */
+/** Controls how much historical context is retained for the session. */
 data class HistoryParam(
-    /**
-     * Enables chat users to access previous ChatKit threads. Defaults to true.
-     */
+    /** Enables chat users to access previous ChatKit threads. Defaults to true. */
     val enabled: Boolean? = null,
-    /**
-     * Number of recent ChatKit threads users have access to. Defaults to unlimited when unset.
-     */
-    @JsonProperty("recent_threads") val recentThreads: Long? = null
+    /** Number of recent ChatKit threads users have access to. Defaults to unlimited when unset. */
+    @JsonProperty("recent_threads") val recentThreads: Long? = null,
 ) : SdkResource()
 
-/**
- * Controls request rate limits for the session.
- */
+/** Controls request rate limits for the session. */
 data class RateLimitsParam(
-    /**
-     * Maximum number of requests allowed per minute for the session. Defaults to 10.
-     */
+    /** Maximum number of requests allowed per minute for the session. Defaults to 10. */
     @JsonProperty("max_requests_per_1_minute") val maxRequestsPer1Minute: Long? = null
 ) : SdkResource()
 
-/**
- * Workflow reference and overrides applied to the chat session.
- */
+/** Workflow reference and overrides applied to the chat session. */
 data class WorkflowParam(
-    /**
-     * Identifier for the workflow invoked by the session.
-     */
+    /** Identifier for the workflow invoked by the session. */
     val id: String,
-    /**
-     * Specific workflow version to run. Defaults to the latest deployed version.
-     */
+    /** Specific workflow version to run. Defaults to the latest deployed version. */
     val version: String? = null,
     /**
-     * State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and
-     * the map defaults to an empty object.
+     * State variables forwarded to the workflow. Keys may be up to 64 characters, values must be
+     * primitive types, and the map defaults to an empty object.
      */
-    @JsonProperty("state_variables") val stateVariables: Map<String, WorkflowParamStateVariablesValue>? = null,
+    @JsonProperty("state_variables")
+    val stateVariables: Map<String, WorkflowParamStateVariablesValue>? = null,
     /**
-     * Optional tracing overrides for the workflow invocation. When omitted, tracing is enabled by default.
+     * Optional tracing overrides for the workflow invocation. When omitted, tracing is enabled by
+     * default.
      */
-    val tracing: WorkflowTracingParam? = null
+    val tracing: WorkflowTracingParam? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = WorkflowParamStateVariablesValue.Deserializer::class)
@@ -180,44 +144,53 @@ sealed interface WorkflowParamStateVariablesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WorkflowParamStateVariablesValue::class.java,
-                    "no WorkflowParamStateVariablesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WorkflowParamStateVariablesValue::class.java,
+                        "no WorkflowParamStateVariablesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : WorkflowParamStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : WorkflowParamStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : WorkflowParamStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : WorkflowParamStateVariablesValue
 
     companion object {
         fun of(value: String): WorkflowParamStateVariablesValue = StringValue(value)
+
         fun of(value: Long): WorkflowParamStateVariablesValue = LongValue(value)
+
         fun of(value: Boolean): WorkflowParamStateVariablesValue = BooleanValue(value)
+
         fun of(value: Double): WorkflowParamStateVariablesValue = DoubleValue(value)
     }
 }
 
-/**
- * Controls diagnostic tracing during the session.
- */
+/** Controls diagnostic tracing during the session. */
 data class WorkflowTracingParam(
-    /**
-     * Whether tracing is enabled during the session. Defaults to true.
-     */
+    /** Whether tracing is enabled during the session. Defaults to true. */
     val enabled: Boolean? = null
 ) : SdkResource()

@@ -9,8 +9,8 @@ import dev.octri.showcase.openai.models.QuestionParam
 
 class DecisionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Use this endpoint to quickly answer classification or scoring questions about some input. You can ask multiple
-     * questions in one request.
+     * Use this endpoint to quickly answer classification or scoring questions about some input. You
+     * can ask multiple questions in one request.
      */
     suspend fun create(
         model: String,
@@ -19,7 +19,7 @@ class DecisionsNamespace(private val clientConfig: ClientConfig) {
         safetyIdentifier: String? = null,
         promptCacheKey: String? = null,
         promptCacheOptions: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DecisionResponse {
         return dev.octri.showcase.openai.methods.Decisions.createDecision(
             clientConfig,
@@ -29,18 +29,24 @@ class DecisionsNamespace(private val clientConfig: ClientConfig) {
             safetyIdentifier,
             promptCacheKey,
             promptCacheOptions,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DecisionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DecisionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Use this endpoint to quickly answer classification or scoring questions about some input. You can ask
-         * multiple questions in one request.
+         * Use this endpoint to quickly answer classification or scoring questions about some input.
+         * You can ask multiple questions in one request.
          */
         suspend fun create(
             model: String,
@@ -49,7 +55,7 @@ class DecisionsNamespace(private val clientConfig: ClientConfig) {
             safetyIdentifier: String? = null,
             promptCacheKey: String? = null,
             promptCacheOptions: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DecisionResponse> {
             return dev.octri.showcase.openai.methods.Decisions.createDecisionWithRawResponse(
                 clientConfig,
@@ -59,9 +65,8 @@ class DecisionsNamespace(private val clientConfig: ClientConfig) {
                 safetyIdentifier,
                 promptCacheKey,
                 promptCacheOptions,
-                options
+                options,
             )
         }
-
     }
 }

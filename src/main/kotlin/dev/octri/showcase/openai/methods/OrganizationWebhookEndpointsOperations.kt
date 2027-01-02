@@ -32,21 +32,28 @@ internal object OrganizationListOrganizationWebhookEndpointsOperation {
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointListResource {
-        return listOrganizationWebhookEndpointsWithRawResponse(clientConfig, limit, after, order, options).data
+        return listOrganizationWebhookEndpointsWithRawResponse(
+                clientConfig,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationWebhookEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationWebhookEndpoints], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listOrganizationWebhookEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -57,13 +64,14 @@ internal object OrganizationListOrganizationWebhookEndpointsOperation {
                 "GET",
                 "/organization/webhook_endpoints",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listOrganizationWebhookEndpoints",
-                options = options
+                options = options,
             )
         )
     }
@@ -80,31 +88,35 @@ internal object OrganizationListOrganizationWebhookEndpointsOperation {
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationWebhookEndpointBody> =
         sdkItems(listOrganizationWebhookEndpointsPages(clientConfig, limit, after, order, options))
 
-    /** The pages of [listOrganizationWebhookEndpointsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listOrganizationWebhookEndpointsPaginated], each with the answer it came in.
+     */
     fun listOrganizationWebhookEndpointsPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationWebhookEndpointListResource, OrganizationWebhookEndpointBody>> =
         sdkPages(after) { position ->
-        val answer = listOrganizationWebhookEndpoints(clientConfig, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+            val answer =
+                listOrganizationWebhookEndpoints(clientConfig, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationCreateOrganizationWebhookEndpointOperation {
     /**
-     * Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists
-     * after a lost response, list the endpoints and rotate the matching endpoint's secret.
+     * Creates a webhook endpoint and returns its signing secret once. If a retry reports that the
+     * URL already exists after a lost response, list the endpoints and rotate the matching
+     * endpoint's secret.
      *
      * @param name A human-readable name for the webhook endpoint.
      * @param url The HTTPS URL that receives webhook deliveries.
@@ -115,21 +127,28 @@ internal object OrganizationCreateOrganizationWebhookEndpointOperation {
         name: String,
         url: String,
         eventTypes: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointWithSecretResource {
-        return createOrganizationWebhookEndpointWithRawResponse(clientConfig, name, url, eventTypes, options).data
+        return createOrganizationWebhookEndpointWithRawResponse(
+                clientConfig,
+                name,
+                url,
+                eventTypes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createOrganizationWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         url: String,
         eventTypes: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointWithSecretResource> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -145,7 +164,7 @@ internal object OrganizationCreateOrganizationWebhookEndpointOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name, "url" to url, "event_types" to eventTypes),
                 operationId = "createOrganizationWebhookEndpoint",
-                options = options
+                options = options,
             )
         )
     }
@@ -160,19 +179,24 @@ internal object OrganizationRetrieveOrganizationWebhookEndpointOperation {
     suspend fun retrieveOrganizationWebhookEndpoint(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointBody {
-        return retrieveOrganizationWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, options).data
+        return retrieveOrganizationWebhookEndpointWithRawResponse(
+                clientConfig,
+                webhookEndpointId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveOrganizationWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointBody> {
         return SdkClient.request<OrganizationWebhookEndpointBody>(
             SdkClient.RequestSpec(
@@ -181,7 +205,7 @@ internal object OrganizationRetrieveOrganizationWebhookEndpointOperation {
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}",
                 config = clientConfig,
                 operationId = "retrieveOrganizationWebhookEndpoint",
-                options = options
+                options = options,
             )
         )
     }
@@ -194,8 +218,7 @@ internal object OrganizationUpdateOrganizationWebhookEndpointOperation {
      * @param webhookEndpointId The ID of the webhook endpoint.
      * @param name A new human-readable name for the webhook endpoint.
      * @param url A new HTTPS URL that receives webhook deliveries.
-     * @param eventTypes The complete set of event types that should trigger
-     *   deliveries.
+     * @param eventTypes The complete set of event types that should trigger deliveries.
      */
     suspend fun updateOrganizationWebhookEndpoint(
         clientConfig: ClientConfig,
@@ -203,21 +226,22 @@ internal object OrganizationUpdateOrganizationWebhookEndpointOperation {
         name: String? = null,
         url: String? = null,
         eventTypes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointBody {
         return updateOrganizationWebhookEndpointWithRawResponse(
-            clientConfig,
-            webhookEndpointId,
-            name,
-            url,
-            eventTypes,
-            options
-        ).data
+                clientConfig,
+                webhookEndpointId,
+                name,
+                url,
+                eventTypes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateOrganizationWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
@@ -225,7 +249,7 @@ internal object OrganizationUpdateOrganizationWebhookEndpointOperation {
         name: String? = null,
         url: String? = null,
         eventTypes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointBody> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
@@ -246,13 +270,14 @@ internal object OrganizationUpdateOrganizationWebhookEndpointOperation {
                 "/organization/webhook_endpoints" +
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "url" to SdkClient.omitIfNull(url),
-                    "event_types" to SdkClient.omitIfNull(eventTypes)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "url" to SdkClient.omitIfNull(url),
+                        "event_types" to SdkClient.omitIfNull(eventTypes),
+                    ),
                 operationId = "updateOrganizationWebhookEndpoint",
-                options = options
+                options = options,
             )
         )
     }
@@ -267,19 +292,24 @@ internal object OrganizationDeleteOrganizationWebhookEndpointOperation {
     suspend fun deleteOrganizationWebhookEndpoint(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDeletedWebhookEndpointResource {
-        return deleteOrganizationWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, options).data
+        return deleteOrganizationWebhookEndpointWithRawResponse(
+                clientConfig,
+                webhookEndpointId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteOrganizationWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDeletedWebhookEndpointResource> {
         return SdkClient.request<OrganizationDeletedWebhookEndpointResource>(
             SdkClient.RequestSpec(
@@ -288,7 +318,7 @@ internal object OrganizationDeleteOrganizationWebhookEndpointOperation {
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}",
                 config = clientConfig,
                 operationId = "deleteOrganizationWebhookEndpoint",
-                options = options
+                options = options,
             )
         )
     }
@@ -299,34 +329,34 @@ internal object OrganizationRotateOrganizationWebhookEndpointSigningSecretOperat
      * Rotates the signing secret for a webhook endpoint in the authenticated organization.
      *
      * @param webhookEndpointId The ID of the webhook endpoint.
-     * @param keepOldSecretActiveFor24Hours Whether to keep the previous signing
-     *   secret valid for 24 hours after rotation. Defaults to true for workspace
-     *   safety alerts and false for other organization webhooks. Set to false to
-     *   invalidate the previous secret immediately.
+     * @param keepOldSecretActiveFor24Hours Whether to keep the previous signing secret valid for 24
+     *   hours after rotation. Defaults to true for workspace safety alerts and false for other
+     *   organization webhooks. Set to false to invalidate the previous secret immediately.
      */
     suspend fun rotateOrganizationWebhookEndpointSigningSecret(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointWithSecretResource {
         return rotateOrganizationWebhookEndpointSigningSecretWithRawResponse(
-            clientConfig,
-            webhookEndpointId,
-            keepOldSecretActiveFor24Hours,
-            options
-        ).data
+                clientConfig,
+                webhookEndpointId,
+                keepOldSecretActiveFor24Hours,
+                options,
+            )
+            .data
     }
 
     /**
-     * [rotateOrganizationWebhookEndpointSigningSecret], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [rotateOrganizationWebhookEndpointSigningSecret], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun rotateOrganizationWebhookEndpointSigningSecretWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointWithSecretResource> {
         return SdkClient.request<OrganizationWebhookEndpointWithSecretResource>(
             SdkClient.RequestSpec(
@@ -335,10 +365,13 @@ internal object OrganizationRotateOrganizationWebhookEndpointSigningSecretOperat
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}" +
                     "/rotate_secret",
                 config = clientConfig,
-                body = SdkClient.bodyMap("keep_old_secret_active_for_24_hours" to
-                        SdkClient.omitIfNull(keepOldSecretActiveFor24Hours)),
+                body =
+                    SdkClient.bodyMap(
+                        "keep_old_secret_active_for_24_hours" to
+                            SdkClient.omitIfNull(keepOldSecretActiveFor24Hours)
+                    ),
                 operationId = "rotateOrganizationWebhookEndpointSigningSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -355,20 +388,26 @@ internal object OrganizationTestOrganizationWebhookEndpointOperation {
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         eventType: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointTestResultResource {
-        return testOrganizationWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, eventType, options).data
+        return testOrganizationWebhookEndpointWithRawResponse(
+                clientConfig,
+                webhookEndpointId,
+                eventType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [testOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [testOrganizationWebhookEndpoint], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun testOrganizationWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         eventType: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEndpointTestResultResource> {
         Validation.validateLength("event_type", eventType, Validation.LengthOpts(min = 1))
 
@@ -381,7 +420,7 @@ internal object OrganizationTestOrganizationWebhookEndpointOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("event_type" to eventType),
                 operationId = "testOrganizationWebhookEndpoint",
-                options = options
+                options = options,
             )
         )
     }

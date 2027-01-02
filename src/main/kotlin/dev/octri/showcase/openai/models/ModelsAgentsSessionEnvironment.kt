@@ -8,54 +8,35 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An error reported while preparing a session environment.
- */
+/** An error reported while preparing a session environment. */
 data class SessionEnvironmentErrorResource(
-    /**
-     * The error type.
-     */
+    /** The error type. */
     val type: String,
-    /**
-     * A machine-readable error code.
-     */
+    /** A machine-readable error code. */
     val code: String,
-    /**
-     * A human-readable error message.
-     */
-    val message: String
+    /** A human-readable error message. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * The current state of a session environment.
- */
+/** The current state of a session environment. */
 data class SessionEnvironmentStateResource(
-    /**
-     * The public ID of the environment.
-     */
+    /** The public ID of the environment. */
     val id: String,
-    /**
-     * The environment type.
-     */
+    /** The environment type. */
     val type: String,
-    /**
-     * The environment's connection status.
-     */
+    /** The environment's connection status. */
     val status: SessionEnvironmentStatusResource,
-    /**
-     * The error reported while preparing the environment, if any.
-     */
-    @get:JsonInclude val error: SessionEnvironmentErrorResource?
+    /** The error reported while preparing the environment, if any. */
+    @get:JsonInclude val error: SessionEnvironmentErrorResource?,
 ) : SdkResource()
 
-/**
- * The connection status of a session environment.
- */
-class SessionEnvironmentStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionEnvironmentStatusResource && value == other.value
+/** The connection status of a session environment. */
+class SessionEnvironmentStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionEnvironmentStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,6 +50,7 @@ class SessionEnvironmentStatusResource private constructor(
         @JvmField val FAILED = SessionEnvironmentStatusResource("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionEnvironmentStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionEnvironmentStatusResource(value)
     }
 }

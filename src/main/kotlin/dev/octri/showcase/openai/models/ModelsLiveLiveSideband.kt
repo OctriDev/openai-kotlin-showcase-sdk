@@ -14,22 +14,31 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Client events accepted by an attached Live sideband WebSocket. The session has already started. Send input audio over
- * the primary connection.
+ * Client events accepted by an attached Live sideband WebSocket. The session has already started.
+ * Send input audio over the primary connection.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSidebandClientEvent.Unknown::class
+    defaultImpl = LiveSidebandClientEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveSessionUpdateParam::class, name = "session.update"),
     JsonSubTypes.Type(value = LiveInputAudioMuteParam::class, name = "session.input_audio.mute"),
-    JsonSubTypes.Type(value = LiveInputAudioUnmuteParam::class, name = "session.input_audio.unmute"),
-    JsonSubTypes.Type(value = LiveOutputAudioFixturePlayParam::class, name = "session.output_audio.fixture.play"),
+    JsonSubTypes.Type(
+        value = LiveInputAudioUnmuteParam::class,
+        name = "session.input_audio.unmute",
+    ),
+    JsonSubTypes.Type(
+        value = LiveOutputAudioFixturePlayParam::class,
+        name = "session.output_audio.fixture.play",
+    ),
     JsonSubTypes.Type(value = LiveTransportDTMFSendParam::class, name = "transport.dtmf.send"),
-    JsonSubTypes.Type(value = LiveInstructionsAppendParam::class, name = "session.instructions.append"),
+    JsonSubTypes.Type(
+        value = LiveInstructionsAppendParam::class,
+        name = "session.instructions.append",
+    ),
     JsonSubTypes.Type(value = LiveThinkingAppendParam::class, name = "session.thinking.append"),
     JsonSubTypes.Type(value = LiveCommentaryAppendParam::class, name = "session.commentary.append"),
     JsonSubTypes.Type(value = LiveDecisionCreateParam::class, name = "decision.create"),
@@ -37,49 +46,47 @@ import dev.octri.showcase.openai.SdkResource
     JsonSubTypes.Type(value = LiveDecisionItemDeleteParam::class, name = "decision.item.delete"),
     JsonSubTypes.Type(value = LiveResponseItemCreateParam::class, name = "response.item.create"),
     JsonSubTypes.Type(value = LiveResponseCreateParam::class, name = "response.create"),
-    JsonSubTypes.Type(value = LiveSessionCloseParam::class, name = "session.close")
+    JsonSubTypes.Type(value = LiveSessionCloseParam::class, name = "session.close"),
 )
 sealed interface LiveSidebandClientEvent {
-    /** A [LiveSidebandClientEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSidebandClientEvent {
+    /**
+     * A [LiveSidebandClientEvent] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSidebandClientEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Connection options for a sideband WebSocket attached to an existing Live session.
- */
+/** Connection options for a sideband WebSocket attached to an existing Live session. */
 data class LiveSidebandConnectParams(
     /**
-     * Opt in to the graceful WebSocket closing handshake when the session ends. The server may also enable this
-     * behavior by default.
+     * Opt in to the graceful WebSocket closing handshake when the session ends. The server may also
+     * enable this behavior by default.
      */
     @JsonProperty("graceful_close") val gracefulClose: Boolean? = null
 ) : SdkResource()
 
-/**
- * Identifies the Live session to observe and control through a sideband WebSocket.
- */
+/** Identifies the Live session to observe and control through a sideband WebSocket. */
 data class LiveSidebandPathParams(
-    /**
-     * The ID of the existing Live session to attach to.
-     */
+    /** The ID of the existing Live session to attach to. */
     @JsonProperty("session_id") val sessionId: String
 ) : SdkResource()
 
 /**
- * Server events received by an attached Live sideband WebSocket. Audio deltas are delivered over the primary
- * connection.
+ * Server events received by an attached Live sideband WebSocket. Audio deltas are delivered over
+ * the primary connection.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSidebandServerEvent.Unknown::class
+    defaultImpl = LiveSidebandServerEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveTransportRinging::class, name = "transport.ringing"),
@@ -93,13 +100,28 @@ data class LiveSidebandPathParams(
     JsonSubTypes.Type(value = LiveSessionPaused::class, name = "session.paused"),
     JsonSubTypes.Type(value = LiveInputAudioMuted::class, name = "session.input_audio.muted"),
     JsonSubTypes.Type(value = LiveInputAudioUnmuted::class, name = "session.input_audio.unmuted"),
-    JsonSubTypes.Type(value = LiveOutputAudioFixturePlaying::class, name = "session.output_audio.fixture.playing"),
-    JsonSubTypes.Type(value = LiveOutputAudioFixturePlayed::class, name = "session.output_audio.fixture.played"),
-    JsonSubTypes.Type(value = LiveInstructionsAppended::class, name = "session.instructions.appended"),
+    JsonSubTypes.Type(
+        value = LiveOutputAudioFixturePlaying::class,
+        name = "session.output_audio.fixture.playing",
+    ),
+    JsonSubTypes.Type(
+        value = LiveOutputAudioFixturePlayed::class,
+        name = "session.output_audio.fixture.played",
+    ),
+    JsonSubTypes.Type(
+        value = LiveInstructionsAppended::class,
+        name = "session.instructions.appended",
+    ),
     JsonSubTypes.Type(value = LiveThinkingAppended::class, name = "session.thinking.appended"),
     JsonSubTypes.Type(value = LiveCommentaryAppended::class, name = "session.commentary.appended"),
-    JsonSubTypes.Type(value = LiveInputTranscriptDelta::class, name = "session.input_transcript.delta"),
-    JsonSubTypes.Type(value = LiveOutputTranscriptDelta::class, name = "session.output_transcript.delta"),
+    JsonSubTypes.Type(
+        value = LiveInputTranscriptDelta::class,
+        name = "session.input_transcript.delta",
+    ),
+    JsonSubTypes.Type(
+        value = LiveOutputTranscriptDelta::class,
+        name = "session.output_transcript.delta",
+    ),
     JsonSubTypes.Type(value = LiveDelegationCreated::class, name = "session.delegation.created"),
     JsonSubTypes.Type(value = LiveDecisionEvent::class, name = "decision.event"),
     JsonSubTypes.Type(value = LiveDecisionItemCreated::class, name = "decision.item.created"),
@@ -108,33 +130,36 @@ data class LiveSidebandPathParams(
     JsonSubTypes.Type(value = LiveSessionUsageUpdated::class, name = "session.usage.updated"),
     JsonSubTypes.Type(value = LiveSessionClosed::class, name = "session.closed"),
     JsonSubTypes.Type(value = LiveErrorEvent::class, name = "error"),
-    JsonSubTypes.Type(value = LiveInfoEvent::class, name = "info")
+    JsonSubTypes.Type(value = LiveInfoEvent::class, name = "info"),
 )
 sealed interface LiveSidebandServerEvent {
-    /** A [LiveSidebandServerEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSidebandServerEvent {
+    /**
+     * A [LiveSidebandServerEvent] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSidebandServerEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Send one DTMF keypress to the SIP trunk through a Live sideband connection. This command is supported only for SIP
- * calls. A successful send emits `transport.dtmf.sent` on sideband. If you provide `event_id`, the success notification
- * includes it as `client_event_id`; a failure includes it as `error.client_event_id`. Send separate events for multiple
- * keypresses.
+ * Send one DTMF keypress to the SIP trunk through a Live sideband connection. This command is
+ * supported only for SIP calls. A successful send emits `transport.dtmf.sent` on sideband. If you
+ * provide `event_id`, the success notification includes it as `client_event_id`; a failure includes
+ * it as `error.client_event_id`. Send separate events for multiple keypresses.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveTransportDTMFSendParam(
     val type: LiveTransportDTMFSendParamTypeEnum,
-    /**
-     * The DTMF key to send: one of `0`–`9`, `A`–`D`, `*`, or `#`.
-     */
+    /** The DTMF key to send: one of `0`–`9`, `A`–`D`, `*`, or `#`. */
     val event: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveSidebandClientEvent
 
 enum class LiveTransportDTMFSendParamTypeEnum(@JsonValue val value: String) {
@@ -145,7 +170,8 @@ enum class LiveTransportDTMFSendParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

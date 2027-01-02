@@ -33,8 +33,8 @@ import kotlinx.coroutines.flow.Flow
 
 class ProjectsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set the page size, and
-     * `include_archived` to include archived projects.
+     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set
+     * the page size, and `include_archived` to include archived projects.
      *
      * Returns a list of projects.
      */
@@ -42,20 +42,20 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectListResponse {
         return dev.octri.showcase.openai.methods.Projects.listProjects(
             clientConfig,
             limit,
             after,
             includeArchived,
-            options
+            options,
         )
     }
 
     /**
-     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set the page size, and
-     * `include_archived` to include archived projects.
+     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set
+     * the page size, and `include_archived` to include archived projects.
      *
      * Returns a list of projects.
      */
@@ -63,20 +63,20 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Project> {
         return dev.octri.showcase.openai.methods.Projects.listProjectsPaginated(
             clientConfig,
             limit,
             after,
             includeArchived,
-            options
+            options,
         )
     }
 
     /**
-     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set the page size, and
-     * `include_archived` to include archived projects.
+     * Lists projects in the organization. Use `after` to paginate through results, `limit` to set
+     * the page size, and `include_archived` to include archived projects.
      *
      * Returns a list of projects.
      */
@@ -84,26 +84,27 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectListResponse, Project>> {
         return dev.octri.showcase.openai.methods.Projects.listProjectsPages(
             clientConfig,
             limit,
             after,
             includeArchived,
-            options
+            options,
         )
     }
 
     /**
-     * Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
+     * Create a new project in the organization. Projects can be created and archived, but cannot be
+     * deleted.
      */
     suspend fun create(
         name: String,
         geography: String? = null,
         residency: PublicProjectResidency? = null,
         externalKeyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Project {
         return dev.octri.showcase.openai.methods.Projects.createProject(
             clientConfig,
@@ -111,23 +112,28 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             geography,
             residency,
             externalKeyId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a project in the organization. Use `project_id` to identify the project whose configuration and status
-     * you need.
+     * Retrieves a project in the organization. Use `project_id` to identify the project whose
+     * configuration and status you need.
      *
      * Retrieves a project.
      */
     suspend fun retrieve(projectId: String, options: RequestOptions? = null): Project {
-        return dev.octri.showcase.openai.methods.Projects.retrieveProject(clientConfig, projectId, options)
+        return dev.octri.showcase.openai.methods.Projects.retrieveProject(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Updates a project in the organization. Supply the fields you want to change; omit `access_programs` to keep its
-     * current settings, and update `external_key_id` in a separate request.
+     * Updates a project in the organization. Supply the fields you want to change; omit
+     * `access_programs` to keep its current settings, and update `external_key_id` in a separate
+     * request.
      *
      * Modifies a project in the organization.
      */
@@ -137,7 +143,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         externalKeyId: String? = null,
         geography: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Project {
         return dev.octri.showcase.openai.methods.Projects.modifyProject(
             clientConfig,
@@ -146,16 +152,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             name,
             externalKeyId,
             geography,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive
-     * keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering,
-     * which can include expired keys. Status-filtered lists may take time to reflect changes, including revocations.
-     * Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained
-     * metadata, use the retrieve…
+     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+     * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status`
+     * preserves the existing results and ordering, which can include expired keys. Status-filtered
+     * lists may take time to reflect changes, including revocations. Keep filters unchanged between
+     * pages; each page is a separate read. To check a known key's current retained metadata, use
+     * the retrieve…
      */
     suspend fun listApiKeys(
         projectId: String,
@@ -163,7 +170,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyListResponse {
         return dev.octri.showcase.openai.methods.Projects.listProjectApiKeys(
             clientConfig,
@@ -172,16 +179,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             after,
             ownerProjectAccess,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive
-     * keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering,
-     * which can include expired keys. Status-filtered lists may take time to reflect changes, including revocations.
-     * Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained
-     * metadata, use the retrieve…
+     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+     * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status`
+     * preserves the existing results and ordering, which can include expired keys. Status-filtered
+     * lists may take time to reflect changes, including revocations. Keep filters unchanged between
+     * pages; each page is a separate read. To check a known key's current retained metadata, use
+     * the retrieve…
      */
     fun listApiKeysPaginated(
         projectId: String,
@@ -189,7 +197,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectApiKey> {
         return dev.octri.showcase.openai.methods.Projects.listProjectApiKeysPaginated(
             clientConfig,
@@ -198,16 +206,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             after,
             ownerProjectAccess,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive
-     * keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering,
-     * which can include expired keys. Status-filtered lists may take time to reflect changes, including revocations.
-     * Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained
-     * metadata, use the retrieve…
+     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+     * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status`
+     * preserves the existing results and ordering, which can include expired keys. Status-filtered
+     * lists may take time to reflect changes, including revocations. Keep filters unchanged between
+     * pages; each page is a separate read. To check a known key's current retained metadata, use
+     * the retrieve…
      */
     fun listApiKeysPages(
         projectId: String,
@@ -215,7 +224,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>> {
         return dev.octri.showcase.openai.methods.Projects.listProjectApiKeysPages(
             clientConfig,
@@ -224,60 +233,62 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             after,
             ownerProjectAccess,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an API key's current retained metadata in the project. Set `include_disabled=true` to retrieve disabled
-     * or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status: "inactive"`.
-     * Without this option, existing not-found responses are preserved. Keys whose owner or redacted value is no longer
-     * retained return `404` even when `include_disabled=true`.
+     * Retrieves an API key's current retained metadata in the project. Set `include_disabled=true`
+     * to retrieve disabled or revoked keys, or active keys whose owners have lost project access.
+     * Revoked keys return `status: "inactive"`. Without this option, existing not-found responses
+     * are preserved. Keys whose owner or redacted value is no longer retained return `404` even
+     * when `include_disabled=true`.
      */
     suspend fun retrieveApiKey(
         projectId: String,
         apiKeyId: String,
         includeDisabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKey {
         return dev.octri.showcase.openai.methods.Projects.retrieveProjectApiKey(
             clientConfig,
             projectId,
             apiKeyId,
             includeDisabled,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an API key from the project, including keys owned by service accounts. Requires permission to write
-     * project API keys. Deleting a service-account key does not delete the service account or its other keys. Returns
-     * confirmation of the key deletion.
+     * Deletes an API key from the project, including keys owned by service accounts. Requires
+     * permission to write project API keys. Deleting a service-account key does not delete the
+     * service account or its other keys. Returns confirmation of the key deletion.
      */
     suspend fun deleteApiKey(
         projectId: String,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyDeleteResponse {
         return dev.octri.showcase.openai.methods.Projects.deleteProjectApiKey(
             clientConfig,
             projectId,
             apiKeyId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the scopes, expiration, or monthly hard spend limit of a project API key, including keys owned by service
-     * accounts. Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`; omitted fields remain
-     * unchanged, and setting `spend_limit` to `null` removes the limit. The response includes a redacted key value, not
-     * the key secret.
+     * Updates the scopes, expiration, or monthly hard spend limit of a project API key, including
+     * keys owned by service accounts. Provide at least one of `scopes`, `expires_in_seconds`, or
+     * `spend_limit`; omitted fields remain unchanged, and setting `spend_limit` to `null` removes
+     * the limit. The response includes a redacted key value, not the key secret.
      *
-     * Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys owned
-     * by service accounts. Requires permission to write project API keys. Provide at least one of `scopes`,
-     * `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the
-     * limit. `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty
-     * array means All permissions, subject…
+     * Updates the scopes, expiration, or monthly hard spend limit of an existing project API key,
+     * including keys owned by service accounts. Requires permission to write project API keys.
+     * Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted fields stay
+     * unchanged. Set `spend_limit` to `null` to remove the limit. `scopes` replaces the key's scope
+     * restrictions using the same scope identifiers as the dashboard. An empty array means All
+     * permissions, subject…
      */
     suspend fun updateApiKey(
         projectId: String,
@@ -285,7 +296,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         spendLimit: UpdateProjectKeySpendLimitParams? = null,
         expiresInSeconds: Long? = null,
         scopes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKey {
         return dev.octri.showcase.openai.methods.Projects.updateProjectApiKey(
             clientConfig,
@@ -294,34 +305,39 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             spendLimit,
             expiresInSeconds,
             scopes,
-            options
+            options,
+        )
+    }
+
+    /** Archives a project in the organization. Archived projects cannot be used or updated. */
+    suspend fun archive(projectId: String, options: RequestOptions? = null): Project {
+        return dev.octri.showcase.openai.methods.Projects.archiveProject(
+            clientConfig,
+            projectId,
+            options,
         )
     }
 
     /**
-     * Archives a project in the organization. Archived projects cannot be used or updated.
-     */
-    suspend fun archive(projectId: String, options: RequestOptions? = null): Project {
-        return dev.octri.showcase.openai.methods.Projects.archiveProject(clientConfig, projectId, options)
-    }
-
-    /**
-     * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to inspect whether the
-     * policy allows or denies the listed models.
+     * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to
+     * inspect whether the policy allows or denies the listed models.
      *
      * Returns model permissions for a project.
      */
-    suspend fun retrieveModelPermissions(projectId: String, options: RequestOptions? = null): ProjectModelPermissions {
+    suspend fun retrieveModelPermissions(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectModelPermissions {
         return dev.octri.showcase.openai.methods.Projects.retrieveProjectModelPermissions(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define whether the listed models
-     * are allowed or denied. The response returns the updated policy.
+     * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define whether
+     * the listed models are allowed or denied. The response returns the updated policy.
      *
      * Updates model permissions for a project.
      */
@@ -329,38 +345,39 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         mode: ProjectModelPermissionsUpdateRequestModeEnum,
         modelIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectModelPermissions {
         return dev.octri.showcase.openai.methods.Projects.updateProjectModelPermissions(
             clientConfig,
             projectId,
             mode,
             modelIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the model permission settings for a project. Use this operation to remove the project’s model allowlist
-     * or denylist policy. The response confirms whether the settings were deleted.
+     * Deletes the model permission settings for a project. Use this operation to remove the
+     * project’s model allowlist or denylist policy. The response confirms whether the settings were
+     * deleted.
      *
      * Deletes model permissions for a project.
      */
     suspend fun deleteModelPermissions(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectModelPermissionsDeleteResponse {
         return dev.octri.showcase.openai.methods.Projects.deleteProjectModelPermissions(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how many
-     * results are returned and to navigate the list. Results include pagination metadata and the rate limit settings
-     * for each model.
+     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before`
+     * to control how many results are returned and to navigate the list. Results include pagination
+     * metadata and the rate limit settings for each model.
      *
      * Returns the rate limits per model for a project.
      */
@@ -369,7 +386,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRateLimitListResponse {
         return dev.octri.showcase.openai.methods.Projects.listProjectRateLimits(
             clientConfig,
@@ -377,14 +394,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how many
-     * results are returned and to navigate the list. Results include pagination metadata and the rate limit settings
-     * for each model.
+     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before`
+     * to control how many results are returned and to navigate the list. Results include pagination
+     * metadata and the rate limit settings for each model.
      *
      * Returns the rate limits per model for a project.
      */
@@ -393,7 +410,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectRateLimit> {
         return dev.octri.showcase.openai.methods.Projects.listProjectRateLimitsPaginated(
             clientConfig,
@@ -401,14 +418,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how many
-     * results are returned and to navigate the list. Results include pagination metadata and the rate limit settings
-     * for each model.
+     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before`
+     * to control how many results are returned and to navigate the list. Results include pagination
+     * metadata and the rate limit settings for each model.
      *
      * Returns the rate limits per model for a project.
      */
@@ -417,7 +434,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>> {
         return dev.octri.showcase.openai.methods.Projects.listProjectRateLimitsPages(
             clientConfig,
@@ -425,14 +442,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the configured limits for a model in a project. Supply the limit fields you want to change; fields for
-     * audio, images, or batch input tokens apply only to relevant models. The response returns the updated rate limit
-     * configuration.
+     * Updates the configured limits for a model in a project. Supply the limit fields you want to
+     * change; fields for audio, images, or batch input tokens apply only to relevant models. The
+     * response returns the updated rate limit configuration.
      *
      * Updates a project rate limit.
      */
@@ -445,7 +462,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         maxAudioMegabytesPer1Minute: Long? = null,
         maxRequestsPer1Day: Long? = null,
         batch1DayMaxInputTokens: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRateLimit {
         return dev.octri.showcase.openai.methods.Projects.updateProjectRateLimits(
             clientConfig,
@@ -457,71 +474,66 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             maxAudioMegabytesPer1Minute,
             maxRequestsPer1Day,
             batch1DayMaxInputTokens,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of service accounts in the project.
-     */
+    /** Returns a list of service accounts in the project. */
     suspend fun listServiceAccounts(
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountListResponse {
         return dev.octri.showcase.openai.methods.Projects.listProjectServiceAccounts(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of service accounts in the project.
-     */
+    /** Returns a list of service accounts in the project. */
     fun listServiceAccountsPaginated(
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectServiceAccount> {
         return dev.octri.showcase.openai.methods.Projects.listProjectServiceAccountsPaginated(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of service accounts in the project.
-     */
+    /** Returns a list of service accounts in the project. */
     fun listServiceAccountsPages(
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> {
         return dev.octri.showcase.openai.methods.Projects.listProjectServiceAccountsPages(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a service account in the specified project, optionally with default project membership and an initial API
-     * key. Supply `name`; set `create_service_account_only` to true to create the account without default roles or an
-     * API key. The response includes the service account details and an API key value when one is created.
+     * Creates a service account in the specified project, optionally with default project
+     * membership and an initial API key. Supply `name`; set `create_service_account_only` to true
+     * to create the account without default roles or an API key. The response includes the service
+     * account details and an API key value when one is created.
      *
-     * Creates a new service account in the project. By default, this also returns an unredacted API key for the service
-     * account.
+     * Creates a new service account in the project. By default, this also returns an unredacted API
+     * key for the service account.
      */
     suspend fun createServiceAccount(
         projectId: String,
@@ -529,7 +541,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         spendLimit: PropertiesSpendLimit? = null,
         createServiceAccountOnly: Boolean? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountCreateResponse {
         return dev.octri.showcase.openai.methods.Projects.createProjectServiceAccount(
             clientConfig,
@@ -538,32 +550,33 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             spendLimit,
             createServiceAccountOnly,
             expiresInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a service account from a project. Use the project and service account identifiers to select the account
-     * whose role, name, and creation details you need.
+     * Retrieves a service account from a project. Use the project and service account identifiers
+     * to select the account whose role, name, and creation details you need.
      *
      * Retrieves a service account in the project.
      */
     suspend fun retrieveServiceAccount(
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccount {
         return dev.octri.showcase.openai.methods.Projects.retrieveProjectServiceAccount(
             clientConfig,
             projectId,
             serviceAccountId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a service account in a project. Send `name`, `role`, or both to change the account; `role` accepts
-     * `member` or `owner`. The response contains the updated service account details.
+     * Updates a service account in a project. Send `name`, `role`, or both to change the account;
+     * `role` accepts `member` or `owner`. The response contains the updated service account
+     * details.
      *
      * Updates a service account in the project.
      */
@@ -572,7 +585,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         serviceAccountId: String,
         name: String? = null,
         role: UpdateProjectServiceAccountBodyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccount {
         return dev.octri.showcase.openai.methods.Projects.updateProjectServiceAccount(
             clientConfig,
@@ -580,30 +593,31 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             serviceAccountId,
             name,
             role,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
-     * project is archived (archived projects have no service accounts).
+     * Deletes a service account from the project. Returns confirmation of service account deletion,
+     * or an error if the project is archived (archived projects have no service accounts).
      */
     suspend fun deleteServiceAccount(
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountDeleteResponse {
         return dev.octri.showcase.openai.methods.Projects.deleteProjectServiceAccount(
             clientConfig,
             projectId,
             serviceAccountId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a user
-     * ID returned by a previous page. Results include pagination cursors and indicate whether more users are available.
+     * Lists users associated with a project. Use `limit` to control the page size and `after` to
+     * continue from a user ID returned by a previous page. Results include pagination cursors and
+     * indicate whether more users are available.
      *
      * Returns a list of users in the project.
      */
@@ -611,20 +625,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUserListResponse {
         return dev.octri.showcase.openai.methods.Projects.listProjectUsers(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a user
-     * ID returned by a previous page. Results include pagination cursors and indicate whether more users are available.
+     * Lists users associated with a project. Use `limit` to control the page size and `after` to
+     * continue from a user ID returned by a previous page. Results include pagination cursors and
+     * indicate whether more users are available.
      *
      * Returns a list of users in the project.
      */
@@ -632,20 +647,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectUser> {
         return dev.octri.showcase.openai.methods.Projects.listProjectUsersPaginated(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a user
-     * ID returned by a previous page. Results include pagination cursors and indicate whether more users are available.
+     * Lists users associated with a project. Use `limit` to control the page size and `after` to
+     * continue from a user ID returned by a previous page. Results include pagination cursors and
+     * indicate whether more users are available.
      *
      * Returns a list of users in the project.
      */
@@ -653,26 +669,27 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectUserListResponse, ProjectUser>> {
         return dev.octri.showcase.openai.methods.Projects.listProjectUsersPages(
             clientConfig,
             projectId,
             limit,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a user to the project. Users must already be members of the organization to be added to a project.
+     * Adds a user to the project. Users must already be members of the organization to be added to
+     * a project.
      */
     suspend fun createUser(
         projectId: String,
         role: String,
         userId: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUser {
         return dev.octri.showcase.openai.methods.Projects.createProjectUser(
             clientConfig,
@@ -680,23 +697,34 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             role,
             userId,
             email,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a user's membership details for a project. Supply both `project_id` and `user_id` to identify the
-     * project user. The response includes the user's role and the timestamp when the user was added to the project.
+     * Retrieves a user's membership details for a project. Supply both `project_id` and `user_id`
+     * to identify the project user. The response includes the user's role and the timestamp when
+     * the user was added to the project.
      *
      * Retrieves a user in the project.
      */
-    suspend fun retrieveUser(projectId: String, userId: String, options: RequestOptions? = null): ProjectUser {
-        return dev.octri.showcase.openai.methods.Projects.retrieveProjectUser(clientConfig, projectId, userId, options)
+    suspend fun retrieveUser(
+        projectId: String,
+        userId: String,
+        options: RequestOptions? = null,
+    ): ProjectUser {
+        return dev.octri.showcase.openai.methods.Projects.retrieveProjectUser(
+            clientConfig,
+            projectId,
+            userId,
+            options,
+        )
     }
 
     /**
-     * Updates a user's role in a project. Supply the project and user IDs, and include `role` in the request body to
-     * set the user's project role. The accepted role values are `owner` and `member`.
+     * Updates a user's role in a project. Supply the project and user IDs, and include `role` in
+     * the request body to set the user's project role. The accepted role values are `owner` and
+     * `member`.
      *
      * Modifies a user's role in the project.
      */
@@ -704,33 +732,38 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         userId: String,
         role: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUser {
         return dev.octri.showcase.openai.methods.Projects.modifyProjectUser(
             clientConfig,
             projectId,
             userId,
             role,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a user from the project. Returns confirmation of project user deletion, or an error if the project is
-     * archived (archived projects have no users).
+     * Deletes a user from the project. Returns confirmation of project user deletion, or an error
+     * if the project is archived (archived projects have no users).
      */
     suspend fun deleteUser(
         projectId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUserDeleteResponse {
-        return dev.octri.showcase.openai.methods.Projects.deleteProjectUser(clientConfig, projectId, userId, options)
+        return dev.octri.showcase.openai.methods.Projects.deleteProjectUser(
+            clientConfig,
+            projectId,
+            userId,
+            options,
+        )
     }
 
     /**
-     * Creates an API key for a service account in a project. Use the optional body fields to name the key, set its
-     * expiration, assign scopes, or configure a monthly hard spend limit. The response includes the unredacted key
-     * value alongside its identifier and creation time.
+     * Creates an API key for a service account in a project. Use the optional body fields to name
+     * the key, set its expiration, assign scopes, or configure a monthly hard spend limit. The
+     * response includes the unredacted key value alongside its identifier and creation time.
      *
      * Creates an API key for a service account in the project.
      */
@@ -741,7 +774,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         scopes: List<String>? = null,
         expiresInSeconds: Long? = null,
         spendLimit: CreateSpendLimitParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ServiceAccountApiKeyBody {
         return dev.octri.showcase.openai.methods.Projects.createProjectsServiceAccountApiKey(
             clientConfig,
@@ -751,18 +784,24 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             scopes,
             expiresInSeconds,
             spendLimit,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists projects in the organization. Use `after` to paginate through results, `limit` to set the page size,
-         * and `include_archived` to include archived projects.
+         * Lists projects in the organization. Use `after` to paginate through results, `limit` to
+         * set the page size, and `include_archived` to include archived projects.
          *
          * Returns a list of projects.
          */
@@ -770,26 +809,27 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             includeArchived: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectListResponse> {
             return dev.octri.showcase.openai.methods.Projects.listProjectsWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 includeArchived,
-                options
+                options,
             )
         }
 
         /**
-         * Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
+         * Create a new project in the organization. Projects can be created and archived, but
+         * cannot be deleted.
          */
         suspend fun create(
             name: String,
             geography: String? = null,
             residency: PublicProjectResidency? = null,
             externalKeyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Project> {
             return dev.octri.showcase.openai.methods.Projects.createProjectWithRawResponse(
                 clientConfig,
@@ -797,27 +837,31 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 geography,
                 residency,
                 externalKeyId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a project in the organization. Use `project_id` to identify the project whose configuration and
-         * status you need.
+         * Retrieves a project in the organization. Use `project_id` to identify the project whose
+         * configuration and status you need.
          *
          * Retrieves a project.
          */
-        suspend fun retrieve(projectId: String, options: RequestOptions? = null): SdkResponse<Project> {
+        suspend fun retrieve(
+            projectId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Project> {
             return dev.octri.showcase.openai.methods.Projects.retrieveProjectWithRawResponse(
                 clientConfig,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a project in the organization. Supply the fields you want to change; omit `access_programs` to keep
-         * its current settings, and update `external_key_id` in a separate request.
+         * Updates a project in the organization. Supply the fields you want to change; omit
+         * `access_programs` to keep its current settings, and update `external_key_id` in a
+         * separate request.
          *
          * Modifies a project in the organization.
          */
@@ -827,7 +871,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             externalKeyId: String? = null,
             geography: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Project> {
             return dev.octri.showcase.openai.methods.Projects.modifyProjectWithRawResponse(
                 clientConfig,
@@ -836,16 +880,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 name,
                 externalKeyId,
                 geography,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys.
-         * Inactive keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results
-         * and ordering, which can include expired keys. Status-filtered lists may take time to reflect changes,
-         * including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known
-         * key's current retained metadata, use the retrieve…
+         * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+         * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting
+         * `status` preserves the existing results and ordering, which can include expired keys.
+         * Status-filtered lists may take time to reflect changes, including revocations. Keep
+         * filters unchanged between pages; each page is a separate read. To check a known key's
+         * current retained metadata, use the retrieve…
          */
         suspend fun listApiKeys(
             projectId: String,
@@ -853,7 +898,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
             status: ProjectApiKeyStatusFilter? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectApiKeyListResponse> {
             return dev.octri.showcase.openai.methods.Projects.listProjectApiKeysWithRawResponse(
                 clientConfig,
@@ -862,60 +907,63 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 after,
                 ownerProjectAccess,
                 status,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an API key's current retained metadata in the project. Set `include_disabled=true` to retrieve
-         * disabled or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status:
-         * "inactive"`. Without this option, existing not-found responses are preserved. Keys whose owner or redacted
-         * value is no longer retained return `404` even when `include_disabled=true`.
+         * Retrieves an API key's current retained metadata in the project. Set
+         * `include_disabled=true` to retrieve disabled or revoked keys, or active keys whose owners
+         * have lost project access. Revoked keys return `status: "inactive"`. Without this option,
+         * existing not-found responses are preserved. Keys whose owner or redacted value is no
+         * longer retained return `404` even when `include_disabled=true`.
          */
         suspend fun retrieveApiKey(
             projectId: String,
             apiKeyId: String,
             includeDisabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectApiKey> {
             return dev.octri.showcase.openai.methods.Projects.retrieveProjectApiKeyWithRawResponse(
                 clientConfig,
                 projectId,
                 apiKeyId,
                 includeDisabled,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an API key from the project, including keys owned by service accounts. Requires permission to write
-         * project API keys. Deleting a service-account key does not delete the service account or its other keys.
-         * Returns confirmation of the key deletion.
+         * Deletes an API key from the project, including keys owned by service accounts. Requires
+         * permission to write project API keys. Deleting a service-account key does not delete the
+         * service account or its other keys. Returns confirmation of the key deletion.
          */
         suspend fun deleteApiKey(
             projectId: String,
             apiKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectApiKeyDeleteResponse> {
             return dev.octri.showcase.openai.methods.Projects.deleteProjectApiKeyWithRawResponse(
                 clientConfig,
                 projectId,
                 apiKeyId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the scopes, expiration, or monthly hard spend limit of a project API key, including keys owned by
-         * service accounts. Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`; omitted fields
-         * remain unchanged, and setting `spend_limit` to `null` removes the limit. The response includes a redacted key
-         * value, not the key secret.
+         * Updates the scopes, expiration, or monthly hard spend limit of a project API key,
+         * including keys owned by service accounts. Provide at least one of `scopes`,
+         * `expires_in_seconds`, or `spend_limit`; omitted fields remain unchanged, and setting
+         * `spend_limit` to `null` removes the limit. The response includes a redacted key value,
+         * not the key secret.
          *
-         * Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys
-         * owned by service accounts. Requires permission to write project API keys. Provide at least one of `scopes`,
-         * `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove
-         * the limit. `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard.
-         * An empty array means All permissions, subject…
+         * Updates the scopes, expiration, or monthly hard spend limit of an existing project API
+         * key, including keys owned by service accounts. Requires permission to write project API
+         * keys. Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted
+         * fields stay unchanged. Set `spend_limit` to `null` to remove the limit. `scopes` replaces
+         * the key's scope restrictions using the same scope identifiers as the dashboard. An empty
+         * array means All permissions, subject…
          */
         suspend fun updateApiKey(
             projectId: String,
@@ -923,7 +971,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             spendLimit: UpdateProjectKeySpendLimitParams? = null,
             expiresInSeconds: Long? = null,
             scopes: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectApiKey> {
             return dev.octri.showcase.openai.methods.Projects.updateProjectApiKeyWithRawResponse(
                 clientConfig,
@@ -932,41 +980,43 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 spendLimit,
                 expiresInSeconds,
                 scopes,
-                options
+                options,
             )
         }
 
-        /**
-         * Archives a project in the organization. Archived projects cannot be used or updated.
-         */
-        suspend fun archive(projectId: String, options: RequestOptions? = null): SdkResponse<Project> {
+        /** Archives a project in the organization. Archived projects cannot be used or updated. */
+        suspend fun archive(
+            projectId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Project> {
             return dev.octri.showcase.openai.methods.Projects.archiveProjectWithRawResponse(
                 clientConfig,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to inspect whether the
-         * policy allows or denies the listed models.
+         * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to
+         * inspect whether the policy allows or denies the listed models.
          *
          * Returns model permissions for a project.
          */
         suspend fun retrieveModelPermissions(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectModelPermissions> {
-            return dev.octri.showcase.openai.methods.Projects.retrieveProjectModelPermissionsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .retrieveProjectModelPermissionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define whether the listed
-         * models are allowed or denied. The response returns the updated policy.
+         * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define
+         * whether the listed models are allowed or denied. The response returns the updated policy.
          *
          * Updates model permissions for a project.
          */
@@ -974,38 +1024,41 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             mode: ProjectModelPermissionsUpdateRequestModeEnum,
             modelIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectModelPermissions> {
-            return dev.octri.showcase.openai.methods.Projects.updateProjectModelPermissionsWithRawResponse(
-                clientConfig,
-                projectId,
-                mode,
-                modelIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .updateProjectModelPermissionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    mode,
+                    modelIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes the model permission settings for a project. Use this operation to remove the project’s model
-         * allowlist or denylist policy. The response confirms whether the settings were deleted.
+         * Deletes the model permission settings for a project. Use this operation to remove the
+         * project’s model allowlist or denylist policy. The response confirms whether the settings
+         * were deleted.
          *
          * Deletes model permissions for a project.
          */
         suspend fun deleteModelPermissions(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectModelPermissionsDeleteResponse> {
-            return dev.octri.showcase.openai.methods.Projects.deleteProjectModelPermissionsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .deleteProjectModelPermissionsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how
-         * many results are returned and to navigate the list. Results include pagination metadata and the rate limit
-         * settings for each model.
+         * Lists rate limits configured for the models in a project. Use `limit`, `after`, and
+         * `before` to control how many results are returned and to navigate the list. Results
+         * include pagination metadata and the rate limit settings for each model.
          *
          * Returns the rate limits per model for a project.
          */
@@ -1014,7 +1067,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectRateLimitListResponse> {
             return dev.octri.showcase.openai.methods.Projects.listProjectRateLimitsWithRawResponse(
                 clientConfig,
@@ -1022,14 +1075,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the configured limits for a model in a project. Supply the limit fields you want to change; fields
-         * for audio, images, or batch input tokens apply only to relevant models. The response returns the updated rate
-         * limit configuration.
+         * Updates the configured limits for a model in a project. Supply the limit fields you want
+         * to change; fields for audio, images, or batch input tokens apply only to relevant models.
+         * The response returns the updated rate limit configuration.
          *
          * Updates a project rate limit.
          */
@@ -1042,47 +1095,48 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             maxAudioMegabytesPer1Minute: Long? = null,
             maxRequestsPer1Day: Long? = null,
             batch1DayMaxInputTokens: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectRateLimit> {
-            return dev.octri.showcase.openai.methods.Projects.updateProjectRateLimitsWithRawResponse(
-                clientConfig,
-                projectId,
-                rateLimitId,
-                maxRequestsPer1Minute,
-                maxTokensPer1Minute,
-                maxImagesPer1Minute,
-                maxAudioMegabytesPer1Minute,
-                maxRequestsPer1Day,
-                batch1DayMaxInputTokens,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .updateProjectRateLimitsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    rateLimitId,
+                    maxRequestsPer1Minute,
+                    maxTokensPer1Minute,
+                    maxImagesPer1Minute,
+                    maxAudioMegabytesPer1Minute,
+                    maxRequestsPer1Day,
+                    batch1DayMaxInputTokens,
+                    options,
+                )
         }
 
-        /**
-         * Returns a list of service accounts in the project.
-         */
+        /** Returns a list of service accounts in the project. */
         suspend fun listServiceAccounts(
             projectId: String,
             limit: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceAccountListResponse> {
-            return dev.octri.showcase.openai.methods.Projects.listProjectServiceAccountsWithRawResponse(
-                clientConfig,
-                projectId,
-                limit,
-                after,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .listProjectServiceAccountsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates a service account in the specified project, optionally with default project membership and an initial
-         * API key. Supply `name`; set `create_service_account_only` to true to create the account without default roles
-         * or an API key. The response includes the service account details and an API key value when one is created.
+         * Creates a service account in the specified project, optionally with default project
+         * membership and an initial API key. Supply `name`; set `create_service_account_only` to
+         * true to create the account without default roles or an API key. The response includes the
+         * service account details and an API key value when one is created.
          *
-         * Creates a new service account in the project. By default, this also returns an unredacted API key for the
-         * service account.
+         * Creates a new service account in the project. By default, this also returns an unredacted
+         * API key for the service account.
          */
         suspend fun createServiceAccount(
             projectId: String,
@@ -1090,41 +1144,44 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             spendLimit: PropertiesSpendLimit? = null,
             createServiceAccountOnly: Boolean? = null,
             expiresInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceAccountCreateResponse> {
-            return dev.octri.showcase.openai.methods.Projects.createProjectServiceAccountWithRawResponse(
-                clientConfig,
-                projectId,
-                name,
-                spendLimit,
-                createServiceAccountOnly,
-                expiresInSeconds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .createProjectServiceAccountWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    name,
+                    spendLimit,
+                    createServiceAccountOnly,
+                    expiresInSeconds,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a service account from a project. Use the project and service account identifiers to select the
-         * account whose role, name, and creation details you need.
+         * Retrieves a service account from a project. Use the project and service account
+         * identifiers to select the account whose role, name, and creation details you need.
          *
          * Retrieves a service account in the project.
          */
         suspend fun retrieveServiceAccount(
             projectId: String,
             serviceAccountId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceAccount> {
-            return dev.octri.showcase.openai.methods.Projects.retrieveProjectServiceAccountWithRawResponse(
-                clientConfig,
-                projectId,
-                serviceAccountId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .retrieveProjectServiceAccountWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    serviceAccountId,
+                    options,
+                )
         }
 
         /**
-         * Updates a service account in a project. Send `name`, `role`, or both to change the account; `role` accepts
-         * `member` or `owner`. The response contains the updated service account details.
+         * Updates a service account in a project. Send `name`, `role`, or both to change the
+         * account; `role` accepts `member` or `owner`. The response contains the updated service
+         * account details.
          *
          * Updates a service account in the project.
          */
@@ -1133,39 +1190,42 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             serviceAccountId: String,
             name: String? = null,
             role: UpdateProjectServiceAccountBodyRoleEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceAccount> {
-            return dev.octri.showcase.openai.methods.Projects.updateProjectServiceAccountWithRawResponse(
-                clientConfig,
-                projectId,
-                serviceAccountId,
-                name,
-                role,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .updateProjectServiceAccountWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    serviceAccountId,
+                    name,
+                    role,
+                    options,
+                )
         }
 
         /**
-         * Deletes a service account from the project. Returns confirmation of service account deletion, or an error if
-         * the project is archived (archived projects have no service accounts).
+         * Deletes a service account from the project. Returns confirmation of service account
+         * deletion, or an error if the project is archived (archived projects have no service
+         * accounts).
          */
         suspend fun deleteServiceAccount(
             projectId: String,
             serviceAccountId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceAccountDeleteResponse> {
-            return dev.octri.showcase.openai.methods.Projects.deleteProjectServiceAccountWithRawResponse(
-                clientConfig,
-                projectId,
-                serviceAccountId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .deleteProjectServiceAccountWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    serviceAccountId,
+                    options,
+                )
         }
 
         /**
-         * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a
-         * user ID returned by a previous page. Results include pagination cursors and indicate whether more users are
-         * available.
+         * Lists users associated with a project. Use `limit` to control the page size and `after`
+         * to continue from a user ID returned by a previous page. Results include pagination
+         * cursors and indicate whether more users are available.
          *
          * Returns a list of users in the project.
          */
@@ -1173,26 +1233,27 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             limit: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectUserListResponse> {
             return dev.octri.showcase.openai.methods.Projects.listProjectUsersWithRawResponse(
                 clientConfig,
                 projectId,
                 limit,
                 after,
-                options
+                options,
             )
         }
 
         /**
-         * Adds a user to the project. Users must already be members of the organization to be added to a project.
+         * Adds a user to the project. Users must already be members of the organization to be added
+         * to a project.
          */
         suspend fun createUser(
             projectId: String,
             role: String,
             userId: String? = null,
             email: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectUser> {
             return dev.octri.showcase.openai.methods.Projects.createProjectUserWithRawResponse(
                 clientConfig,
@@ -1200,32 +1261,34 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 role,
                 userId,
                 email,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a user's membership details for a project. Supply both `project_id` and `user_id` to identify the
-         * project user. The response includes the user's role and the timestamp when the user was added to the project.
+         * Retrieves a user's membership details for a project. Supply both `project_id` and
+         * `user_id` to identify the project user. The response includes the user's role and the
+         * timestamp when the user was added to the project.
          *
          * Retrieves a user in the project.
          */
         suspend fun retrieveUser(
             projectId: String,
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectUser> {
             return dev.octri.showcase.openai.methods.Projects.retrieveProjectUserWithRawResponse(
                 clientConfig,
                 projectId,
                 userId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a user's role in a project. Supply the project and user IDs, and include `role` in the request body
-         * to set the user's project role. The accepted role values are `owner` and `member`.
+         * Updates a user's role in a project. Supply the project and user IDs, and include `role`
+         * in the request body to set the user's project role. The accepted role values are `owner`
+         * and `member`.
          *
          * Modifies a user's role in the project.
          */
@@ -1233,38 +1296,39 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             userId: String,
             role: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectUser> {
             return dev.octri.showcase.openai.methods.Projects.modifyProjectUserWithRawResponse(
                 clientConfig,
                 projectId,
                 userId,
                 role,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a user from the project. Returns confirmation of project user deletion, or an error if the project is
-         * archived (archived projects have no users).
+         * Deletes a user from the project. Returns confirmation of project user deletion, or an
+         * error if the project is archived (archived projects have no users).
          */
         suspend fun deleteUser(
             projectId: String,
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectUserDeleteResponse> {
             return dev.octri.showcase.openai.methods.Projects.deleteProjectUserWithRawResponse(
                 clientConfig,
                 projectId,
                 userId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an API key for a service account in a project. Use the optional body fields to name the key, set its
-         * expiration, assign scopes, or configure a monthly hard spend limit. The response includes the unredacted key
-         * value alongside its identifier and creation time.
+         * Creates an API key for a service account in a project. Use the optional body fields to
+         * name the key, set its expiration, assign scopes, or configure a monthly hard spend limit.
+         * The response includes the unredacted key value alongside its identifier and creation
+         * time.
          *
          * Creates an API key for a service account in the project.
          */
@@ -1275,19 +1339,19 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             scopes: List<String>? = null,
             expiresInSeconds: Long? = null,
             spendLimit: CreateSpendLimitParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ServiceAccountApiKeyBody> {
-            return dev.octri.showcase.openai.methods.Projects.createProjectsServiceAccountApiKeyWithRawResponse(
-                clientConfig,
-                projectId,
-                serviceAccountId,
-                name,
-                scopes,
-                expiresInSeconds,
-                spendLimit,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Projects
+                .createProjectsServiceAccountApiKeyWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    serviceAccountId,
+                    name,
+                    scopes,
+                    expiresInSeconds,
+                    spendLimit,
+                    options,
+                )
         }
-
     }
 }

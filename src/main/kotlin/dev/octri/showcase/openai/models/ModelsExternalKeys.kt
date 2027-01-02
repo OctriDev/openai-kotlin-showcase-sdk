@@ -14,27 +14,23 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AwsExternalKeyParams(
-    /**
-     * A friendly name to identify this config
-     */
+    /** A friendly name to identify this config */
     val name: String,
     val type: AwsExternalKeyParamsTypeEnum,
-    /**
-     * The Role ARN that OpenAI will assume to call your KMS
-     */
+    /** The Role ARN that OpenAI will assume to call your KMS */
     @JsonProperty("role_arn") val roleArn: String,
-    /**
-     * The Key Management System ARN for the master key you manage
-     */
+    /** The Key Management System ARN for the master key you manage */
     @JsonProperty("kms_arn") val kmsArn: String,
     /**
-     * The ExternalID that OpenAI will pass in the AssumeRole call for the customer's AWS account. This must be the
-     * OpenAI organization ID or an API project ID that belongs to the organization.
+     * The ExternalID that OpenAI will pass in the AssumeRole call for the customer's AWS account.
+     * This must be the OpenAI organization ID or an API project ID that belongs to the
+     * organization.
      */
     @JsonProperty("external_id") val externalId: String,
-    val purpose: ExternalKeyPurpose? = null
+    val purpose: ExternalKeyPurpose? = null,
 ) : SdkResource(), V1OrganizationExternalKeysPostRequest
 
 enum class AwsExternalKeyParamsTypeEnum(@JsonValue val value: String) {
@@ -45,16 +41,17 @@ enum class AwsExternalKeyParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ExternalKeyPurpose private constructor(
-    @get:JsonValue val value: String,
-) {
+class ExternalKeyPurpose private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ExternalKeyPurpose && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,34 +60,26 @@ class ExternalKeyPurpose private constructor(
         @JvmField val PSP_DECRYPTION = ExternalKeyPurpose("psp_decryption")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExternalKeyPurpose(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExternalKeyPurpose(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AzureExternalKeyParams(
-    /**
-     * A friendly name to identify this config
-     */
+    /** A friendly name to identify this config */
     val name: String,
     val type: AzureExternalKeyParamsTypeEnum,
-    /**
-     * Your Azure tenant UUID
-     */
+    /** Your Azure tenant UUID */
     @JsonProperty("tenant_id") val tenantId: String,
-    /**
-     * The URI of the Azure vault containing the master key you manage
-     */
+    /** The URI of the Azure vault containing the master key you manage */
     @JsonProperty("vault_uri") val vaultUri: String,
-    /**
-     * The name of the Azure Key Vault master key that you manage
-     */
+    /** The name of the Azure Key Vault master key that you manage */
     @JsonProperty("key_name") val keyName: String,
     val purpose: ExternalKeyPurpose? = null,
-    /**
-     * An exact Azure Key Vault key version. Required for PSP decryption; not accepted for EKM.
-     */
-    @JsonProperty("key_version") val keyVersion: String? = null
+    /** An exact Azure Key Vault key version. Required for PSP decryption; not accepted for EKM. */
+    @JsonProperty("key_version") val keyVersion: String? = null,
 ) : SdkResource(), V1OrganizationExternalKeysPostRequest
 
 enum class AzureExternalKeyParamsTypeEnum(@JsonValue val value: String) {
@@ -101,8 +90,9 @@ enum class AzureExternalKeyParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -118,7 +108,8 @@ data class ExternalKeyResource(
     @JsonProperty("role_arn") val roleArn: String? = null,
     @JsonProperty("external_id") val externalId: String? = null,
     @JsonProperty("kms_arn") val kmsArn: String? = null,
-    @JsonProperty("workload_identity_project_number") val workloadIdentityProjectNumber: String? = null,
+    @JsonProperty("workload_identity_project_number")
+    val workloadIdentityProjectNumber: String? = null,
     @JsonProperty("workload_identity_pool_id") val workloadIdentityPoolId: String? = null,
     @JsonProperty("workload_identity_provider_id") val workloadIdentityProviderId: String? = null,
     val audience: String? = null,
@@ -134,54 +125,38 @@ data class ExternalKeyResource(
     @JsonProperty("tenant_id") val tenantId: String? = null,
     @JsonProperty("vault_uri") val vaultUri: String? = null,
     @JsonProperty("key_name") val keyName: String? = null,
-    @JsonProperty("key_version") val keyVersion: String? = null
+    @JsonProperty("key_version") val keyVersion: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GcpExternalKeyParams(
-    /**
-     * A friendly name to identify this config
-     */
+    /** A friendly name to identify this config */
     val name: String,
     val type: GcpExternalKeyParamsTypeEnum,
-    /**
-     * The numeric GCP project number where you registered OpenAI's workload identity
-     */
+    /** The numeric GCP project number where you registered OpenAI's workload identity */
     @JsonProperty("workload_identity_project_number") val workloadIdentityProjectNumber: String,
-    /**
-     * The pool containing the Workload Identity provider that you registered for OpenAI
-     */
+    /** The pool containing the Workload Identity provider that you registered for OpenAI */
     @JsonProperty("workload_identity_pool_id") val workloadIdentityPoolId: String,
-    /**
-     * The Workload Identity provider that you registered for OpenAI
-     */
+    /** The Workload Identity provider that you registered for OpenAI */
     @JsonProperty("workload_identity_provider_id") val workloadIdentityProviderId: String,
-    /**
-     * The string GCP project name where your KMS resides
-     */
+    /** The string GCP project name where your KMS resides */
     @JsonProperty("kms_project_id") val kmsProjectId: String,
-    /**
-     * The Key Management System key ring for the master key you manage
-     */
+    /** The Key Management System key ring for the master key you manage */
     @JsonProperty("kms_key_ring_name") val kmsKeyRingName: String,
-    /**
-     * The name of the Key Management System master key you manage
-     */
+    /** The name of the Key Management System master key you manage */
     @JsonProperty("kms_key_name") val kmsKeyName: String,
-    /**
-     * The region where your Key Management System master key is located
-     */
+    /** The region where your Key Management System master key is located */
     @JsonProperty("kms_key_location") val kmsKeyLocation: String,
     /**
-     * The aud field in the identity token OpenAI will pass in the call to the customer's GCP STS. This must be the
-     * OpenAI organization ID or an API project ID that belongs to the organization.
+     * The aud field in the identity token OpenAI will pass in the call to the customer's GCP STS.
+     * This must be the OpenAI organization ID or an API project ID that belongs to the
+     * organization.
      */
     val audience: String,
     val purpose: ExternalKeyPurpose? = null,
-    /**
-     * An exact CryptoKeyVersion number. Required for PSP decryption; not accepted for EKM.
-     */
-    @JsonProperty("kms_key_version") val kmsKeyVersion: String? = null
+    /** An exact CryptoKeyVersion number. Required for PSP decryption; not accepted for EKM. */
+    @JsonProperty("kms_key_version") val kmsKeyVersion: String? = null,
 ) : SdkResource(), V1OrganizationExternalKeysPostRequest
 
 enum class GcpExternalKeyParamsTypeEnum(@JsonValue val value: String) {
@@ -192,8 +167,9 @@ enum class GcpExternalKeyParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -202,7 +178,7 @@ data class ListExternalKeysResource(
     val data: List<ExternalKeyResource>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class ListExternalKeysResourceObjectEnum(@JsonValue val value: String) {
@@ -213,35 +189,27 @@ enum class ListExternalKeysResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OciExternalKeyParams(
-    /**
-     * A friendly name to identify this config
-     */
+    /** A friendly name to identify this config */
     val name: String,
     val type: OciExternalKeyParamsTypeEnum,
-    /**
-     * The OCI region containing the vault
-     */
+    /** The OCI region containing the vault */
     val region: String,
-    /**
-     * The customer OCI Vault OCID
-     */
+    /** The customer OCI Vault OCID */
     @JsonProperty("vault_ocid") val vaultOcid: String,
-    /**
-     * The OCI Vault key OCID
-     */
+    /** The OCI Vault key OCID */
     @JsonProperty("key_ocid") val keyOcid: String,
     val purpose: ExternalKeyPurpose? = null,
-    /**
-     * The exact OCI key version OCID for PSP decryption.
-     */
-    @JsonProperty("key_version_ocid") val keyVersionOcid: String? = null
+    /** The exact OCI key version OCID for PSP decryption. */
+    @JsonProperty("key_version_ocid") val keyVersionOcid: String? = null,
 ) : SdkResource(), V1OrganizationExternalKeysPostRequest
 
 enum class OciExternalKeyParamsTypeEnum(@JsonValue val value: String) {
@@ -252,8 +220,9 @@ enum class OciExternalKeyParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -261,21 +230,26 @@ enum class OciExternalKeyParamsTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = V1OrganizationExternalKeysPostRequest.Unknown::class
+    defaultImpl = V1OrganizationExternalKeysPostRequest.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AwsExternalKeyParams::class, name = "aws"),
     JsonSubTypes.Type(value = GcpExternalKeyParams::class, name = "gcp"),
     JsonSubTypes.Type(value = AzureExternalKeyParams::class, name = "azure"),
-    JsonSubTypes.Type(value = OciExternalKeyParams::class, name = "oci")
+    JsonSubTypes.Type(value = OciExternalKeyParams::class, name = "oci"),
 )
 sealed interface V1OrganizationExternalKeysPostRequest {
-    /** A [V1OrganizationExternalKeysPostRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : V1OrganizationExternalKeysPostRequest {
+    /**
+     * A [V1OrganizationExternalKeysPostRequest] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : V1OrganizationExternalKeysPostRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

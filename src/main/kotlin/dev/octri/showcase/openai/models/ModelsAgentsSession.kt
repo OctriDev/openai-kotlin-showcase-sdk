@@ -9,58 +9,36 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An error payload with the same public fields as Responses API streaming errors.
- */
+/** An error payload with the same public fields as Responses API streaming errors. */
 data class SessionErrorResource(
-    /**
-     * The error type.
-     */
+    /** The error type. */
     val type: String,
-    /**
-     * The machine-readable error code, if any.
-     */
+    /** The machine-readable error code, if any. */
     @get:JsonInclude val code: String?,
-    /**
-     * A customer-safe explanation of the error.
-     */
+    /** A customer-safe explanation of the error. */
     val message: String,
-    /**
-     * The request parameter associated with the error, if any.
-     */
-    @get:JsonInclude val param: String?
+    /** The request parameter associated with the error, if any. */
+    @get:JsonInclude val param: String?,
 ) : SdkResource()
 
-/**
- * A page of messages, reasoning, and tool calls from a session's item history.
- */
+/** A page of messages, reasoning, and tool calls from a session's item history. */
 data class SessionItemListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: SessionItemListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<SessionTurnItemResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class SessionItemListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -69,41 +47,30 @@ enum class SessionItemListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class SessionListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: SessionListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<SessionResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class SessionListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -112,104 +79,72 @@ enum class SessionListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SessionOutcomeResource(
     val id: String,
     val model: String,
-    /**
-     * The evaluation criteria, optionally accompanied by reference images.
-     */
+    /** The evaluation criteria, optionally accompanied by reference images. */
     val input: OutcomeInputResource,
     @JsonProperty("max_iterations") val maxIterations: Long,
-    @JsonProperty("remaining_iterations") val remainingIterations: Long
+    @JsonProperty("remaining_iterations") val remainingIterations: Long,
 ) : SdkResource()
 
-/**
- * A Managed Agents session.
- */
+/** A Managed Agents session. */
 data class SessionResource(
     /**
-     * Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption
-     * is null when unavailable.
+     * Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited
+     * session. Consumption is null when unavailable.
      */
     @JsonProperty("spend_control") val spendControl: SessionBudgetControlResource,
-    /**
-     * Custom string key-value pairs attached to the session.
-     */
+    /** Custom string key-value pairs attached to the session. */
     val metadata: Map<String, String>,
-    /**
-     * The ID of the session.
-     */
+    /** The ID of the session. */
     val id: String,
-    /**
-     * The object type. Always `agent.session`.
-     */
+    /** The object type. Always `agent.session`. */
     @JsonProperty("object") val `object`: SessionResourceObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the session was created.
-     */
+    /** The Unix timestamp, in seconds, when the session was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The Unix timestamp, in seconds, when the session was last active.
-     */
+    /** The Unix timestamp, in seconds, when the session was last active. */
     @JsonProperty("last_active_at") val lastActiveAt: Long,
-    /**
-     * The current status of the session.
-     */
+    /** The current status of the session. */
     val status: SessionStatusResource,
-    /**
-     * Actions that must be completed before the session can continue.
-     */
+    /** Actions that must be completed before the session can continue. */
     @JsonProperty("required_actions") val requiredActions: List<SessionRequiredActionResource>,
-    /**
-     * The error that caused the session to fail, if any.
-     */
+    /** The error that caused the session to fail, if any. */
     @get:JsonInclude val error: String?,
-    /**
-     * The agent running in the session.
-     */
+    /** The agent running in the session. */
     val agent: SessionAgentResource,
-    /**
-     * The execution environment for the session.
-     */
+    /** The execution environment for the session. */
     val environment: EnvironmentResource,
-    /**
-     * The IDs of vaults made available to the session.
-     */
+    /** The IDs of vaults made available to the session. */
     @JsonProperty("vault_ids") val vaultIds: List<String>,
     /**
-     * Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
+     * Best-effort token usage for the session, including its subagents, or null if unknown.
+     * Recorded usage may change.
      */
     @get:JsonInclude val usage: TokenUsageResource?,
-    /**
-     * The outcome configured by input events, if any.
-     */
+    /** The outcome configured by input events, if any. */
     val outcome: SessionOutcomeResource? = null,
     /**
-     * Access programs explicitly selected for this session. Omitted when the session uses the model default.
+     * Access programs explicitly selected for this session. Omitted when the session uses the model
+     * default.
      */
     @JsonProperty("access_programs") val accessPrograms: AccessProgramsResource? = null,
-    /**
-     * Default prompt cache lifetime for turns in this session, when configured.
-     */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: PromptCacheOptionsResource? = null,
-    /**
-     * Review applied to eligible actions in this session. Omission means none.
-     */
+    /** Default prompt cache lifetime for turns in this session, when configured. */
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: PromptCacheOptionsResource? = null,
+    /** Review applied to eligible actions in this session. Omission means none. */
     val review: SessionReviewResource? = null,
-    /**
-     * Inactivity timeout, or null if the session does not expire.
-     */
-    @JsonProperty("expires_after") val expiresAfter: SessionExpirationResource? = null
+    /** Inactivity timeout, or null if the session does not expire. */
+    @JsonProperty("expires_after") val expiresAfter: SessionExpirationResource? = null,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.session`.
- */
+/** The object type. Always `agent.session`. */
 enum class SessionResourceObjectEnum(@JsonValue val value: String) {
     AGENT_SESSION("agent.session");
 
@@ -218,19 +153,19 @@ enum class SessionResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The current status of a session.
- */
-class SessionStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionStatusResource && value == other.value
+/** The current status of a session. */
+class SessionStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -242,18 +177,18 @@ class SessionStatusResource private constructor(
         @JvmField val BUDGET_REACHED = SessionStatusResource("budget_reached")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionStatusResource(value)
     }
 }
 
-/**
- * The configured action review mode.
- */
-class SessionReviewResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionReviewResource && value == other.value
+/** The configured action review mode. */
+class SessionReviewResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionReviewResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -262,50 +197,35 @@ class SessionReviewResource private constructor(
         @JvmField val AUTO_REVIEW = SessionReviewResource("auto_review")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionReviewResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionReviewResource(value)
     }
 }
 
-/**
- * Options for a Managed Agents session event stream.
- */
+/** Options for a Managed Agents session event stream. */
 data class SessionStreamOptionsParam(
-    /**
-     * Whether to include obfuscation padding in events on this connection. Defaults to `true`.
-     */
+    /** Whether to include obfuscation padding in events on this connection. Defaults to `true`. */
     @JsonProperty("include_obfuscation") val includeObfuscation: Boolean? = null
 ) : SdkResource()
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class SessionTraceListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: SessionTraceListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<SessionTurnTraceResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class SessionTraceListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -314,7 +234,8 @@ enum class SessionTraceListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

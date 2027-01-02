@@ -10,36 +10,22 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A confidential setup command executed before the hosted agent starts.
- */
+/** A confidential setup command executed before the hosted agent starts. */
 data class SetupCommandParam(
-    /**
-     * The shell command to execute.
-     */
+    /** The shell command to execute. */
     val command: String,
-    /**
-     * The absolute working directory. Defaults to `/workspace`.
-     */
+    /** The absolute working directory. Defaults to `/workspace`. */
     val cwd: String? = null,
     /** The fields to send as null, such as `SetupCommandParam::cwd`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SetupCommandParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<SetupCommandParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A setup command published by OpenAI.
- */
+/** A setup command published by OpenAI. */
 data class SetupCommandResource(
-    /**
-     * The shell command to execute.
-     */
+    /** The shell command to execute. */
     val command: String,
-    /**
-     * The working directory, or null to use the default of `/workspace`.
-     */
-    @get:JsonInclude val cwd: String?
+    /** The working directory, or null to use the default of `/workspace`. */
+    @get:JsonInclude val cwd: String?,
 ) : SdkResource()

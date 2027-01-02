@@ -16,7 +16,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * Text, image, or file input to the model, used to generate a response. Can also contain previous assistant responses.
+ * Text, image, or file input to the model, used to generate a response. Can also contain previous
+ * assistant responses.
  */
 @JsonDeserialize(using = EasyInputMessageContent.Deserializer::class)
 sealed interface EasyInputMessageContent {
@@ -28,7 +29,8 @@ sealed interface EasyInputMessageContent {
         ): EasyInputMessageContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out EasyInputMessageContent>> = listOf(InputMessageContentList::class.java)
+            val objectTypes: List<Class<out EasyInputMessageContent>> =
+                listOf(InputMessageContentList::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -37,16 +39,20 @@ sealed interface EasyInputMessageContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    EasyInputMessageContent::class.java,
-                    "no EasyInputMessageContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EasyInputMessageContent::class.java,
+                        "no EasyInputMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : EasyInputMessageContent
 
     companion object {
@@ -54,7 +60,8 @@ sealed interface EasyInputMessageContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class InputMessageContentList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<InputContent>
-) : EasyInputMessageContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class InputMessageContentList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<InputContent>) : EasyInputMessageContent

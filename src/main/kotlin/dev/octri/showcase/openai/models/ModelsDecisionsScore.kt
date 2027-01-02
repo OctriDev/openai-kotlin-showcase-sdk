@@ -7,11 +7,11 @@ import dev.octri.showcase.openai.SdkResource
 
 data class ScoreLevelParam(
     val label: String,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
 data class ScoreProbabilityResource(
     val value: Long,
     val label: String,
-    val probability: Double
+    val probability: Double,
 ) : SdkResource()

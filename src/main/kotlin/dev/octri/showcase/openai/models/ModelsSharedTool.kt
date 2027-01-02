@@ -20,10 +20,10 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DirectToolCallCaller(
-    val type: DirectToolCallCallerTypeEnum
-) : SdkResource(), ToolCallCaller
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DirectToolCallCaller(val type: DirectToolCallCallerTypeEnum) :
+    SdkResource(), ToolCallCaller
 
 enum class DirectToolCallCallerTypeEnum(@JsonValue val value: String) {
     DIRECT("direct");
@@ -33,22 +33,20 @@ enum class DirectToolCallCallerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DirectToolCallCallerParam(
-    /**
-     * The caller type. Always `direct`.
-     */
+    /** The caller type. Always `direct`. */
     val type: DirectToolCallCallerParamTypeEnum
 ) : SdkResource(), ToolCallCallerParam
 
-/**
- * The caller type. Always `direct`.
- */
+/** The caller type. Always `direct`. */
 enum class DirectToolCallCallerParamTypeEnum(@JsonValue val value: String) {
     DIRECT("direct");
 
@@ -57,18 +55,18 @@ enum class DirectToolCallCallerParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProgramToolCallCaller(
     val type: ProgramToolCallCallerTypeEnum,
-    /**
-     * The call ID of the program item that produced this tool call.
-     */
-    @JsonProperty("caller_id") val callerId: String
+    /** The call ID of the program item that produced this tool call. */
+    @JsonProperty("caller_id") val callerId: String,
 ) : SdkResource(), ToolCallCaller
 
 enum class ProgramToolCallCallerTypeEnum(@JsonValue val value: String) {
@@ -79,26 +77,22 @@ enum class ProgramToolCallCallerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProgramToolCallCallerParam(
-    /**
-     * The caller type. Always `program`.
-     */
+    /** The caller type. Always `program`. */
     val type: ProgramToolCallCallerParamTypeEnum,
-    /**
-     * The call ID of the program item that produced this tool call.
-     */
-    @JsonProperty("caller_id") val callerId: String
+    /** The call ID of the program item that produced this tool call. */
+    @JsonProperty("caller_id") val callerId: String,
 ) : SdkResource(), ToolCallCallerParam
 
-/**
- * The caller type. Always `program`.
- */
+/** The caller type. Always `program`. */
 enum class ProgramToolCallCallerParamTypeEnum(@JsonValue val value: String) {
     PROGRAM("program");
 
@@ -107,25 +101,35 @@ enum class ProgramToolCallCallerParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool that can be used to generate a response.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = Tool.Unknown::class)
+/** A tool that can be used to generate a response. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = Tool.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionTool::class, name = "function"),
     JsonSubTypes.Type(value = FileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = ComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = ComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = WebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = WebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = CodeInterpreterTool::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = ClockToolParam::class, name = "clock"),
-    JsonSubTypes.Type(value = ProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = ProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = ImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = FunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
@@ -133,77 +137,75 @@ enum class ProgramToolCallCallerParamTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = ToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = WebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
     JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch"),
-    JsonSubTypes.Type(value = ResponseVideoReadTool::class, name = "video_read")
+    JsonSubTypes.Type(value = ResponseVideoReadTool::class, name = "video_read"),
 )
 sealed interface Tool {
     /** A [Tool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : Tool {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : Tool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The execution context that produced this tool call.
- */
+/** The execution context that produced this tool call. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ToolCallCaller.Unknown::class
+    defaultImpl = ToolCallCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectToolCallCaller::class, name = "direct"),
-    JsonSubTypes.Type(value = ProgramToolCallCaller::class, name = "program")
+    JsonSubTypes.Type(value = ProgramToolCallCaller::class, name = "program"),
 )
 sealed interface ToolCallCaller {
     /** A [ToolCallCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolCallCaller {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolCallCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The execution context that produced this tool call.
- */
+/** The execution context that produced this tool call. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ToolCallCallerParam.Unknown::class
+    defaultImpl = ToolCallCallerParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectToolCallCallerParam::class, name = "direct"),
-    JsonSubTypes.Type(value = ProgramToolCallCallerParam::class, name = "program")
+    JsonSubTypes.Type(value = ProgramToolCallCallerParam::class, name = "program"),
 )
 sealed interface ToolCallCallerParam {
     /** A [ToolCallCallerParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolCallCallerParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolCallCallerParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-data class ToolOutputWithAudio(
-    val output: List<Any>
-) : SdkResource()
+data class ToolOutputWithAudio(val output: List<Any>) : SdkResource()
 
-/**
- * A tool that can be used to generate a response.
- */
+/** A tool that can be used to generate a response. */
 @JsonDeserialize(using = ToolRequest.Deserializer::class)
 sealed interface ToolRequest {
     /** Chooses the branch this payload is shaped like. */
@@ -214,46 +216,51 @@ sealed interface ToolRequest {
         ): ToolRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ToolRequest>? = when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
-                "function" -> FunctionTool::class.java
-                "file_search" -> FileSearchTool::class.java
-                "computer" -> ComputerTool::class.java
-                "computer_use_preview" -> ComputerUsePreviewTool::class.java
-                "web_search", "web_search_2025_08_26" -> WebSearchTool::class.java
-                "mcp" -> MCPTool::class.java
-                "code_interpreter" -> CodeInterpreterTool::class.java
-                "clock" -> ClockToolParam::class.java
-                "programmatic_tool_calling" -> ProgrammaticToolCallingParam::class.java
-                "image_generation" -> ImageGenTool::class.java
-                "shell" -> FunctionShellToolParam::class.java
-                "custom" -> CustomToolParam::class.java
-                "namespace" -> NamespaceToolParam::class.java
-                "tool_search" -> ToolSearchToolParam::class.java
-                "apply_patch" -> ApplyPatchToolParam::class.java
-                "video_read" -> ResponseVideoReadTool::class.java
-                else -> null
-            }
+            val taggedType: Class<out ToolRequest>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function" -> FunctionTool::class.java
+                    "file_search" -> FileSearchTool::class.java
+                    "computer" -> ComputerTool::class.java
+                    "computer_use_preview" -> ComputerUsePreviewTool::class.java
+                    "web_search",
+                    "web_search_2025_08_26" -> WebSearchTool::class.java
+                    "mcp" -> MCPTool::class.java
+                    "code_interpreter" -> CodeInterpreterTool::class.java
+                    "clock" -> ClockToolParam::class.java
+                    "programmatic_tool_calling" -> ProgrammaticToolCallingParam::class.java
+                    "image_generation" -> ImageGenTool::class.java
+                    "shell" -> FunctionShellToolParam::class.java
+                    "custom" -> CustomToolParam::class.java
+                    "namespace" -> NamespaceToolParam::class.java
+                    "tool_search" -> ToolSearchToolParam::class.java
+                    "apply_patch" -> ApplyPatchToolParam::class.java
+                    "video_read" -> ResponseVideoReadTool::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ToolRequest>> = listOf(
-                FunctionTool::class.java,
-                FileSearchTool::class.java,
-                ComputerTool::class.java,
-                ComputerUsePreviewTool::class.java,
-                WebSearchTool::class.java,
-                MCPTool::class.java,
-                CodeInterpreterTool::class.java,
-                ClockToolParam::class.java,
-                ProgrammaticToolCallingParam::class.java,
-                ImageGenTool::class.java,
-                FunctionShellToolParam::class.java,
-                CustomToolParam::class.java,
-                NamespaceToolParam::class.java,
-                ToolSearchToolParam::class.java,
-                WebSearchPreviewToolRequest::class.java,
-                ApplyPatchToolParam::class.java,
-                ResponseVideoReadTool::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ToolRequest>> =
+                listOf(
+                    FunctionTool::class.java,
+                    FileSearchTool::class.java,
+                    ComputerTool::class.java,
+                    ComputerUsePreviewTool::class.java,
+                    WebSearchTool::class.java,
+                    MCPTool::class.java,
+                    CodeInterpreterTool::class.java,
+                    ClockToolParam::class.java,
+                    ProgrammaticToolCallingParam::class.java,
+                    ImageGenTool::class.java,
+                    FunctionShellToolParam::class.java,
+                    CustomToolParam::class.java,
+                    NamespaceToolParam::class.java,
+                    ToolSearchToolParam::class.java,
+                    WebSearchPreviewToolRequest::class.java,
+                    ApplyPatchToolParam::class.java,
+                    ResponseVideoReadTool::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -261,50 +268,48 @@ sealed interface ToolRequest {
     }
 
     /** A [ToolRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolSearchOutputFunctionToolParam(
-    /**
-     * The name of the loaded function tool.
-     */
+    /** The name of the loaded function tool. */
     val name: String,
     val type: ToolSearchOutputFunctionToolParamTypeEnum,
     val description: String? = null,
     val parameters: EmptyModelParam? = null,
     val strict: Boolean? = null,
     /**
-     * Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
+     * Whether the tool response can be returned asynchronously versus immediately returned on next
+     * response creation.
      */
     val async: Boolean? = null,
     /**
-     * A JSON Schema describing the JSON value encoded in string outputs for this function tool. This does not describe
-     * content-array outputs.
+     * A JSON Schema describing the JSON value encoded in string outputs for this function tool.
+     * This does not describe content-array outputs.
      */
     @JsonProperty("output_schema") val outputSchema: Map<String, Any>? = null,
-    /**
-     * Whether this function should be deferred and discovered via tool search.
-     */
+    /** Whether this function should be deferred and discovered via tool search. */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
     /**
-     * The fields to send as null, such as `ToolSearchOutputFunctionToolParam::description`. Any other null is left out.
+     * The fields to send as null, such as `ToolSearchOutputFunctionToolParam::description`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ToolSearchOutputFunctionToolParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<ToolSearchOutputFunctionToolParam, Any?>> = emptySet(),
 ) : SdkResource(), ToolSearchOutputNamespaceToolParamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class ToolSearchOutputFunctionToolParamTypeEnum(@JsonValue val value: String) {
@@ -315,40 +320,40 @@ enum class ToolSearchOutputFunctionToolParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function or custom tool loaded into a namespace by tool search.
- */
+/** A function or custom tool loaded into a namespace by tool search. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ToolSearchOutputNamespaceToolParamToolsItem.Unknown::class
+    defaultImpl = ToolSearchOutputNamespaceToolParamToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ToolSearchOutputFunctionToolParam::class, name = "function"),
-    JsonSubTypes.Type(value = CustomToolParam::class, name = "custom")
+    JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
 )
 sealed interface ToolSearchOutputNamespaceToolParamToolsItem {
     /**
-     * A [ToolSearchOutputNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [ToolSearchOutputNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolSearchOutputNamespaceToolParamToolsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolSearchOutputNamespaceToolParamToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A tool definition returned by a tool search output.
- */
+/** A tool definition returned by a tool search output. */
 @JsonDeserialize(using = ToolSearchOutputToolRequest.Deserializer::class)
 sealed interface ToolSearchOutputToolRequest {
     /** Chooses the branch this payload is shaped like. */
@@ -359,81 +364,93 @@ sealed interface ToolSearchOutputToolRequest {
         ): ToolSearchOutputToolRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ToolSearchOutputToolRequest>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function" -> FunctionTool::class.java
-                "file_search" -> FileSearchTool::class.java
-                "computer" -> ComputerTool::class.java
-                "computer_use_preview" -> ComputerUsePreviewTool::class.java
-                "web_search", "web_search_2025_08_26" -> WebSearchTool::class.java
-                "mcp" -> MCPTool::class.java
-                "code_interpreter" -> CodeInterpreterTool::class.java
-                "programmatic_tool_calling" -> ProgrammaticToolCallingParam::class.java
-                "image_generation" -> ImageGenTool::class.java
-                "shell" -> FunctionShellToolParam::class.java
-                "custom" -> CustomToolParam::class.java
-                "namespace" -> ToolSearchOutputNamespaceToolParam::class.java
-                "tool_search" -> ToolSearchToolParam::class.java
-                "apply_patch" -> ApplyPatchToolParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out ToolSearchOutputToolRequest>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function" -> FunctionTool::class.java
+                    "file_search" -> FileSearchTool::class.java
+                    "computer" -> ComputerTool::class.java
+                    "computer_use_preview" -> ComputerUsePreviewTool::class.java
+                    "web_search",
+                    "web_search_2025_08_26" -> WebSearchTool::class.java
+                    "mcp" -> MCPTool::class.java
+                    "code_interpreter" -> CodeInterpreterTool::class.java
+                    "programmatic_tool_calling" -> ProgrammaticToolCallingParam::class.java
+                    "image_generation" -> ImageGenTool::class.java
+                    "shell" -> FunctionShellToolParam::class.java
+                    "custom" -> CustomToolParam::class.java
+                    "namespace" -> ToolSearchOutputNamespaceToolParam::class.java
+                    "tool_search" -> ToolSearchToolParam::class.java
+                    "apply_patch" -> ApplyPatchToolParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ToolSearchOutputToolRequest>> = listOf(
-                FunctionTool::class.java,
-                FileSearchTool::class.java,
-                ComputerTool::class.java,
-                ComputerUsePreviewTool::class.java,
-                WebSearchTool::class.java,
-                MCPTool::class.java,
-                CodeInterpreterTool::class.java,
-                ProgrammaticToolCallingParam::class.java,
-                ImageGenTool::class.java,
-                FunctionShellToolParam::class.java,
-                CustomToolParam::class.java,
-                ToolSearchOutputNamespaceToolParam::class.java,
-                ToolSearchToolParam::class.java,
-                WebSearchPreviewToolRequest::class.java,
-                ApplyPatchToolParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ToolSearchOutputToolRequest>> =
+                listOf(
+                    FunctionTool::class.java,
+                    FileSearchTool::class.java,
+                    ComputerTool::class.java,
+                    ComputerUsePreviewTool::class.java,
+                    WebSearchTool::class.java,
+                    MCPTool::class.java,
+                    CodeInterpreterTool::class.java,
+                    ProgrammaticToolCallingParam::class.java,
+                    ImageGenTool::class.java,
+                    FunctionShellToolParam::class.java,
+                    CustomToolParam::class.java,
+                    ToolSearchOutputNamespaceToolParam::class.java,
+                    ToolSearchToolParam::class.java,
+                    WebSearchPreviewToolRequest::class.java,
+                    ApplyPatchToolParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [ToolSearchOutputToolRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolSearchOutputToolRequest {
+    /**
+     * A [ToolSearchOutputToolRequest] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolSearchOutputToolRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * This tool searches the web for relevant results to use in a response. Learn more about the web search tool.
+ * This tool searches the web for relevant results to use in a response. Learn more about the web
+ * search tool.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchPreviewToolRequest(
     /**
-     * The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.
+     * The type of the web search tool. One of `web_search_preview` or
+     * `web_search_preview_2025_03_11`.
      */
     val type: WebSearchPreviewToolRequestTypeEnum,
     @JsonProperty("user_location") val userLocation: ApproximateLocation? = null,
     /**
-     * High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
-     * `high`. `medium` is the default.
+     * High level guidance for the amount of context window space to use for the search. One of
+     * `low`, `medium`, or `high`. `medium` is the default.
      */
     @JsonProperty("search_context_size") val searchContextSize: SearchContextSize? = null,
-    /** The fields to send as null, such as `WebSearchPreviewToolRequest::userLocation`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchPreviewToolRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `WebSearchPreviewToolRequest::userLocation`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchPreviewToolRequest, Any?>> = emptySet(),
 ) : SdkResource(), ToolSearchOutputToolRequest, ToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
@@ -448,7 +465,8 @@ enum class WebSearchPreviewToolRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

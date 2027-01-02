@@ -12,7 +12,7 @@ import dev.octri.showcase.openai.SdkResource
 data class DeleteModelResponse(
     val id: String,
     val deleted: Boolean,
-    @JsonProperty("object") val `object`: String
+    @JsonProperty("object") val `object`: String,
 ) : SdkResource()
 
 typealias FirstId = String
@@ -26,7 +26,7 @@ data class ListModelsResponse(
     val data: List<Model>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: FirstId?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: LastId?,
-    @JsonProperty("has_more") val hasMore: HasMore
+    @JsonProperty("has_more") val hasMore: HasMore,
 ) : SdkResource()
 
 enum class ListModelsResponseObjectEnum(@JsonValue val value: String) {
@@ -37,40 +37,27 @@ enum class ListModelsResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Describes an OpenAI model offering that can be used with the API.
- */
+/** Describes an OpenAI model offering that can be used with the API. */
 data class Model(
-    /**
-     * The model identifier, which can be referenced in the API endpoints.
-     */
+    /** The model identifier, which can be referenced in the API endpoints. */
     val id: String,
-    /**
-     * The Unix timestamp (in seconds) when the model was created.
-     */
+    /** The Unix timestamp (in seconds) when the model was created. */
     val created: Long,
-    /**
-     * The object type, which is always "model".
-     */
+    /** The object type, which is always "model". */
     @JsonProperty("object") val `object`: ModelObjectEnum,
-    /**
-     * The organization that owns the model.
-     */
+    /** The organization that owns the model. */
     @JsonProperty("owned_by") val ownedBy: String,
-    /**
-     * The date when the model will shut down, or null if not announced.
-     */
-    @JsonProperty("shutdown_date") val shutdownDate: String? = null
+    /** The date when the model will shut down, or null if not announced. */
+    @JsonProperty("shutdown_date") val shutdownDate: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always "model".
- */
+/** The object type, which is always "model". */
 enum class ModelObjectEnum(@JsonValue val value: String) {
     MODEL("model");
 
@@ -79,7 +66,8 @@ enum class ModelObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -14,99 +14,75 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A control in a registered browser-login form.
- */
+/** A control in a registered browser-login form. */
 data class BrowserAuthenticationFieldResource(
-    /**
-     * The field ID to submit as field_id in a fields entry.
-     */
+    /** The field ID to submit as field_id in a fields entry. */
     val id: String,
-    /**
-     * The label to display beside the control.
-     */
+    /** The label to display beside the control. */
     val label: String,
-    /**
-     * The rendering type, such as email, password, or text.
-     */
+    /** The rendering type, such as email, password, or text. */
     val type: String,
-    /**
-     * Whether this control requires a nonempty value.
-     */
-    val required: Boolean
+    /** Whether this control requires a nonempty value. */
+    val required: Boolean,
 ) : SdkResource()
 
-/**
- * One user-entered value, including non-password fields such as an email address.
- */
+/** One user-entered value, including non-password fields such as an email address. */
 data class BrowserAuthenticationFieldValueParam(
-    /**
-     * The field ID from the required action.
-     */
+    /** The field ID from the required action. */
     @JsonProperty("field_id") val fieldId: String,
-    /**
-     * The value to enter into the registered control.
-     */
-    val value: String
+    /** The value to enter into the registered control. */
+    val value: String,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BrowserAuthenticationHistoryRequestKindResource.Unknown::class
+    defaultImpl = BrowserAuthenticationHistoryRequestKindResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication::class,
-        name = "browser_authentication"
+        name = "browser_authentication",
     )
 )
 sealed interface BrowserAuthenticationHistoryRequestKindResource {
     /**
-     * A [BrowserAuthenticationHistoryRequestKindResource] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BrowserAuthenticationHistoryRequestKindResource] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BrowserAuthenticationHistoryRequestKindResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BrowserAuthenticationHistoryRequestKindResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A registered form awaiting the application's response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A registered form awaiting the application's response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication(
-    /**
-     * The type of the object. Always `browser_authentication`.
-     */
+    /** The type of the object. Always `browser_authentication`. */
     val type: BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationTypeEnum,
-    /**
-     * Why the agent needs the user to sign in.
-     */
+    /** Why the agent needs the user to sign in. */
     @get:JsonInclude val reason: String?,
-    /**
-     * The registered form or frame origin where values will be entered.
-     */
+    /** The registered form or frame origin where values will be entered. */
     @get:JsonInclude @JsonProperty("credential_origin") val credentialOrigin: String?,
-    /**
-     * Controls to render. All submitted values are sensitive.
-     */
+    /** Controls to render. All submitted values are sensitive. */
     val fields: List<BrowserAuthenticationFieldResource>,
-    /**
-     * Sign-in methods. Empty for a plain form.
-     */
-    val options: List<BrowserAuthenticationOptionResource>
+    /** Sign-in methods. Empty for a plain form. */
+    val options: List<BrowserAuthenticationOptionResource>,
 ) : SdkResource(), BrowserAuthenticationHistoryRequestKindResource
 
-/**
- * The type of the object. Always `browser_authentication`.
- */
-enum class BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `browser_authentication`. */
+enum class BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -114,25 +90,18 @@ enum class BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationT
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A sign-in method and the fields that belong to it.
- */
+/** A sign-in method and the fields that belong to it. */
 data class BrowserAuthenticationOptionResource(
-    /**
-     * The option ID to submit as selected_option.
-     */
+    /** The option ID to submit as selected_option. */
     val id: String,
-    /**
-     * The method label to display.
-     */
+    /** The method label to display. */
     val label: String,
-    /**
-     * IDs from the registered fields that this method accepts.
-     */
-    @JsonProperty("field_ids") val fieldIds: List<String>
+    /** IDs from the registered fields that this method accepts. */
+    @JsonProperty("field_ids") val fieldIds: List<String>,
 ) : SdkResource()

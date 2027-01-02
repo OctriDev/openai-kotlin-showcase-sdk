@@ -8,27 +8,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Confirmation that a vault credential was deleted.
- */
+/** Confirmation that a vault credential was deleted. */
 data class DeletedVaultCredentialResource(
-    /**
-     * The ID of the deleted credential.
-     */
+    /** The ID of the deleted credential. */
     val id: String,
-    /**
-     * The object type. Always `vault.credential.deleted`.
-     */
+    /** The object type. Always `vault.credential.deleted`. */
     @JsonProperty("object") val `object`: DeletedVaultCredentialResourceObjectEnum,
-    /**
-     * Whether the resource was deleted. Always `true`.
-     */
-    val deleted: Boolean
+    /** Whether the resource was deleted. Always `true`. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `vault.credential.deleted`.
- */
+/** The object type. Always `vault.credential.deleted`. */
 enum class DeletedVaultCredentialResourceObjectEnum(@JsonValue val value: String) {
     VAULT_CREDENTIAL_DELETED("vault.credential.deleted");
 
@@ -37,32 +27,23 @@ enum class DeletedVaultCredentialResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Confirmation that a vault was deleted.
- */
+/** Confirmation that a vault was deleted. */
 data class DeletedVaultResource(
-    /**
-     * The ID of the deleted vault.
-     */
+    /** The ID of the deleted vault. */
     val id: String,
-    /**
-     * The object type. Always `vault.deleted`.
-     */
+    /** The object type. Always `vault.deleted`. */
     @JsonProperty("object") val `object`: DeletedVaultResourceObjectEnum,
-    /**
-     * Whether the resource was deleted. Always `true`.
-     */
-    val deleted: Boolean
+    /** Whether the resource was deleted. Always `true`. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `vault.deleted`.
- */
+/** The object type. Always `vault.deleted`. */
 enum class DeletedVaultResourceObjectEnum(@JsonValue val value: String) {
     VAULT_DELETED("vault.deleted");
 
@@ -71,7 +52,8 @@ enum class DeletedVaultResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

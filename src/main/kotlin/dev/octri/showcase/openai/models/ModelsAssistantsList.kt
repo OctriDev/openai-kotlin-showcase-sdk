@@ -11,7 +11,7 @@ data class ListAssistantsResponse(
     val data: List<AssistantObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 data class ListMessagesResponse(
@@ -19,7 +19,7 @@ data class ListMessagesResponse(
     val data: List<MessageObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 data class ListRunsResponse(
@@ -27,7 +27,7 @@ data class ListRunsResponse(
     val data: List<RunObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 data class ListRunStepsResponse(
@@ -35,5 +35,5 @@ data class ListRunStepsResponse(
     val data: List<RunStepObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()

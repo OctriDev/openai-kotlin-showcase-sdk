@@ -15,24 +15,20 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalJsonlFileIdSource(
-    /**
-     * The type of jsonl source. Always `file_id`.
-     */
+    /** The type of jsonl source. Always `file_id`. */
     val type: EvalJsonlFileIdSourceTypeEnum,
-    /**
-     * The identifier of the file.
-     */
-    val id: String
-) : SdkResource(),
-CreateEvalCompletionsRunDataSourceSource,
-CreateEvalJsonlRunDataSourceSource,
-CreateEvalResponsesRunDataSourceSource
+    /** The identifier of the file. */
+    val id: String,
+) :
+    SdkResource(),
+    CreateEvalCompletionsRunDataSourceSource,
+    CreateEvalJsonlRunDataSourceSource,
+    CreateEvalResponsesRunDataSourceSource
 
-/**
- * The type of jsonl source. Always `file_id`.
- */
+/** The type of jsonl source. Always `file_id`. */
 enum class EvalJsonlFileIdSourceTypeEnum(@JsonValue val value: String) {
     FILE_ID("file_id");
 
@@ -41,19 +37,17 @@ enum class EvalJsonlFileIdSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A EvalResponsesSource object describing a run data source configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A EvalResponsesSource object describing a run data source configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalResponsesSource(
-    /**
-     * The type of run data source. Always `responses`.
-     */
+    /** The type of run data source. Always `responses`. */
     val type: EvalResponsesSourceTypeEnum,
     val metadata: Map<String, Any>? = null,
     val model: String? = null,
@@ -63,25 +57,20 @@ data class EvalResponsesSource(
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * List of user identifiers. This is a query parameter used to select responses.
-     */
+    /** List of user identifiers. This is a query parameter used to select responses. */
     val users: List<String>? = null,
-    /**
-     * List of tool names. This is a query parameter used to select responses.
-     */
+    /** List of tool names. This is a query parameter used to select responses. */
     val tools: List<String>? = null,
-    /** The fields to send as null, such as `EvalResponsesSource::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<EvalResponsesSource, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `EvalResponsesSource::metadata`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<EvalResponsesSource, Any?>> = emptySet(),
 ) : SdkResource(), CreateEvalResponsesRunDataSourceSource {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of run data source. Always `responses`.
- */
+/** The type of run data source. Always `responses`. */
 enum class EvalResponsesSourceTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -90,41 +79,38 @@ enum class EvalResponsesSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A StoredCompletionsRunDataSource configuration describing a set of filters
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A StoredCompletionsRunDataSource configuration describing a set of filters */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalStoredCompletionsSource(
-    /**
-     * The type of source. Always `stored_completions`.
-     */
+    /** The type of source. Always `stored_completions`. */
     val type: EvalStoredCompletionsSourceTypeEnum,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     val model: String? = null,
     @JsonProperty("created_after") val createdAfter: Long? = null,
     @JsonProperty("created_before") val createdBefore: Long? = null,
     val limit: Long? = null,
-    /** The fields to send as null, such as `EvalStoredCompletionsSource::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<EvalStoredCompletionsSource, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `EvalStoredCompletionsSource::metadata`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<EvalStoredCompletionsSource, Any?>> = emptySet(),
 ) : SdkResource(), CreateEvalCompletionsRunDataSourceSource {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of source. Always `stored_completions`.
- */
+/** The type of source. Always `stored_completions`. */
 enum class EvalStoredCompletionsSourceTypeEnum(@JsonValue val value: String) {
     STORED_COMPLETIONS("stored_completions");
 
@@ -133,7 +119,8 @@ enum class EvalStoredCompletionsSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

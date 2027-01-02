@@ -23,8 +23,9 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * The input to evaluate for every question. Provide a text string or an ordered array of messages, function calls and
- * outputs, or custom tool calls and outputs. Each tool output must identify a matching call by call ID.
+ * The input to evaluate for every question. Provide a text string or an ordered array of messages,
+ * function calls and outputs, or custom tool calls and outputs. Each tool output must identify a
+ * matching call by call ID.
  */
 @JsonDeserialize(using = DecisionInput.Deserializer::class)
 sealed interface DecisionInput {
@@ -37,31 +38,41 @@ sealed interface DecisionInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<DecisionInputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, DecisionInput::class.java, "no DecisionInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<DecisionInputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInput::class.java,
+                        "no DecisionInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DecisionInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<DecisionInputItem>) : DecisionInput
 
     companion object {
         fun of(value: String): DecisionInput = StringValue(value)
+
         fun of(value: List<DecisionInputItem>): DecisionInput = ListValue(value)
     }
 }
 
-/**
- * A text string or an ordered list of output text and refusal parts.
- */
+/** A text string or an ordered list of output text and refusal parts. */
 @JsonDeserialize(using = DecisionInputAssistantContent.Deserializer::class)
 sealed interface DecisionInputAssistantContent {
     /** Chooses the branch this payload is shaped like. */
@@ -72,9 +83,8 @@ sealed interface DecisionInputAssistantContent {
         ): DecisionInputAssistantContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DecisionInputAssistantContent>> = listOf(
-                DecisionInputAssistantContentParts::class.java
-            )
+            val objectTypes: List<Class<out DecisionInputAssistantContent>> =
+                listOf(DecisionInputAssistantContentParts::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -83,16 +93,20 @@ sealed interface DecisionInputAssistantContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DecisionInputAssistantContent::class.java,
-                    "no DecisionInputAssistantContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInputAssistantContent::class.java,
+                        "no DecisionInputAssistantContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DecisionInputAssistantContent
 
     companion object {
@@ -100,53 +114,56 @@ sealed interface DecisionInputAssistantContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DecisionInputAssistantContentParts @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<DecisionInputAssistantContentPartsItem>
-) : DecisionInputAssistantContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DecisionInputAssistantContentParts
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<DecisionInputAssistantContentPartsItem>) :
+    DecisionInputAssistantContent
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = DecisionInputAssistantContentPartsItem.Unknown::class
+    defaultImpl = DecisionInputAssistantContentPartsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DecisionInputOutputText::class, name = "output_text"),
-    JsonSubTypes.Type(value = DecisionInputRefusal::class, name = "refusal")
+    JsonSubTypes.Type(value = DecisionInputRefusal::class, name = "refusal"),
 )
 sealed interface DecisionInputAssistantContentPartsItem {
-    /** A [DecisionInputAssistantContentPartsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionInputAssistantContentPartsItem {
+    /**
+     * A [DecisionInputAssistantContentPartsItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionInputAssistantContentPartsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * An assistant message containing output text or refusals.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An assistant message containing output text or refusals. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputAssistantMessage(
     val role: DecisionInputAssistantMessageRoleEnum,
-    /**
-     * A text string or an ordered list of output text and refusal parts.
-     */
+    /** A text string or an ordered list of output text and refusal parts. */
     val content: DecisionInputAssistantContent,
-    /**
-     * The phase of an assistant message.
-     */
+    /** The phase of an assistant message. */
     val phase: MessagePhaseParam? = null,
     val type: DecisionInputAssistantMessageTypeEnum? = null,
-    /** The fields to send as null, such as `DecisionInputAssistantMessage::phase`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputAssistantMessage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `DecisionInputAssistantMessage::phase`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputAssistantMessage, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputMessage {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputAssistantMessageRoleEnum(@JsonValue val value: String) {
@@ -157,16 +174,17 @@ enum class DecisionInputAssistantMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class MessagePhaseParam private constructor(
-    @get:JsonValue val value: String,
-) {
+class MessagePhaseParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MessagePhaseParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,7 +193,8 @@ class MessagePhaseParam private constructor(
         @JvmField val FINAL_ANSWER = MessagePhaseParam("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagePhaseParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagePhaseParam(value)
     }
 }
 
@@ -187,14 +206,13 @@ enum class DecisionInputAssistantMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A text string or an ordered list of text, image, and JSON parts.
- */
+/** A text string or an ordered list of text, image, and JSON parts. */
 @JsonDeserialize(using = DecisionInputContent.Deserializer::class)
 sealed interface DecisionInputContent {
     /** Chooses the branch this payload is shaped like. */
@@ -205,7 +223,8 @@ sealed interface DecisionInputContent {
         ): DecisionInputContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DecisionInputContent>> = listOf(DecisionInputContentParts::class.java)
+            val objectTypes: List<Class<out DecisionInputContent>> =
+                listOf(DecisionInputContentParts::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -214,14 +233,20 @@ sealed interface DecisionInputContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, DecisionInputContent::class.java, "no DecisionInputContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInputContent::class.java,
+                        "no DecisionInputContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DecisionInputContent
 
     companion object {
@@ -229,34 +254,41 @@ sealed interface DecisionInputContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DecisionInputContentParts @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<DecisionInputContentPartsItem>
-) : DecisionInputContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DecisionInputContentParts
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<DecisionInputContentPartsItem>) : DecisionInputContent
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = DecisionInputContentPartsItem.Unknown::class
+    defaultImpl = DecisionInputContentPartsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DecisionInputText::class, name = "input_text"),
     JsonSubTypes.Type(value = DecisionInputImage::class, name = "input_image"),
-    JsonSubTypes.Type(value = DecisionInputJson::class, name = "input_json")
+    JsonSubTypes.Type(value = DecisionInputJson::class, name = "input_json"),
 )
 sealed interface DecisionInputContentPartsItem {
-    /** A [DecisionInputContentPartsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionInputContentPartsItem {
+    /**
+     * A [DecisionInputContentPartsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionInputContentPartsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputCustomToolCall(
     @JsonProperty("call_id") val callId: String,
     val name: String,
@@ -265,12 +297,13 @@ data class DecisionInputCustomToolCall(
     val id: String? = null,
     val namespace: String? = null,
     val status: FunctionCallStatusParam? = null,
-    /** The fields to send as null, such as `DecisionInputCustomToolCall::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputCustomToolCall, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `DecisionInputCustomToolCall::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputCustomToolCall, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputCustomToolCallTypeEnum(@JsonValue val value: String) {
@@ -281,16 +314,18 @@ enum class DecisionInputCustomToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class FunctionCallStatusParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FunctionCallStatusParam && value == other.value
+class FunctionCallStatusParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FunctionCallStatusParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,26 +335,28 @@ class FunctionCallStatusParam private constructor(
         @JvmField val INCOMPLETE = FunctionCallStatusParam("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FunctionCallStatusParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = FunctionCallStatusParam(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputCustomToolCallOutput(
     @JsonProperty("call_id") val callId: String,
-    /**
-     * Text evidence or an ordered list of text and image parts.
-     */
+    /** Text evidence or an ordered list of text and image parts. */
     val output: DecisionInputToolOutputContent,
     val type: DecisionInputCustomToolCallOutputTypeEnum,
     val id: String? = null,
     val status: FunctionCallStatusParam? = null,
-    /** The fields to send as null, such as `DecisionInputCustomToolCallOutput::id`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `DecisionInputCustomToolCallOutput::id`. Any other null
+     * is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputCustomToolCallOutput, Any?>> = emptySet()
+    val clear: Set<KProperty1<DecisionInputCustomToolCallOutput, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputCustomToolCallOutputTypeEnum(@JsonValue val value: String) {
@@ -330,14 +367,13 @@ enum class DecisionInputCustomToolCallOutputTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A text string or an ordered list of input text parts.
- */
+/** A text string or an ordered list of input text parts. */
 @JsonDeserialize(using = DecisionInputDeveloperContent.Deserializer::class)
 sealed interface DecisionInputDeveloperContent {
     /** Chooses the branch this payload is shaped like. */
@@ -348,9 +384,8 @@ sealed interface DecisionInputDeveloperContent {
         ): DecisionInputDeveloperContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DecisionInputDeveloperContent>> = listOf(
-                DecisionInputDeveloperContentParts::class.java
-            )
+            val objectTypes: List<Class<out DecisionInputDeveloperContent>> =
+                listOf(DecisionInputDeveloperContentParts::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -359,16 +394,20 @@ sealed interface DecisionInputDeveloperContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DecisionInputDeveloperContent::class.java,
-                    "no DecisionInputDeveloperContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInputDeveloperContent::class.java,
+                        "no DecisionInputDeveloperContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DecisionInputDeveloperContent
 
     companion object {
@@ -376,22 +415,20 @@ sealed interface DecisionInputDeveloperContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DecisionInputDeveloperContentParts @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<DecisionInputText>
-) : DecisionInputDeveloperContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DecisionInputDeveloperContentParts
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<DecisionInputText>) : DecisionInputDeveloperContent
 
-/**
- * A developer message containing input text.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A developer message containing input text. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputDeveloperMessage(
     val role: DecisionInputDeveloperMessageRoleEnum,
-    /**
-     * A text string or an ordered list of input text parts.
-     */
+    /** A text string or an ordered list of input text parts. */
     val content: DecisionInputDeveloperContent,
-    val type: DecisionInputDeveloperMessageTypeEnum? = null
+    val type: DecisionInputDeveloperMessageTypeEnum? = null,
 ) : SdkResource(), DecisionInputMessage
 
 enum class DecisionInputDeveloperMessageRoleEnum(@JsonValue val value: String) {
@@ -402,8 +439,9 @@ enum class DecisionInputDeveloperMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -415,12 +453,14 @@ enum class DecisionInputDeveloperMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputFunctionCall(
     @JsonProperty("call_id") val callId: String,
     val name: String,
@@ -429,12 +469,13 @@ data class DecisionInputFunctionCall(
     val id: String? = null,
     val namespace: String? = null,
     val status: FunctionCallStatusParam? = null,
-    /** The fields to send as null, such as `DecisionInputFunctionCall::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputFunctionCall, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `DecisionInputFunctionCall::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputFunctionCall, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputFunctionCallTypeEnum(@JsonValue val value: String) {
@@ -445,27 +486,28 @@ enum class DecisionInputFunctionCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputFunctionCallOutput(
     @JsonProperty("call_id") val callId: String,
-    /**
-     * Text evidence or an ordered list of text and image parts.
-     */
+    /** Text evidence or an ordered list of text and image parts. */
     val output: DecisionInputToolOutputContent,
     val type: DecisionInputFunctionCallOutputTypeEnum,
     val id: String? = null,
     val status: FunctionCallStatusParam? = null,
-    /** The fields to send as null, such as `DecisionInputFunctionCallOutput::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputFunctionCallOutput, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `DecisionInputFunctionCallOutput::id`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputFunctionCallOutput, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputFunctionCallOutputTypeEnum(@JsonValue val value: String) {
@@ -476,25 +518,22 @@ enum class DecisionInputFunctionCallOutputTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the
+ * request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class DecisionInputImagePromptCacheBreakpoint(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: DecisionInputImagePromptCacheBreakpointModeEnum
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class DecisionInputImagePromptCacheBreakpointModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -503,36 +542,36 @@ enum class DecisionInputImagePromptCacheBreakpointModeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An image provided as a base64 data URL or a publicly accessible HTTP(S) URL. File IDs are not supported.
+ * An image provided as a base64 data URL or a publicly accessible HTTP(S) URL. File IDs are not
+ * supported.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputImage(
-    /**
-     * A base64-encoded image in a data URL or a publicly accessible HTTP(S) image URL.
-     */
+    /** A base64-encoded image in a data URL or a publicly accessible HTTP(S) image URL. */
     @JsonProperty("image_url") val imageUrl: String,
     val type: DecisionInputImageTypeEnum,
-    /**
-     * The image detail level, using the selected model's image profile. Defaults to auto.
-     */
+    /** The image detail level, using the selected model's image profile. Defaults to auto. */
     val detail: ImageDetailParam? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the
+     * request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: DecisionInputImagePromptCacheBreakpoint? = null,
-    /** The fields to send as null, such as `DecisionInputImage::detail`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputImage, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: DecisionInputImagePromptCacheBreakpoint? = null,
+    /**
+     * The fields to send as null, such as `DecisionInputImage::detail`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputImage, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputContentPartsItem, DecisionInputToolOutputContentPartsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputImageTypeEnum(@JsonValue val value: String) {
@@ -543,16 +582,17 @@ enum class DecisionInputImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ImageDetailParam private constructor(
-    @get:JsonValue val value: String,
-) {
+class ImageDetailParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ImageDetailParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -563,7 +603,8 @@ class ImageDetailParam private constructor(
         @JvmField val ORIGINAL = ImageDetailParam("original")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageDetailParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageDetailParam(value)
     }
 }
 
@@ -577,24 +618,28 @@ sealed interface DecisionInputItem {
         ): DecisionInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out DecisionInputItem>? = when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
-                "function_call" -> DecisionInputFunctionCall::class.java
-                "function_call_output" -> DecisionInputFunctionCallOutput::class.java
-                "custom_tool_call" -> DecisionInputCustomToolCall::class.java
-                "custom_tool_call_output" -> DecisionInputCustomToolCallOutput::class.java
-                "message" -> DecisionInputMessage::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out DecisionInputItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call" -> DecisionInputFunctionCall::class.java
+                    "function_call_output" -> DecisionInputFunctionCallOutput::class.java
+                    "custom_tool_call" -> DecisionInputCustomToolCall::class.java
+                    "custom_tool_call_output" -> DecisionInputCustomToolCallOutput::class.java
+                    "message" -> DecisionInputMessage::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out DecisionInputItem>> = listOf(
-                DecisionInputFunctionCall::class.java,
-                DecisionInputFunctionCallOutput::class.java,
-                DecisionInputCustomToolCall::class.java,
-                DecisionInputCustomToolCallOutput::class.java,
-                DecisionInputMessage::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out DecisionInputItem>> =
+                listOf(
+                    DecisionInputFunctionCall::class.java,
+                    DecisionInputFunctionCallOutput::class.java,
+                    DecisionInputCustomToolCall::class.java,
+                    DecisionInputCustomToolCallOutput::class.java,
+                    DecisionInputMessage::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -602,23 +647,26 @@ sealed interface DecisionInputItem {
     }
 
     /** A [DecisionInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionInputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * A JSON object or an array of objects rendered as text. Nested values may be any JSON value. Limited to 32 container
- * levels, 10,000 values, and 256 KiB of compact UTF-8 JSON.
+ * A JSON object or an array of objects rendered as text. Nested values may be any JSON value.
+ * Limited to 32 container levels, 10,000 values, and 256 KiB of compact UTF-8 JSON.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputJson(
     val type: DecisionInputJsonTypeEnum,
-    val data: DecisionInputJsonData
+    val data: DecisionInputJsonData,
 ) : SdkResource(), DecisionQuestionInputPart, DecisionInputContentPartsItem
 
 enum class DecisionInputJsonTypeEnum(@JsonValue val value: String) {
@@ -629,8 +677,9 @@ enum class DecisionInputJsonTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -645,24 +694,38 @@ sealed interface DecisionInputJsonData {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any?>>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any?>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, DecisionInputJsonData::class.java, "no DecisionInputJsonData branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any?>>() {})
+                    )
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any?>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInputJsonData::class.java,
+                        "no DecisionInputJsonData branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any?>) : DecisionInputJsonData
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Map<String, Any?>>) : DecisionInputJsonData
 
     companion object {
         fun of(value: Map<String, Any?>): DecisionInputJsonData = MapValue(value)
+
         fun of(value: List<Map<String, Any?>>): DecisionInputJsonData = ListValue(value)
     }
 }

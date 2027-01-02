@@ -22,10 +22,10 @@ typealias ResponseSteerErrorCode = String
 
 /**
  * Input to queue for a continuation of the response. Uses the same string or input-item shape as
- * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with the
- * `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an array of
- * `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles, tool
- * outputs, and item types are not supported…
+ * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only
+ * messages with the `user` role. Each message may contain only `type`, `role`, and `content`, with
+ * `content` as a string or an array of `input_text`, `input_image`, and `input_file` parts. The
+ * optional `type` must be `message`. Other roles, tool outputs, and item types are not supported…
  */
 @JsonDeserialize(using = ResponseSteerInput.Deserializer::class)
 sealed interface ResponseSteerInput {
@@ -37,7 +37,8 @@ sealed interface ResponseSteerInput {
         ): ResponseSteerInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ResponseSteerInput>> = listOf(ResponseSteerInputItemList::class.java)
+            val objectTypes: List<Class<out ResponseSteerInput>> =
+                listOf(ResponseSteerInputItemList::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -46,14 +47,20 @@ sealed interface ResponseSteerInput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ResponseSteerInput::class.java, "no ResponseSteerInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ResponseSteerInput::class.java,
+                        "no ResponseSteerInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ResponseSteerInput
 
     companion object {
@@ -62,45 +69,51 @@ sealed interface ResponseSteerInput {
 }
 
 /**
- * `response.steer` currently accepts only user messages. The function output variant is reserved for future use. Send
- * tool results, including audio, with `response.create`.
+ * `response.steer` currently accepts only user messages. The function output variant is reserved
+ * for future use. Send tool results, including audio, with `response.create`.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseSteerInputItem.Unknown::class
+    defaultImpl = ResponseSteerInputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = UserMessageItemParam::class, name = "message"),
-    JsonSubTypes.Type(value = FunctionCallOutputItemParam::class, name = "function_call_output")
+    JsonSubTypes.Type(value = FunctionCallOutputItemParam::class, name = "function_call_output"),
 )
 sealed interface ResponseSteerInputItem {
     /** A [ResponseSteerInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseSteerInputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseSteerInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ResponseSteerInputItemList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<ResponseSteerInputItem>
-) : ResponseSteerInput
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ResponseSteerInputItemList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<ResponseSteerInputItem>) : ResponseSteerInput
 
 typealias ResponseSteerPendingReason = String
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredFunctionToolCallOutput(
     val type: ResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
-    val name: String
+    val name: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
     override fun toString() = value
@@ -108,18 +121,22 @@ enum class ResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredCustomToolCallOutput(
     val type: ResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM_TOOL_CALL_OUTPUT("custom_tool_call_output");
 
     override fun toString() = value
@@ -127,18 +144,22 @@ enum class ResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredComputerToolCallOutput(
     val type: ResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     COMPUTER_CALL_OUTPUT("computer_call_output");
 
     override fun toString() = value
@@ -146,18 +167,22 @@ enum class ResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredShellToolCallOutput(
     val type: ResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     SHELL_CALL_OUTPUT("shell_call_output");
 
     override fun toString() = value
@@ -165,18 +190,22 @@ enum class ResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredApplyPatchToolCallOutput(
     val type: ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     APPLY_PATCH_CALL_OUTPUT("apply_patch_call_output");
 
     override fun toString() = value
@@ -184,19 +213,23 @@ enum class ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum(@J
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredToolSearchOutput(
     val type: ResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
-    val execution: ResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum
+    val execution: ResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(
+    @JsonValue val value: String
+) {
     TOOL_SEARCH_OUTPUT("tool_search_output");
 
     override fun toString() = value
@@ -204,12 +237,15 @@ enum class ResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class ResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(
+    @JsonValue val value: String
+) {
     CLIENT("client");
 
     override fun toString() = value
@@ -217,18 +253,22 @@ enum class ResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerRequiredInputRequiredMCPApprovalResponse(
     val type: ResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum,
-    @JsonProperty("approval_request_id") val approvalRequestId: String
+    @JsonProperty("approval_request_id") val approvalRequestId: String,
 ) : SdkResource(), ResponseSteerRequiredInput
 
-enum class ResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
+enum class ResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(
+    @JsonValue val value: String
+) {
     MCP_APPROVAL_RESPONSE("mcp_approval_response");
 
     override fun toString() = value
@@ -236,78 +276,83 @@ enum class ResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An input stub identifying an outstanding client-owned tool result or approval decision. Copy the stub and fill the
- * result fields using the corresponding `response.create` input schema. Use saved results without rerunning the tool.
- * The server does not supply results, approval decisions, or safety acknowledgements in these stubs.
+ * An input stub identifying an outstanding client-owned tool result or approval decision. Copy the
+ * stub and fill the result fields using the corresponding `response.create` input schema. Use saved
+ * results without rerunning the tool. The server does not supply results, approval decisions, or
+ * safety acknowledgements in these stubs.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseSteerRequiredInput.Unknown::class
+    defaultImpl = ResponseSteerRequiredInput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ResponseSteerRequiredInputRequiredFunctionToolCallOutput::class,
-        name = "function_call_output"
+        name = "function_call_output",
     ),
     JsonSubTypes.Type(
         value = ResponseSteerRequiredInputRequiredCustomToolCallOutput::class,
-        name = "custom_tool_call_output"
+        name = "custom_tool_call_output",
     ),
     JsonSubTypes.Type(
         value = ResponseSteerRequiredInputRequiredComputerToolCallOutput::class,
-        name = "computer_call_output"
+        name = "computer_call_output",
     ),
-    JsonSubTypes.Type(value = ResponseSteerRequiredInputRequiredShellToolCallOutput::class, name = "shell_call_output"),
+    JsonSubTypes.Type(
+        value = ResponseSteerRequiredInputRequiredShellToolCallOutput::class,
+        name = "shell_call_output",
+    ),
     JsonSubTypes.Type(
         value = ResponseSteerRequiredInputRequiredApplyPatchToolCallOutput::class,
-        name = "apply_patch_call_output"
+        name = "apply_patch_call_output",
     ),
-    JsonSubTypes.Type(value = ResponseSteerRequiredInputRequiredToolSearchOutput::class, name = "tool_search_output"),
+    JsonSubTypes.Type(
+        value = ResponseSteerRequiredInputRequiredToolSearchOutput::class,
+        name = "tool_search_output",
+    ),
     JsonSubTypes.Type(
         value = ResponseSteerRequiredInputRequiredMCPApprovalResponse::class,
-        name = "mcp_approval_response"
-    )
+        name = "mcp_approval_response",
+    ),
 )
 sealed interface ResponseSteerRequiredInput {
-    /** A [ResponseSteerRequiredInput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseSteerRequiredInput {
+    /**
+     * A [ResponseSteerRequiredInput] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseSteerRequiredInput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserMessageItemParam(
-    /**
-     * The item type. Always `message`.
-     */
+    /** The item type. Always `message`. */
     val type: UserMessageItemParamTypeEnum,
-    /**
-     * The message role. Always `user`.
-     */
+    /** The message role. Always `user`. */
     val role: UserMessageItemParamRoleEnum,
-    /**
-     * The message content, as an array of content parts.
-     */
+    /** The message content, as an array of content parts. */
     val content: UserMessageItemParamContent,
     val id: String? = null,
-    val status: String? = null
+    val status: String? = null,
 ) : SdkResource(), ResponseSteerInputItem
 
-/**
- * The item type. Always `message`.
- */
+/** The item type. Always `message`. */
 enum class UserMessageItemParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -316,14 +361,13 @@ enum class UserMessageItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The message role. Always `user`.
- */
+/** The message role. Always `user`. */
 enum class UserMessageItemParamRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -332,7 +376,8 @@ enum class UserMessageItemParamRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

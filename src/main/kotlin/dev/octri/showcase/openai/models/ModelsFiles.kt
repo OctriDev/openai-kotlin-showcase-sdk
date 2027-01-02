@@ -9,36 +9,25 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class ContainerFileListResource(
-    /**
-     * The type of object returned, must be 'list'.
-     */
+    /** The type of object returned, must be 'list'. */
     @JsonProperty("object") val `object`: ContainerFileListResourceObjectEnum,
-    /**
-     * A list of container files.
-     */
+    /** A list of container files. */
     val data: List<ContainerFileResource>,
-    /**
-     * The ID of the first file in the list.
-     */
+    /** The ID of the first file in the list. */
     @JsonProperty("first_id") val firstId: String,
-    /**
-     * The ID of the last file in the list.
-     */
+    /** The ID of the last file in the list. */
     @JsonProperty("last_id") val lastId: String,
-    /**
-     * Whether there are more files available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more files available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be 'list'.
- */
-class ContainerFileListResourceObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerFileListResourceObjectEnum && value == other.value
+/** The type of object returned, must be 'list'. */
+class ContainerFileListResourceObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerFileListResourceObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,76 +35,60 @@ class ContainerFileListResourceObjectEnum private constructor(
         @JvmField val LIST = ContainerFileListResourceObjectEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerFileListResourceObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerFileListResourceObjectEnum(value)
     }
 }
 
 data class ContainerFileResource(
-    /**
-     * Unique identifier for the file.
-     */
+    /** Unique identifier for the file. */
     val id: String,
-    /**
-     * The type of this object (`container.file`).
-     */
+    /** The type of this object (`container.file`). */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The container this file belongs to.
-     */
+    /** The container this file belongs to. */
     @JsonProperty("container_id") val containerId: String,
-    /**
-     * Unix timestamp (in seconds) when the file was created.
-     */
+    /** Unix timestamp (in seconds) when the file was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Size of the file in bytes.
-     */
+    /** Size of the file in bytes. */
     val bytes: Long,
-    /**
-     * Path of the file in the container.
-     */
+    /** Path of the file in the container. */
     val path: String,
-    /**
-     * Source of the file (e.g., `user`, `assistant`).
-     */
-    val source: String
+    /** Source of the file (e.g., `user`, `assistant`). */
+    val source: String,
 ) : SdkResource()
 
 data class CreateContainerFileBody(
-    /**
-     * Name of the file to create.
-     */
+    /** Name of the file to create. */
     @JsonProperty("file_id") val fileId: String? = null,
-    /**
-     * The File object (not file name) to be uploaded.
-     */
-    val file: ByteArray? = null
+    /** The File object (not file name) to be uploaded. */
+    val file: ByteArray? = null,
 ) : SdkResource()
 
 data class CreateFileRequest(
-    /**
-     * The File object (not file name) to be uploaded.
-     */
+    /** The File object (not file name) to be uploaded. */
     val file: ByteArray,
     /**
-     * The intended purpose of the uploaded file. Use `user_data` for file inputs and `batch` for Batch API input files.
+     * The intended purpose of the uploaded file. Use `user_data` for file inputs and `batch` for
+     * Batch API input files.
      */
     val purpose: CreateFileRequestPurposeEnum,
     /**
-     * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files
-     * are persisted until they are manually deleted.
+     * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days
+     * and all other files are persisted until they are manually deleted.
      */
-    @JsonProperty("expires_after") val expiresAfter: FileExpirationAfter? = null
+    @JsonProperty("expires_after") val expiresAfter: FileExpirationAfter? = null,
 ) : SdkResource()
 
 /**
- * The intended purpose of the uploaded file. Use `user_data` for file inputs and `batch` for Batch API input files.
+ * The intended purpose of the uploaded file. Use `user_data` for file inputs and `batch` for Batch
+ * API input files.
  */
-class CreateFileRequestPurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateFileRequestPurposeEnum && value == other.value
+class CreateFileRequestPurposeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateFileRequestPurposeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,14 +101,15 @@ class CreateFileRequestPurposeEnum private constructor(
         @JvmField val EVALS = CreateFileRequestPurposeEnum("evals")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateFileRequestPurposeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateFileRequestPurposeEnum(value)
     }
 }
 
 data class DeleteFileResponse(
     val id: String,
     @JsonProperty("object") val `object`: DeleteFileResponseObjectEnum,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class DeleteFileResponseObjectEnum(@JsonValue val value: String) {
@@ -146,8 +120,9 @@ enum class DeleteFileResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -156,5 +131,5 @@ data class ListFilesResponse(
     val data: List<OpenAIFile>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()

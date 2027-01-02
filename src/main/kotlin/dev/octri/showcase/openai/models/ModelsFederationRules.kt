@@ -27,17 +27,22 @@ data class CreatePlatformWorkloadIdentityFederationRuleBody(
     @JsonProperty("project_id") val projectId: String,
     @JsonProperty("service_account_id") val serviceAccountId: String,
     @JsonProperty("attribute_matchers")
-    val attributeMatchers: Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
+    val attributeMatchers:
+        Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
     val name: String? = null,
     val description: String? = null,
     val permissions: CreatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue.Deserializer::class
+)
 sealed interface CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>() {
+    class Deserializer :
+        JsonDeserializer<CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -45,37 +50,63 @@ sealed interface CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatche
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue::class.java,
-                    "no CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue::class
+                            .java,
+                        "no CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
     companion object {
-        fun of(value: String): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+        fun of(
+            value: String
+        ): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             StringValue(value)
-        fun of(value: Boolean): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+
+        fun of(
+            value: Boolean
+        ): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             BooleanValue(value)
-        fun of(value: Long): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue = LongValue(value)
-        fun of(value: Double): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+
+        fun of(
+            value: Long
+        ): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue = LongValue(value)
+
+        fun of(
+            value: Double
+        ): CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             DoubleValue(value)
     }
 }
@@ -84,30 +115,33 @@ sealed interface CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatche
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreatePlatformWorkloadIdentityFederationRuleBodyPermissions.Unknown::class
+    defaultImpl = CreatePlatformWorkloadIdentityFederationRuleBodyPermissions.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DefaultPermissionsParam::class, name = "service_account_default"),
-    JsonSubTypes.Type(value = RestrictedPermissionsParam::class, name = "restricted")
+    JsonSubTypes.Type(value = RestrictedPermissionsParam::class, name = "restricted"),
 )
 sealed interface CreatePlatformWorkloadIdentityFederationRuleBodyPermissions {
     /**
-     * A [CreatePlatformWorkloadIdentityFederationRuleBodyPermissions] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [CreatePlatformWorkloadIdentityFederationRuleBodyPermissions] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreatePlatformWorkloadIdentityFederationRuleBodyPermissions {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        CreatePlatformWorkloadIdentityFederationRuleBodyPermissions {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DefaultPermissions(
-    val type: DefaultPermissionsTypeEnum
-) : SdkResource(), PlatformFederationRulePermissions
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DefaultPermissions(val type: DefaultPermissionsTypeEnum) :
+    SdkResource(), PlatformFederationRulePermissions
 
 enum class DefaultPermissionsTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT_DEFAULT("service_account_default");
@@ -117,17 +151,18 @@ enum class DefaultPermissionsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DefaultPermissionsParam(
-    val type: DefaultPermissionsParamTypeEnum
-) : SdkResource(),
-CreatePlatformWorkloadIdentityFederationRuleBodyPermissions,
-UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DefaultPermissionsParam(val type: DefaultPermissionsParamTypeEnum) :
+    SdkResource(),
+    CreatePlatformWorkloadIdentityFederationRuleBodyPermissions,
+    UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions
 
 enum class DefaultPermissionsParamTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT_DEFAULT("service_account_default");
@@ -137,8 +172,9 @@ enum class DefaultPermissionsParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -155,19 +191,22 @@ data class PlatformFederationRule(
     val permissions: PlatformFederationRulePermissions,
     val enabled: Boolean,
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("updated_at") val updatedAt: Long
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
 enum class PlatformFederationRuleObjectEnum(@JsonValue val value: String) {
-    ORGANIZATION_WORKLOAD_IDENTITY_FEDERATION_RULE("organization.workload_identity_federation_rule");
+    ORGANIZATION_WORKLOAD_IDENTITY_FEDERATION_RULE(
+        "organization.workload_identity_federation_rule"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -182,34 +221,51 @@ sealed interface PlatformFederationRuleAttributeMatchersValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PlatformFederationRuleAttributeMatchersValue::class.java,
-                    "no PlatformFederationRuleAttributeMatchersValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PlatformFederationRuleAttributeMatchersValue::class.java,
+                        "no PlatformFederationRuleAttributeMatchersValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : PlatformFederationRuleAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        PlatformFederationRuleAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : PlatformFederationRuleAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        PlatformFederationRuleAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : PlatformFederationRuleAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        PlatformFederationRuleAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : PlatformFederationRuleAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        PlatformFederationRuleAttributeMatchersValue
 
     companion object {
         fun of(value: String): PlatformFederationRuleAttributeMatchersValue = StringValue(value)
+
         fun of(value: Boolean): PlatformFederationRuleAttributeMatchersValue = BooleanValue(value)
+
         fun of(value: Long): PlatformFederationRuleAttributeMatchersValue = LongValue(value)
+
         fun of(value: Double): PlatformFederationRuleAttributeMatchersValue = DoubleValue(value)
     }
 }
@@ -217,19 +273,22 @@ sealed interface PlatformFederationRuleAttributeMatchersValue {
 data class PlatformFederationRuleDeletedResource(
     @JsonProperty("object") val `object`: PlatformFederationRuleDeletedResourceObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class PlatformFederationRuleDeletedResourceObjectEnum(@JsonValue val value: String) {
-    ORGANIZATION_WORKLOAD_IDENTITY_FEDERATION_RULE_DELETED("organization.workload_identity_federation_rule.deleted");
+    ORGANIZATION_WORKLOAD_IDENTITY_FEDERATION_RULE_DELETED(
+        "organization.workload_identity_federation_rule.deleted"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -238,7 +297,7 @@ data class PlatformFederationRuleListResource(
     val data: List<PlatformFederationRule>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class PlatformFederationRuleListResourceObjectEnum(@JsonValue val value: String) {
@@ -249,8 +308,9 @@ enum class PlatformFederationRuleListResourceObjectEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -258,27 +318,33 @@ enum class PlatformFederationRuleListResourceObjectEnum(@JsonValue val value: St
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PlatformFederationRulePermissions.Unknown::class
+    defaultImpl = PlatformFederationRulePermissions.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DefaultPermissions::class, name = "service_account_default"),
-    JsonSubTypes.Type(value = RestrictedPermissions::class, name = "restricted")
+    JsonSubTypes.Type(value = RestrictedPermissions::class, name = "restricted"),
 )
 sealed interface PlatformFederationRulePermissions {
-    /** A [PlatformFederationRulePermissions] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PlatformFederationRulePermissions {
+    /**
+     * A [PlatformFederationRulePermissions] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PlatformFederationRulePermissions {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RestrictedPermissions(
     val type: RestrictedPermissionsTypeEnum,
-    val scopes: List<String>
+    val scopes: List<String>,
 ) : SdkResource(), PlatformFederationRulePermissions
 
 enum class RestrictedPermissionsTypeEnum(@JsonValue val value: String) {
@@ -289,18 +355,21 @@ enum class RestrictedPermissionsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RestrictedPermissionsParam(
     val type: RestrictedPermissionsParamTypeEnum,
-    val scopes: List<String>
-) : SdkResource(),
-CreatePlatformWorkloadIdentityFederationRuleBodyPermissions,
-UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions
+    val scopes: List<String>,
+) :
+    SdkResource(),
+    CreatePlatformWorkloadIdentityFederationRuleBodyPermissions,
+    UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions
 
 enum class RestrictedPermissionsParamTypeEnum(@JsonValue val value: String) {
     RESTRICTED("restricted");
@@ -310,8 +379,9 @@ enum class RestrictedPermissionsParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -319,24 +389,29 @@ data class UpdatePlatformWorkloadIdentityFederationRuleBody(
     val name: String? = null,
     val description: String? = null,
     @JsonProperty("attribute_matchers")
-    val attributeMatchers: Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? = null,
+    val attributeMatchers:
+        Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? =
+        null,
     val permissions: UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `UpdatePlatformWorkloadIdentityFederationRuleBody::name`. Any other null is
-     * left out.
+     * The fields to send as null, such as `UpdatePlatformWorkloadIdentityFederationRuleBody::name`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<UpdatePlatformWorkloadIdentityFederationRuleBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<UpdatePlatformWorkloadIdentityFederationRuleBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue.Deserializer::class)
+@JsonDeserialize(
+    using =
+        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue.Deserializer::class
+)
 sealed interface UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>() {
+    class Deserializer :
+        JsonDeserializer<UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -344,37 +419,63 @@ sealed interface UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatche
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue::class.java,
-                    "no UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue::class
+                            .java,
+                        "no UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue
 
     companion object {
-        fun of(value: String): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+        fun of(
+            value: String
+        ): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             StringValue(value)
-        fun of(value: Boolean): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+
+        fun of(
+            value: Boolean
+        ): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             BooleanValue(value)
-        fun of(value: Long): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue = LongValue(value)
-        fun of(value: Double): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
+
+        fun of(
+            value: Long
+        ): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue = LongValue(value)
+
+        fun of(
+            value: Double
+        ): UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue =
             DoubleValue(value)
     }
 }
@@ -383,22 +484,25 @@ sealed interface UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatche
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions.Unknown::class
+    defaultImpl = UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DefaultPermissionsParam::class, name = "service_account_default"),
-    JsonSubTypes.Type(value = RestrictedPermissionsParam::class, name = "restricted")
+    JsonSubTypes.Type(value = RestrictedPermissionsParam::class, name = "restricted"),
 )
 sealed interface UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions {
     /**
-     * A [UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

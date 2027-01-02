@@ -8,19 +8,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class SessionExpirationParam(
-    /**
-     * Session timestamp from which to measure inactivity.
-     */
+    /** Session timestamp from which to measure inactivity. */
     val anchor: SessionExpirationParamAnchorEnum,
-    /**
-     * Minutes of inactivity before the session expires.
-     */
-    val minutes: Long
+    /** Minutes of inactivity before the session expires. */
+    val minutes: Long,
 ) : SdkResource()
 
-/**
- * Session timestamp from which to measure inactivity.
- */
+/** Session timestamp from which to measure inactivity. */
 enum class SessionExpirationParamAnchorEnum(@JsonValue val value: String) {
     LAST_ACTIVE_AT("last_active_at");
 
@@ -29,25 +23,20 @@ enum class SessionExpirationParamAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SessionExpirationResource(
-    /**
-     * Session timestamp from which to measure inactivity.
-     */
+    /** Session timestamp from which to measure inactivity. */
     val anchor: SessionExpirationResourceAnchorEnum,
-    /**
-     * Minutes of inactivity before the session expires.
-     */
-    val minutes: Long
+    /** Minutes of inactivity before the session expires. */
+    val minutes: Long,
 ) : SdkResource()
 
-/**
- * Session timestamp from which to measure inactivity.
- */
+/** Session timestamp from which to measure inactivity. */
 enum class SessionExpirationResourceAnchorEnum(@JsonValue val value: String) {
     LAST_ACTIVE_AT("last_active_at");
 
@@ -56,7 +45,8 @@ enum class SessionExpirationResourceAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

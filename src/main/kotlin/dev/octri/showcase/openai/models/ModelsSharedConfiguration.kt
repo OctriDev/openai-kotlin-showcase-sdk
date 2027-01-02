@@ -17,25 +17,29 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A tool that can be used to generate a response.
- */
+/** A tool that can be used to generate a response. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ConfigurationToolDefinition.Unknown::class
+    defaultImpl = ConfigurationToolDefinition.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionToolParam::class, name = "function"),
     JsonSubTypes.Type(value = FileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = ComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = ComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = WebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = WebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = CodeInterpreterTool::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = ClockToolParam::class, name = "clock"),
-    JsonSubTypes.Type(value = ProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = ProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = ImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = FunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
@@ -43,26 +47,31 @@ import kotlin.reflect.KProperty1
     JsonSubTypes.Type(value = ToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = WebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
     JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch"),
-    JsonSubTypes.Type(value = ResponseVideoReadTool::class, name = "video_read")
+    JsonSubTypes.Type(value = ResponseVideoReadTool::class, name = "video_read"),
 )
 sealed interface ConfigurationToolDefinition {
-    /** A [ConfigurationToolDefinition] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ConfigurationToolDefinition {
+    /**
+     * A [ConfigurationToolDefinition] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ConfigurationToolDefinition {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ToolDefinitionEntryParam::class),
-    JsonSubTypes.Type(value = ToolReferenceEntryParam::class)
+    JsonSubTypes.Type(value = ToolReferenceEntryParam::class),
 )
 sealed interface ConfigurationToolEntry
 
@@ -70,7 +79,7 @@ sealed interface ConfigurationToolEntry
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ConfigurationToolRef.Unknown::class
+    defaultImpl = ConfigurationToolRef.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionToolRefParam::class, name = "function"),
@@ -79,47 +88,51 @@ sealed interface ConfigurationToolEntry
     JsonSubTypes.Type(value = McpToolRefParam::class, name = "mcp"),
     JsonSubTypes.Type(
         value = HostedToolRefParam::class,
-        names = [
-            "code_interpreter",
-            "programmatic_tool_calling",
-            "clock",
-            "tool_search",
-            "file_search",
-            "web_search",
-            "web_search_preview",
-            "web_search_preview_2025_03_11",
-            "web_search_2025_08_26",
-            "image_generation",
-            "computer",
-            "computer_use_preview",
-            "shell",
-            "apply_patch"
-        ]
-    )
+        names =
+            [
+                "code_interpreter",
+                "programmatic_tool_calling",
+                "clock",
+                "tool_search",
+                "file_search",
+                "web_search",
+                "web_search_preview",
+                "web_search_preview_2025_03_11",
+                "web_search_2025_08_26",
+                "image_generation",
+                "computer",
+                "computer_use_preview",
+                "shell",
+                "apply_patch",
+            ],
+    ),
 )
 sealed interface ConfigurationToolRef {
     /** A [ConfigurationToolRef] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ConfigurationToolRef {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ConfigurationToolRef {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ReplaceToolUpdateParam::class),
-    JsonSubTypes.Type(value = IncrementalToolUpdateParam::class)
+    JsonSubTypes.Type(value = IncrementalToolUpdateParam::class),
 )
 sealed interface ConfigurationToolUpdate
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomToolRefParam(
     val type: CustomToolRefParamTypeEnum,
     val name: String,
-    val namespace: String? = null
+    val namespace: String? = null,
 ) : SdkResource(), ConfigurationToolRef
 
 enum class CustomToolRefParamTypeEnum(@JsonValue val value: String) {
@@ -130,12 +143,14 @@ enum class CustomToolRefParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionToolParam(
     val name: String,
     val type: FunctionToolParamTypeEnum,
@@ -143,28 +158,26 @@ data class FunctionToolParam(
     val parameters: EmptyModelParam? = null,
     val strict: Boolean? = null,
     /**
-     * Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
+     * Whether the tool response can be returned asynchronously versus immediately returned on next
+     * response creation.
      */
     val async: Boolean? = null,
     /**
-     * A JSON Schema describing the JSON value encoded in string outputs for this function tool. This does not describe
-     * content-array outputs.
+     * A JSON Schema describing the JSON value encoded in string outputs for this function tool.
+     * This does not describe content-array outputs.
      */
     @JsonProperty("output_schema") val outputSchema: Map<String, Any>? = null,
-    /**
-     * Whether this function should be deferred and discovered via tool search.
-     */
+    /** Whether this function should be deferred and discovered via tool search. */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The tool invocation context(s).
-     */
+    /** The tool invocation context(s). */
     @JsonProperty("allowed_callers") val allowedCallers: List<CallableToolAllowedCaller>? = null,
-    /** The fields to send as null, such as `FunctionToolParam::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionToolParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `FunctionToolParam::description`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionToolParam, Any?>> = emptySet(),
 ) : SdkResource(), ConfigurationToolDefinition, NamespaceToolParamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class FunctionToolParamTypeEnum(@JsonValue val value: String) {
@@ -175,16 +188,18 @@ enum class FunctionToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionToolRefParam(
     val type: FunctionToolRefParamTypeEnum,
     val name: String,
-    val namespace: String? = null
+    val namespace: String? = null,
 ) : SdkResource(), ConfigurationToolRef
 
 enum class FunctionToolRefParamTypeEnum(@JsonValue val value: String) {
@@ -195,15 +210,16 @@ enum class FunctionToolRefParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class HostedToolRefParam(
-    val type: HostedToolRefParamTypeEnum
-) : SdkResource(), ConfigurationToolRef
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class HostedToolRefParam(val type: HostedToolRefParamTypeEnum) :
+    SdkResource(), ConfigurationToolRef
 
 enum class HostedToolRefParamTypeEnum(@JsonValue val value: String) {
     CODE_INTERPRETER("code_interpreter"),
@@ -226,31 +242,28 @@ enum class HostedToolRefParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IncrementalToolUpdateParam(
-    /**
-     * Add or update tool definitions, or restore tools by reference.
-     */
+    /** Add or update tool definitions, or restore tools by reference. */
     val add: List<ConfigurationToolEntry>? = null,
-    /**
-     * Disable the tools selected by these references.
-     */
-    val remove: List<ConfigurationToolRef>? = null
+    /** Disable the tools selected by these references. */
+    val remove: List<ConfigurationToolRef>? = null,
 ) : SdkResource(), ConfigurationToolUpdate
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpToolRefParam(
     val type: McpToolRefParamTypeEnum,
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The MCP method name. Omit it to select the entire server.
-     */
-    val name: String? = null
+    /** The MCP method name. Omit it to select the entire server. */
+    val name: String? = null,
 ) : SdkResource(), ConfigurationToolRef
 
 enum class McpToolRefParamTypeEnum(@JsonValue val value: String) {
@@ -261,15 +274,17 @@ enum class McpToolRefParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NamespaceToolRefParam(
     val type: NamespaceToolRefParamTypeEnum,
-    val name: String
+    val name: String,
 ) : SdkResource(), ConfigurationToolRef
 
 enum class NamespaceToolRefParamTypeEnum(@JsonValue val value: String) {
@@ -280,41 +295,36 @@ enum class NamespaceToolRefParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReplaceToolUpdateParam(
-    /**
-     * Replace the active tools with these entries. An empty array clears all tools.
-     */
+    /** Replace the active tools with these entries. An empty array clears all tools. */
     val replace: List<ConfigurationToolEntry>
 ) : SdkResource(), ConfigurationToolUpdate
 
 /**
- * Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on
- * the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The
- * service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id`
- * and fulfill the returned calls. Hosted reads require unrestricted processing and cannot be combined with tools that
- * require a…
+ * Reads metadata, frames, and audio from video references in user messages. Supply this tool once.
+ * Set `execution` on the tool and each new reference to the same value. With `server`, supply a
+ * Files API `file_id` on the reference. The service performs reads and includes calls and their
+ * outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+ * Hosted reads require unrestricted processing and cannot be combined with tools that require a…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseVideoReadTool(
-    /**
-     * The tool type. Always `video_read`.
-     */
+    /** The tool type. Always `video_read`. */
     val type: ResponseVideoReadToolTypeEnum,
-    /**
-     * Where to read the video source.
-     */
-    val execution: VideoExecution
+    /** Where to read the video source. */
+    val execution: VideoExecution,
 ) : SdkResource(), Tool, ConfigurationToolDefinition, ToolRequest
 
-/**
- * The tool type. Always `video_read`.
- */
+/** The tool type. Always `video_read`. */
 enum class ResponseVideoReadToolTypeEnum(@JsonValue val value: String) {
     VIDEO_READ("video_read");
 
@@ -323,20 +333,20 @@ enum class ResponseVideoReadToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolDefinitionEntryParam(
-    /**
-     * A tool that can be used to generate a response.
-     */
+    /** A tool that can be used to generate a response. */
     val definition: ConfigurationToolDefinition
 ) : SdkResource(), ConfigurationToolEntry
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ToolReferenceEntryParam(
-    val reference: ConfigurationToolRef
-) : SdkResource(), ConfigurationToolEntry
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ToolReferenceEntryParam(val reference: ConfigurationToolRef) :
+    SdkResource(), ConfigurationToolEntry

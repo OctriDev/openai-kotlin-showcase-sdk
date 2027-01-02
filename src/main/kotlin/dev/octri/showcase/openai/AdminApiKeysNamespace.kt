@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 
 class AdminApiKeysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to continue
-     * from a key ID and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists organization API keys, including their identifiers, owners, and redacted values. Use
+     * `after` to continue from a key ID and `order` to sort by creation time; the response includes
+     * pagination cursors and a `has_more` indicator.
      *
      * List organization API keys
      */
@@ -21,21 +21,21 @@ class AdminApiKeysNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiKeyList {
         return dev.octri.showcase.openai.methods.AdminApiKeys.listAdminApiKeys(
             clientConfig,
             after,
             order,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to continue
-     * from a key ID and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists organization API keys, including their identifiers, owners, and redacted values. Use
+     * `after` to continue from a key ID and `order` to sort by creation time; the response includes
+     * pagination cursors and a `has_more` indicator.
      *
      * List organization API keys
      */
@@ -43,21 +43,21 @@ class AdminApiKeysNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AdminApiKey> {
         return dev.octri.showcase.openai.methods.AdminApiKeys.listAdminApiKeysPaginated(
             clientConfig,
             after,
             order,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to continue
-     * from a key ID and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists organization API keys, including their identifiers, owners, and redacted values. Use
+     * `after` to continue from a key ID and `order` to sort by creation time; the response includes
+     * pagination cursors and a `has_more` indicator.
      *
      * List organization API keys
      */
@@ -65,68 +65,83 @@ class AdminApiKeysNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiKeyList, AdminApiKey>> {
         return dev.octri.showcase.openai.methods.AdminApiKeys.listAdminApiKeysPages(
             clientConfig,
             after,
             order,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an admin API key for an organization. Supply a `name` and optionally set `expires_in_seconds` to control
-     * when the key expires; the response includes the key value, which is returned only at creation.
+     * Creates an admin API key for an organization. Supply a `name` and optionally set
+     * `expires_in_seconds` to control when the key expires; the response includes the key value,
+     * which is returned only at creation.
      *
      * Create an organization admin API key
      */
     suspend fun create(
         name: String,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminApiKeyCreateResponse {
         return dev.octri.showcase.openai.methods.AdminApiKeys.createAdminApiKeys(
             clientConfig,
             name,
             expiresInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves details for a single organization API key, including its owner, creation time, expiration, and redacted
-     * value. Supply `key_id` to select the key.
+     * Retrieves details for a single organization API key, including its owner, creation time,
+     * expiration, and redacted value. Supply `key_id` to select the key.
      *
      * Retrieve a single organization API key
      */
     suspend fun retrieve(keyId: String, options: RequestOptions? = null): AdminApiKey {
-        return dev.octri.showcase.openai.methods.AdminApiKeys.retrieveAdminApiKeys(clientConfig, keyId, options)
+        return dev.octri.showcase.openai.methods.AdminApiKeys.retrieveAdminApiKeys(
+            clientConfig,
+            keyId,
+            options,
+        )
     }
 
     /**
-     * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the authenticated user must
-     * have permission to perform this operation.
+     * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the
+     * authenticated user must have permission to perform this operation.
      *
      * Delete an organization admin API key
      */
     suspend fun delete(
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.AdminApiKeys.DeleteAdminApiKeysResponse {
-        return dev.octri.showcase.openai.methods.AdminApiKeys.deleteAdminApiKeys(clientConfig, keyId, options)
+        return dev.octri.showcase.openai.methods.AdminApiKeys.deleteAdminApiKeys(
+            clientConfig,
+            keyId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AdminApiKeysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AdminApiKeysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to
-         * continue from a key ID and `order` to sort by creation time; the response includes pagination cursors and a
-         * `has_more` indicator.
+         * Lists organization API keys, including their identifiers, owners, and redacted values.
+         * Use `after` to continue from a key ID and `order` to sort by creation time; the response
+         * includes pagination cursors and a `has_more` indicator.
          *
          * List organization API keys
          */
@@ -134,66 +149,70 @@ class AdminApiKeysNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             order: ListAdminApiKeysOrder? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ApiKeyList> {
             return dev.octri.showcase.openai.methods.AdminApiKeys.listAdminApiKeysWithRawResponse(
                 clientConfig,
                 after,
                 order,
                 limit,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an admin API key for an organization. Supply a `name` and optionally set `expires_in_seconds` to
-         * control when the key expires; the response includes the key value, which is returned only at creation.
+         * Creates an admin API key for an organization. Supply a `name` and optionally set
+         * `expires_in_seconds` to control when the key expires; the response includes the key
+         * value, which is returned only at creation.
          *
          * Create an organization admin API key
          */
         suspend fun create(
             name: String,
             expiresInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AdminApiKeyCreateResponse> {
             return dev.octri.showcase.openai.methods.AdminApiKeys.createAdminApiKeysWithRawResponse(
                 clientConfig,
                 name,
                 expiresInSeconds,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves details for a single organization API key, including its owner, creation time, expiration, and
-         * redacted value. Supply `key_id` to select the key.
+         * Retrieves details for a single organization API key, including its owner, creation time,
+         * expiration, and redacted value. Supply `key_id` to select the key.
          *
          * Retrieve a single organization API key
          */
-        suspend fun retrieve(keyId: String, options: RequestOptions? = null): SdkResponse<AdminApiKey> {
-            return dev.octri.showcase.openai.methods.AdminApiKeys.retrieveAdminApiKeysWithRawResponse(
-                clientConfig,
-                keyId,
-                options
-            )
+        suspend fun retrieve(
+            keyId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AdminApiKey> {
+            return dev.octri.showcase.openai.methods.AdminApiKeys
+                .retrieveAdminApiKeysWithRawResponse(
+                    clientConfig,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the authenticated user
-         * must have permission to perform this operation.
+         * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the
+         * authenticated user must have permission to perform this operation.
          *
          * Delete an organization admin API key
          */
         suspend fun delete(
             keyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.AdminApiKeys.DeleteAdminApiKeysResponse> {
             return dev.octri.showcase.openai.methods.AdminApiKeys.deleteAdminApiKeysWithRawResponse(
                 clientConfig,
                 keyId,
-                options
+                options,
             )
         }
-
     }
 }

@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.Flow
 
 class GroupsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set the
-     * page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as `after` to
-     * fetch the next page.
+     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use
+     * `limit` to set the page size and `order` to sort groups in ascending or descending order.
+     * Pass the last group's ID as `after` to fetch the next page.
      *
      * Lists all groups in the organization.
      */
@@ -22,15 +22,21 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupListResource {
-        return dev.octri.showcase.openai.methods.Groups.listGroups(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Groups.listGroups(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set the
-     * page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as `after` to
-     * fetch the next page.
+     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use
+     * `limit` to set the page size and `order` to sort groups in ascending or descending order.
+     * Pass the last group's ID as `after` to fetch the next page.
      *
      * Lists all groups in the organization.
      */
@@ -38,15 +44,21 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GroupResponse> {
-        return dev.octri.showcase.openai.methods.Groups.listGroupsPaginated(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Groups.listGroupsPaginated(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set the
-     * page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as `after` to
-     * fetch the next page.
+     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use
+     * `limit` to set the page size and `order` to sort groups in ascending or descending order.
+     * Pass the last group's ID as `after` to fetch the next page.
      *
      * Lists all groups in the organization.
      */
@@ -54,14 +66,21 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GroupListResource, GroupResponse>> {
-        return dev.octri.showcase.openai.methods.Groups.listGroupsPages(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Groups.listGroupsPages(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Creates a new group in the organization. Supply `name` as the group's human-readable display name, using between
-     * 1 and 255 characters. The response returns the created group with its identifier and creation details.
+     * Creates a new group in the organization. Supply `name` as the group's human-readable display
+     * name, using between 1 and 255 characters. The response returns the created group with its
+     * identifier and creation details.
      *
      * Creates a new group in the organization.
      */
@@ -70,28 +89,41 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Retrieves details about a group in the organization. Use `group_id` to identify the group whose details you need,
-     * including its name, type, creation time, and SCIM management status.
+     * Retrieves details about a group in the organization. Use `group_id` to identify the group
+     * whose details you need, including its name, type, creation time, and SCIM management status.
      *
      * Retrieves a group.
      */
     suspend fun retrieve(groupId: String, options: RequestOptions? = null): GroupResponse {
-        return dev.octri.showcase.openai.methods.Groups.retrieveGroup(clientConfig, groupId, options)
+        return dev.octri.showcase.openai.methods.Groups.retrieveGroup(
+            clientConfig,
+            groupId,
+            options,
+        )
     }
 
     /**
-     * Updates a group’s display name in the organization. Supply `name` as the new name; it must contain 1 to 255
-     * characters. A 200 response returns the updated group details.
+     * Updates a group’s display name in the organization. Supply `name` as the new name; it must
+     * contain 1 to 255 characters. A 200 response returns the updated group details.
      *
      * Updates a group's information.
      */
-    suspend fun update(groupId: String, name: String, options: RequestOptions? = null): GroupResourceWithSuccess {
-        return dev.octri.showcase.openai.methods.Groups.updateGroup(clientConfig, groupId, name, options)
+    suspend fun update(
+        groupId: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): GroupResourceWithSuccess {
+        return dev.octri.showcase.openai.methods.Groups.updateGroup(
+            clientConfig,
+            groupId,
+            name,
+            options,
+        )
     }
 
     /**
-     * Deletes a group from the organization. Use `group_id` to identify the group to remove. A 200 response confirms
-     * deletion and returns the deleted group’s identifier.
+     * Deletes a group from the organization. Use `group_id` to identify the group to remove. A 200
+     * response confirms deletion and returns the deleted group’s identifier.
      *
      * Deletes a group from the organization.
      */
@@ -99,15 +131,20 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.openai.methods.Groups.deleteGroup(clientConfig, groupId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [GroupsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [GroupsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set
-         * the page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as
-         * `after` to fetch the next page.
+         * Lists groups in the organization, with cursor-based pagination and configurable sorting.
+         * Use `limit` to set the page size and `order` to sort groups in ascending or descending
+         * order. Pass the last group's ID as `after` to fetch the next page.
          *
          * Lists all groups in the organization.
          */
@@ -115,66 +152,87 @@ class GroupsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListGroupsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupListResource> {
             return dev.octri.showcase.openai.methods.Groups.listGroupsWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new group in the organization. Supply `name` as the group's human-readable display name, using
-         * between 1 and 255 characters. The response returns the created group with its identifier and creation
-         * details.
+         * Creates a new group in the organization. Supply `name` as the group's human-readable
+         * display name, using between 1 and 255 characters. The response returns the created group
+         * with its identifier and creation details.
          *
          * Creates a new group in the organization.
          */
-        suspend fun create(name: String, options: RequestOptions? = null): SdkResponse<GroupResponse> {
-            return dev.octri.showcase.openai.methods.Groups.createGroupWithRawResponse(clientConfig, name, options)
+        suspend fun create(
+            name: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GroupResponse> {
+            return dev.octri.showcase.openai.methods.Groups.createGroupWithRawResponse(
+                clientConfig,
+                name,
+                options,
+            )
         }
 
         /**
-         * Retrieves details about a group in the organization. Use `group_id` to identify the group whose details you
-         * need, including its name, type, creation time, and SCIM management status.
+         * Retrieves details about a group in the organization. Use `group_id` to identify the group
+         * whose details you need, including its name, type, creation time, and SCIM management
+         * status.
          *
          * Retrieves a group.
          */
-        suspend fun retrieve(groupId: String, options: RequestOptions? = null): SdkResponse<GroupResponse> {
-            return dev.octri.showcase.openai.methods.Groups.retrieveGroupWithRawResponse(clientConfig, groupId, options)
+        suspend fun retrieve(
+            groupId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GroupResponse> {
+            return dev.octri.showcase.openai.methods.Groups.retrieveGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                options,
+            )
         }
 
         /**
-         * Updates a group’s display name in the organization. Supply `name` as the new name; it must contain 1 to 255
-         * characters. A 200 response returns the updated group details.
+         * Updates a group’s display name in the organization. Supply `name` as the new name; it
+         * must contain 1 to 255 characters. A 200 response returns the updated group details.
          *
          * Updates a group's information.
          */
         suspend fun update(
             groupId: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupResourceWithSuccess> {
             return dev.octri.showcase.openai.methods.Groups.updateGroupWithRawResponse(
                 clientConfig,
                 groupId,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a group from the organization. Use `group_id` to identify the group to remove. A 200 response
-         * confirms deletion and returns the deleted group’s identifier.
+         * Deletes a group from the organization. Use `group_id` to identify the group to remove. A
+         * 200 response confirms deletion and returns the deleted group’s identifier.
          *
          * Deletes a group from the organization.
          */
-        suspend fun delete(groupId: String, options: RequestOptions? = null): SdkResponse<GroupDeletedResource> {
-            return dev.octri.showcase.openai.methods.Groups.deleteGroupWithRawResponse(clientConfig, groupId, options)
+        suspend fun delete(
+            groupId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GroupDeletedResource> {
+            return dev.octri.showcase.openai.methods.Groups.deleteGroupWithRawResponse(
+                clientConfig,
+                groupId,
+                options,
+            )
         }
-
     }
 }

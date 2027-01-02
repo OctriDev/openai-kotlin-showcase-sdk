@@ -62,35 +62,48 @@ import kotlinx.coroutines.flow.Flow
 
 class ResponsesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a model response from text, image, or other supported inputs. Configure the request body to control the
-     * model, instructions, output format, and tools, or provide inputs for the model to process. A response can be
-     * returned as a JSON object or as server-sent events when streaming is used.
+     * Creates a model response from text, image, or other supported inputs. Configure the request
+     * body to control the model, instructions, output format, and tools, or provide inputs for the
+     * model to process. A response can be returned as a JSON object or as server-sent events when
+     * streaming is used.
      *
-     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your
-     * own custom code or use built-in tools like web search or file search to use your own data as input for the
-     * model's response.
+     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have
+     * the model call your own custom code or use built-in tools like web search or file search to
+     * use your own data as input for the model's response.
      */
     suspend fun create(body: CreateResponseRequest, options: RequestOptions? = null): Response {
-        return dev.octri.showcase.openai.methods.Responses.createResponse(clientConfig, body, options)
+        return dev.octri.showcase.openai.methods.Responses.createResponse(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Creates a model response from text, image, or other supported inputs. Configure the request body to control the
-     * model, instructions, output format, and tools, or provide inputs for the model to process. A response can be
-     * returned as a JSON object or as server-sent events when streaming is used.
+     * Creates a model response from text, image, or other supported inputs. Configure the request
+     * body to control the model, instructions, output format, and tools, or provide inputs for the
+     * model to process. A response can be returned as a JSON object or as server-sent events when
+     * streaming is used.
      *
-     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your
-     * own custom code or use built-in tools like web search or file search to use your own data as input for the
-     * model's response.
+     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have
+     * the model call your own custom code or use built-in tools like web search or file search to
+     * use your own data as input for the model's response.
      */
-    fun createStream(body: CreateResponseRequest, options: RequestOptions? = null): SdkStream<ResponseStreamEvent> {
-        return dev.octri.showcase.openai.methods.Responses.createResponseStream(clientConfig, body, options)
+    fun createStream(
+        body: CreateResponseRequest,
+        options: RequestOptions? = null,
+    ): SdkStream<ResponseStreamEvent> {
+        return dev.octri.showcase.openai.methods.Responses.createResponseStream(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Retrieves a model response by its identifier. Use `include` to request additional response fields, or set
-     * `stream` to receive the response data as server-sent events. You can use `starting_after` to resume event
-     * streaming from a sequence number.
+     * Retrieves a model response by its identifier. Use `include` to request additional response
+     * fields, or set `stream` to receive the response data as server-sent events. You can use
+     * `starting_after` to resume event streaming from a sequence number.
      *
      * Retrieves a model response with the given ID.
      */
@@ -100,7 +113,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         stream: Boolean? = null,
         startingAfter: Long? = null,
         includeObfuscation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Response {
         return dev.octri.showcase.openai.methods.Responses.getResponse(
             clientConfig,
@@ -109,14 +122,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             stream,
             startingAfter,
             includeObfuscation,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a model response by its identifier. Use `include` to request additional response fields, or set
-     * `stream` to receive the response data as server-sent events. You can use `starting_after` to resume event
-     * streaming from a sequence number.
+     * Retrieves a model response by its identifier. Use `include` to request additional response
+     * fields, or set `stream` to receive the response data as server-sent events. You can use
+     * `starting_after` to resume event streaming from a sequence number.
      *
      * Retrieves a model response with the given ID.
      */
@@ -126,7 +139,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         stream: Boolean? = null,
         startingAfter: Long? = null,
         includeObfuscation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<ResponseStreamEvent> {
         return dev.octri.showcase.openai.methods.Responses.getResponseStream(
             clientConfig,
@@ -135,39 +148,49 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             stream,
             startingAfter,
             includeObfuscation,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a model response by its identifier. Use this operation to remove a response you no longer need; provide
-     * the response identifier in the path. The result confirms deletion and identifies the deleted response.
+     * Deletes a model response by its identifier. Use this operation to remove a response you no
+     * longer need; provide the response identifier in the path. The result confirms deletion and
+     * identifies the deleted response.
      *
      * Deletes a model response with the given ID.
      */
     suspend fun delete(
         responseId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Responses.DeleteResponseResponse {
-        return dev.octri.showcase.openai.methods.Responses.deleteResponse(clientConfig, responseId, options)
+        return dev.octri.showcase.openai.methods.Responses.deleteResponse(
+            clientConfig,
+            responseId,
+            options,
+        )
     }
 
     /**
-     * Cancels a model response that is running in the background. Use this operation only for responses created with
-     * the `background` parameter set to `true`. The response object returned includes the response's current state
-     * after the cancellation request.
+     * Cancels a model response that is running in the background. Use this operation only for
+     * responses created with the `background` parameter set to `true`. The response object returned
+     * includes the response's current state after the cancellation request.
      *
-     * Cancels a model response with the given ID. Only responses created with the `background` parameter set to `true`
-     * can be cancelled. Learn more.
+     * Cancels a model response with the given ID. Only responses created with the `background`
+     * parameter set to `true` can be cancelled. Learn more.
      */
     suspend fun cancel(responseId: String, options: RequestOptions? = null): Response {
-        return dev.octri.showcase.openai.methods.Responses.cancelResponse(clientConfig, responseId, options)
+        return dev.octri.showcase.openai.methods.Responses.cancelResponse(
+            clientConfig,
+            responseId,
+            options,
+        )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `after` to continue from an item in a previous
-     * result and `order` to choose ascending or descending order. The response includes item identifiers and a
-     * `has_more` flag to indicate whether additional items are available.
+     * Lists the input items used to generate a model response. Use `after` to continue from an item
+     * in a previous result and `order` to choose ascending or descending order. The response
+     * includes item identifiers and a `has_more` flag to indicate whether additional items are
+     * available.
      *
      * Returns a list of input items for a given response.
      */
@@ -177,7 +200,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         order: ListInputItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ResponseItemList {
         return dev.octri.showcase.openai.methods.Responses.listInputItems(
             clientConfig,
@@ -186,14 +209,15 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `after` to continue from an item in a previous
-     * result and `order` to choose ascending or descending order. The response includes item identifiers and a
-     * `has_more` flag to indicate whether additional items are available.
+     * Lists the input items used to generate a model response. Use `after` to continue from an item
+     * in a previous result and `order` to choose ascending or descending order. The response
+     * includes item identifiers and a `has_more` flag to indicate whether additional items are
+     * available.
      *
      * Returns a list of input items for a given response.
      */
@@ -203,7 +227,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         order: ListInputItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ItemResource> {
         return dev.octri.showcase.openai.methods.Responses.listInputItemsPaginated(
             clientConfig,
@@ -212,14 +236,15 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `after` to continue from an item in a previous
-     * result and `order` to choose ascending or descending order. The response includes item identifiers and a
-     * `has_more` flag to indicate whether additional items are available.
+     * Lists the input items used to generate a model response. Use `after` to continue from an item
+     * in a previous result and `order` to choose ascending or descending order. The response
+     * includes item identifiers and a `has_more` flag to indicate whether additional items are
+     * available.
      *
      * Returns a list of input items for a given response.
      */
@@ -229,7 +254,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         order: ListInputItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ResponseItemList, ItemResource>> {
         return dev.octri.showcase.openai.methods.Responses.listInputItemsPages(
             clientConfig,
@@ -238,16 +263,17 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Counts the input tokens for a Responses request without generating a response. Supply the request fields you want
-     * included in the count, such as `input`, `instructions`, `model`, and any `tools`.
+     * Counts the input tokens for a Responses request without generating a response. Supply the
+     * request fields you want included in the count, such as `input`, `instructions`, `model`, and
+     * any `tools`.
      *
-     * Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and an
-     * `input_tokens` count.
+     * Returns input token counts of the request. Returns an object with `object` set to
+     * `response.input_tokens` and an `input_tokens` count.
      */
     suspend fun countInputTokens(
         model: String? = null,
@@ -263,7 +289,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         conversation: ConversationParam? = null,
         toolChoice: ToolChoiceParam? = null,
         parallelToolCalls: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TokenCountsResource {
         return dev.octri.showcase.openai.methods.Responses.countResponsesInputTokens(
             clientConfig,
@@ -280,16 +306,17 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             conversation,
             toolChoice,
             parallelToolCalls,
-            options
+            options,
         )
     }
 
     /**
-     * Compacts conversation input into a compacted response object. Provide the required `model` and the input or
-     * previous response context to compact long-running conversations.
+     * Compacts conversation input into a compacted response object. Provide the required `model`
+     * and the input or previous response context to compact long-running conversations.
      *
-     * Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
-     * conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction (advanced).
+     * Compact a conversation. Returns a compacted response object. Learn when and how to compact
+     * long-running conversations in the conversation state guide. For ZDR-compatible compaction
+     * details, see Compaction (advanced).
      */
     suspend fun compact(
         model: ModelIdsCompaction?,
@@ -304,7 +331,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         promptCacheRetention: PromptCacheRetentionEnum? = null,
         promptCacheOptions: PromptCacheOptionsParam? = null,
         serviceTier: ServiceTierEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompactResource {
         return dev.octri.showcase.openai.methods.Responses.compactResponses(
             clientConfig,
@@ -320,53 +347,58 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             promptCacheRetention,
             promptCacheOptions,
             serviceTier,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a model response from text, image, file, audio, or video input, and can produce text or JSON output.
-     * Supply `input` and configure `model`, `instructions`, or `tools` as needed to guide generation and tool use. The
-     * response includes an identifier and output items.
+     * Creates a model response from text, image, file, audio, or video input, and can produce text
+     * or JSON output. Supply `input` and configure `model`, `instructions`, or `tools` as needed to
+     * guide generation and tool use. The response includes an identifier and output items.
      *
-     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your
-     * own custom code or use built-in tools like web search or file search to use your own data as input for the
-     * model's response.
+     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have
+     * the model call your own custom code or use built-in tools like web search or file search to
+     * use your own data as input for the model's response.
      */
     suspend fun betaCreate(
         body: BetaCreateResponseRequest,
         openaiBeta: List<BetaCreateResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaResponse {
-        return dev.octri.showcase.openai.methods.Responses.betaCreateResponse(clientConfig, body, openaiBeta, options)
+        return dev.octri.showcase.openai.methods.Responses.betaCreateResponse(
+            clientConfig,
+            body,
+            openaiBeta,
+            options,
+        )
     }
 
     /**
-     * Creates a model response from text, image, file, audio, or video input, and can produce text or JSON output.
-     * Supply `input` and configure `model`, `instructions`, or `tools` as needed to guide generation and tool use. The
-     * response includes an identifier and output items.
+     * Creates a model response from text, image, file, audio, or video input, and can produce text
+     * or JSON output. Supply `input` and configure `model`, `instructions`, or `tools` as needed to
+     * guide generation and tool use. The response includes an identifier and output items.
      *
-     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call your
-     * own custom code or use built-in tools like web search or file search to use your own data as input for the
-     * model's response.
+     * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have
+     * the model call your own custom code or use built-in tools like web search or file search to
+     * use your own data as input for the model's response.
      */
     fun betaCreateStream(
         body: BetaCreateResponseRequest,
         openaiBeta: List<BetaCreateResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<BetaResponseStreamEvent> {
         return dev.octri.showcase.openai.methods.Responses.betaCreateResponseStream(
             clientConfig,
             body,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a model response by its response ID. Use `include` to request additional supported output data, or set
-     * `stream` to receive response events as server-sent events. The response can include the full response object or a
-     * stream of events.
+     * Retrieves a model response by its response ID. Use `include` to request additional supported
+     * output data, or set `stream` to receive response events as server-sent events. The response
+     * can include the full response object or a stream of events.
      *
      * Retrieves a model response with the given ID.
      */
@@ -377,7 +409,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         startingAfter: Long? = null,
         includeObfuscation: Boolean? = null,
         openaiBeta: List<BetaGetResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaResponse {
         return dev.octri.showcase.openai.methods.Responses.betaGetResponse(
             clientConfig,
@@ -387,14 +419,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             startingAfter,
             includeObfuscation,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a model response by its response ID. Use `include` to request additional supported output data, or set
-     * `stream` to receive response events as server-sent events. The response can include the full response object or a
-     * stream of events.
+     * Retrieves a model response by its response ID. Use `include` to request additional supported
+     * output data, or set `stream` to receive response events as server-sent events. The response
+     * can include the full response object or a stream of events.
      *
      * Retrieves a model response with the given ID.
      */
@@ -405,7 +437,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         startingAfter: Long? = null,
         includeObfuscation: Boolean? = null,
         openaiBeta: List<BetaGetResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<BetaResponseStreamEvent> {
         return dev.octri.showcase.openai.methods.Responses.betaGetResponseStream(
             clientConfig,
@@ -415,57 +447,60 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             startingAfter,
             includeObfuscation,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a model response identified by its response ID. Use `response_id` to select the response to delete and
-     * send the beta header only when you need to enable its supported feature. The result confirms deletion and
-     * identifies the deleted response.
+     * Deletes a model response identified by its response ID. Use `response_id` to select the
+     * response to delete and send the beta header only when you need to enable its supported
+     * feature. The result confirms deletion and identifies the deleted response.
      *
      * Deletes a model response with the given ID.
      */
     suspend fun betaDelete(
         responseId: String,
         openaiBeta: List<BetaDeleteResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Responses.BetaDeleteResponseResponse {
         return dev.octri.showcase.openai.methods.Responses.betaDeleteResponse(
             clientConfig,
             responseId,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a model response identified by its response ID. Use this operation only for responses created with
-     * `background` set to true. The result contains the response object after the cancellation request.
+     * Cancels a model response identified by its response ID. Use this operation only for responses
+     * created with `background` set to true. The result contains the response object after the
+     * cancellation request.
      *
-     * Cancels a model response with the given ID. Only responses created with the `background` parameter set to `true`
-     * can be cancelled. Learn more.
+     * Cancels a model response with the given ID. Only responses created with the `background`
+     * parameter set to `true` can be cancelled. Learn more.
      */
     suspend fun betaCancel(
         responseId: String,
         openaiBeta: List<BetaCancelResponseOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaResponse {
         return dev.octri.showcase.openai.methods.Responses.betaCancelResponse(
             clientConfig,
             responseId,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Compacts a conversation and returns a compacted response object. Provide the required `model` and, when needed,
-     * conversation input, instructions, or tool settings to control the compaction request. Use the compacted output
-     * and token usage to manage long-running conversation context.
+     * Compacts a conversation and returns a compacted response object. Provide the required `model`
+     * and, when needed, conversation input, instructions, or tool settings to control the
+     * compaction request. Use the compacted output and token usage to manage long-running
+     * conversation context.
      *
-     * Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
-     * conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction (advanced).
+     * Compact a conversation. Returns a compacted response object. Learn when and how to compact
+     * long-running conversations in the conversation state guide. For ZDR-compatible compaction
+     * details, see Compaction (advanced).
      */
     suspend fun betaCompact(
         model: BetaModelIdsCompaction?,
@@ -481,7 +516,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         promptCacheRetention: BetaPromptCacheRetentionEnum? = null,
         promptCacheOptions: BetaPromptCacheOptionsParam? = null,
         serviceTier: BetaServiceTierEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaCompactResource {
         return dev.octri.showcase.openai.methods.Responses.betaResponsesCompact(
             clientConfig,
@@ -498,14 +533,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             promptCacheRetention,
             promptCacheOptions,
             serviceTier,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `response_id` to select the response, and use
-     * `after`, `limit`, and `order` to paginate and arrange the items. The list response includes item data and
-     * pagination identifiers.
+     * Lists the input items used to generate a model response. Use `response_id` to select the
+     * response, and use `after`, `limit`, and `order` to paginate and arrange the items. The list
+     * response includes item data and pagination identifiers.
      *
      * Returns a list of input items for a given response.
      */
@@ -516,7 +551,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         include: List<BetaIncludeEnum>? = null,
         openaiBeta: List<BetaListInputItemsOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaResponseItemList {
         return dev.octri.showcase.openai.methods.Responses.betaListInputItems(
             clientConfig,
@@ -526,14 +561,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             after,
             include,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `response_id` to select the response, and use
-     * `after`, `limit`, and `order` to paginate and arrange the items. The list response includes item data and
-     * pagination identifiers.
+     * Lists the input items used to generate a model response. Use `response_id` to select the
+     * response, and use `after`, `limit`, and `order` to paginate and arrange the items. The list
+     * response includes item data and pagination identifiers.
      *
      * Returns a list of input items for a given response.
      */
@@ -544,7 +579,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         include: List<BetaIncludeEnum>? = null,
         openaiBeta: List<BetaListInputItemsOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BetaItemResource> {
         return dev.octri.showcase.openai.methods.Responses.betaListInputItemsPaginated(
             clientConfig,
@@ -554,14 +589,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             after,
             include,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the input items used to generate a model response. Use `response_id` to select the response, and use
-     * `after`, `limit`, and `order` to paginate and arrange the items. The list response includes item data and
-     * pagination identifiers.
+     * Lists the input items used to generate a model response. Use `response_id` to select the
+     * response, and use `after`, `limit`, and `order` to paginate and arrange the items. The list
+     * response includes item data and pagination identifiers.
      *
      * Returns a list of input items for a given response.
      */
@@ -572,7 +607,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         include: List<BetaIncludeEnum>? = null,
         openaiBeta: List<BetaListInputItemsOpenaiBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<BetaResponseItemList, BetaItemResource>> {
         return dev.octri.showcase.openai.methods.Responses.betaListInputItemsPages(
             clientConfig,
@@ -582,17 +617,17 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             after,
             include,
             openaiBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Counts the input tokens for a Responses request without generating a response. Supply the request configuration
-     * you plan to use, including the `model` and any relevant input, tools, or conversation context. The result
-     * contains the input token count.
+     * Counts the input tokens for a Responses request without generating a response. Supply the
+     * request configuration you plan to use, including the `model` and any relevant input, tools,
+     * or conversation context. The result contains the input token count.
      *
-     * Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and an
-     * `input_tokens` count.
+     * Returns input token counts of the request. Returns an object with `object` set to
+     * `response.input_tokens` and an `input_tokens` count.
      */
     suspend fun betaCountInputTokens(
         openaiBeta: List<BetaResponsesCountInputTokensOpenaiBeta>? = null,
@@ -609,7 +644,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
         conversation: BetaConversationParam? = null,
         toolChoice: BetaToolChoiceParam? = null,
         parallelToolCalls: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTokenCountsResource {
         return dev.octri.showcase.openai.methods.Responses.betaResponsesCountInputTokens(
             clientConfig,
@@ -627,36 +662,46 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             conversation,
             toolChoice,
             parallelToolCalls,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ResponsesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ResponsesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a model response from text, image, or other supported inputs. Configure the request body to control
-         * the model, instructions, output format, and tools, or provide inputs for the model to process. A response can
-         * be returned as a JSON object or as server-sent events when streaming is used.
+         * Creates a model response from text, image, or other supported inputs. Configure the
+         * request body to control the model, instructions, output format, and tools, or provide
+         * inputs for the model to process. A response can be returned as a JSON object or as
+         * server-sent events when streaming is used.
          *
-         * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call
-         * your own custom code or use built-in tools like web search or file search to use your own data as input for
-         * the model's response.
+         * Creates a model response. Provide text or image inputs to generate text or JSON outputs.
+         * Have the model call your own custom code or use built-in tools like web search or file
+         * search to use your own data as input for the model's response.
          */
-        suspend fun create(body: CreateResponseRequest, options: RequestOptions? = null): SdkResponse<Response> {
+        suspend fun create(
+            body: CreateResponseRequest,
+            options: RequestOptions? = null,
+        ): SdkResponse<Response> {
             return dev.octri.showcase.openai.methods.Responses.createResponseWithRawResponse(
                 clientConfig,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a model response by its identifier. Use `include` to request additional response fields, or set
-         * `stream` to receive the response data as server-sent events. You can use `starting_after` to resume event
-         * streaming from a sequence number.
+         * Retrieves a model response by its identifier. Use `include` to request additional
+         * response fields, or set `stream` to receive the response data as server-sent events. You
+         * can use `starting_after` to resume event streaming from a sequence number.
          *
          * Retrieves a model response with the given ID.
          */
@@ -666,7 +711,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             stream: Boolean? = null,
             startingAfter: Long? = null,
             includeObfuscation: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Response> {
             return dev.octri.showcase.openai.methods.Responses.getResponseWithRawResponse(
                 clientConfig,
@@ -675,48 +720,52 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 stream,
                 startingAfter,
                 includeObfuscation,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a model response by its identifier. Use this operation to remove a response you no longer need;
-         * provide the response identifier in the path. The result confirms deletion and identifies the deleted
-         * response.
+         * Deletes a model response by its identifier. Use this operation to remove a response you
+         * no longer need; provide the response identifier in the path. The result confirms deletion
+         * and identifies the deleted response.
          *
          * Deletes a model response with the given ID.
          */
         suspend fun delete(
             responseId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Responses.DeleteResponseResponse> {
             return dev.octri.showcase.openai.methods.Responses.deleteResponseWithRawResponse(
                 clientConfig,
                 responseId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a model response that is running in the background. Use this operation only for responses created
-         * with the `background` parameter set to `true`. The response object returned includes the response's current
-         * state after the cancellation request.
+         * Cancels a model response that is running in the background. Use this operation only for
+         * responses created with the `background` parameter set to `true`. The response object
+         * returned includes the response's current state after the cancellation request.
          *
-         * Cancels a model response with the given ID. Only responses created with the `background` parameter set to
-         * `true` can be cancelled. Learn more.
+         * Cancels a model response with the given ID. Only responses created with the `background`
+         * parameter set to `true` can be cancelled. Learn more.
          */
-        suspend fun cancel(responseId: String, options: RequestOptions? = null): SdkResponse<Response> {
+        suspend fun cancel(
+            responseId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Response> {
             return dev.octri.showcase.openai.methods.Responses.cancelResponseWithRawResponse(
                 clientConfig,
                 responseId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the input items used to generate a model response. Use `after` to continue from an item in a previous
-         * result and `order` to choose ascending or descending order. The response includes item identifiers and a
-         * `has_more` flag to indicate whether additional items are available.
+         * Lists the input items used to generate a model response. Use `after` to continue from an
+         * item in a previous result and `order` to choose ascending or descending order. The
+         * response includes item identifiers and a `has_more` flag to indicate whether additional
+         * items are available.
          *
          * Returns a list of input items for a given response.
          */
@@ -726,7 +775,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             order: ListInputItemsOrder? = null,
             after: String? = null,
             include: List<IncludeEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ResponseItemList> {
             return dev.octri.showcase.openai.methods.Responses.listInputItemsWithRawResponse(
                 clientConfig,
@@ -735,16 +784,17 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 order,
                 after,
                 include,
-                options
+                options,
             )
         }
 
         /**
-         * Counts the input tokens for a Responses request without generating a response. Supply the request fields you
-         * want included in the count, such as `input`, `instructions`, `model`, and any `tools`.
+         * Counts the input tokens for a Responses request without generating a response. Supply the
+         * request fields you want included in the count, such as `input`, `instructions`, `model`,
+         * and any `tools`.
          *
-         * Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and
-         * an `input_tokens` count.
+         * Returns input token counts of the request. Returns an object with `object` set to
+         * `response.input_tokens` and an `input_tokens` count.
          */
         suspend fun countInputTokens(
             model: String? = null,
@@ -760,34 +810,35 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             conversation: ConversationParam? = null,
             toolChoice: ToolChoiceParam? = null,
             parallelToolCalls: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TokenCountsResource> {
-            return dev.octri.showcase.openai.methods.Responses.countResponsesInputTokensWithRawResponse(
-                clientConfig,
-                model,
-                accessPrograms,
-                input,
-                previousResponseId,
-                tools,
-                text,
-                reasoning,
-                truncation,
-                instructions,
-                personality,
-                conversation,
-                toolChoice,
-                parallelToolCalls,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Responses
+                .countResponsesInputTokensWithRawResponse(
+                    clientConfig,
+                    model,
+                    accessPrograms,
+                    input,
+                    previousResponseId,
+                    tools,
+                    text,
+                    reasoning,
+                    truncation,
+                    instructions,
+                    personality,
+                    conversation,
+                    toolChoice,
+                    parallelToolCalls,
+                    options,
+                )
         }
 
         /**
-         * Compacts conversation input into a compacted response object. Provide the required `model` and the input or
-         * previous response context to compact long-running conversations.
+         * Compacts conversation input into a compacted response object. Provide the required
+         * `model` and the input or previous response context to compact long-running conversations.
          *
-         * Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
-         * conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction
-         * (advanced).
+         * Compact a conversation. Returns a compacted response object. Learn when and how to
+         * compact long-running conversations in the conversation state guide. For ZDR-compatible
+         * compaction details, see Compaction (advanced).
          */
         suspend fun compact(
             model: ModelIdsCompaction?,
@@ -802,7 +853,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             promptCacheRetention: PromptCacheRetentionEnum? = null,
             promptCacheOptions: PromptCacheOptionsParam? = null,
             serviceTier: ServiceTierEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompactResource> {
             return dev.octri.showcase.openai.methods.Responses.compactResponsesWithRawResponse(
                 clientConfig,
@@ -818,36 +869,37 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 promptCacheRetention,
                 promptCacheOptions,
                 serviceTier,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a model response from text, image, file, audio, or video input, and can produce text or JSON output.
-         * Supply `input` and configure `model`, `instructions`, or `tools` as needed to guide generation and tool use.
-         * The response includes an identifier and output items.
+         * Creates a model response from text, image, file, audio, or video input, and can produce
+         * text or JSON output. Supply `input` and configure `model`, `instructions`, or `tools` as
+         * needed to guide generation and tool use. The response includes an identifier and output
+         * items.
          *
-         * Creates a model response. Provide text or image inputs to generate text or JSON outputs. Have the model call
-         * your own custom code or use built-in tools like web search or file search to use your own data as input for
-         * the model's response.
+         * Creates a model response. Provide text or image inputs to generate text or JSON outputs.
+         * Have the model call your own custom code or use built-in tools like web search or file
+         * search to use your own data as input for the model's response.
          */
         suspend fun betaCreate(
             body: BetaCreateResponseRequest,
             openaiBeta: List<BetaCreateResponseOpenaiBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaResponse> {
             return dev.octri.showcase.openai.methods.Responses.betaCreateResponseWithRawResponse(
                 clientConfig,
                 body,
                 openaiBeta,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a model response by its response ID. Use `include` to request additional supported output data, or
-         * set `stream` to receive response events as server-sent events. The response can include the full response
-         * object or a stream of events.
+         * Retrieves a model response by its response ID. Use `include` to request additional
+         * supported output data, or set `stream` to receive response events as server-sent events.
+         * The response can include the full response object or a stream of events.
          *
          * Retrieves a model response with the given ID.
          */
@@ -858,7 +910,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             startingAfter: Long? = null,
             includeObfuscation: Boolean? = null,
             openaiBeta: List<BetaGetResponseOpenaiBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaResponse> {
             return dev.octri.showcase.openai.methods.Responses.betaGetResponseWithRawResponse(
                 clientConfig,
@@ -868,58 +920,60 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 startingAfter,
                 includeObfuscation,
                 openaiBeta,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a model response identified by its response ID. Use `response_id` to select the response to delete
-         * and send the beta header only when you need to enable its supported feature. The result confirms deletion and
-         * identifies the deleted response.
+         * Deletes a model response identified by its response ID. Use `response_id` to select the
+         * response to delete and send the beta header only when you need to enable its supported
+         * feature. The result confirms deletion and identifies the deleted response.
          *
          * Deletes a model response with the given ID.
          */
         suspend fun betaDelete(
             responseId: String,
             openaiBeta: List<BetaDeleteResponseOpenaiBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Responses.BetaDeleteResponseResponse> {
             return dev.octri.showcase.openai.methods.Responses.betaDeleteResponseWithRawResponse(
                 clientConfig,
                 responseId,
                 openaiBeta,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a model response identified by its response ID. Use this operation only for responses created with
-         * `background` set to true. The result contains the response object after the cancellation request.
+         * Cancels a model response identified by its response ID. Use this operation only for
+         * responses created with `background` set to true. The result contains the response object
+         * after the cancellation request.
          *
-         * Cancels a model response with the given ID. Only responses created with the `background` parameter set to
-         * `true` can be cancelled. Learn more.
+         * Cancels a model response with the given ID. Only responses created with the `background`
+         * parameter set to `true` can be cancelled. Learn more.
          */
         suspend fun betaCancel(
             responseId: String,
             openaiBeta: List<BetaCancelResponseOpenaiBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaResponse> {
             return dev.octri.showcase.openai.methods.Responses.betaCancelResponseWithRawResponse(
                 clientConfig,
                 responseId,
                 openaiBeta,
-                options
+                options,
             )
         }
 
         /**
-         * Compacts a conversation and returns a compacted response object. Provide the required `model` and, when
-         * needed, conversation input, instructions, or tool settings to control the compaction request. Use the
-         * compacted output and token usage to manage long-running conversation context.
+         * Compacts a conversation and returns a compacted response object. Provide the required
+         * `model` and, when needed, conversation input, instructions, or tool settings to control
+         * the compaction request. Use the compacted output and token usage to manage long-running
+         * conversation context.
          *
-         * Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
-         * conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction
-         * (advanced).
+         * Compact a conversation. Returns a compacted response object. Learn when and how to
+         * compact long-running conversations in the conversation state guide. For ZDR-compatible
+         * compaction details, see Compaction (advanced).
          */
         suspend fun betaCompact(
             model: BetaModelIdsCompaction?,
@@ -935,7 +989,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             promptCacheRetention: BetaPromptCacheRetentionEnum? = null,
             promptCacheOptions: BetaPromptCacheOptionsParam? = null,
             serviceTier: BetaServiceTierEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaCompactResource> {
             return dev.octri.showcase.openai.methods.Responses.betaResponsesCompactWithRawResponse(
                 clientConfig,
@@ -952,14 +1006,14 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 promptCacheRetention,
                 promptCacheOptions,
                 serviceTier,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the input items used to generate a model response. Use `response_id` to select the response, and use
-         * `after`, `limit`, and `order` to paginate and arrange the items. The list response includes item data and
-         * pagination identifiers.
+         * Lists the input items used to generate a model response. Use `response_id` to select the
+         * response, and use `after`, `limit`, and `order` to paginate and arrange the items. The
+         * list response includes item data and pagination identifiers.
          *
          * Returns a list of input items for a given response.
          */
@@ -970,7 +1024,7 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             include: List<BetaIncludeEnum>? = null,
             openaiBeta: List<BetaListInputItemsOpenaiBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaResponseItemList> {
             return dev.octri.showcase.openai.methods.Responses.betaListInputItemsWithRawResponse(
                 clientConfig,
@@ -980,17 +1034,17 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
                 after,
                 include,
                 openaiBeta,
-                options
+                options,
             )
         }
 
         /**
-         * Counts the input tokens for a Responses request without generating a response. Supply the request
-         * configuration you plan to use, including the `model` and any relevant input, tools, or conversation context.
-         * The result contains the input token count.
+         * Counts the input tokens for a Responses request without generating a response. Supply the
+         * request configuration you plan to use, including the `model` and any relevant input,
+         * tools, or conversation context. The result contains the input token count.
          *
-         * Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and
-         * an `input_tokens` count.
+         * Returns input token counts of the request. Returns an object with `object` set to
+         * `response.input_tokens` and an `input_tokens` count.
          */
         suspend fun betaCountInputTokens(
             openaiBeta: List<BetaResponsesCountInputTokensOpenaiBeta>? = null,
@@ -1007,27 +1061,27 @@ class ResponsesNamespace(private val clientConfig: ClientConfig) {
             conversation: BetaConversationParam? = null,
             toolChoice: BetaToolChoiceParam? = null,
             parallelToolCalls: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaTokenCountsResource> {
-            return dev.octri.showcase.openai.methods.Responses.betaResponsesCountInputTokensWithRawResponse(
-                clientConfig,
-                openaiBeta,
-                model,
-                accessPrograms,
-                input,
-                previousResponseId,
-                tools,
-                text,
-                reasoning,
-                truncation,
-                instructions,
-                personality,
-                conversation,
-                toolChoice,
-                parallelToolCalls,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Responses
+                .betaResponsesCountInputTokensWithRawResponse(
+                    clientConfig,
+                    openaiBeta,
+                    model,
+                    accessPrograms,
+                    input,
+                    previousResponseId,
+                    tools,
+                    text,
+                    reasoning,
+                    truncation,
+                    instructions,
+                    personality,
+                    conversation,
+                    toolChoice,
+                    parallelToolCalls,
+                    options,
+                )
         }
-
     }
 }

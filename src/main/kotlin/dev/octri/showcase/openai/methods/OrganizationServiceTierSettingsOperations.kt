@@ -11,23 +11,21 @@ import dev.octri.showcase.openai.models.OrganizationServiceTierSettingsResource
 import dev.octri.showcase.openai.models.ProjectOptionalServiceTier
 
 internal object OrganizationRetrieveorganizationservicetiersettingsOperation {
-    /**
-     * Retrieve the enabled tiers for the organization bound to the Admin API key.
-     */
+    /** Retrieve the enabled tiers for the organization bound to the Admin API key. */
     suspend fun retrieveorganizationservicetiersettings(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationServiceTierSettingsResource {
         return retrieveorganizationservicetiersettingsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [retrieveorganizationservicetiersettings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [retrieveorganizationservicetiersettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveorganizationservicetiersettingsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationServiceTierSettingsResource> {
         return SdkClient.request<OrganizationServiceTierSettingsResource>(
             SdkClient.RequestSpec(
@@ -35,7 +33,7 @@ internal object OrganizationRetrieveorganizationservicetiersettingsOperation {
                 "/organization/service_tier_settings",
                 config = clientConfig,
                 operationId = "retrieveorganizationservicetiersettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -43,29 +41,34 @@ internal object OrganizationRetrieveorganizationservicetiersettingsOperation {
 
 internal object OrganizationUpdateorganizationservicetiersettingsOperation {
     /**
-     * Choose which service tiers requests in this organization can use. Requires organization.read and
-     * organization.write. See `service_tier` in the Responses API.
+     * Choose which service tiers requests in this organization can use. Requires organization.read
+     * and organization.write. See `service_tier` in the Responses API.
      *
-     * @param enabledTiers Additional service tiers that requests in this
-     *   organization can use. Use `"all"` to allow current and future tiers, or `[]`
-     *   to allow only Standard. Project settings and tier eligibility still apply.
+     * @param enabledTiers Additional service tiers that requests in this organization can use. Use
+     *   `"all"` to allow current and future tiers, or `[]` to allow only Standard. Project settings
+     *   and tier eligibility still apply.
      */
     suspend fun updateorganizationservicetiersettings(
         clientConfig: ClientConfig,
         enabledTiers: List<ProjectOptionalServiceTier>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationServiceTierSettingsResource {
-        return updateorganizationservicetiersettingsWithRawResponse(clientConfig, enabledTiers, options).data
+        return updateorganizationservicetiersettingsWithRawResponse(
+                clientConfig,
+                enabledTiers,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateorganizationservicetiersettings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateorganizationservicetiersettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateorganizationservicetiersettingsWithRawResponse(
         clientConfig: ClientConfig,
         enabledTiers: List<ProjectOptionalServiceTier>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationServiceTierSettingsResource> {
         return SdkClient.request<OrganizationServiceTierSettingsResource>(
             SdkClient.RequestSpec(
@@ -74,7 +77,7 @@ internal object OrganizationUpdateorganizationservicetiersettingsOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("enabled_tiers" to enabledTiers),
                 operationId = "updateorganizationservicetiersettings",
-                options = options
+                options = options,
             )
         )
     }

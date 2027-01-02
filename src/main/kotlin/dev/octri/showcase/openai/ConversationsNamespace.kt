@@ -15,9 +15,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ConversationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates items in a conversation, including messages and other supported conversation item types. Supply the items
-     * in `items`, and use `include` to request supported additional output data. You can add up to 20 items in one
-     * request.
+     * Creates items in a conversation, including messages and other supported conversation item
+     * types. Supply the items in `items`, and use `include` to request supported additional output
+     * data. You can add up to 20 items in one request.
      *
      * Create items in a conversation with the given ID.
      */
@@ -25,20 +25,21 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         conversationId: String,
         items: List<ConversationInputItemRequest>,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItemList {
         return dev.octri.showcase.openai.methods.Conversations.createConversationItems(
             clientConfig,
             conversationId,
             items,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported additional
-     * output data. Use `after` with an item ID to continue listing from a previous result.
+     * Lists items in a conversation. Use `order` to choose the item order and `include` to request
+     * supported additional output data. Use `after` with an item ID to continue listing from a
+     * previous result.
      *
      * List all items for a conversation with the given ID.
      */
@@ -48,7 +49,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItemList {
         return dev.octri.showcase.openai.methods.Conversations.listConversationItems(
             clientConfig,
@@ -57,13 +58,14 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported additional
-     * output data. Use `after` with an item ID to continue listing from a previous result.
+     * Lists items in a conversation. Use `order` to choose the item order and `include` to request
+     * supported additional output data. Use `after` with an item ID to continue listing from a
+     * previous result.
      *
      * List all items for a conversation with the given ID.
      */
@@ -73,7 +75,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConversationItem> {
         return dev.octri.showcase.openai.methods.Conversations.listConversationItemsPaginated(
             clientConfig,
@@ -82,13 +84,14 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported additional
-     * output data. Use `after` with an item ID to continue listing from a previous result.
+     * Lists items in a conversation. Use `order` to choose the item order and `include` to request
+     * supported additional output data. Use `after` with an item ID to continue listing from a
+     * previous result.
      *
      * List all items for a conversation with the given ID.
      */
@@ -98,7 +101,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ConversationItemList, ConversationItem>> {
         return dev.octri.showcase.openai.methods.Conversations.listConversationItemsPages(
             clientConfig,
@@ -107,13 +110,14 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify the item, and use
-     * `include` to request supported additional output data. The response contains the requested conversation item.
+     * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify the
+     * item, and use `include` to request supported additional output data. The response contains
+     * the requested conversation item.
      *
      * Get a single item from a conversation with the given IDs.
      */
@@ -121,40 +125,40 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         conversationId: String,
         itemId: String,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItem {
         return dev.octri.showcase.openai.methods.Conversations.getConversationItem(
             clientConfig,
             conversationId,
             itemId,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the conversation-item pair
-     * to remove. The response returns the conversation object.
+     * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the
+     * conversation-item pair to remove. The response returns the conversation object.
      *
      * Delete an item from a conversation with the given IDs.
      */
     suspend fun deleteItem(
         conversationId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
         return dev.octri.showcase.openai.methods.Conversations.deleteConversationItem(
             clientConfig,
             conversationId,
             itemId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a conversation with optional initial context items, metadata, and a safety identifier. Use `items` to
-     * seed the conversation with up to 20 items and `safety_identifier` to provide a stable identifier for safety
-     * monitoring.
+     * Creates a conversation with optional initial context items, metadata, and a safety
+     * identifier. Use `items` to seed the conversation with up to 20 items and `safety_identifier`
+     * to provide a stable identifier for safety monitoring.
      *
      * Create a conversation.
      */
@@ -162,62 +166,79 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         metadata: Metadata? = null,
         safetyIdentifier: String? = null,
         items: List<ConversationInputItemRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
         return dev.octri.showcase.openai.methods.Conversations.createConversation(
             clientConfig,
             metadata,
             safetyIdentifier,
             items,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a conversation by its identifier. Use `conversation_id` to identify the conversation you want to
-     * inspect, and use the returned metadata and creation time to understand its current record.
+     * Retrieves a conversation by its identifier. Use `conversation_id` to identify the
+     * conversation you want to inspect, and use the returned metadata and creation time to
+     * understand its current record.
      *
      * Get a conversation
      */
     suspend fun get(conversationId: String, options: RequestOptions? = null): ConversationResource {
-        return dev.octri.showcase.openai.methods.Conversations.getConversation(clientConfig, conversationId, options)
+        return dev.octri.showcase.openai.methods.Conversations.getConversation(
+            clientConfig,
+            conversationId,
+            options,
+        )
+    }
+
+    /** Delete a conversation. Items in the conversation will not be deleted. */
+    suspend fun delete(
+        conversationId: String,
+        options: RequestOptions? = null,
+    ): DeletedConversationResource {
+        return dev.octri.showcase.openai.methods.Conversations.deleteConversation(
+            clientConfig,
+            conversationId,
+            options,
+        )
     }
 
     /**
-     * Delete a conversation. Items in the conversation will not be deleted.
-     */
-    suspend fun delete(conversationId: String, options: RequestOptions? = null): DeletedConversationResource {
-        return dev.octri.showcase.openai.methods.Conversations.deleteConversation(clientConfig, conversationId, options)
-    }
-
-    /**
-     * Updates the metadata attached to a conversation. Send `metadata` to replace the conversation's metadata with an
-     * object or clear it with null; you can omit the request body when no update is needed.
+     * Updates the metadata attached to a conversation. Send `metadata` to replace the
+     * conversation's metadata with an object or clear it with null; you can omit the request body
+     * when no update is needed.
      *
      * Update a conversation
      */
     suspend fun update(
         conversationId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
         return dev.octri.showcase.openai.methods.Conversations.updateConversation(
             clientConfig,
             conversationId,
             metadata,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConversationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConversationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates items in a conversation, including messages and other supported conversation item types. Supply the
-         * items in `items`, and use `include` to request supported additional output data. You can add up to 20 items
-         * in one request.
+         * Creates items in a conversation, including messages and other supported conversation item
+         * types. Supply the items in `items`, and use `include` to request supported additional
+         * output data. You can add up to 20 items in one request.
          *
          * Create items in a conversation with the given ID.
          */
@@ -225,20 +246,22 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             conversationId: String,
             items: List<ConversationInputItemRequest>,
             include: List<IncludeEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationItemList> {
-            return dev.octri.showcase.openai.methods.Conversations.createConversationItemsWithRawResponse(
-                clientConfig,
-                conversationId,
-                items,
-                include,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .createConversationItemsWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    items,
+                    include,
+                    options,
+                )
         }
 
         /**
-         * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported
-         * additional output data. Use `after` with an item ID to continue listing from a previous result.
+         * Lists items in a conversation. Use `order` to choose the item order and `include` to
+         * request supported additional output data. Use `after` with an item ID to continue listing
+         * from a previous result.
          *
          * List all items for a conversation with the given ID.
          */
@@ -248,22 +271,24 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             order: ListConversationItemsOrder? = null,
             after: String? = null,
             include: List<IncludeEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationItemList> {
-            return dev.octri.showcase.openai.methods.Conversations.listConversationItemsWithRawResponse(
-                clientConfig,
-                conversationId,
-                limit,
-                order,
-                after,
-                include,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .listConversationItemsWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    limit,
+                    order,
+                    after,
+                    include,
+                    options,
+                )
         }
 
         /**
-         * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify the item, and use
-         * `include` to request supported additional output data. The response contains the requested conversation item.
+         * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify
+         * the item, and use `include` to request supported additional output data. The response
+         * contains the requested conversation item.
          *
          * Get a single item from a conversation with the given IDs.
          */
@@ -271,40 +296,42 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             conversationId: String,
             itemId: String,
             include: List<IncludeEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationItem> {
-            return dev.octri.showcase.openai.methods.Conversations.getConversationItemWithRawResponse(
-                clientConfig,
-                conversationId,
-                itemId,
-                include,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .getConversationItemWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    itemId,
+                    include,
+                    options,
+                )
         }
 
         /**
-         * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the conversation-item
-         * pair to remove. The response returns the conversation object.
+         * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the
+         * conversation-item pair to remove. The response returns the conversation object.
          *
          * Delete an item from a conversation with the given IDs.
          */
         suspend fun deleteItem(
             conversationId: String,
             itemId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationResource> {
-            return dev.octri.showcase.openai.methods.Conversations.deleteConversationItemWithRawResponse(
-                clientConfig,
-                conversationId,
-                itemId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .deleteConversationItemWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    itemId,
+                    options,
+                )
         }
 
         /**
-         * Creates a conversation with optional initial context items, metadata, and a safety identifier. Use `items` to
-         * seed the conversation with up to 20 items and `safety_identifier` to provide a stable identifier for safety
-         * monitoring.
+         * Creates a conversation with optional initial context items, metadata, and a safety
+         * identifier. Use `items` to seed the conversation with up to 20 items and
+         * `safety_identifier` to provide a stable identifier for safety monitoring.
          *
          * Create a conversation.
          */
@@ -312,63 +339,68 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             metadata: Metadata? = null,
             safetyIdentifier: String? = null,
             items: List<ConversationInputItemRequest>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationResource> {
-            return dev.octri.showcase.openai.methods.Conversations.createConversationWithRawResponse(
-                clientConfig,
-                metadata,
-                safetyIdentifier,
-                items,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .createConversationWithRawResponse(
+                    clientConfig,
+                    metadata,
+                    safetyIdentifier,
+                    items,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a conversation by its identifier. Use `conversation_id` to identify the conversation you want to
-         * inspect, and use the returned metadata and creation time to understand its current record.
+         * Retrieves a conversation by its identifier. Use `conversation_id` to identify the
+         * conversation you want to inspect, and use the returned metadata and creation time to
+         * understand its current record.
          *
          * Get a conversation
          */
-        suspend fun get(conversationId: String, options: RequestOptions? = null): SdkResponse<ConversationResource> {
+        suspend fun get(
+            conversationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ConversationResource> {
             return dev.octri.showcase.openai.methods.Conversations.getConversationWithRawResponse(
                 clientConfig,
                 conversationId,
-                options
+                options,
             )
         }
 
-        /**
-         * Delete a conversation. Items in the conversation will not be deleted.
-         */
+        /** Delete a conversation. Items in the conversation will not be deleted. */
         suspend fun delete(
             conversationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedConversationResource> {
-            return dev.octri.showcase.openai.methods.Conversations.deleteConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .deleteConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    options,
+                )
         }
 
         /**
-         * Updates the metadata attached to a conversation. Send `metadata` to replace the conversation's metadata with
-         * an object or clear it with null; you can omit the request body when no update is needed.
+         * Updates the metadata attached to a conversation. Send `metadata` to replace the
+         * conversation's metadata with an object or clear it with null; you can omit the request
+         * body when no update is needed.
          *
          * Update a conversation
          */
         suspend fun update(
             conversationId: String,
             metadata: Metadata?,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationResource> {
-            return dev.octri.showcase.openai.methods.Conversations.updateConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                metadata,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Conversations
+                .updateConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    metadata,
+                    options,
+                )
         }
-
     }
 }

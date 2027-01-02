@@ -7,5 +7,5 @@ import dev.octri.showcase.openai.SdkResource
 
 data class EvaluationErrorResource(
     val code: String,
-    val message: String
+    val message: String,
 ) : SdkResource()

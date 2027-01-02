@@ -16,16 +16,14 @@ import dev.octri.showcase.openai.models.VaultStatusFilterParam
 import kotlinx.coroutines.flow.Flow
 
 class VaultsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Lists vaults using ID-based pagination. See vaults.
-     */
+    /** Lists vaults using ID-based pagination. See vaults. */
     suspend fun list(
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultListResource {
         return dev.octri.showcase.openai.methods.Vaults.listVaults(
             clientConfig,
@@ -34,20 +32,18 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
-    /**
-     * Lists vaults using ID-based pagination. See vaults.
-     */
+    /** Lists vaults using ID-based pagination. See vaults. */
     fun listPaginated(
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VaultResource> {
         return dev.octri.showcase.openai.methods.Vaults.listVaultsPaginated(
             clientConfig,
@@ -56,20 +52,18 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
-    /**
-     * Lists vaults using ID-based pagination. See vaults.
-     */
+    /** Lists vaults using ID-based pagination. See vaults. */
     fun listPages(
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VaultListResource, VaultResource>> {
         return dev.octri.showcase.openai.methods.Vaults.listVaultsPages(
             clientConfig,
@@ -78,26 +72,31 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
-    /**
-     * Creates a vault for the current project. See vaults.
-     */
+    /** Creates a vault for the current project. See vaults. */
     suspend fun create(
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultResource {
-        return dev.octri.showcase.openai.methods.Vaults.createVault(clientConfig, name, metadata, options)
+        return dev.octri.showcase.openai.methods.Vaults.createVault(
+            clientConfig,
+            name,
+            metadata,
+            options,
+        )
     }
 
-    /**
-     * Retrieves a vault by its ID. See vaults.
-     */
+    /** Retrieves a vault by its ID. See vaults. */
     suspend fun retrieve(vaultId: String, options: RequestOptions? = null): VaultResource {
-        return dev.octri.showcase.openai.methods.Vaults.retrieveVault(clientConfig, vaultId, options)
+        return dev.octri.showcase.openai.methods.Vaults.retrieveVault(
+            clientConfig,
+            vaultId,
+            options,
+        )
     }
 
     /**
@@ -107,20 +106,25 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
         vaultId: String,
         metadata: Map<String, String>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultResource {
-        return dev.octri.showcase.openai.methods.Vaults.updateVault(clientConfig, vaultId, metadata, name, options)
+        return dev.octri.showcase.openai.methods.Vaults.updateVault(
+            clientConfig,
+            vaultId,
+            metadata,
+            name,
+            options,
+        )
     }
 
-    /**
-     * Deletes a vault and all its credentials. See vaults.
-     */
+    /** Deletes a vault and all its credentials. See vaults. */
     suspend fun delete(vaultId: String, options: RequestOptions? = null): DeletedVaultResource {
         return dev.octri.showcase.openai.methods.Vaults.deleteVault(clientConfig, vaultId, options)
     }
 
     /**
-     * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+     * Lists a vault's credentials using ID-based pagination without returning secret values. See
+     * vaults.
      */
     suspend fun listCredentials(
         vaultId: String,
@@ -129,7 +133,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialListResource {
         return dev.octri.showcase.openai.methods.Vaults.listVaultCredentials(
             clientConfig,
@@ -139,12 +143,13 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+     * Lists a vault's credentials using ID-based pagination without returning secret values. See
+     * vaults.
      */
     fun listCredentialsPaginated(
         vaultId: String,
@@ -153,7 +158,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VaultCredentialResource> {
         return dev.octri.showcase.openai.methods.Vaults.listVaultCredentialsPaginated(
             clientConfig,
@@ -163,12 +168,13 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+     * Lists a vault's credentials using ID-based pagination without returning secret values. See
+     * vaults.
      */
     fun listCredentialsPages(
         vaultId: String,
@@ -177,7 +183,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VaultCredentialListResource, VaultCredentialResource>> {
         return dev.octri.showcase.openai.methods.Vaults.listVaultCredentialsPages(
             clientConfig,
@@ -187,7 +193,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after,
             metadata,
             status,
-            options
+            options,
         )
     }
 
@@ -199,7 +205,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
         name: String,
         auth: CreateVaultCredentialAuthParam,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
         return dev.octri.showcase.openai.methods.Vaults.createVaultCredential(
             clientConfig,
@@ -207,35 +213,31 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             name,
             auth,
             metadata,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves vault credential metadata without returning secret values. See vaults.
-     */
+    /** Retrieves vault credential metadata without returning secret values. See vaults. */
     suspend fun retrieveCredential(
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
         return dev.octri.showcase.openai.methods.Vaults.retrieveVaultCredential(
             clientConfig,
             vaultId,
             credentialId,
-            options
+            options,
         )
     }
 
-    /**
-     * Updates credential metadata or rotates its write-only secret. See vaults.
-     */
+    /** Updates credential metadata or rotates its write-only secret. See vaults. */
     suspend fun rotateCredential(
         vaultId: String,
         credentialId: String,
         auth: RotateVaultCredentialAuthParam? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
         return dev.octri.showcase.openai.methods.Vaults.rotateVaultCredential(
             clientConfig,
@@ -243,41 +245,42 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             credentialId,
             auth,
             metadata,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes a vault credential. See vaults.
-     */
+    /** Deletes a vault credential. See vaults. */
     suspend fun deleteCredential(
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedVaultCredentialResource {
         return dev.octri.showcase.openai.methods.Vaults.deleteVaultCredential(
             clientConfig,
             vaultId,
             credentialId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [VaultsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [VaultsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Lists vaults using ID-based pagination. See vaults.
-         */
+        /** Lists vaults using ID-based pagination. See vaults. */
         suspend fun list(
             limit: Long? = null,
             order: ListOrderParam? = null,
             after: String? = null,
             metadata: Map<String, String>? = null,
             status: VaultStatusFilterParam? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultListResource> {
             return dev.octri.showcase.openai.methods.Vaults.listVaultsWithRawResponse(
                 clientConfig,
@@ -286,60 +289,70 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
                 after,
                 metadata,
                 status,
-                options
+                options,
             )
         }
 
-        /**
-         * Creates a vault for the current project. See vaults.
-         */
+        /** Creates a vault for the current project. See vaults. */
         suspend fun create(
             name: String? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultResource> {
             return dev.octri.showcase.openai.methods.Vaults.createVaultWithRawResponse(
                 clientConfig,
                 name,
                 metadata,
-                options
+                options,
+            )
+        }
+
+        /** Retrieves a vault by its ID. See vaults. */
+        suspend fun retrieve(
+            vaultId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<VaultResource> {
+            return dev.octri.showcase.openai.methods.Vaults.retrieveVaultWithRawResponse(
+                clientConfig,
+                vaultId,
+                options,
             )
         }
 
         /**
-         * Retrieves a vault by its ID. See vaults.
-         */
-        suspend fun retrieve(vaultId: String, options: RequestOptions? = null): SdkResponse<VaultResource> {
-            return dev.octri.showcase.openai.methods.Vaults.retrieveVaultWithRawResponse(clientConfig, vaultId, options)
-        }
-
-        /**
-         * Updates the name or metadata of an active vault. Omitted fields remain unchanged. See vaults.
+         * Updates the name or metadata of an active vault. Omitted fields remain unchanged. See
+         * vaults.
          */
         suspend fun update(
             vaultId: String,
             metadata: Map<String, String>? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultResource> {
             return dev.octri.showcase.openai.methods.Vaults.updateVaultWithRawResponse(
                 clientConfig,
                 vaultId,
                 metadata,
                 name,
-                options
+                options,
+            )
+        }
+
+        /** Deletes a vault and all its credentials. See vaults. */
+        suspend fun delete(
+            vaultId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedVaultResource> {
+            return dev.octri.showcase.openai.methods.Vaults.deleteVaultWithRawResponse(
+                clientConfig,
+                vaultId,
+                options,
             )
         }
 
         /**
-         * Deletes a vault and all its credentials. See vaults.
-         */
-        suspend fun delete(vaultId: String, options: RequestOptions? = null): SdkResponse<DeletedVaultResource> {
-            return dev.octri.showcase.openai.methods.Vaults.deleteVaultWithRawResponse(clientConfig, vaultId, options)
-        }
-
-        /**
-         * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+         * Lists a vault's credentials using ID-based pagination without returning secret values.
+         * See vaults.
          */
         suspend fun listCredentials(
             vaultId: String,
@@ -348,7 +361,7 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             metadata: Map<String, String>? = null,
             status: VaultStatusFilterParam? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultCredentialListResource> {
             return dev.octri.showcase.openai.methods.Vaults.listVaultCredentialsWithRawResponse(
                 clientConfig,
@@ -358,19 +371,20 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
                 after,
                 metadata,
                 status,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a vault credential. Secret values are write-only and are never returned. See vaults.
+         * Creates a vault credential. Secret values are write-only and are never returned. See
+         * vaults.
          */
         suspend fun createCredential(
             vaultId: String,
             name: String,
             auth: CreateVaultCredentialAuthParam,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultCredentialResource> {
             return dev.octri.showcase.openai.methods.Vaults.createVaultCredentialWithRawResponse(
                 clientConfig,
@@ -378,35 +392,31 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
                 name,
                 auth,
                 metadata,
-                options
+                options,
             )
         }
 
-        /**
-         * Retrieves vault credential metadata without returning secret values. See vaults.
-         */
+        /** Retrieves vault credential metadata without returning secret values. See vaults. */
         suspend fun retrieveCredential(
             vaultId: String,
             credentialId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultCredentialResource> {
             return dev.octri.showcase.openai.methods.Vaults.retrieveVaultCredentialWithRawResponse(
                 clientConfig,
                 vaultId,
                 credentialId,
-                options
+                options,
             )
         }
 
-        /**
-         * Updates credential metadata or rotates its write-only secret. See vaults.
-         */
+        /** Updates credential metadata or rotates its write-only secret. See vaults. */
         suspend fun rotateCredential(
             vaultId: String,
             credentialId: String,
             auth: RotateVaultCredentialAuthParam? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VaultCredentialResource> {
             return dev.octri.showcase.openai.methods.Vaults.rotateVaultCredentialWithRawResponse(
                 clientConfig,
@@ -414,25 +424,22 @@ class VaultsNamespace(private val clientConfig: ClientConfig) {
                 credentialId,
                 auth,
                 metadata,
-                options
+                options,
             )
         }
 
-        /**
-         * Deletes a vault credential. See vaults.
-         */
+        /** Deletes a vault credential. See vaults. */
         suspend fun deleteCredential(
             vaultId: String,
             credentialId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedVaultCredentialResource> {
             return dev.octri.showcase.openai.methods.Vaults.deleteVaultCredentialWithRawResponse(
                 clientConfig,
                 vaultId,
                 credentialId,
-                options
+                options,
             )
         }
-
     }
 }

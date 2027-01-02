@@ -9,56 +9,52 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class AddUploadPartRequest(
-    /**
-     * The chunk of bytes for this Part.
-     */
+    /** The chunk of bytes for this Part. */
     val data: ByteArray
 ) : SdkResource()
 
 data class CompleteUploadRequest(
-    /**
-     * The ordered list of Part IDs.
-     */
+    /** The ordered list of Part IDs. */
     @JsonProperty("part_ids") val partIds: List<String>,
     /**
-     * The optional md5 checksum for the file contents to verify if the bytes uploaded matches what you expect.
+     * The optional md5 checksum for the file contents to verify if the bytes uploaded matches what
+     * you expect.
      */
-    val md5: String? = null
+    val md5: String? = null,
 ) : SdkResource()
 
 data class CreateUploadRequest(
-    /**
-     * The name of the file to upload.
-     */
+    /** The name of the file to upload. */
     val filename: String,
     /**
-     * The intended purpose of the uploaded file. See the \[documentation on File purposes\](developers.openai.com).
+     * The intended purpose of the uploaded file. See the \[documentation on File
+     * purposes\](developers.openai.com).
      */
     val purpose: CreateUploadRequestPurposeEnum,
-    /**
-     * The number of bytes in the file you are uploading.
-     */
+    /** The number of bytes in the file you are uploading. */
     val bytes: Long,
     /**
-     * The MIME type of the file. This must fall within the supported MIME types for your file purpose. See the
-     * supported MIME types for assistants and vision.
+     * The MIME type of the file. This must fall within the supported MIME types for your file
+     * purpose. See the supported MIME types for assistants and vision.
      */
     @JsonProperty("mime_type") val mimeType: String,
     /**
-     * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files
-     * are persisted until they are manually deleted.
+     * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days
+     * and all other files are persisted until they are manually deleted.
      */
-    @JsonProperty("expires_after") val expiresAfter: FileExpirationAfter? = null
+    @JsonProperty("expires_after") val expiresAfter: FileExpirationAfter? = null,
 ) : SdkResource()
 
 /**
- * The intended purpose of the uploaded file. See the \[documentation on File purposes\](developers.openai.com).
+ * The intended purpose of the uploaded file. See the \[documentation on File
+ * purposes\](developers.openai.com).
  */
-class CreateUploadRequestPurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateUploadRequestPurposeEnum && value == other.value
+class CreateUploadRequestPurposeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateUploadRequestPurposeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,60 +65,39 @@ class CreateUploadRequestPurposeEnum private constructor(
         @JvmField val VISION = CreateUploadRequestPurposeEnum("vision")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateUploadRequestPurposeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateUploadRequestPurposeEnum(value)
     }
 }
 
-/**
- * The Upload object can accept byte chunks in the form of Parts.
- */
+/** The Upload object can accept byte chunks in the form of Parts. */
 data class Upload(
-    /**
-     * The Upload unique identifier, which can be referenced in API endpoints.
-     */
+    /** The Upload unique identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The Unix timestamp (in seconds) for when the Upload was created.
-     */
+    /** The Unix timestamp (in seconds) for when the Upload was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The name of the file to be uploaded.
-     */
+    /** The name of the file to be uploaded. */
     val filename: String,
-    /**
-     * The intended number of bytes to be uploaded.
-     */
+    /** The intended number of bytes to be uploaded. */
     val bytes: Long,
-    /**
-     * The intended purpose of the file. Please refer here for acceptable values.
-     */
+    /** The intended purpose of the file. Please refer here for acceptable values. */
     val purpose: String,
-    /**
-     * The status of the Upload.
-     */
+    /** The status of the Upload. */
     val status: UploadStatusEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the Upload will expire.
-     */
+    /** The Unix timestamp (in seconds) for when the Upload will expire. */
     @JsonProperty("expires_at") val expiresAt: Long,
-    /**
-     * The object type, which is always "upload".
-     */
+    /** The object type, which is always "upload". */
     @JsonProperty("object") val `object`: UploadObjectEnum? = null,
-    /**
-     * The ready File object after the Upload is completed.
-     */
-    val file: OpenAIFile? = null
+    /** The ready File object after the Upload is completed. */
+    val file: OpenAIFile? = null,
 ) : SdkResource()
 
-/**
- * The status of the Upload.
- */
-class UploadStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the Upload. */
+class UploadStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UploadStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,13 +108,12 @@ class UploadStatusEnum private constructor(
         @JvmField val EXPIRED = UploadStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UploadStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UploadStatusEnum(value)
     }
 }
 
-/**
- * The object type, which is always "upload".
- */
+/** The object type, which is always "upload". */
 enum class UploadObjectEnum(@JsonValue val value: String) {
     UPLOAD("upload");
 
@@ -148,36 +122,25 @@ enum class UploadObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The upload Part represents a chunk of bytes we can add to an Upload object.
- */
+/** The upload Part represents a chunk of bytes we can add to an Upload object. */
 data class UploadPart(
-    /**
-     * The upload Part unique identifier, which can be referenced in API endpoints.
-     */
+    /** The upload Part unique identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The Unix timestamp (in seconds) for when the Part was created.
-     */
+    /** The Unix timestamp (in seconds) for when the Part was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The ID of the Upload object that this Part was added to.
-     */
+    /** The ID of the Upload object that this Part was added to. */
     @JsonProperty("upload_id") val uploadId: String,
-    /**
-     * The object type, which is always `upload.part`.
-     */
-    @JsonProperty("object") val `object`: UploadPartObjectEnum
+    /** The object type, which is always `upload.part`. */
+    @JsonProperty("object") val `object`: UploadPartObjectEnum,
 ) : SdkResource()
 
-/**
- * The object type, which is always `upload.part`.
- */
+/** The object type, which is always `upload.part`. */
 enum class UploadPartObjectEnum(@JsonValue val value: String) {
     UPLOAD_PART("upload.part");
 
@@ -186,7 +149,8 @@ enum class UploadPartObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

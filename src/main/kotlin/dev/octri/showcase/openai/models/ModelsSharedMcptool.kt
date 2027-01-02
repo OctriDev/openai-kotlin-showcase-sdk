@@ -19,11 +19,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HTTPError(
     val type: HTTPErrorTypeEnum,
     val code: Long,
-    val message: String
+    val message: String,
 ) : SdkResource(), MCPToolCallError
 
 enum class HTTPErrorTypeEnum(@JsonValue val value: String) {
@@ -34,16 +35,18 @@ enum class HTTPErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MCPProtocolError(
     val type: MCPProtocolErrorTypeEnum,
     val code: Long,
-    val message: String
+    val message: String,
 ) : SdkResource(), MCPToolCallError
 
 enum class MCPProtocolErrorTypeEnum(@JsonValue val value: String) {
@@ -54,8 +57,9 @@ enum class MCPProtocolErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -69,7 +73,8 @@ sealed interface MCPToolAllowedTools {
         ): MCPToolAllowedTools {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out MCPToolAllowedTools>> = listOf(MCPToolFilter::class.java)
+            val objectTypes: List<Class<out MCPToolAllowedTools>> =
+                listOf(MCPToolFilter::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -78,14 +83,20 @@ sealed interface MCPToolAllowedTools {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, MCPToolAllowedTools::class.java, "no MCPToolAllowedTools branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MCPToolAllowedTools::class.java,
+                        "no MCPToolAllowedTools branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : MCPToolAllowedTools
 
     companion object {
@@ -97,28 +108,31 @@ sealed interface MCPToolAllowedTools {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MCPToolCallError.Unknown::class
+    defaultImpl = MCPToolCallError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MCPProtocolError::class, name = "mcp_protocol_error"),
     JsonSubTypes.Type(value = MCPToolExecutionError::class, name = "mcp_tool_execution_error"),
-    JsonSubTypes.Type(value = HTTPError::class, name = "http_error")
+    JsonSubTypes.Type(value = HTTPError::class, name = "http_error"),
 )
 sealed interface MCPToolCallError {
     /** A [MCPToolCallError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MCPToolCallError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MCPToolCallError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MCPToolExecutionError(
     val type: MCPToolExecutionErrorTypeEnum,
-    @get:JsonInclude val content: Any?
+    @get:JsonInclude val content: Any?,
 ) : SdkResource(), MCPToolCallError
 
 enum class MCPToolExecutionErrorTypeEnum(@JsonValue val value: String) {
@@ -129,42 +143,35 @@ enum class MCPToolExecutionErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A filter object to specify which tools are allowed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A filter object to specify which tools are allowed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MCPToolFilter(
-    /**
-     * List of allowed tool names.
-     */
+    /** List of allowed tool names. */
     @JsonProperty("tool_names") val toolNames: List<String>? = null,
     /**
-     * Indicates whether or not a tool modifies data or is read-only. If an MCP server is annotated with `readOnlyHint`,
-     * it will match this filter.
+     * Indicates whether or not a tool modifies data or is read-only. If an MCP server is annotated
+     * with `readOnlyHint`, it will match this filter.
      */
-    @JsonProperty("read_only") val readOnly: Boolean? = null
+    @JsonProperty("read_only") val readOnly: Boolean? = null,
 ) : SdkResource(), MCPToolAllowedTools
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MCPToolRequireApprovalMCPToolApprovalFilter(
-    /**
-     * A filter object to specify which tools are allowed.
-     */
+    /** A filter object to specify which tools are allowed. */
     val always: MCPToolFilter? = null,
-    /**
-     * A filter object to specify which tools are allowed.
-     */
-    val never: MCPToolFilter? = null
+    /** A filter object to specify which tools are allowed. */
+    val never: MCPToolFilter? = null,
 ) : SdkResource(), MCPToolRequireApproval
 
-/**
- * Specify which of the MCP server's tools require approval.
- */
+/** Specify which of the MCP server's tools require approval. */
 @JsonDeserialize(using = MCPToolRequireApproval.Deserializer::class)
 sealed interface MCPToolRequireApproval {
     /** Chooses the branch this payload is shaped like. */
@@ -175,9 +182,8 @@ sealed interface MCPToolRequireApproval {
         ): MCPToolRequireApproval {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out MCPToolRequireApproval>> = listOf(
-                MCPToolRequireApprovalMCPToolApprovalFilter::class.java
-            )
+            val objectTypes: List<Class<out MCPToolRequireApproval>> =
+                listOf(MCPToolRequireApprovalMCPToolApprovalFilter::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -186,14 +192,20 @@ sealed interface MCPToolRequireApproval {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, MCPToolRequireApproval::class.java, "no MCPToolRequireApproval branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MCPToolRequireApproval::class.java,
+                        "no MCPToolRequireApproval branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : MCPToolRequireApproval
 
     companion object {

@@ -13,21 +13,18 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * JSON object response format. An older method of generating JSON responses. Using `json_schema` is recommended for
- * models that support it. Note that the model will not generate JSON without a system or user message instructing it to
- * do so.
+ * JSON object response format. An older method of generating JSON responses. Using `json_schema` is
+ * recommended for models that support it. Note that the model will not generate JSON without a
+ * system or user message instructing it to do so.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFormatJsonObject(
-    /**
-     * The type of response format being defined. Always `json_object`.
-     */
+    /** The type of response format being defined. Always `json_object`. */
     val type: BetaResponseFormatJsonObjectTypeEnum
 ) : SdkResource(), BetaTextResponseFormatConfiguration
 
-/**
- * The type of response format being defined. Always `json_object`.
- */
+/** The type of response format being defined. Always `json_object`. */
 enum class BetaResponseFormatJsonObjectTypeEnum(@JsonValue val value: String) {
     JSON_OBJECT("json_object");
 
@@ -36,36 +33,43 @@ enum class BetaResponseFormatJsonObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An object specifying the format that the model must output. Configuring `{ "type": "json_schema" }` enables
- * Structured Outputs, which ensures the model will match your supplied JSON schema. Learn more in the Structured
- * Outputs guide. The default format is `{ "type": "text" }` with no additional options. Setting to `{ "type":
- * "json_object" }` enables the older JSON mode, which ensures the message the model generates is valid JSON. Using
- * `json_schema` is preferred for models…
+ * An object specifying the format that the model must output. Configuring `{ "type": "json_schema"
+ * }` enables Structured Outputs, which ensures the model will match your supplied JSON schema.
+ * Learn more in the Structured Outputs guide. The default format is `{ "type": "text" }` with no
+ * additional options. Setting to `{ "type": "json_object" }` enables the older JSON mode, which
+ * ensures the message the model generates is valid JSON. Using `json_schema` is preferred for
+ * models…
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaTextResponseFormatConfiguration.Unknown::class
+    defaultImpl = BetaTextResponseFormatConfiguration.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseFormatText::class, name = "text"),
     JsonSubTypes.Type(value = BetaTextResponseFormatJsonSchema::class, name = "json_schema"),
-    JsonSubTypes.Type(value = BetaResponseFormatJsonObject::class, name = "json_object")
+    JsonSubTypes.Type(value = BetaResponseFormatJsonObject::class, name = "json_object"),
 )
 sealed interface BetaTextResponseFormatConfiguration {
-    /** A [BetaTextResponseFormatConfiguration] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaTextResponseFormatConfiguration {
+    /**
+     * A [BetaTextResponseFormatConfiguration] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaTextResponseFormatConfiguration {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

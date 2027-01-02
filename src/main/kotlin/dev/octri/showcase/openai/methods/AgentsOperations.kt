@@ -31,8 +31,7 @@ internal object AgentsListAgentsOperation {
     /**
      * Lists reusable agents in the current project. See agent configuration.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -41,18 +40,21 @@ internal object AgentsListAgentsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentListResource {
         return listAgentsWithRawResponse(clientConfig, limit, order, after, options).data
     }
 
-    /** [listAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAgentsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -67,23 +69,25 @@ internal object AgentsListAgentsOperation {
                 "GET",
                 "/agents",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgents",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -91,8 +95,7 @@ internal object AgentsListAgentsOperation {
     /**
      * Lists reusable agents in the current project. See agent configuration.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -101,9 +104,8 @@ internal object AgentsListAgentsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<AgentResource> =
-        sdkItems(listAgentsPages(clientConfig, limit, order, after, options))
+        options: RequestOptions? = null,
+    ): Flow<AgentResource> = sdkItems(listAgentsPages(clientConfig, limit, order, after, options))
 
     /** The pages of [listAgentsPaginated], each with the answer it came in. */
     fun listAgentsPages(
@@ -111,42 +113,39 @@ internal object AgentsListAgentsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AgentListResource, AgentResource>> = sdkPages(after) { position ->
-        val answer = listAgents(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AgentListResource, AgentResource>> =
+        sdkPages(after) { position ->
+            val answer = listAgents(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsCreateAgentOperation {
     /**
      * Creates a reusable agent without storing credentials. See agent configuration.
      *
-     * @param model The model to use for the agent. The requested model name is
-     *   preserved.
-     * @param defaultEnvironment The default environment for new sessions. Omit it to
-     *   choose an environment at session creation.
-     * @param experimental Experimental agent settings. All experimental features
-     *   default to disabled.
-     * @param metadata Up to 16 string key-value pairs, with keys up to 64 and values
-     *   up to 512 characters. Omission or null defaults to an empty map.
-     * @param name A human-readable name for the agent. Omission or null leaves the
-     *   agent unnamed.
-     * @param reasoning Configuration for model reasoning. Omission uses the model's
-     *   default effort.
-     * @param text Configuration for generated text. Defaults to the `text` format
-     *   and medium verbosity.
-     * @param serviceTier The service tier used for model requests. Defaults to
-     *   `auto`.
-     * @param instructions Additional instructions appended to the agent's default
-     *   base instructions. Omit or set to null to add no custom instructions.
-     * @param tools Tools available to the agent. Defaults to an empty list. The tool
-     *   list must fit within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.
-     * @param multiAgent Configuration for creating and coordinating subagents.
-     *   Subagent tools are disabled by default.
+     * @param model The model to use for the agent. The requested model name is preserved.
+     * @param defaultEnvironment The default environment for new sessions. Omit it to choose an
+     *   environment at session creation.
+     * @param experimental Experimental agent settings. All experimental features default to
+     *   disabled.
+     * @param metadata Up to 16 string key-value pairs, with keys up to 64 and values up to 512
+     *   characters. Omission or null defaults to an empty map.
+     * @param name A human-readable name for the agent. Omission or null leaves the agent unnamed.
+     * @param reasoning Configuration for model reasoning. Omission uses the model's default effort.
+     * @param text Configuration for generated text. Defaults to the `text` format and medium
+     *   verbosity.
+     * @param serviceTier The service tier used for model requests. Defaults to `auto`.
+     * @param instructions Additional instructions appended to the agent's default base
+     *   instructions. Omit or set to null to add no custom instructions.
+     * @param tools Tools available to the agent. Defaults to an empty list. The tool list must fit
+     *   within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.
+     * @param multiAgent Configuration for creating and coordinating subagents. Subagent tools are
+     *   disabled by default.
      * @param compaction Context compaction settings.
      */
     suspend fun createAgent(
@@ -163,27 +162,31 @@ internal object AgentsCreateAgentOperation {
         tools: List<PersistedAgentToolConfigParam>? = null,
         multiAgent: MultiAgentConfigCurrentParam? = null,
         compaction: CompactionParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource {
         return createAgentWithRawResponse(
-            clientConfig,
-            model,
-            defaultEnvironment,
-            experimental,
-            metadata,
-            name,
-            reasoning,
-            text,
-            serviceTier,
-            instructions,
-            tools,
-            multiAgent,
-            compaction,
-            options
-        ).data
+                clientConfig,
+                model,
+                defaultEnvironment,
+                experimental,
+                metadata,
+                name,
+                reasoning,
+                text,
+                serviceTier,
+                instructions,
+                tools,
+                multiAgent,
+                compaction,
+                options,
+            )
+            .data
     }
 
-    /** [createAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAgent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createAgentWithRawResponse(
         clientConfig: ClientConfig,
         model: String,
@@ -198,7 +201,7 @@ internal object AgentsCreateAgentOperation {
         tools: List<PersistedAgentToolConfigParam>? = null,
         multiAgent: MultiAgentConfigCurrentParam? = null,
         compaction: CompactionParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> {
         Validation.validateLength("model", model, Validation.LengthOpts(min = 0, max = 1048576))
 
@@ -207,7 +210,11 @@ internal object AgentsCreateAgentOperation {
         }
 
         if (instructions != null) {
-            Validation.validateLength("instructions", instructions, Validation.LengthOpts(min = 0, max = 1048576))
+            Validation.validateLength(
+                "instructions",
+                instructions,
+                Validation.LengthOpts(min = 0, max = 1048576),
+            )
         }
 
         if (tools != null) {
@@ -219,8 +226,10 @@ internal object AgentsCreateAgentOperation {
                 "POST",
                 "/agents",
                 config = clientConfig,
-                body = SdkClient.bodyMap("model" to model, "default_environment" to
-                        SdkClient.omitIfNull(defaultEnvironment),
+                body =
+                    SdkClient.bodyMap(
+                        "model" to model,
+                        "default_environment" to SdkClient.omitIfNull(defaultEnvironment),
                         "experimental" to SdkClient.omitIfNull(experimental),
                         "metadata" to SdkClient.omitIfNull(metadata),
                         "name" to SdkClient.omitIfNull(name),
@@ -230,19 +239,21 @@ internal object AgentsCreateAgentOperation {
                         "instructions" to SdkClient.omitIfNull(instructions),
                         "tools" to SdkClient.omitIfNull(tools),
                         "multi_agent" to SdkClient.omitIfNull(multiAgent),
-                        "compaction" to SdkClient.omitIfNull(compaction)),
+                        "compaction" to SdkClient.omitIfNull(compaction),
+                    ),
                 operationId = "createAgent",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -257,18 +268,25 @@ internal object AgentsRetrieveAgentOperation {
     suspend fun retrieveAgent(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource {
         return retrieveAgentWithRawResponse(clientConfig, agentId, options).data
     }
 
-    /** [retrieveAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveAgent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveAgentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> {
-        Validation.validateLength("agent_id", agentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "agent_id",
+            agentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AgentResource>(
             SdkClient.RequestSpec(
@@ -277,16 +295,17 @@ internal object AgentsRetrieveAgentOperation {
                 config = clientConfig,
                 operationId = "retrieveAgent",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -297,31 +316,26 @@ internal object AgentsUpdateAgentOperation {
      * Updates a reusable agent. See agent configuration.
      *
      * @param agentId The ID of the reusable agent.
-     * @param experimental Experimental settings to merge by key. Omitted settings
-     *   keep their current values.
-     * @param model The model to use for the agent. The requested model name is
-     *   preserved.
-     * @param reasoning Configuration for model reasoning. Omit to keep the current
-     *   settings; pass `null` to reset to the model's default effort.
+     * @param experimental Experimental settings to merge by key. Omitted settings keep their
+     *   current values.
+     * @param model The model to use for the agent. The requested model name is preserved.
+     * @param reasoning Configuration for model reasoning. Omit to keep the current settings; pass
+     *   `null` to reset to the model's default effort.
      * @param text Configuration for text generated by the agent.
      * @param serviceTier The service tier used for model requests.
-     * @param instructions Additional instructions appended to the agent's default
-     *   base instructions. Omit to leave unchanged.
+     * @param instructions Additional instructions appended to the agent's default base
+     *   instructions. Omit to leave unchanged.
      * @param multiAgent Configuration for creating and coordinating subagents.
      * @param compaction Context compaction settings.
-     * @param defaultEnvironment Change the default environment for future sessions.
-     *   Omit to keep it or pass null to remove it. With the same environment type,
-     *   omitted or null fields keep their saved values. Each supplied value replaces
-     *   the whole field. Supplying `env` replaces even the variables hidden by GET.
-     *   Changing the type replaces the whole environment.
-     * @param metadata Replaces all metadata. Omit to leave unchanged, or pass null
-     *   or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and
-     *   values up to 512 characters.
-     * @param name A replacement name. Omit to leave unchanged, or pass null to clear
-     *   it.
-     * @param tools Replaces the tool list. Omit to leave it unchanged, or pass null
-     *   to clear it. The replacement must fit within 3 MiB (3,145,728 bytes) of
-     *   compact UTF-8 JSON.
+     * @param defaultEnvironment Change the default environment for future sessions. Omit to keep it
+     *   or pass null to remove it. With the same environment type, omitted or null fields keep
+     *   their saved values. Each supplied value replaces the whole field. Supplying `env` replaces
+     *   even the variables hidden by GET. Changing the type replaces the whole environment.
+     * @param metadata Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear
+     *   it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.
+     * @param name A replacement name. Omit to leave unchanged, or pass null to clear it.
+     * @param tools Replaces the tool list. Omit to leave it unchanged, or pass null to clear it.
+     *   The replacement must fit within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.
      */
     suspend fun updateAgent(
         clientConfig: ClientConfig,
@@ -338,28 +352,32 @@ internal object AgentsUpdateAgentOperation {
         metadata: Map<String, String>? = null,
         name: String? = null,
         tools: List<PersistedAgentToolConfigParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource {
         return updateAgentWithRawResponse(
-            clientConfig,
-            agentId,
-            experimental,
-            model,
-            reasoning,
-            text,
-            serviceTier,
-            instructions,
-            multiAgent,
-            compaction,
-            defaultEnvironment,
-            metadata,
-            name,
-            tools,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                experimental,
+                model,
+                reasoning,
+                text,
+                serviceTier,
+                instructions,
+                multiAgent,
+                compaction,
+                defaultEnvironment,
+                metadata,
+                name,
+                tools,
+                options,
+            )
+            .data
     }
 
-    /** [updateAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAgent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateAgentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
@@ -375,16 +393,24 @@ internal object AgentsUpdateAgentOperation {
         metadata: Map<String, String>? = null,
         name: String? = null,
         tools: List<PersistedAgentToolConfigParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> {
-        Validation.validateLength("agent_id", agentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "agent_id",
+            agentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (model != null) {
             Validation.validateLength("model", model, Validation.LengthOpts(min = 0, max = 1048576))
         }
 
         if (instructions != null) {
-            Validation.validateLength("instructions", instructions, Validation.LengthOpts(min = 0, max = 1048576))
+            Validation.validateLength(
+                "instructions",
+                instructions,
+                Validation.LengthOpts(min = 0, max = 1048576),
+            )
         }
 
         if (name != null) {
@@ -400,32 +426,34 @@ internal object AgentsUpdateAgentOperation {
                 "POST",
                 "/agents/${SdkClient.encodePathSegment(agentId, name = "agent_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "experimental" to SdkClient.omitIfNull(experimental),
-                    "model" to SdkClient.omitIfNull(model),
-                    "reasoning" to SdkClient.omitIfNull(reasoning),
-                    "text" to SdkClient.omitIfNull(text),
-                    "service_tier" to SdkClient.omitIfNull(serviceTier),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "multi_agent" to SdkClient.omitIfNull(multiAgent),
-                    "compaction" to SdkClient.omitIfNull(compaction),
-                    "default_environment" to
-                            SdkClient.omitIfNull(defaultEnvironment),
-                            "metadata" to SdkClient.omitIfNull(metadata),
-                            "name" to SdkClient.omitIfNull(name),
-                            "tools" to SdkClient.omitIfNull(tools)),
+                body =
+                    SdkClient.bodyMap(
+                        "experimental" to SdkClient.omitIfNull(experimental),
+                        "model" to SdkClient.omitIfNull(model),
+                        "reasoning" to SdkClient.omitIfNull(reasoning),
+                        "text" to SdkClient.omitIfNull(text),
+                        "service_tier" to SdkClient.omitIfNull(serviceTier),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "multi_agent" to SdkClient.omitIfNull(multiAgent),
+                        "compaction" to SdkClient.omitIfNull(compaction),
+                        "default_environment" to SdkClient.omitIfNull(defaultEnvironment),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "name" to SdkClient.omitIfNull(name),
+                        "tools" to SdkClient.omitIfNull(tools),
+                    ),
                 operationId = "updateAgent",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -440,18 +468,25 @@ internal object AgentsDeleteAgentOperation {
     suspend fun deleteAgent(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedAgentResource {
         return deleteAgentWithRawResponse(clientConfig, agentId, options).data
     }
 
-    /** [deleteAgent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAgent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteAgentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedAgentResource> {
-        Validation.validateLength("agent_id", agentId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "agent_id",
+            agentId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedAgentResource>(
             SdkClient.RequestSpec(
@@ -460,16 +495,17 @@ internal object AgentsDeleteAgentOperation {
                 config = clientConfig,
                 operationId = "deleteAgent",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }

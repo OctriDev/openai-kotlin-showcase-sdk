@@ -17,10 +17,11 @@ data class CreateConversationBodyRequest(
      * Initial items to include in the conversation context. You may add up to 20 items at a time.
      */
     val items: List<ConversationInputItemRequest>? = null,
-    /** The fields to send as null, such as `CreateConversationBodyRequest::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateConversationBodyRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateConversationBodyRequest::metadata`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateConversationBodyRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

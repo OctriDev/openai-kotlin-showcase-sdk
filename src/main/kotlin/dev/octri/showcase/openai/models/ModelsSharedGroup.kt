@@ -8,35 +8,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Summary information about a group returned in role assignment responses.
- */
+/** Summary information about a group returned in role assignment responses. */
 data class Group(
-    /**
-     * Always `group`.
-     */
+    /** Always `group`. */
     @JsonProperty("object") val `object`: GroupObjectEnum,
-    /**
-     * Identifier for the group.
-     */
+    /** Identifier for the group. */
     val id: String,
-    /**
-     * Display name of the group.
-     */
+    /** Display name of the group. */
     val name: String,
-    /**
-     * Unix timestamp (in seconds) when the group was created.
-     */
+    /** Unix timestamp (in seconds) when the group was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Whether the group is managed through SCIM.
-     */
-    @JsonProperty("scim_managed") val scimManaged: Boolean
+    /** Whether the group is managed through SCIM. */
+    @JsonProperty("scim_managed") val scimManaged: Boolean,
 ) : SdkResource()
 
-/**
- * Always `group`.
- */
+/** Always `group`. */
 enum class GroupObjectEnum(@JsonValue val value: String) {
     GROUP("group");
 
@@ -45,32 +31,23 @@ enum class GroupObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Role assignment linking a group to a role.
- */
+/** Role assignment linking a group to a role. */
 data class GroupRoleAssignment(
-    /**
-     * Always `group.role`.
-     */
+    /** Always `group.role`. */
     @JsonProperty("object") val `object`: GroupRoleAssignmentObjectEnum,
-    /**
-     * Summary information about a group returned in role assignment responses.
-     */
+    /** Summary information about a group returned in role assignment responses. */
     val group: Group,
-    /**
-     * Details about a role that can be assigned through the public Roles API.
-     */
-    val role: Role
+    /** Details about a role that can be assigned through the public Roles API. */
+    val role: Role,
 ) : SdkResource()
 
-/**
- * Always `group.role`.
- */
+/** Always `group.role`. */
 enum class GroupRoleAssignmentObjectEnum(@JsonValue val value: String) {
     GROUP_ROLE("group.role");
 
@@ -79,7 +56,8 @@ enum class GroupRoleAssignmentObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

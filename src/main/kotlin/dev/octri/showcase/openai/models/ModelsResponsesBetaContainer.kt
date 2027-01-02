@@ -13,27 +13,30 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaContainerAutoParamNetworkPolicy.Unknown::class
+    defaultImpl = BetaContainerAutoParamNetworkPolicy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaContainerNetworkPolicyDisabledParam::class, name = "disabled"),
-    JsonSubTypes.Type(value = BetaContainerNetworkPolicyAllowlistParam::class, name = "allowlist")
+    JsonSubTypes.Type(value = BetaContainerNetworkPolicyAllowlistParam::class, name = "allowlist"),
 )
 sealed interface BetaContainerAutoParamNetworkPolicy {
-    /** A [BetaContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaContainerAutoParamNetworkPolicy {
+    /**
+     * A [BetaContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaContainerAutoParamNetworkPolicy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -41,61 +44,51 @@ sealed interface BetaContainerAutoParamNetworkPolicy {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaContainerAutoParamSkillsItem.Unknown::class
+    defaultImpl = BetaContainerAutoParamSkillsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaSkillReferenceParam::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = BetaInlineSkillParam::class, name = "inline")
+    JsonSubTypes.Type(value = BetaInlineSkillParam::class, name = "inline"),
 )
 sealed interface BetaContainerAutoParamSkillsItem {
-    /** A [BetaContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaContainerAutoParamSkillsItem {
+    /**
+     * A [BetaContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaContainerAutoParamSkillsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class BetaContainerNetworkPolicyDomainSecretParam(
-    /**
-     * The domain associated with the secret.
-     */
+    /** The domain associated with the secret. */
     val domain: String,
-    /**
-     * The name of the secret to inject for the domain.
-     */
+    /** The name of the secret to inject for the domain. */
     val name: String,
-    /**
-     * The secret value to inject for the domain.
-     */
-    val value: String
+    /** The secret value to inject for the domain. */
+    val value: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInlineSkillParam(
-    /**
-     * Defines an inline skill for this request.
-     */
+    /** Defines an inline skill for this request. */
     val type: BetaInlineSkillParamTypeEnum,
-    /**
-     * The name of the skill.
-     */
+    /** The name of the skill. */
     val name: String,
-    /**
-     * The description of the skill.
-     */
+    /** The description of the skill. */
     val description: String,
-    /**
-     * Inline skill payload
-     */
-    val source: BetaInlineSkillSourceParam
+    /** Inline skill payload */
+    val source: BetaInlineSkillSourceParam,
 ) : SdkResource(), BetaContainerAutoParamSkillsItem
 
-/**
- * Defines an inline skill for this request.
- */
+/** Defines an inline skill for this request. */
 enum class BetaInlineSkillParamTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -104,30 +97,24 @@ enum class BetaInlineSkillParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSkillReferenceParam(
-    /**
-     * References a skill created with the /v1/skills endpoint.
-     */
+    /** References a skill created with the /v1/skills endpoint. */
     val type: BetaSkillReferenceParamTypeEnum,
-    /**
-     * The ID of the referenced skill.
-     */
+    /** The ID of the referenced skill. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Optional skill version. Use a positive integer or 'latest'. Omit for default.
-     */
-    val version: String? = null
+    /** Optional skill version. Use a positive integer or 'latest'. Omit for default. */
+    val version: String? = null,
 ) : SdkResource(), BetaContainerAutoParamSkillsItem
 
-/**
- * References a skill created with the /v1/skills endpoint.
- */
+/** References a skill created with the /v1/skills endpoint. */
 enum class BetaSkillReferenceParamTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -136,7 +123,8 @@ enum class BetaSkillReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -58,26 +58,29 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an external key configuration for an organization. Provide the fields required for the chosen provider
-     * configuration, such as AWS, GCP, or Azure, and ensure its identifiers and key references match that provider's
-     * format. The response includes the created configuration and its identifier.
+     * Creates an external key configuration for an organization. Provide the fields required for
+     * the chosen provider configuration, such as AWS, GCP, or Azure, and ensure its identifiers and
+     * key references match that provider's format. The response includes the created configuration
+     * and its identifier.
      *
      * Add an external key config for an organization
      */
     suspend fun addanexternalkeyconfigforanorganization(
         body: V1OrganizationExternalKeysPostRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
-        return dev.octri.showcase.openai.methods.Organization.addanexternalkeyconfigforanorganization(
-            clientConfig,
-            body,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .addanexternalkeyconfigforanorganization(
+                clientConfig,
+                body,
+                options,
+            )
     }
 
     /**
-     * Lists external key configurations registered to the organization. Filter the results by `purpose` and use `after`
-     * to continue listing from a prior result; the response includes pagination identifiers and a `has_more` indicator.
+     * Lists external key configurations registered to the organization. Filter the results by
+     * `purpose` and use `after` to continue listing from a prior result; the response includes
+     * pagination identifiers and a `has_more` indicator.
      *
      * List the external key configs registered on the user's organization
      */
@@ -86,21 +89,23 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListExternalKeysResource {
-        return dev.octri.showcase.openai.methods.Organization.listtheexternalkeyconfigsregisteredontheuserSorganization(
-            clientConfig,
-            limit,
-            order,
-            after,
-            purpose,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listtheexternalkeyconfigsregisteredontheuserSorganization(
+                clientConfig,
+                limit,
+                order,
+                after,
+                purpose,
+                options,
+            )
     }
 
     /**
-     * Lists external key configurations registered to the organization. Filter the results by `purpose` and use `after`
-     * to continue listing from a prior result; the response includes pagination identifiers and a `has_more` indicator.
+     * Lists external key configurations registered to the organization. Filter the results by
+     * `purpose` and use `after` to continue listing from a prior result; the response includes
+     * pagination identifiers and a `has_more` indicator.
      *
      * List the external key configs registered on the user's organization
      */
@@ -109,21 +114,23 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ExternalKeyResource> {
-        return dev.octri.showcase.openai.methods.Organization.listtheexternalkeyconfigsregisteredontheuserSorganizationPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            purpose,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listtheexternalkeyconfigsregisteredontheuserSorganizationPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                purpose,
+                options,
+            )
     }
 
     /**
-     * Lists external key configurations registered to the organization. Filter the results by `purpose` and use `after`
-     * to continue listing from a prior result; the response includes pagination identifiers and a `has_more` indicator.
+     * Lists external key configurations registered to the organization. Filter the results by
+     * `purpose` and use `after` to continue listing from a prior result; the response includes
+     * pagination identifiers and a `has_more` indicator.
      *
      * List the external key configs registered on the user's organization
      */
@@ -132,224 +139,241 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListExternalKeysResource, ExternalKeyResource>> {
-        return dev.octri.showcase.openai.methods.Organization.listtheexternalkeyconfigsregisteredontheuserSorganizationPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            purpose,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listtheexternalkeyconfigsregisteredontheuserSorganizationPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                purpose,
+                options,
+            )
     }
 
     /**
-     * Retrieves a stored external key registration for the organization. Use `external_key_id` to select the
-     * registration and inspect its provider details and identifiers.
+     * Retrieves a stored external key registration for the organization. Use `external_key_id` to
+     * select the registration and inspect its provider details and identifiers.
      *
      * Retrieve a stored external key registration for the user's organization.
      */
     suspend fun retrieveanexternalkeyregistration(
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
         return dev.octri.showcase.openai.methods.Organization.retrieveanexternalkeyregistration(
             clientConfig,
             externalKeyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an external key configuration registered to the organization. Supply `external_key_id` to select the
-     * configuration to remove; the response contains the configuration record.
+     * Deletes an external key configuration registered to the organization. Supply
+     * `external_key_id` to select the configuration to remove; the response contains the
+     * configuration record.
      *
      * Delete an external key config for the user's organization
      */
     suspend fun deleteanexternalkeyconfigfortheuserSorganization(
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
-        return dev.octri.showcase.openai.methods.Organization.deleteanexternalkeyconfigfortheuserSorganization(
-            clientConfig,
-            externalKeyId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .deleteanexternalkeyconfigfortheuserSorganization(
+                clientConfig,
+                externalKeyId,
+                options,
+            )
     }
 
     /**
-     * Verifies an external key configuration registered to the organization. Supply `external_key_id` to select the
-     * configuration; the response reports the validation status.
+     * Verifies an external key configuration registered to the organization. Supply
+     * `external_key_id` to select the configuration; the response reports the validation status.
      *
      * Validate an external key config for the user's organization
      */
     suspend fun validateanexternalkeyconfigfortheuserSorganization(
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ValidateExternalKeyResource {
-        return dev.octri.showcase.openai.methods.Organization.validateanexternalkeyconfigfortheuserSorganization(
-            clientConfig,
-            externalKeyId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .validateanexternalkeyconfigfortheuserSorganization(
+                clientConfig,
+                externalKeyId,
+                options,
+            )
     }
 
     /**
-     * Get the organization's default text watermarking model selection. Available only to organizations enabled for
-     * text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin
-     * API key.
+     * Get the organization's default text watermarking model selection. Available only to
+     * organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code
+     * text_watermarking_unavailable, even with a valid Admin API key.
      */
-    suspend fun getorganizationtextwatermarkingsettings(options: RequestOptions? = null): OrganizationTextWatermarkingResource {
-        return dev.octri.showcase.openai.methods.Organization.getorganizationtextwatermarkingsettings(
-            clientConfig,
-            options
-        )
+    suspend fun getorganizationtextwatermarkingsettings(
+        options: RequestOptions? = null
+    ): OrganizationTextWatermarkingResource {
+        return dev.octri.showcase.openai.methods.Organization
+            .getorganizationtextwatermarkingsettings(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Replace the organization's default text watermarking model selection. The bare model ID covers every
-     * `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved
-     * tier determines the selection. To enable both regular and ultrafast requests where supported, send
-     * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
-     * settings. Keep the bare model ID in generation requests.…
+     * Replace the organization's default text watermarking model selection. The bare model ID
+     * covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and
+     * `priority`. For `auto`, the resolved tier determines the selection. To enable both regular
+     * and ultrafast requests where supported, send `{"enabled_model_ids":
+     * ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings.
+     * Keep the bare model ID in generation requests.…
      */
     suspend fun updateorganizationtextwatermarkingsettings(
         enabledModelIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationTextWatermarkingResource {
-        return dev.octri.showcase.openai.methods.Organization.updateorganizationtextwatermarkingsettings(
-            clientConfig,
-            enabledModelIds,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .updateorganizationtextwatermarkingsettings(
+                clientConfig,
+                enabledModelIds,
+                options,
+            )
     }
 
     /**
-     * Retrieves the effective text watermarking settings for a project, including its selected model IDs and whether it
-     * inherits the organization default or uses a project override. Use `project_id` to identify the project; access is
-     * available only to organizations enabled for text watermarking.
+     * Retrieves the effective text watermarking settings for a project, including its selected
+     * model IDs and whether it inherits the organization default or uses a project override. Use
+     * `project_id` to identify the project; access is available only to organizations enabled for
+     * text watermarking.
      *
-     * Get a project's effective text watermarking model selection. If the project cannot see all selected fine-tuned
-     * models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore
-     * access to read the full list. The saved selection stays intact. Available only to organizations enabled for text
-     * watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API
-     * key.
+     * Get a project's effective text watermarking model selection. If the project cannot see all
+     * selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to
+     * `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved
+     * selection stays intact. Available only to organizations enabled for text watermarking.
+     * Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin
+     * API key.
      */
     suspend fun getprojecttextwatermarkingsettings(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectTextWatermarkingResource {
         return dev.octri.showcase.openai.methods.Organization.getprojecttextwatermarkingsettings(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project's text watermarking settings by replacing its selected model IDs or restoring the organization
-     * default. Use `source` to choose inheritance or a project override; an empty object reads the current settings
-     * without changing them. Use the `(ultrafast)` suffix only in watermarking settings, not in generation requests.
+     * Updates a project's text watermarking settings by replacing its selected model IDs or
+     * restoring the organization default. Use `source` to choose inheritance or a project override;
+     * an empty object reads the current settings without changing them. Use the `(ultrafast)`
+     * suffix only in watermarking settings, not in generation requests.
      *
-     * Replace a project's text watermarking selection or restore the organization default. The bare model ID covers
-     * every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the
-     * resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send
-     * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
-     * settings. Keep the bare model ID in generation…
+     * Replace a project's text watermarking selection or restore the organization default. The bare
+     * model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`,
+     * and `priority`. For `auto`, the resolved tier determines the selection. To enable both
+     * regular and ultrafast requests where supported, send `{"enabled_model_ids":
+     * ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings.
+     * Keep the bare model ID in generation…
      */
     suspend fun updateprojecttextwatermarkingsettings(
         projectId: String,
         enabledModelIds: List<String>? = null,
         source: ProjectTextWatermarkingSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectTextWatermarkingResource {
         return dev.octri.showcase.openai.methods.Organization.updateprojecttextwatermarkingsettings(
             clientConfig,
             projectId,
             enabledModelIds,
             source,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieve the organization bound to the Admin API key. Requires organization.read.
-     */
+    /** Retrieve the organization bound to the Admin API key. Requires organization.read. */
     suspend fun getProfile(options: RequestOptions? = null): TypedOrganizationResource {
-        return dev.octri.showcase.openai.methods.Organization.getOrganizationProfile(clientConfig, options)
+        return dev.octri.showcase.openai.methods.Organization.getOrganizationProfile(
+            clientConfig,
+            options,
+        )
     }
 
-    /**
-     * Update the organization bound to the Admin API key. Requires organization.write.
-     */
+    /** Update the organization bound to the Admin API key. Requires organization.write. */
     suspend fun updateProfile(
         title: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TypedOrganizationResource {
         return dev.octri.showcase.openai.methods.Organization.updateOrganizationProfile(
             clientConfig,
             title,
             description,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieve the enabled tiers for the organization bound to the Admin API key.
-     */
-    suspend fun retrieveorganizationservicetiersettings(options: RequestOptions? = null): OrganizationServiceTierSettingsResource {
-        return dev.octri.showcase.openai.methods.Organization.retrieveorganizationservicetiersettings(
-            clientConfig,
-            options
-        )
+    /** Retrieve the enabled tiers for the organization bound to the Admin API key. */
+    suspend fun retrieveorganizationservicetiersettings(
+        options: RequestOptions? = null
+    ): OrganizationServiceTierSettingsResource {
+        return dev.octri.showcase.openai.methods.Organization
+            .retrieveorganizationservicetiersettings(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Choose which service tiers requests in this organization can use. Requires organization.read and
-     * organization.write. See `service_tier` in the Responses API.
+     * Choose which service tiers requests in this organization can use. Requires organization.read
+     * and organization.write. See `service_tier` in the Responses API.
      */
     suspend fun updateorganizationservicetiersettings(
         enabledTiers: List<ProjectOptionalServiceTier>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationServiceTierSettingsResource {
         return dev.octri.showcase.openai.methods.Organization.updateorganizationservicetiersettings(
             clientConfig,
             enabledTiers,
-            options
+            options,
+        )
+    }
+
+    /** Retrieve the organization policy for creating new project-attached keys. */
+    suspend fun retrieveorganizationApIkeysettings(
+        options: RequestOptions? = null
+    ): OrganizationApiKeySettingsResource {
+        return dev.octri.showcase.openai.methods.Organization.retrieveorganizationApIkeysettings(
+            clientConfig,
+            options,
         )
     }
 
     /**
-     * Retrieve the organization policy for creating new project-attached keys.
-     */
-    suspend fun retrieveorganizationApIkeysettings(options: RequestOptions? = null): OrganizationApiKeySettingsResource {
-        return dev.octri.showcase.openai.methods.Organization.retrieveorganizationApIkeysettings(clientConfig, options)
-    }
-
-    /**
-     * Updates the organization's policy for creating project-attached API keys. Provide `creation` with at least one
-     * key type to change; key types you omit retain their current policies. You need the `organization.read` and
-     * `organization.write` scopes.
+     * Updates the organization's policy for creating project-attached API keys. Provide `creation`
+     * with at least one key type to change; key types you omit retain their current policies. You
+     * need the `organization.read` and `organization.write` scopes.
      *
-     * Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted key
-     * types retain their current policy.
+     * Update which project-attached keys can be created. Requires organization.read and
+     * organization.write. Omitted key types retain their current policy.
      */
     suspend fun updateorganizationApIkeysettings(
         creation: ApiKeyCreationSettingsInputParam,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationApiKeySettingsResource {
         return dev.octri.showcase.openai.methods.Organization.updateorganizationApIkeysettings(
             clientConfig,
             creation,
-            options
+            options,
         )
     }
 
     /**
-     * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use `limit`
-     * to control the page size, `order` to choose the sort direction, and `after` to continue from a previous result.
+     * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+     * organization. Use `limit` to control the page size, `order` to choose the sort direction, and
+     * `after` to continue from a previous result.
      *
      * List OIDC providers in the authenticated Admin API key's organization.
      */
@@ -357,20 +381,21 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProviderListResource {
         return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityproviders(
             clientConfig,
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use `limit`
-     * to control the page size, `order` to choose the sort direction, and `after` to continue from a previous result.
+     * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+     * organization. Use `limit` to control the page size, `order` to choose the sort direction, and
+     * `after` to continue from a previous result.
      *
      * List OIDC providers in the authenticated Admin API key's organization.
      */
@@ -378,20 +403,22 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PlatformProvider> {
-        return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityprovidersPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listPlatformworkloadidentityprovidersPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
     }
 
     /**
-     * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use `limit`
-     * to control the page size, `order` to choose the sort direction, and `after` to continue from a previous result.
+     * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+     * organization. Use `limit` to control the page size, `order` to choose the sort direction, and
+     * `after` to continue from a previous result.
      *
      * List OIDC providers in the authenticated Admin API key's organization.
      */
@@ -399,21 +426,23 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListPlatformworkloadidentityprovidersOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PlatformProviderListResource, PlatformProvider>> {
-        return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityprovidersPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listPlatformworkloadidentityprovidersPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
     }
 
     /**
-     * Creates an OIDC workload identity provider for keyless project service-account authentication. Supply `name`,
-     * `type`, `issuer`, and `audience`; `type` must be `oidc`. You can also provide verification settings, attribute
-     * transformations, a description, and an enabled state.
+     * Creates an OIDC workload identity provider for keyless project service-account
+     * authentication. Supply `name`, `type`, `issuer`, and `audience`; `type` must be `oidc`. You
+     * can also provide verification settings, attribute transformations, a description, and an
+     * enabled state.
      *
      * Register an OIDC provider for keyless project service-account authentication.
      */
@@ -426,20 +455,21 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
-        return dev.octri.showcase.openai.methods.Organization.createPlatformworkloadidentityprovider(
-            clientConfig,
-            name,
-            type,
-            issuer,
-            audience,
-            verification,
-            description,
-            attributeTransformations,
-            enabled,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .createPlatformworkloadidentityprovider(
+                clientConfig,
+                name,
+                type,
+                issuer,
+                audience,
+                verification,
+                description,
+                attributeTransformations,
+                enabled,
+                options,
+            )
     }
 
     /**
@@ -450,19 +480,21 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
      */
     suspend fun retrievePlatformworkloadidentityprovider(
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
-        return dev.octri.showcase.openai.methods.Organization.retrievePlatformworkloadidentityprovider(
-            clientConfig,
-            workloadIdentityProviderId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .retrievePlatformworkloadidentityprovider(
+                clientConfig,
+                workloadIdentityProviderId,
+                options,
+            )
     }
 
     /**
-     * Updates supplied fields on a workload identity provider while preserving fields you omit. Provide only the
-     * settings you want to change; string values for `name`, `issuer`, and `audience` must not be empty. You can update
-     * verification settings and attribute transformations as well as the provider metadata and enabled state.
+     * Updates supplied fields on a workload identity provider while preserving fields you omit.
+     * Provide only the settings you want to change; string values for `name`, `issuer`, and
+     * `audience` must not be empty. You can update verification settings and attribute
+     * transformations as well as the provider metadata and enabled state.
      *
      * Update supplied provider fields, preserving omitted fields.
      */
@@ -475,43 +507,46 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         attributeTransformations: List<TransformationParam>? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProvider {
-        return dev.octri.showcase.openai.methods.Organization.updatePlatformworkloadidentityprovider(
-            clientConfig,
-            workloadIdentityProviderId,
-            name,
-            issuer,
-            audience,
-            verification,
-            description,
-            attributeTransformations,
-            enabled,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .updatePlatformworkloadidentityprovider(
+                clientConfig,
+                workloadIdentityProviderId,
+                name,
+                issuer,
+                audience,
+                verification,
+                description,
+                attributeTransformations,
+                enabled,
+                options,
+            )
     }
 
     /**
-     * Deletes a workload identity provider from the authenticated organization. Delete all federation rules for the
-     * provider before removing it. The response confirms deletion and identifies the provider.
+     * Deletes a workload identity provider from the authenticated organization. Delete all
+     * federation rules for the provider before removing it. The response confirms deletion and
+     * identifies the provider.
      *
      * Delete a provider after deleting all its federation rules.
      */
     suspend fun deletePlatformworkloadidentityprovider(
         workloadIdentityProviderId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformProviderDeletedResource {
-        return dev.octri.showcase.openai.methods.Organization.deletePlatformworkloadidentityprovider(
-            clientConfig,
-            workloadIdentityProviderId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .deletePlatformworkloadidentityprovider(
+                clientConfig,
+                workloadIdentityProviderId,
+                options,
+            )
     }
 
     /**
-     * Lists federation rules associated with a workload identity provider and project service accounts. Use
-     * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control and
-     * continue the listing.
+     * Lists federation rules associated with a workload identity provider and project service
+     * accounts. Use `service_account_id` to filter the rules by service account, and use `limit`,
+     * `order`, and `after` to control and continue the listing.
      *
      * List the provider's federation rules to project service accounts.
      */
@@ -521,23 +556,24 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRuleListResource {
-        return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityfederationrules(
-            clientConfig,
-            workloadIdentityProviderId,
-            limit,
-            order,
-            after,
-            serviceAccountId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listPlatformworkloadidentityfederationrules(
+                clientConfig,
+                workloadIdentityProviderId,
+                limit,
+                order,
+                after,
+                serviceAccountId,
+                options,
+            )
     }
 
     /**
-     * Lists federation rules associated with a workload identity provider and project service accounts. Use
-     * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control and
-     * continue the listing.
+     * Lists federation rules associated with a workload identity provider and project service
+     * accounts. Use `service_account_id` to filter the rules by service account, and use `limit`,
+     * `order`, and `after` to control and continue the listing.
      *
      * List the provider's federation rules to project service accounts.
      */
@@ -547,23 +583,24 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PlatformFederationRule> {
-        return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityfederationrulesPaginated(
-            clientConfig,
-            workloadIdentityProviderId,
-            limit,
-            order,
-            after,
-            serviceAccountId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listPlatformworkloadidentityfederationrulesPaginated(
+                clientConfig,
+                workloadIdentityProviderId,
+                limit,
+                order,
+                after,
+                serviceAccountId,
+                options,
+            )
     }
 
     /**
-     * Lists federation rules associated with a workload identity provider and project service accounts. Use
-     * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control and
-     * continue the listing.
+     * Lists federation rules associated with a workload identity provider and project service
+     * accounts. Use `service_account_id` to filter the rules by service account, and use `limit`,
+     * `order`, and `after` to control and continue the listing.
      *
      * List the provider's federation rules to project service accounts.
      */
@@ -573,23 +610,24 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         order: ListPlatformworkloadidentityfederationrulesOrder? = null,
         after: String? = null,
         serviceAccountId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PlatformFederationRuleListResource, PlatformFederationRule>> {
-        return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityfederationrulesPages(
-            clientConfig,
-            workloadIdentityProviderId,
-            limit,
-            order,
-            after,
-            serviceAccountId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listPlatformworkloadidentityfederationrulesPages(
+                clientConfig,
+                workloadIdentityProviderId,
+                limit,
+                order,
+                after,
+                serviceAccountId,
+                options,
+            )
     }
 
     /**
-     * Creates a federation rule that maps verified token attributes to an existing project service account. Supply
-     * `project_id`, `service_account_id`, and `attribute_matchers`; you can also set permissions, a name, a
-     * description, and whether the rule is enabled.
+     * Creates a federation rule that maps verified token attributes to an existing project service
+     * account. Supply `project_id`, `service_account_id`, and `attribute_matchers`; you can also
+     * set permissions, a name, a description, and whether the rule is enabled.
      *
      * Bind verified token attributes to an existing project service account.
      */
@@ -597,51 +635,54 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         workloadIdentityProviderId: String,
         projectId: String,
         serviceAccountId: String,
-        attributeMatchers: Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
+        attributeMatchers:
+            Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
         name: String? = null,
         description: String? = null,
         permissions: CreatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
-        return dev.octri.showcase.openai.methods.Organization.createPlatformworkloadidentityfederationrule(
-            clientConfig,
-            workloadIdentityProviderId,
-            projectId,
-            serviceAccountId,
-            attributeMatchers,
-            name,
-            description,
-            permissions,
-            enabled,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .createPlatformworkloadidentityfederationrule(
+                clientConfig,
+                workloadIdentityProviderId,
+                projectId,
+                serviceAccountId,
+                attributeMatchers,
+                name,
+                description,
+                permissions,
+                enabled,
+                options,
+            )
     }
 
     /**
-     * Retrieves a federation rule owned by the authenticated organization and associated with a workload identity
-     * provider. Use both identifiers to select the rule whose project, service account, matchers, and permissions you
-     * need.
+     * Retrieves a federation rule owned by the authenticated organization and associated with a
+     * workload identity provider. Use both identifiers to select the rule whose project, service
+     * account, matchers, and permissions you need.
      *
      * Retrieve a federation rule owned by the authenticated organization and provider.
      */
     suspend fun retrievePlatformworkloadidentityfederationrule(
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
-        return dev.octri.showcase.openai.methods.Organization.retrievePlatformworkloadidentityfederationrule(
-            clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .retrievePlatformworkloadidentityfederationrule(
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                options,
+            )
     }
 
     /**
-     * Updates supplied matcher, permission, and metadata fields on a workload identity federation rule. Send only the
-     * fields you want to change; omitted fields retain their current values. You can also change whether the rule is
-     * enabled.
+     * Updates supplied matcher, permission, and metadata fields on a workload identity federation
+     * rule. Send only the fields you want to change; omitted fields retain their current values.
+     * You can also change whether the rule is enabled.
      *
      * Update supplied matcher, permission, metadata, or enabled fields.
      */
@@ -650,110 +691,125 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         workloadIdentityFederationRuleId: String,
         name: String? = null,
         description: String? = null,
-        attributeMatchers: Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? = null,
+        attributeMatchers:
+            Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? =
+            null,
         permissions: UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
         enabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRule {
-        return dev.octri.showcase.openai.methods.Organization.updatePlatformworkloadidentityfederationrule(
-            clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            name,
-            description,
-            attributeMatchers,
-            permissions,
-            enabled,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .updatePlatformworkloadidentityfederationrule(
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                name,
+                description,
+                attributeMatchers,
+                permissions,
+                enabled,
+                options,
+            )
     }
 
     /**
-     * Deletes a federation rule linking a workload identity provider to a project service account. Identify both the
-     * provider and the rule to remove. The response confirms deletion and identifies the rule.
+     * Deletes a federation rule linking a workload identity provider to a project service account.
+     * Identify both the provider and the rule to remove. The response confirms deletion and
+     * identifies the rule.
      *
      * Delete a federation rule to a project service account.
      */
     suspend fun deletePlatformworkloadidentityfederationrule(
         workloadIdentityProviderId: String,
         workloadIdentityFederationRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PlatformFederationRuleDeletedResource {
-        return dev.octri.showcase.openai.methods.Organization.deletePlatformworkloadidentityfederationrule(
+        return dev.octri.showcase.openai.methods.Organization
+            .deletePlatformworkloadidentityfederationrule(
+                clientConfig,
+                workloadIdentityProviderId,
+                workloadIdentityFederationRuleId,
+                options,
+            )
+    }
+
+    /**
+     * Retrieve the organization's API key expiry policy. A null maximum means the organization does
+     * not require expiration. Individual projects can set a stricter limit.
+     */
+    suspend fun getApiKeyExpiryPolicy(
+        options: RequestOptions? = null
+    ): OrganizationApiKeyExpiryPolicyResource {
+        return dev.octri.showcase.openai.methods.Organization.getOrganizationApiKeyExpiryPolicy(
             clientConfig,
-            workloadIdentityProviderId,
-            workloadIdentityFederationRuleId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve the organization's API key expiry policy. A null maximum means the organization does not require
-     * expiration. Individual projects can set a stricter limit.
-     */
-    suspend fun getApiKeyExpiryPolicy(options: RequestOptions? = null): OrganizationApiKeyExpiryPolicyResource {
-        return dev.octri.showcase.openai.methods.Organization.getOrganizationApiKeyExpiryPolicy(clientConfig, options)
-    }
-
-    /**
-     * Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one
-     * limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If
-     * `effective_max_expiry_seconds` is null, expiration is optional.
+     * Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit
+     * applies. If only one limit is set, it applies. When the limits are equal,
+     * `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is
+     * null, expiration is optional.
      */
     suspend fun getProjectApiKeyExpiryPolicy(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyExpiryPolicyResource {
         return dev.octri.showcase.openai.methods.Organization.getProjectApiKeyExpiryPolicy(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieve the configured default and enabled service tiers for a project.
-     */
+    /** Retrieve the configured default and enabled service tiers for a project. */
     suspend fun retrieveprojectservicetiersettings(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceTierSettingsResource {
         return dev.octri.showcase.openai.methods.Organization.retrieveprojectservicetiersettings(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Update the default or enabled service tiers atomically. Supply at least one field. Omitted fields keep their
-     * current values.
+     * Update the default or enabled service tiers atomically. Supply at least one field. Omitted
+     * fields keep their current values.
      */
     suspend fun updateprojectservicetiersettings(
         projectId: String,
         default: ProjectDefaultServiceTier? = null,
         enabledTiers: List<ProjectOptionalServiceTier>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceTierSettingsResource {
         return dev.octri.showcase.openai.methods.Organization.updateprojectservicetiersettings(
             clientConfig,
             projectId,
             default,
             enabledTiers,
-            options
+            options,
+        )
+    }
+
+    /** Retrieve an immutable trigger or recovery snapshot, retained for 30 days. */
+    suspend fun retrieveahealthalert(
+        alertId: String,
+        options: RequestOptions? = null,
+    ): HealthAlertResource {
+        return dev.octri.showcase.openai.methods.Organization.retrieveahealthalert(
+            clientConfig,
+            alertId,
+            options,
         )
     }
 
     /**
-     * Retrieve an immutable trigger or recovery snapshot, retained for 30 days.
-     */
-    suspend fun retrieveahealthalert(alertId: String, options: RequestOptions? = null): HealthAlertResource {
-        return dev.octri.showcase.openai.methods.Organization.retrieveahealthalert(clientConfig, alertId, options)
-    }
-
-    /**
-     * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that defines when the rule is
-     * triggered; you can also configure its enabled state, filters, and notifications.
+     * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that
+     * defines when the rule is triggered; you can also configure its enabled state, filters, and
+     * notifications.
      *
      * Create an organization-owned health alert rule.
      */
@@ -763,7 +819,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.createahealthalertrule(
             clientConfig,
@@ -772,13 +828,14 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             filters,
             notifications,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to control
-     * the page size. Follow the `next` cursor to continue, even when a page contains no data.
+     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use
+     * `limit` to control the page size. Follow the `next` cursor to continue, even when a page
+     * contains no data.
      *
      * List organization-owned health alert rules. Follow next even when a page has no data.
      */
@@ -787,7 +844,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRulePageResource {
         return dev.octri.showcase.openai.methods.Organization.listhealthalertrules(
             clientConfig,
@@ -795,13 +852,14 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to control
-     * the page size. Follow the `next` cursor to continue, even when a page contains no data.
+     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use
+     * `limit` to control the page size. Follow the `next` cursor to continue, even when a page
+     * contains no data.
      *
      * List organization-owned health alert rules. Follow next even when a page has no data.
      */
@@ -810,7 +868,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HealthAlertRuleResource> {
         return dev.octri.showcase.openai.methods.Organization.listhealthalertrulesPaginated(
             clientConfig,
@@ -818,13 +876,14 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to control
-     * the page size. Follow the `next` cursor to continue, even when a page contains no data.
+     * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use
+     * `limit` to control the page size. Follow the `next` cursor to continue, even when a page
+     * contains no data.
      *
      * List organization-owned health alert rules. Follow next even when a page has no data.
      */
@@ -833,7 +892,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> {
         return dev.octri.showcase.openai.methods.Organization.listhealthalertrulesPages(
             clientConfig,
@@ -841,33 +900,35 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the current configuration of an organization-owned health alert rule. Use the alert rule identifier to
-     * inspect its condition, filters, notification settings, enabled state, and version.
+     * Retrieves the current configuration of an organization-owned health alert rule. Use the alert
+     * rule identifier to inspect its condition, filters, notification settings, enabled state, and
+     * version.
      *
      * Retrieve the current configuration of an organization-owned health alert rule.
      */
     suspend fun retrieveahealthalertrule(
         alertRuleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.retrieveahealthalertrule(
             clientConfig,
             alertRuleId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an organization-owned health alert rule while preserving omitted fields. Supply the current
-     * `expected_version` to apply changes to the version you intend to update; create a new rule to change the
-     * condition type.
+     * Updates an organization-owned health alert rule while preserving omitted fields. Supply the
+     * current `expected_version` to apply changes to the version you intend to update; create a new
+     * rule to change the condition type.
      *
-     * Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+     * Update an organization-owned health alert rule using its current version. Omitted fields are
+     * preserved.
      */
     suspend fun updateahealthalertrule(
         alertRuleId: String,
@@ -877,7 +938,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.updateahealthalertrule(
             clientConfig,
@@ -888,51 +949,52 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             condition,
             filters,
             notifications,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an organization-owned health alert rule. Provide its current `expected_version` to apply the deletion
-     * against the version you intend to remove.
+     * Deletes an organization-owned health alert rule. Provide its current `expected_version` to
+     * apply the deletion against the version you intend to remove.
      *
      * Delete an organization-owned health alert rule using its current version.
      */
     suspend fun deleteahealthalertrule(
         alertRuleId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.deleteahealthalertrule(
             clientConfig,
             alertRuleId,
             expectedVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a retained health alert notification owned by a project. Use the notification ID from the webhook's
-     * `data.id` and the owning `project_id` to retrieve its recorded measurements and evaluation window.
+     * Retrieves a retained health alert notification owned by a project. Use the notification ID
+     * from the webhook's `data.id` and the owning `project_id` to retrieve its recorded
+     * measurements and evaluation window.
      *
      * Retrieve a retained notification owned by this project using an organization Admin API key.
      */
     suspend fun retrieveaprojecthealthalert(
         alertId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertResource {
         return dev.octri.showcase.openai.methods.Organization.retrieveaprojecthealthalert(
             clientConfig,
             alertId,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the rule's project filters are
-     * bound to the project identified in the URL.
+     * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the rule's
+     * project filters are bound to the project identified in the URL.
      *
      * Create a project-owned health alert rule. Project filters are bound to the URL project.
      */
@@ -943,7 +1005,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.createaprojecthealthalertrule(
             clientConfig,
@@ -953,13 +1015,13 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             filters,
             notifications,
-            options
+            options,
         )
     }
 
     /**
-     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-     * `next` cursor to continue through pages even when a page contains no data.
+     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`,
+     * and follow the `next` cursor to continue through pages even when a page contains no data.
      *
      * List health alert rules owned by this project. Follow next even when a page has no data.
      */
@@ -969,7 +1031,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRulePageResource {
         return dev.octri.showcase.openai.methods.Organization.listprojecthealthalertrules(
             clientConfig,
@@ -978,13 +1040,13 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-     * `next` cursor to continue through pages even when a page contains no data.
+     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`,
+     * and follow the `next` cursor to continue through pages even when a page contains no data.
      *
      * List health alert rules owned by this project. Follow next even when a page has no data.
      */
@@ -994,7 +1056,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HealthAlertRuleResource> {
         return dev.octri.showcase.openai.methods.Organization.listprojecthealthalertrulesPaginated(
             clientConfig,
@@ -1003,13 +1065,13 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-     * `next` cursor to continue through pages even when a page contains no data.
+     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`,
+     * and follow the `next` cursor to continue through pages even when a page contains no data.
      *
      * List health alert rules owned by this project. Follow next even when a page has no data.
      */
@@ -1019,7 +1081,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> {
         return dev.octri.showcase.openai.methods.Organization.listprojecthealthalertrulesPages(
             clientConfig,
@@ -1028,34 +1090,37 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled,
             limit,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the current configuration of a health alert rule owned by a project. Use the project and alert rule
-     * identifiers to inspect the rule's condition, filters, notification settings, enabled state, and version.
+     * Retrieves the current configuration of a health alert rule owned by a project. Use the
+     * project and alert rule identifiers to inspect the rule's condition, filters, notification
+     * settings, enabled state, and version.
      *
      * Retrieve the current configuration of a health alert rule owned by this project.
      */
     suspend fun retrieveaprojecthealthalertrule(
         alertRuleId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.retrieveaprojecthealthalertrule(
             clientConfig,
             alertRuleId,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a project-owned health alert rule while preserving omitted fields. Supply the current `expected_version`
-     * in the body, and create a new rule if you need to change the condition type.
+     * Updates a project-owned health alert rule while preserving omitted fields. Supply the current
+     * `expected_version` in the body, and create a new rule if you need to change the condition
+     * type.
      *
-     * Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+     * Update a project-owned health alert rule using its current version. Omitted fields are
+     * preserved.
      */
     suspend fun updateaprojecthealthalertrule(
         alertRuleId: String,
@@ -1066,7 +1131,7 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.updateaprojecthealthalertrule(
             clientConfig,
@@ -1078,13 +1143,13 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             condition,
             filters,
             notifications,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a health alert rule owned by a project. Provide the rule's current `expected_version` so the deletion
-     * applies to the version you intend to remove.
+     * Deletes a health alert rule owned by a project. Provide the rule's current `expected_version`
+     * so the deletion applies to the version you intend to remove.
      *
      * Delete a project-owned health alert rule using its current version.
      */
@@ -1092,113 +1157,105 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
         alertRuleId: String,
         projectId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHealthAlertRuleResource {
         return dev.octri.showcase.openai.methods.Organization.deleteaprojecthealthalertrule(
             clientConfig,
             alertRuleId,
             projectId,
             expectedVersion,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns webhook endpoints for the authenticated organization in creation order.
-     */
+    /** Returns webhook endpoints for the authenticated organization in creation order. */
     suspend fun listWebhookEndpoints(
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointListResource {
         return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEndpoints(
             clientConfig,
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns webhook endpoints for the authenticated organization in creation order.
-     */
+    /** Returns webhook endpoints for the authenticated organization in creation order. */
     fun listWebhookEndpointsPaginated(
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationWebhookEndpointBody> {
-        return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEndpointsPaginated(
-            clientConfig,
-            limit,
-            after,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .listOrganizationWebhookEndpointsPaginated(
+                clientConfig,
+                limit,
+                after,
+                order,
+                options,
+            )
     }
 
-    /**
-     * Returns webhook endpoints for the authenticated organization in creation order.
-     */
+    /** Returns webhook endpoints for the authenticated organization in creation order. */
     fun listWebhookEndpointsPages(
         limit: Long? = null,
         after: String? = null,
         order: CreationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationWebhookEndpointListResource, OrganizationWebhookEndpointBody>> {
         return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEndpointsPages(
             clientConfig,
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists
-     * after a lost response, list the endpoints and rotate the matching endpoint's secret.
+     * Creates a webhook endpoint and returns its signing secret once. If a retry reports that the
+     * URL already exists after a lost response, list the endpoints and rotate the matching
+     * endpoint's secret.
      */
     suspend fun createWebhookEndpoint(
         name: String,
         url: String,
         eventTypes: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointWithSecretResource {
         return dev.octri.showcase.openai.methods.Organization.createOrganizationWebhookEndpoint(
             clientConfig,
             name,
             url,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves a webhook endpoint for the authenticated organization.
-     */
+    /** Retrieves a webhook endpoint for the authenticated organization. */
     suspend fun retrieveWebhookEndpoint(
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointBody {
         return dev.octri.showcase.openai.methods.Organization.retrieveOrganizationWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
-            options
+            options,
         )
     }
 
-    /**
-     * Updates a webhook endpoint for the authenticated organization.
-     */
+    /** Updates a webhook endpoint for the authenticated organization. */
     suspend fun updateWebhookEndpoint(
         webhookEndpointId: String,
         name: String? = null,
         url: String? = null,
         eventTypes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointBody {
         return dev.octri.showcase.openai.methods.Organization.updateOrganizationWebhookEndpoint(
             clientConfig,
@@ -1206,90 +1263,96 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             name,
             url,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes a webhook endpoint for the authenticated organization.
-     */
+    /** Deletes a webhook endpoint for the authenticated organization. */
     suspend fun deleteWebhookEndpoint(
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDeletedWebhookEndpointResource {
         return dev.octri.showcase.openai.methods.Organization.deleteOrganizationWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
-            options
+            options,
         )
     }
 
-    /**
-     * Rotates the signing secret for a webhook endpoint in the authenticated organization.
-     */
+    /** Rotates the signing secret for a webhook endpoint in the authenticated organization. */
     suspend fun rotateWebhookEndpointSigningSecret(
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointWithSecretResource {
-        return dev.octri.showcase.openai.methods.Organization.rotateOrganizationWebhookEndpointSigningSecret(
-            clientConfig,
-            webhookEndpointId,
-            keepOldSecretActiveFor24Hours,
-            options
-        )
+        return dev.octri.showcase.openai.methods.Organization
+            .rotateOrganizationWebhookEndpointSigningSecret(
+                clientConfig,
+                webhookEndpointId,
+                keepOldSecretActiveFor24Hours,
+                options,
+            )
     }
 
-    /**
-     * Sends a sample event to a webhook endpoint for the authenticated organization.
-     */
+    /** Sends a sample event to a webhook endpoint for the authenticated organization. */
     suspend fun testWebhookEndpoint(
         webhookEndpointId: String,
         eventType: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEndpointTestResultResource {
         return dev.octri.showcase.openai.methods.Organization.testOrganizationWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
             eventType,
-            options
+            options,
+        )
+    }
+
+    /** Returns webhook event types visible to the authenticated organization. */
+    suspend fun listWebhookEventTypes(
+        options: RequestOptions? = null
+    ): OrganizationWebhookEventTypeListResource {
+        return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEventTypes(
+            clientConfig,
+            options,
         )
     }
 
     /**
-     * Returns webhook event types visible to the authenticated organization.
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun listWebhookEventTypes(options: RequestOptions? = null): OrganizationWebhookEventTypeListResource {
-        return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEventTypes(clientConfig, options)
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OrganizationNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OrganizationNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an external key configuration for an organization. Provide the fields required for the chosen
-         * provider configuration, such as AWS, GCP, or Azure, and ensure its identifiers and key references match that
-         * provider's format. The response includes the created configuration and its identifier.
+         * Creates an external key configuration for an organization. Provide the fields required
+         * for the chosen provider configuration, such as AWS, GCP, or Azure, and ensure its
+         * identifiers and key references match that provider's format. The response includes the
+         * created configuration and its identifier.
          *
          * Add an external key config for an organization
          */
         suspend fun addanexternalkeyconfigforanorganization(
             body: V1OrganizationExternalKeysPostRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalKeyResource> {
-            return dev.octri.showcase.openai.methods.Organization.addanexternalkeyconfigforanorganizationWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .addanexternalkeyconfigforanorganizationWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Lists external key configurations registered to the organization. Filter the results by `purpose` and use
-         * `after` to continue listing from a prior result; the response includes pagination identifiers and a
-         * `has_more` indicator.
+         * Lists external key configurations registered to the organization. Filter the results by
+         * `purpose` and use `after` to continue listing from a prior result; the response includes
+         * pagination identifiers and a `has_more` indicator.
          *
          * List the external key configs registered on the user's organization
          */
@@ -1298,232 +1361,252 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             order: OrderEnum? = null,
             after: String? = null,
             purpose: ExternalKeyPurpose? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListExternalKeysResource> {
-            return dev.octri.showcase.openai.methods.Organization.listtheexternalkeyconfigsregisteredontheuserSorganizationWithRawResponse(
-                clientConfig,
-                limit,
-                order,
-                after,
-                purpose,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listtheexternalkeyconfigsregisteredontheuserSorganizationWithRawResponse(
+                    clientConfig,
+                    limit,
+                    order,
+                    after,
+                    purpose,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a stored external key registration for the organization. Use `external_key_id` to select the
-         * registration and inspect its provider details and identifiers.
+         * Retrieves a stored external key registration for the organization. Use `external_key_id`
+         * to select the registration and inspect its provider details and identifiers.
          *
          * Retrieve a stored external key registration for the user's organization.
          */
         suspend fun retrieveanexternalkeyregistration(
             externalKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalKeyResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveanexternalkeyregistrationWithRawResponse(
-                clientConfig,
-                externalKeyId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveanexternalkeyregistrationWithRawResponse(
+                    clientConfig,
+                    externalKeyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes an external key configuration registered to the organization. Supply `external_key_id` to select the
-         * configuration to remove; the response contains the configuration record.
+         * Deletes an external key configuration registered to the organization. Supply
+         * `external_key_id` to select the configuration to remove; the response contains the
+         * configuration record.
          *
          * Delete an external key config for the user's organization
          */
         suspend fun deleteanexternalkeyconfigfortheuserSorganization(
             externalKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalKeyResource> {
-            return dev.octri.showcase.openai.methods.Organization.deleteanexternalkeyconfigfortheuserSorganizationWithRawResponse(
-                clientConfig,
-                externalKeyId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deleteanexternalkeyconfigfortheuserSorganizationWithRawResponse(
+                    clientConfig,
+                    externalKeyId,
+                    options,
+                )
         }
 
         /**
-         * Verifies an external key configuration registered to the organization. Supply `external_key_id` to select the
-         * configuration; the response reports the validation status.
+         * Verifies an external key configuration registered to the organization. Supply
+         * `external_key_id` to select the configuration; the response reports the validation
+         * status.
          *
          * Validate an external key config for the user's organization
          */
         suspend fun validateanexternalkeyconfigfortheuserSorganization(
             externalKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ValidateExternalKeyResource> {
-            return dev.octri.showcase.openai.methods.Organization.validateanexternalkeyconfigfortheuserSorganizationWithRawResponse(
-                clientConfig,
-                externalKeyId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .validateanexternalkeyconfigfortheuserSorganizationWithRawResponse(
+                    clientConfig,
+                    externalKeyId,
+                    options,
+                )
         }
 
         /**
-         * Get the organization's default text watermarking model selection. Available only to organizations enabled for
-         * text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid
-         * Admin API key.
+         * Get the organization's default text watermarking model selection. Available only to
+         * organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code
+         * text_watermarking_unavailable, even with a valid Admin API key.
          */
-        suspend fun getorganizationtextwatermarkingsettings(options: RequestOptions? = null): SdkResponse<OrganizationTextWatermarkingResource> {
-            return dev.octri.showcase.openai.methods.Organization.getorganizationtextwatermarkingsettingsWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getorganizationtextwatermarkingsettings(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationTextWatermarkingResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .getorganizationtextwatermarkingsettingsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Replace the organization's default text watermarking model selection. The bare model ID covers every
-         * `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the
-         * resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send
-         * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
+         * Replace the organization's default text watermarking model selection. The bare model ID
+         * covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and
+         * `priority`. For `auto`, the resolved tier determines the selection. To enable both
+         * regular and ultrafast requests where supported, send `{"enabled_model_ids":
+         * ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
          * settings. Keep the bare model ID in generation requests.…
          */
         suspend fun updateorganizationtextwatermarkingsettings(
             enabledModelIds: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationTextWatermarkingResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateorganizationtextwatermarkingsettingsWithRawResponse(
-                clientConfig,
-                enabledModelIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateorganizationtextwatermarkingsettingsWithRawResponse(
+                    clientConfig,
+                    enabledModelIds,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the effective text watermarking settings for a project, including its selected model IDs and
-         * whether it inherits the organization default or uses a project override. Use `project_id` to identify the
-         * project; access is available only to organizations enabled for text watermarking.
+         * Retrieves the effective text watermarking settings for a project, including its selected
+         * model IDs and whether it inherits the organization default or uses a project override.
+         * Use `project_id` to identify the project; access is available only to organizations
+         * enabled for text watermarking.
          *
-         * Get a project's effective text watermarking model selection. If the project cannot see all selected
-         * fine-tuned models, the read fails with HTTP 409 and `error.code` set to
-         * `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays
-         * intact. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code
-         * text_watermarking_unavailable, even with a valid Admin API key.
+         * Get a project's effective text watermarking model selection. If the project cannot see
+         * all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to
+         * `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved
+         * selection stays intact. Available only to organizations enabled for text watermarking.
+         * Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid
+         * Admin API key.
          */
         suspend fun getprojecttextwatermarkingsettings(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectTextWatermarkingResource> {
-            return dev.octri.showcase.openai.methods.Organization.getprojecttextwatermarkingsettingsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .getprojecttextwatermarkingsettingsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates a project's text watermarking settings by replacing its selected model IDs or restoring the
-         * organization default. Use `source` to choose inheritance or a project override; an empty object reads the
-         * current settings without changing them. Use the `(ultrafast)` suffix only in watermarking settings, not in
-         * generation requests.
+         * Updates a project's text watermarking settings by replacing its selected model IDs or
+         * restoring the organization default. Use `source` to choose inheritance or a project
+         * override; an empty object reads the current settings without changing them. Use the
+         * `(ultrafast)` suffix only in watermarking settings, not in generation requests.
          *
-         * Replace a project's text watermarking selection or restore the organization default. The bare model ID covers
-         * every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the
-         * resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send
-         * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
-         * settings. Keep the bare model ID in generation…
+         * Replace a project's text watermarking selection or restore the organization default. The
+         * bare model ID covers every `service_tier` except `ultrafast`, including `default`,
+         * `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection.
+         * To enable both regular and ultrafast requests where supported, send
+         * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only
+         * in watermarking settings. Keep the bare model ID in generation…
          */
         suspend fun updateprojecttextwatermarkingsettings(
             projectId: String,
             enabledModelIds: List<String>? = null,
             source: ProjectTextWatermarkingSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectTextWatermarkingResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateprojecttextwatermarkingsettingsWithRawResponse(
-                clientConfig,
-                projectId,
-                enabledModelIds,
-                source,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateprojecttextwatermarkingsettingsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    enabledModelIds,
+                    source,
+                    options,
+                )
         }
 
-        /**
-         * Retrieve the organization bound to the Admin API key. Requires organization.read.
-         */
-        suspend fun getProfile(options: RequestOptions? = null): SdkResponse<TypedOrganizationResource> {
-            return dev.octri.showcase.openai.methods.Organization.getOrganizationProfileWithRawResponse(
-                clientConfig,
-                options
-            )
+        /** Retrieve the organization bound to the Admin API key. Requires organization.read. */
+        suspend fun getProfile(
+            options: RequestOptions? = null
+        ): SdkResponse<TypedOrganizationResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .getOrganizationProfileWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
-        /**
-         * Update the organization bound to the Admin API key. Requires organization.write.
-         */
+        /** Update the organization bound to the Admin API key. Requires organization.write. */
         suspend fun updateProfile(
             title: String? = null,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TypedOrganizationResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateOrganizationProfileWithRawResponse(
-                clientConfig,
-                title,
-                description,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateOrganizationProfileWithRawResponse(
+                    clientConfig,
+                    title,
+                    description,
+                    options,
+                )
+        }
+
+        /** Retrieve the enabled tiers for the organization bound to the Admin API key. */
+        suspend fun retrieveorganizationservicetiersettings(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationServiceTierSettingsResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveorganizationservicetiersettingsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the enabled tiers for the organization bound to the Admin API key.
-         */
-        suspend fun retrieveorganizationservicetiersettings(options: RequestOptions? = null): SdkResponse<OrganizationServiceTierSettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveorganizationservicetiersettingsWithRawResponse(
-                clientConfig,
-                options
-            )
-        }
-
-        /**
-         * Choose which service tiers requests in this organization can use. Requires organization.read and
-         * organization.write. See `service_tier` in the Responses API.
+         * Choose which service tiers requests in this organization can use. Requires
+         * organization.read and organization.write. See `service_tier` in the Responses API.
          */
         suspend fun updateorganizationservicetiersettings(
             enabledTiers: List<ProjectOptionalServiceTier>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationServiceTierSettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateorganizationservicetiersettingsWithRawResponse(
-                clientConfig,
-                enabledTiers,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateorganizationservicetiersettingsWithRawResponse(
+                    clientConfig,
+                    enabledTiers,
+                    options,
+                )
+        }
+
+        /** Retrieve the organization policy for creating new project-attached keys. */
+        suspend fun retrieveorganizationApIkeysettings(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationApiKeySettingsResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveorganizationApIkeysettingsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the organization policy for creating new project-attached keys.
-         */
-        suspend fun retrieveorganizationApIkeysettings(options: RequestOptions? = null): SdkResponse<OrganizationApiKeySettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveorganizationApIkeysettingsWithRawResponse(
-                clientConfig,
-                options
-            )
-        }
-
-        /**
-         * Updates the organization's policy for creating project-attached API keys. Provide `creation` with at least
-         * one key type to change; key types you omit retain their current policies. You need the `organization.read`
-         * and `organization.write` scopes.
+         * Updates the organization's policy for creating project-attached API keys. Provide
+         * `creation` with at least one key type to change; key types you omit retain their current
+         * policies. You need the `organization.read` and `organization.write` scopes.
          *
-         * Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted
-         * key types retain their current policy.
+         * Update which project-attached keys can be created. Requires organization.read and
+         * organization.write. Omitted key types retain their current policy.
          */
         suspend fun updateorganizationApIkeysettings(
             creation: ApiKeyCreationSettingsInputParam,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationApiKeySettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateorganizationApIkeysettingsWithRawResponse(
-                clientConfig,
-                creation,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateorganizationApIkeysettingsWithRawResponse(
+                    clientConfig,
+                    creation,
+                    options,
+                )
         }
 
         /**
-         * Lists OIDC workload identity providers registered in the authenticated Admin API key's organization. Use
-         * `limit` to control the page size, `order` to choose the sort direction, and `after` to continue from a
-         * previous result.
+         * Lists OIDC workload identity providers registered in the authenticated Admin API key's
+         * organization. Use `limit` to control the page size, `order` to choose the sort direction,
+         * and `after` to continue from a previous result.
          *
          * List OIDC providers in the authenticated Admin API key's organization.
          */
@@ -1531,21 +1614,23 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: ListPlatformworkloadidentityprovidersOrder? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformProviderListResource> {
-            return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityprovidersWithRawResponse(
-                clientConfig,
-                limit,
-                order,
-                after,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listPlatformworkloadidentityprovidersWithRawResponse(
+                    clientConfig,
+                    limit,
+                    order,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates an OIDC workload identity provider for keyless project service-account authentication. Supply `name`,
-         * `type`, `issuer`, and `audience`; `type` must be `oidc`. You can also provide verification settings,
-         * attribute transformations, a description, and an enabled state.
+         * Creates an OIDC workload identity provider for keyless project service-account
+         * authentication. Supply `name`, `type`, `issuer`, and `audience`; `type` must be `oidc`.
+         * You can also provide verification settings, attribute transformations, a description, and
+         * an enabled state.
          *
          * Register an OIDC provider for keyless project service-account authentication.
          */
@@ -1558,20 +1643,21 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             attributeTransformations: List<TransformationParam>? = null,
             enabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformProvider> {
-            return dev.octri.showcase.openai.methods.Organization.createPlatformworkloadidentityproviderWithRawResponse(
-                clientConfig,
-                name,
-                type,
-                issuer,
-                audience,
-                verification,
-                description,
-                attributeTransformations,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .createPlatformworkloadidentityproviderWithRawResponse(
+                    clientConfig,
+                    name,
+                    type,
+                    issuer,
+                    audience,
+                    verification,
+                    description,
+                    attributeTransformations,
+                    enabled,
+                    options,
+                )
         }
 
         /**
@@ -1582,20 +1668,21 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun retrievePlatformworkloadidentityprovider(
             workloadIdentityProviderId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformProvider> {
-            return dev.octri.showcase.openai.methods.Organization.retrievePlatformworkloadidentityproviderWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrievePlatformworkloadidentityproviderWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    options,
+                )
         }
 
         /**
-         * Updates supplied fields on a workload identity provider while preserving fields you omit. Provide only the
-         * settings you want to change; string values for `name`, `issuer`, and `audience` must not be empty. You can
-         * update verification settings and attribute transformations as well as the provider metadata and enabled
-         * state.
+         * Updates supplied fields on a workload identity provider while preserving fields you omit.
+         * Provide only the settings you want to change; string values for `name`, `issuer`, and
+         * `audience` must not be empty. You can update verification settings and attribute
+         * transformations as well as the provider metadata and enabled state.
          *
          * Update supplied provider fields, preserving omitted fields.
          */
@@ -1608,43 +1695,46 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             attributeTransformations: List<TransformationParam>? = null,
             enabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformProvider> {
-            return dev.octri.showcase.openai.methods.Organization.updatePlatformworkloadidentityproviderWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                name,
-                issuer,
-                audience,
-                verification,
-                description,
-                attributeTransformations,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updatePlatformworkloadidentityproviderWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    name,
+                    issuer,
+                    audience,
+                    verification,
+                    description,
+                    attributeTransformations,
+                    enabled,
+                    options,
+                )
         }
 
         /**
-         * Deletes a workload identity provider from the authenticated organization. Delete all federation rules for the
-         * provider before removing it. The response confirms deletion and identifies the provider.
+         * Deletes a workload identity provider from the authenticated organization. Delete all
+         * federation rules for the provider before removing it. The response confirms deletion and
+         * identifies the provider.
          *
          * Delete a provider after deleting all its federation rules.
          */
         suspend fun deletePlatformworkloadidentityprovider(
             workloadIdentityProviderId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformProviderDeletedResource> {
-            return dev.octri.showcase.openai.methods.Organization.deletePlatformworkloadidentityproviderWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deletePlatformworkloadidentityproviderWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    options,
+                )
         }
 
         /**
-         * Lists federation rules associated with a workload identity provider and project service accounts. Use
-         * `service_account_id` to filter the rules by service account, and use `limit`, `order`, and `after` to control
-         * and continue the listing.
+         * Lists federation rules associated with a workload identity provider and project service
+         * accounts. Use `service_account_id` to filter the rules by service account, and use
+         * `limit`, `order`, and `after` to control and continue the listing.
          *
          * List the provider's federation rules to project service accounts.
          */
@@ -1654,23 +1744,24 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             order: ListPlatformworkloadidentityfederationrulesOrder? = null,
             after: String? = null,
             serviceAccountId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformFederationRuleListResource> {
-            return dev.octri.showcase.openai.methods.Organization.listPlatformworkloadidentityfederationrulesWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                limit,
-                order,
-                after,
-                serviceAccountId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listPlatformworkloadidentityfederationrulesWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    limit,
+                    order,
+                    after,
+                    serviceAccountId,
+                    options,
+                )
         }
 
         /**
-         * Creates a federation rule that maps verified token attributes to an existing project service account. Supply
-         * `project_id`, `service_account_id`, and `attribute_matchers`; you can also set permissions, a name, a
-         * description, and whether the rule is enabled.
+         * Creates a federation rule that maps verified token attributes to an existing project
+         * service account. Supply `project_id`, `service_account_id`, and `attribute_matchers`; you
+         * can also set permissions, a name, a description, and whether the rule is enabled.
          *
          * Bind verified token attributes to an existing project service account.
          */
@@ -1678,51 +1769,54 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             workloadIdentityProviderId: String,
             projectId: String,
             serviceAccountId: String,
-            attributeMatchers: Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
+            attributeMatchers:
+                Map<String, CreatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>,
             name: String? = null,
             description: String? = null,
             permissions: CreatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
             enabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformFederationRule> {
-            return dev.octri.showcase.openai.methods.Organization.createPlatformworkloadidentityfederationruleWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                projectId,
-                serviceAccountId,
-                attributeMatchers,
-                name,
-                description,
-                permissions,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .createPlatformworkloadidentityfederationruleWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    projectId,
+                    serviceAccountId,
+                    attributeMatchers,
+                    name,
+                    description,
+                    permissions,
+                    enabled,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a federation rule owned by the authenticated organization and associated with a workload identity
-         * provider. Use both identifiers to select the rule whose project, service account, matchers, and permissions
-         * you need.
+         * Retrieves a federation rule owned by the authenticated organization and associated with a
+         * workload identity provider. Use both identifiers to select the rule whose project,
+         * service account, matchers, and permissions you need.
          *
          * Retrieve a federation rule owned by the authenticated organization and provider.
          */
         suspend fun retrievePlatformworkloadidentityfederationrule(
             workloadIdentityProviderId: String,
             workloadIdentityFederationRuleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformFederationRule> {
-            return dev.octri.showcase.openai.methods.Organization.retrievePlatformworkloadidentityfederationruleWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                workloadIdentityFederationRuleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrievePlatformworkloadidentityfederationruleWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    workloadIdentityFederationRuleId,
+                    options,
+                )
         }
 
         /**
-         * Updates supplied matcher, permission, and metadata fields on a workload identity federation rule. Send only
-         * the fields you want to change; omitted fields retain their current values. You can also change whether the
-         * rule is enabled.
+         * Updates supplied matcher, permission, and metadata fields on a workload identity
+         * federation rule. Send only the fields you want to change; omitted fields retain their
+         * current values. You can also change whether the rule is enabled.
          *
          * Update supplied matcher, permission, metadata, or enabled fields.
          */
@@ -1731,121 +1825,133 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             workloadIdentityFederationRuleId: String,
             name: String? = null,
             description: String? = null,
-            attributeMatchers: Map<String, UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue>? =
+            attributeMatchers:
+                Map<
+                    String,
+                    UpdatePlatformWorkloadIdentityFederationRuleBodyAttributeMatchersValue,
+                >? =
                 null,
             permissions: UpdatePlatformWorkloadIdentityFederationRuleBodyPermissions? = null,
             enabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformFederationRule> {
-            return dev.octri.showcase.openai.methods.Organization.updatePlatformworkloadidentityfederationruleWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                workloadIdentityFederationRuleId,
-                name,
-                description,
-                attributeMatchers,
-                permissions,
-                enabled,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updatePlatformworkloadidentityfederationruleWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    workloadIdentityFederationRuleId,
+                    name,
+                    description,
+                    attributeMatchers,
+                    permissions,
+                    enabled,
+                    options,
+                )
         }
 
         /**
-         * Deletes a federation rule linking a workload identity provider to a project service account. Identify both
-         * the provider and the rule to remove. The response confirms deletion and identifies the rule.
+         * Deletes a federation rule linking a workload identity provider to a project service
+         * account. Identify both the provider and the rule to remove. The response confirms
+         * deletion and identifies the rule.
          *
          * Delete a federation rule to a project service account.
          */
         suspend fun deletePlatformworkloadidentityfederationrule(
             workloadIdentityProviderId: String,
             workloadIdentityFederationRuleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PlatformFederationRuleDeletedResource> {
-            return dev.octri.showcase.openai.methods.Organization.deletePlatformworkloadidentityfederationruleWithRawResponse(
-                clientConfig,
-                workloadIdentityProviderId,
-                workloadIdentityFederationRuleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deletePlatformworkloadidentityfederationruleWithRawResponse(
+                    clientConfig,
+                    workloadIdentityProviderId,
+                    workloadIdentityFederationRuleId,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the organization's API key expiry policy. A null maximum means the organization does not require
-         * expiration. Individual projects can set a stricter limit.
+         * Retrieve the organization's API key expiry policy. A null maximum means the organization
+         * does not require expiration. Individual projects can set a stricter limit.
          */
-        suspend fun getApiKeyExpiryPolicy(options: RequestOptions? = null): SdkResponse<OrganizationApiKeyExpiryPolicyResource> {
-            return dev.octri.showcase.openai.methods.Organization.getOrganizationApiKeyExpiryPolicyWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getApiKeyExpiryPolicy(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationApiKeyExpiryPolicyResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .getOrganizationApiKeyExpiryPolicyWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only
-         * one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`.
-         * If `effective_max_expiry_seconds` is null, expiration is optional.
+         * Retrieve the project's saved API key expiry limit and the effective limit. The shorter
+         * limit applies. If only one limit is set, it applies. When the limits are equal,
+         * `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is
+         * null, expiration is optional.
          */
         suspend fun getProjectApiKeyExpiryPolicy(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectApiKeyExpiryPolicyResource> {
-            return dev.octri.showcase.openai.methods.Organization.getProjectApiKeyExpiryPolicyWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .getProjectApiKeyExpiryPolicyWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieve the configured default and enabled service tiers for a project.
-         */
+        /** Retrieve the configured default and enabled service tiers for a project. */
         suspend fun retrieveprojectservicetiersettings(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceTierSettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveprojectservicetiersettingsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveprojectservicetiersettingsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Update the default or enabled service tiers atomically. Supply at least one field. Omitted fields keep their
-         * current values.
+         * Update the default or enabled service tiers atomically. Supply at least one field.
+         * Omitted fields keep their current values.
          */
         suspend fun updateprojectservicetiersettings(
             projectId: String,
             default: ProjectDefaultServiceTier? = null,
             enabledTiers: List<ProjectOptionalServiceTier>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectServiceTierSettingsResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateprojectservicetiersettingsWithRawResponse(
-                clientConfig,
-                projectId,
-                default,
-                enabledTiers,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateprojectservicetiersettingsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    default,
+                    enabledTiers,
+                    options,
+                )
         }
 
-        /**
-         * Retrieve an immutable trigger or recovery snapshot, retained for 30 days.
-         */
+        /** Retrieve an immutable trigger or recovery snapshot, retained for 30 days. */
         suspend fun retrieveahealthalert(
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveahealthalertWithRawResponse(
-                clientConfig,
-                alertId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveahealthalertWithRawResponse(
+                    clientConfig,
+                    alertId,
+                    options,
+                )
         }
 
         /**
-         * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that defines when the
-         * rule is triggered; you can also configure its enabled state, filters, and notifications.
+         * Creates an organization-owned health alert rule. Provide a `name` and a `condition` that
+         * defines when the rule is triggered; you can also configure its enabled state, filters,
+         * and notifications.
          *
          * Create an organization-owned health alert rule.
          */
@@ -1855,22 +1961,24 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled: Boolean? = null,
             filters: AlertRuleFiltersParams? = null,
             notifications: AlertRuleNotificationsParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.createahealthalertruleWithRawResponse(
-                clientConfig,
-                name,
-                condition,
-                enabled,
-                filters,
-                notifications,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .createahealthalertruleWithRawResponse(
+                    clientConfig,
+                    name,
+                    condition,
+                    enabled,
+                    filters,
+                    notifications,
+                    options,
+                )
         }
 
         /**
-         * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and use `limit` to
-         * control the page size. Follow the `next` cursor to continue, even when a page contains no data.
+         * Lists organization-owned health alert rules. Filter results by `type` or `enabled`, and
+         * use `limit` to control the page size. Follow the `next` cursor to continue, even when a
+         * page contains no data.
          *
          * List organization-owned health alert rules. Follow next even when a page has no data.
          */
@@ -1879,41 +1987,45 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled: Boolean? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRulePageResource> {
-            return dev.octri.showcase.openai.methods.Organization.listhealthalertrulesWithRawResponse(
-                clientConfig,
-                type,
-                enabled,
-                limit,
-                page,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listhealthalertrulesWithRawResponse(
+                    clientConfig,
+                    type,
+                    enabled,
+                    limit,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the current configuration of an organization-owned health alert rule. Use the alert rule identifier
-         * to inspect its condition, filters, notification settings, enabled state, and version.
+         * Retrieves the current configuration of an organization-owned health alert rule. Use the
+         * alert rule identifier to inspect its condition, filters, notification settings, enabled
+         * state, and version.
          *
          * Retrieve the current configuration of an organization-owned health alert rule.
          */
         suspend fun retrieveahealthalertrule(
             alertRuleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveahealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveahealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    options,
+                )
         }
 
         /**
-         * Updates an organization-owned health alert rule while preserving omitted fields. Supply the current
-         * `expected_version` to apply changes to the version you intend to update; create a new rule to change the
-         * condition type.
+         * Updates an organization-owned health alert rule while preserving omitted fields. Supply
+         * the current `expected_version` to apply changes to the version you intend to update;
+         * create a new rule to change the condition type.
          *
-         * Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+         * Update an organization-owned health alert rule using its current version. Omitted fields
+         * are preserved.
          */
         suspend fun updateahealthalertrule(
             alertRuleId: String,
@@ -1923,62 +2035,67 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             condition: UpdateHealthAlertRuleBodyCondition? = null,
             filters: AlertRuleFiltersParams? = null,
             notifications: UpdateAlertRuleNotificationsParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateahealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                expectedVersion,
-                name,
-                enabled,
-                condition,
-                filters,
-                notifications,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateahealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    expectedVersion,
+                    name,
+                    enabled,
+                    condition,
+                    filters,
+                    notifications,
+                    options,
+                )
         }
 
         /**
-         * Deletes an organization-owned health alert rule. Provide its current `expected_version` to apply the deletion
-         * against the version you intend to remove.
+         * Deletes an organization-owned health alert rule. Provide its current `expected_version`
+         * to apply the deletion against the version you intend to remove.
          *
          * Delete an organization-owned health alert rule using its current version.
          */
         suspend fun deleteahealthalertrule(
             alertRuleId: String,
             expectedVersion: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedHealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.deleteahealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                expectedVersion,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deleteahealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    expectedVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a retained health alert notification owned by a project. Use the notification ID from the webhook's
-         * `data.id` and the owning `project_id` to retrieve its recorded measurements and evaluation window.
+         * Retrieves a retained health alert notification owned by a project. Use the notification
+         * ID from the webhook's `data.id` and the owning `project_id` to retrieve its recorded
+         * measurements and evaluation window.
          *
-         * Retrieve a retained notification owned by this project using an organization Admin API key.
+         * Retrieve a retained notification owned by this project using an organization Admin API
+         * key.
          */
         suspend fun retrieveaprojecthealthalert(
             alertId: String,
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveaprojecthealthalertWithRawResponse(
-                clientConfig,
-                alertId,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveaprojecthealthalertWithRawResponse(
+                    clientConfig,
+                    alertId,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the rule's project filters
-         * are bound to the project identified in the URL.
+         * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the
+         * rule's project filters are bound to the project identified in the URL.
          *
          * Create a project-owned health alert rule. Project filters are bound to the URL project.
          */
@@ -1989,23 +2106,25 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled: Boolean? = null,
             filters: AlertRuleFiltersParams? = null,
             notifications: AlertRuleNotificationsParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.createaprojecthealthalertruleWithRawResponse(
-                clientConfig,
-                projectId,
-                name,
-                condition,
-                enabled,
-                filters,
-                notifications,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .createaprojecthealthalertruleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    name,
+                    condition,
+                    enabled,
+                    filters,
+                    notifications,
+                    options,
+                )
         }
 
         /**
-         * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-         * `next` cursor to continue through pages even when a page contains no data.
+         * Lists health alert rules owned by a project. Filter the results by rule `type` or
+         * `enabled`, and follow the `next` cursor to continue through pages even when a page
+         * contains no data.
          *
          * List health alert rules owned by this project. Follow next even when a page has no data.
          */
@@ -2015,43 +2134,48 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             enabled: Boolean? = null,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRulePageResource> {
-            return dev.octri.showcase.openai.methods.Organization.listprojecthealthalertrulesWithRawResponse(
-                clientConfig,
-                projectId,
-                type,
-                enabled,
-                limit,
-                page,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listprojecthealthalertrulesWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    type,
+                    enabled,
+                    limit,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the current configuration of a health alert rule owned by a project. Use the project and alert rule
-         * identifiers to inspect the rule's condition, filters, notification settings, enabled state, and version.
+         * Retrieves the current configuration of a health alert rule owned by a project. Use the
+         * project and alert rule identifiers to inspect the rule's condition, filters, notification
+         * settings, enabled state, and version.
          *
          * Retrieve the current configuration of a health alert rule owned by this project.
          */
         suspend fun retrieveaprojecthealthalertrule(
             alertRuleId: String,
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveaprojecthealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveaprojecthealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates a project-owned health alert rule while preserving omitted fields. Supply the current
-         * `expected_version` in the body, and create a new rule if you need to change the condition type.
+         * Updates a project-owned health alert rule while preserving omitted fields. Supply the
+         * current `expected_version` in the body, and create a new rule if you need to change the
+         * condition type.
          *
-         * Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+         * Update a project-owned health alert rule using its current version. Omitted fields are
+         * preserved.
          */
         suspend fun updateaprojecthealthalertrule(
             alertRuleId: String,
@@ -2062,25 +2186,26 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             condition: UpdateHealthAlertRuleBodyCondition? = null,
             filters: AlertRuleFiltersParams? = null,
             notifications: UpdateAlertRuleNotificationsParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.updateaprojecthealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                projectId,
-                expectedVersion,
-                name,
-                enabled,
-                condition,
-                filters,
-                notifications,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateaprojecthealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    projectId,
+                    expectedVersion,
+                    name,
+                    enabled,
+                    condition,
+                    filters,
+                    notifications,
+                    options,
+                )
         }
 
         /**
-         * Deletes a health alert rule owned by a project. Provide the rule's current `expected_version` so the deletion
-         * applies to the version you intend to remove.
+         * Deletes a health alert rule owned by a project. Provide the rule's current
+         * `expected_version` so the deletion applies to the version you intend to remove.
          *
          * Delete a project-owned health alert rule using its current version.
          */
@@ -2088,143 +2213,140 @@ class OrganizationNamespace(private val clientConfig: ClientConfig) {
             alertRuleId: String,
             projectId: String,
             expectedVersion: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedHealthAlertRuleResource> {
-            return dev.octri.showcase.openai.methods.Organization.deleteaprojecthealthalertruleWithRawResponse(
-                clientConfig,
-                alertRuleId,
-                projectId,
-                expectedVersion,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deleteaprojecthealthalertruleWithRawResponse(
+                    clientConfig,
+                    alertRuleId,
+                    projectId,
+                    expectedVersion,
+                    options,
+                )
         }
 
-        /**
-         * Returns webhook endpoints for the authenticated organization in creation order.
-         */
+        /** Returns webhook endpoints for the authenticated organization in creation order. */
         suspend fun listWebhookEndpoints(
             limit: Long? = null,
             after: String? = null,
             order: CreationOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointListResource> {
-            return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEndpointsWithRawResponse(
-                clientConfig,
-                limit,
-                after,
-                order,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .listOrganizationWebhookEndpointsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    after,
+                    order,
+                    options,
+                )
         }
 
         /**
-         * Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already
-         * exists after a lost response, list the endpoints and rotate the matching endpoint's secret.
+         * Creates a webhook endpoint and returns its signing secret once. If a retry reports that
+         * the URL already exists after a lost response, list the endpoints and rotate the matching
+         * endpoint's secret.
          */
         suspend fun createWebhookEndpoint(
             name: String,
             url: String,
             eventTypes: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointWithSecretResource> {
-            return dev.octri.showcase.openai.methods.Organization.createOrganizationWebhookEndpointWithRawResponse(
-                clientConfig,
-                name,
-                url,
-                eventTypes,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .createOrganizationWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    name,
+                    url,
+                    eventTypes,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves a webhook endpoint for the authenticated organization.
-         */
+        /** Retrieves a webhook endpoint for the authenticated organization. */
         suspend fun retrieveWebhookEndpoint(
             webhookEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointBody> {
-            return dev.octri.showcase.openai.methods.Organization.retrieveOrganizationWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .retrieveOrganizationWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    options,
+                )
         }
 
-        /**
-         * Updates a webhook endpoint for the authenticated organization.
-         */
+        /** Updates a webhook endpoint for the authenticated organization. */
         suspend fun updateWebhookEndpoint(
             webhookEndpointId: String,
             name: String? = null,
             url: String? = null,
             eventTypes: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointBody> {
-            return dev.octri.showcase.openai.methods.Organization.updateOrganizationWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                name,
-                url,
-                eventTypes,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .updateOrganizationWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    name,
+                    url,
+                    eventTypes,
+                    options,
+                )
         }
 
-        /**
-         * Deletes a webhook endpoint for the authenticated organization.
-         */
+        /** Deletes a webhook endpoint for the authenticated organization. */
         suspend fun deleteWebhookEndpoint(
             webhookEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDeletedWebhookEndpointResource> {
-            return dev.octri.showcase.openai.methods.Organization.deleteOrganizationWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .deleteOrganizationWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    options,
+                )
         }
 
-        /**
-         * Rotates the signing secret for a webhook endpoint in the authenticated organization.
-         */
+        /** Rotates the signing secret for a webhook endpoint in the authenticated organization. */
         suspend fun rotateWebhookEndpointSigningSecret(
             webhookEndpointId: String,
             keepOldSecretActiveFor24Hours: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointWithSecretResource> {
-            return dev.octri.showcase.openai.methods.Organization.rotateOrganizationWebhookEndpointSigningSecretWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                keepOldSecretActiveFor24Hours,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .rotateOrganizationWebhookEndpointSigningSecretWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    keepOldSecretActiveFor24Hours,
+                    options,
+                )
         }
 
-        /**
-         * Sends a sample event to a webhook endpoint for the authenticated organization.
-         */
+        /** Sends a sample event to a webhook endpoint for the authenticated organization. */
         suspend fun testWebhookEndpoint(
             webhookEndpointId: String,
             eventType: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWebhookEndpointTestResultResource> {
-            return dev.octri.showcase.openai.methods.Organization.testOrganizationWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                eventType,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Organization
+                .testOrganizationWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    eventType,
+                    options,
+                )
         }
 
-        /**
-         * Returns webhook event types visible to the authenticated organization.
-         */
-        suspend fun listWebhookEventTypes(options: RequestOptions? = null): SdkResponse<OrganizationWebhookEventTypeListResource> {
-            return dev.octri.showcase.openai.methods.Organization.listOrganizationWebhookEventTypesWithRawResponse(
-                clientConfig,
-                options
-            )
+        /** Returns webhook event types visible to the authenticated organization. */
+        suspend fun listWebhookEventTypes(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationWebhookEventTypeListResource> {
+            return dev.octri.showcase.openai.methods.Organization
+                .listOrganizationWebhookEventTypesWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
-
     }
 }

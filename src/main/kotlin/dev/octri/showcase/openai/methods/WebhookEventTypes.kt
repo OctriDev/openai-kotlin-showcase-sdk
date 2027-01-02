@@ -12,20 +12,21 @@ import dev.octri.showcase.openai.models.WebhookEventTypeListResource
 
 object WebhookEventTypes {
 
-    /**
-     * Returns webhook event types visible to the authenticated project.
-     */
+    /** Returns webhook event types visible to the authenticated project. */
     suspend fun listWebhookEventTypes(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEventTypeListResource {
         return listWebhookEventTypesWithRawResponse(clientConfig, options).data
     }
 
-    /** [listWebhookEventTypes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listWebhookEventTypes], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listWebhookEventTypesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEventTypeListResource> {
         return SdkClient.request<WebhookEventTypeListResource>(
             SdkClient.RequestSpec(
@@ -34,9 +35,8 @@ object WebhookEventTypes {
                 config = clientConfig,
                 operationId = "listWebhookEventTypes",
                 options = options,
-                errors = mapOf("401" to ErrorResponse::class.java)
+                errors = mapOf("401" to ErrorResponse::class.java),
             )
         )
     }
-
 }

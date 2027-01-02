@@ -17,25 +17,26 @@ import dev.octri.showcase.openai.models.UpdateProjectDataRetentionBodyRetentionT
 object DataRetention {
 
     /**
-     * Retrieves the data retention controls configured for the organization. Use this operation to inspect the
-     * organization's current retention setting when reviewing its data handling configuration.
+     * Retrieves the data retention controls configured for the organization. Use this operation to
+     * inspect the organization's current retention setting when reviewing its data handling
+     * configuration.
      *
      * Retrieves organization data retention controls.
      */
     suspend fun retrieveOrganizationDataRetention(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDataRetention {
         return retrieveOrganizationDataRetentionWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [retrieveOrganizationDataRetention], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveOrganizationDataRetention], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveOrganizationDataRetentionWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDataRetention> {
         return SdkClient.request<OrganizationDataRetention>(
             SdkClient.RequestSpec(
@@ -44,14 +45,19 @@ object DataRetention {
                 config = clientConfig,
                 operationId = "retrieveOrganizationDataRetention",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the data retention controls configured for the organization. Supply `retention_type` to set the desired
-     * retention mode from the supported options. The response returns the updated organization data retention setting.
+     * Updates the data retention controls configured for the organization. Supply `retention_type`
+     * to set the desired retention mode from the supported options. The response returns the
+     * updated organization data retention setting.
      *
      * Updates organization data retention controls.
      *
@@ -60,19 +66,20 @@ object DataRetention {
     suspend fun updateOrganizationDataRetention(
         clientConfig: ClientConfig,
         retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDataRetention {
-        return updateOrganizationDataRetentionWithRawResponse(clientConfig, retentionType, options).data
+        return updateOrganizationDataRetentionWithRawResponse(clientConfig, retentionType, options)
+            .data
     }
 
     /**
-     * [updateOrganizationDataRetention], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateOrganizationDataRetention], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateOrganizationDataRetentionWithRawResponse(
         clientConfig: ClientConfig,
         retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDataRetention> {
         return SdkClient.request<OrganizationDataRetention>(
             SdkClient.RequestSpec(
@@ -82,18 +89,20 @@ object DataRetention {
                 body = SdkClient.bodyMap("retention_type" to retentionType),
                 operationId = "updateOrganizationDataRetention",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the data retention controls configured for a project. Use `project_id` to identify the project whose
-     * setting you want to inspect. The response includes the configured retention type.
+     * Retrieves the data retention controls configured for a project. Use `project_id` to identify
+     * the project whose setting you want to inspect. The response includes the configured retention
+     * type.
      *
      * Retrieves project data retention controls.
      *
@@ -102,19 +111,19 @@ object DataRetention {
     suspend fun retrieveProjectDataRetention(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectDataRetention {
         return retrieveProjectDataRetentionWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [retrieveProjectDataRetention], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveProjectDataRetention], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveProjectDataRetentionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectDataRetention> {
         return SdkClient.request<ProjectDataRetention>(
             SdkClient.RequestSpec(
@@ -124,18 +133,20 @@ object DataRetention {
                 config = clientConfig,
                 operationId = "retrieveProjectDataRetention",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the data retention controls for a project. Set `retention_type` to the desired retention setting; the
-     * value must be one of the supported types. The response returns the project's configured retention type.
+     * Updates the data retention controls for a project. Set `retention_type` to the desired
+     * retention setting; the value must be one of the supported types. The response returns the
+     * project's configured retention type.
      *
      * Updates project data retention controls.
      *
@@ -146,19 +157,26 @@ object DataRetention {
         clientConfig: ClientConfig,
         projectId: String,
         retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectDataRetention {
-        return updateProjectDataRetentionWithRawResponse(clientConfig, projectId, retentionType, options).data
+        return updateProjectDataRetentionWithRawResponse(
+                clientConfig,
+                projectId,
+                retentionType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectDataRetention], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateProjectDataRetention], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectDataRetentionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectDataRetention> {
         return SdkClient.request<ProjectDataRetention>(
             SdkClient.RequestSpec(
@@ -169,13 +187,13 @@ object DataRetention {
                 body = SdkClient.bodyMap("retention_type" to retentionType),
                 operationId = "updateProjectDataRetention",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -15,19 +15,25 @@ import dev.octri.showcase.openai.models.UpdateProjectSpendLimitBodyIntervalEnum
 
 class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the organization's hard spend limit. Use this operation to inspect the configured threshold, currency,
-     * evaluation interval, enforcement state, and notification settings.
+     * Retrieves the organization's hard spend limit. Use this operation to inspect the configured
+     * threshold, currency, evaluation interval, enforcement state, and notification settings.
      *
      * Get the organization's hard spend limit.
      */
-    suspend fun retrieveOrganization(options: RequestOptions? = null): OrganizationSpendLimitResource {
-        return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsOrganization(clientConfig, options)
+    suspend fun retrieveOrganization(
+        options: RequestOptions? = null
+    ): OrganizationSpendLimitResource {
+        return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsOrganization(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`, `currency`, and `interval`;
-     * `notification_channel` can be omitted to retain its current settings or set to null to reset to owner-only
-     * notifications. The response contains the configured limit and its enforcement and notification settings.
+     * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`,
+     * `currency`, and `interval`; `notification_channel` can be omitted to retain its current
+     * settings or set to null to reset to owner-only notifications. The response contains the
+     * configured limit and its enforcement and notification settings.
      *
      * Create or replace the organization's hard spend limit.
      */
@@ -36,7 +42,7 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
         currency: UpdateOrganizationSpendLimitBodyCurrencyEnum,
         interval: UpdateOrganizationSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendLimitResource {
         return dev.octri.showcase.openai.methods.SpendLimits.updateSpendLimitsOrganization(
             clientConfig,
@@ -44,48 +50,64 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the organization's hard spend limit. Use this operation when you want to remove the organization-level
-     * spending threshold. The response confirms whether the limit was deleted.
+     * Deletes the organization's hard spend limit. Use this operation when you want to remove the
+     * organization-level spending threshold. The response confirms whether the limit was deleted.
      *
      * Delete the organization's hard spend limit.
      */
-    suspend fun deleteOrganization(options: RequestOptions? = null): OrganizationSpendLimitDeletedResource {
-        return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsOrganization(clientConfig, options)
-    }
-
-    /**
-     * Retrieves the hard spend limit configured for a project. Use the project identifier to inspect its threshold,
-     * currency, evaluation interval, enforcement state, and notification settings.
-     *
-     * Get a project's hard spend limit.
-     */
-    suspend fun retrieveProject(projectId: String, options: RequestOptions? = null): ProjectSpendLimitResource {
-        return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsProject(
+    suspend fun deleteOrganization(
+        options: RequestOptions? = null
+    ): OrganizationSpendLimitDeletedResource {
+        return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsOrganization(
             clientConfig,
-            projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a project's hard spend limit. Use `project_id` to identify the project whose spending threshold you want
-     * to remove. The response confirms whether the limit was deleted.
+     * Retrieves the hard spend limit configured for a project. Use the project identifier to
+     * inspect its threshold, currency, evaluation interval, enforcement state, and notification
+     * settings.
      *
-     * Delete a project's hard spend limit.
+     * Get a project's hard spend limit.
      */
-    suspend fun deleteProject(projectId: String, options: RequestOptions? = null): ProjectSpendLimitDeletedResource {
-        return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsProject(clientConfig, projectId, options)
+    suspend fun retrieveProject(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectSpendLimitResource {
+        return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsProject(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`, and `interval`; you can
-     * also configure notification settings or leave them unchanged. The response contains the resulting spend limit
-     * configuration.
+     * Deletes a project's hard spend limit. Use `project_id` to identify the project whose spending
+     * threshold you want to remove. The response confirms whether the limit was deleted.
+     *
+     * Delete a project's hard spend limit.
+     */
+    suspend fun deleteProject(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectSpendLimitDeletedResource {
+        return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsProject(
+            clientConfig,
+            projectId,
+            options,
+        )
+    }
+
+    /**
+     * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`, and
+     * `interval`; you can also configure notification settings or leave them unchanged. The
+     * response contains the resulting spend limit configuration.
      *
      * Create or replace a project's hard spend limit.
      */
@@ -95,7 +117,7 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
         currency: UpdateProjectSpendLimitBodyCurrencyEnum,
         interval: UpdateProjectSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendLimitResource {
         return dev.octri.showcase.openai.methods.SpendLimits.updateProjectSpendLimit(
             clientConfig,
@@ -104,33 +126,43 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SpendLimitsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SpendLimitsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the organization's hard spend limit. Use this operation to inspect the configured threshold,
-         * currency, evaluation interval, enforcement state, and notification settings.
+         * Retrieves the organization's hard spend limit. Use this operation to inspect the
+         * configured threshold, currency, evaluation interval, enforcement state, and notification
+         * settings.
          *
          * Get the organization's hard spend limit.
          */
-        suspend fun retrieveOrganization(options: RequestOptions? = null): SdkResponse<OrganizationSpendLimitResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsOrganizationWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun retrieveOrganization(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationSpendLimitResource> {
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .retrieveSpendLimitsOrganizationWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`, `currency`, and
-         * `interval`; `notification_channel` can be omitted to retain its current settings or set to null to reset to
-         * owner-only notifications. The response contains the configured limit and its enforcement and notification
-         * settings.
+         * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`,
+         * `currency`, and `interval`; `notification_channel` can be omitted to retain its current
+         * settings or set to null to reset to owner-only notifications. The response contains the
+         * configured limit and its enforcement and notification settings.
          *
          * Create or replace the organization's hard spend limit.
          */
@@ -139,69 +171,78 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
             currency: UpdateOrganizationSpendLimitBodyCurrencyEnum,
             interval: UpdateOrganizationSpendLimitBodyIntervalEnum,
             notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendLimitResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.updateSpendLimitsOrganizationWithRawResponse(
-                clientConfig,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .updateSpendLimitsOrganizationWithRawResponse(
+                    clientConfig,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
 
         /**
-         * Deletes the organization's hard spend limit. Use this operation when you want to remove the
-         * organization-level spending threshold. The response confirms whether the limit was deleted.
+         * Deletes the organization's hard spend limit. Use this operation when you want to remove
+         * the organization-level spending threshold. The response confirms whether the limit was
+         * deleted.
          *
          * Delete the organization's hard spend limit.
          */
-        suspend fun deleteOrganization(options: RequestOptions? = null): SdkResponse<OrganizationSpendLimitDeletedResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsOrganizationWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun deleteOrganization(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationSpendLimitDeletedResource> {
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .deleteSpendLimitsOrganizationWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the hard spend limit configured for a project. Use the project identifier to inspect its threshold,
-         * currency, evaluation interval, enforcement state, and notification settings.
+         * Retrieves the hard spend limit configured for a project. Use the project identifier to
+         * inspect its threshold, currency, evaluation interval, enforcement state, and notification
+         * settings.
          *
          * Get a project's hard spend limit.
          */
         suspend fun retrieveProject(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendLimitResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.retrieveSpendLimitsProjectWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .retrieveSpendLimitsProjectWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a project's hard spend limit. Use `project_id` to identify the project whose spending threshold you
-         * want to remove. The response confirms whether the limit was deleted.
+         * Deletes a project's hard spend limit. Use `project_id` to identify the project whose
+         * spending threshold you want to remove. The response confirms whether the limit was
+         * deleted.
          *
          * Delete a project's hard spend limit.
          */
         suspend fun deleteProject(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendLimitDeletedResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.deleteSpendLimitsProjectWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .deleteSpendLimitsProjectWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`, and `interval`; you
-         * can also configure notification settings or leave them unchanged. The response contains the resulting spend
-         * limit configuration.
+         * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`,
+         * and `interval`; you can also configure notification settings or leave them unchanged. The
+         * response contains the resulting spend limit configuration.
          *
          * Create or replace a project's hard spend limit.
          */
@@ -211,18 +252,18 @@ class SpendLimitsNamespace(private val clientConfig: ClientConfig) {
             currency: UpdateProjectSpendLimitBodyCurrencyEnum,
             interval: UpdateProjectSpendLimitBodyIntervalEnum,
             notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendLimitResource> {
-            return dev.octri.showcase.openai.methods.SpendLimits.updateProjectSpendLimitWithRawResponse(
-                clientConfig,
-                projectId,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendLimits
+                .updateProjectSpendLimitWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
-
     }
 }

@@ -13,33 +13,25 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Creates a voice from a consent recording and an audio sample. Requires multipart/form-data.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Creates a voice from a consent recording and an audio sample. Requires multipart/form-data. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateVoiceFromConsentRequest(
-    /**
-     * The name of the new voice.
-     */
+    /** The name of the new voice. */
     val name: String,
     /**
-     * The sample audio recording file. Maximum size is 10 MiB. Supported MIME types: `audio/mpeg`, `audio/wav`,
-     * `audio/x-wav`, `audio/ogg`, `audio/aac`, `audio/flac`, `audio/webm`, `audio/mp4`.
+     * The sample audio recording file. Maximum size is 10 MiB. Supported MIME types: `audio/mpeg`,
+     * `audio/wav`, `audio/x-wav`, `audio/ogg`, `audio/aac`, `audio/flac`, `audio/webm`,
+     * `audio/mp4`.
      */
     @JsonProperty("audio_sample") val audioSample: ByteArray,
-    /**
-     * The consent recording ID (for example, `cons_1234`).
-     */
+    /** The consent recording ID (for example, `cons_1234`). */
     val consent: String,
-    /**
-     * The voice creation method. Defaults to `audio_sample` when omitted.
-     */
-    val type: CreateVoiceFromConsentRequestTypeEnum? = null
+    /** The voice creation method. Defaults to `audio_sample` when omitted. */
+    val type: CreateVoiceFromConsentRequestTypeEnum? = null,
 ) : SdkResource(), CreateVoiceRequest
 
-/**
- * The voice creation method. Defaults to `audio_sample` when omitted.
- */
+/** The voice creation method. Defaults to `audio_sample` when omitted. */
 enum class CreateVoiceFromConsentRequestTypeEnum(@JsonValue val value: String) {
     AUDIO_SAMPLE("audio_sample");
 
@@ -48,42 +40,36 @@ enum class CreateVoiceFromConsentRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Creates a synthetic voice from a text description. Supports application/json or multipart/form-data.
+ * Creates a synthetic voice from a text description. Supports application/json or
+ * multipart/form-data.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateVoicePromptRequest(
-    /**
-     * Set to `prompt` to create a voice from a text description.
-     */
+    /** Set to `prompt` to create a voice from a text description. */
     val type: CreateVoicePromptRequestTypeEnum,
-    /**
-     * The name of the new voice.
-     */
+    /** The name of the new voice. */
     val name: String,
-    /**
-     * A description of the desired voice. Must not contain only whitespace.
-     */
+    /** A description of the desired voice. Must not contain only whitespace. */
     val prompt: String,
     /**
-     * Optional text for the voice to speak during creation. If omitted, a script is generated from the prompt. Must not
-     * be blank after trimming whitespace; scripts that are too short are rejected.
+     * Optional text for the voice to speak during creation. If omitted, a script is generated from
+     * the prompt. Must not be blank after trimming whitespace; scripts that are too short are
+     * rejected.
      */
     @JsonProperty("script_hint") val scriptHint: String? = null,
-    /**
-     * The voice creation model to use. Defaults to `auto`.
-     */
-    val model: String? = null
+    /** The voice creation model to use. Defaults to `auto`. */
+    val model: String? = null,
 ) : SdkResource(), CreateVoiceRequest
 
-/**
- * Set to `prompt` to create a voice from a text description.
- */
+/** Set to `prompt` to create a voice from a text description. */
 enum class CreateVoicePromptRequestTypeEnum(@JsonValue val value: String) {
     PROMPT("prompt");
 
@@ -92,8 +78,9 @@ enum class CreateVoicePromptRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -101,57 +88,48 @@ enum class CreateVoicePromptRequestTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateVoiceRequest.Unknown::class
+    defaultImpl = CreateVoiceRequest.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateVoiceFromConsentRequest::class, name = "audio_sample"),
-    JsonSubTypes.Type(value = CreateVoicePromptRequest::class, name = "prompt")
+    JsonSubTypes.Type(value = CreateVoicePromptRequest::class, name = "prompt"),
 )
 sealed interface CreateVoiceRequest {
     /** A [CreateVoiceRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateVoiceRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateVoiceRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * A custom voice that can be used for audio output. Voices created from text prompts are supported only in Live.
+ * A custom voice that can be used for audio output. Voices created from text prompts are supported
+ * only in Live.
  */
 data class VoiceResource(
-    /**
-     * The object type, which is always `audio.voice`.
-     */
+    /** The object type, which is always `audio.voice`. */
     @JsonProperty("object") val `object`: VoiceResourceObjectEnum,
-    /**
-     * The voice identifier, which can be referenced in API endpoints.
-     */
+    /** The voice identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * How the voice was created.
-     */
+    /** How the voice was created. */
     val type: VoiceResourceTypeEnum,
-    /**
-     * The name of the voice.
-     */
+    /** The name of the voice. */
     val name: String,
-    /**
-     * The Unix timestamp (in seconds) for when the voice was created.
-     */
+    /** The Unix timestamp (in seconds) for when the voice was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * The original text prompt used to create the voice. Present for prompt-generated voices with a stored prompt;
-     * omitted for audio-sample voices and older voices without a stored prompt.
+     * The original text prompt used to create the voice. Present for prompt-generated voices with a
+     * stored prompt; omitted for audio-sample voices and older voices without a stored prompt.
      */
-    val prompt: String? = null
+    val prompt: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `audio.voice`.
- */
+/** The object type, which is always `audio.voice`. */
 enum class VoiceResourceObjectEnum(@JsonValue val value: String) {
     AUDIO_VOICE("audio.voice");
 
@@ -160,19 +138,19 @@ enum class VoiceResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * How the voice was created.
- */
-class VoiceResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VoiceResourceTypeEnum && value == other.value
+/** How the voice was created. */
+class VoiceResourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VoiceResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,6 +159,7 @@ class VoiceResourceTypeEnum private constructor(
         @JvmField val PROMPT = VoiceResourceTypeEnum("prompt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VoiceResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VoiceResourceTypeEnum(value)
     }
 }

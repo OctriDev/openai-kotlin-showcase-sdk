@@ -22,25 +22,28 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsCreateAgentAutomationOperation {
     /**
-     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose `type` as `periodic`
-     * or `once` and provide the corresponding schedule fields; a periodic automation uses `expression` and `timezone`,
-     * while a one-time automation uses `run_at`.
+     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose
+     * `type` as `periodic` or `once` and provide the corresponding schedule fields; a periodic
+     * automation uses `expression` and `timezone`, while a one-time automation uses `run_at`.
      *
      * Saves an active automation without invoking it immediately.
      */
     suspend fun createAgentAutomation(
         clientConfig: ClientConfig,
         body: CreateAutomationParams,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource {
         return createAgentAutomationWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [createAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateAutomationParams,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> {
         return SdkClient.request<AutomationResource>(
             SdkClient.RequestSpec(
@@ -50,16 +53,17 @@ internal object AgentsCreateAgentAutomationOperation {
                 body = body,
                 operationId = "createAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -69,12 +73,10 @@ internal object AgentsListAgentAutomationsOperation {
     /**
      * Lists project-owned automations, optionally filtered by target session.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param sessionId Matches existing-session targets, including agent-created
-     *   automations.
+     * @param sessionId Matches existing-session targets, including agent-created automations.
      */
     suspend fun listAgentAutomations(
         clientConfig: ClientConfig,
@@ -82,19 +84,30 @@ internal object AgentsListAgentAutomationsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Agents.ListAgentAutomationsResponse {
-        return listAgentAutomationsWithRawResponse(clientConfig, limit, order, after, sessionId, options).data
+        return listAgentAutomationsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                sessionId,
+                options,
+            )
+            .data
     }
 
-    /** [listAgentAutomations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgentAutomations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAgentAutomationsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Agents.ListAgentAutomationsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -105,7 +118,11 @@ internal object AgentsListAgentAutomationsOperation {
         }
 
         if (sessionId != null) {
-            Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+            Validation.validateLength(
+                "session_id",
+                sessionId,
+                Validation.LengthOpts(min = 0, max = 1048576),
+            )
         }
 
         return SdkClient.request<Agents.ListAgentAutomationsResponse>(
@@ -113,25 +130,27 @@ internal object AgentsListAgentAutomationsOperation {
                 "GET",
                 "/agents/automations",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "session_id" to SdkClient.queryValue(sessionId)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "session_id" to SdkClient.queryValue(sessionId),
+                    ),
                 operationId = "listAgentAutomations",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "501" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "501" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -139,12 +158,10 @@ internal object AgentsListAgentAutomationsOperation {
     /**
      * Lists project-owned automations, optionally filtered by target session.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param sessionId Matches existing-session targets, including agent-created
-     *   automations.
+     * @param sessionId Matches existing-session targets, including agent-created automations.
      */
     fun listAgentAutomationsPaginated(
         clientConfig: ClientConfig,
@@ -152,7 +169,7 @@ internal object AgentsListAgentAutomationsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationResource> =
         sdkItems(listAgentAutomationsPages(clientConfig, limit, order, after, sessionId, options))
 
@@ -163,38 +180,47 @@ internal object AgentsListAgentAutomationsOperation {
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Agents.ListAgentAutomationsResponse, AutomationResource>> = sdkPages(after) { position ->
-        val answer = listAgentAutomations(clientConfig, limit, order, position, sessionId, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Agents.ListAgentAutomationsResponse, AutomationResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentAutomations(clientConfig, limit, order, position, sessionId, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsGetAgentAutomationOperation {
     /**
-     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select the automation whose
-     * configuration and current status you need.
+     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select
+     * the automation whose configuration and current status you need.
      *
      * Retrieves a project-owned automation.
      */
     suspend fun getAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource {
         return getAgentAutomationWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [getAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AutomationResource>(
             SdkClient.RequestSpec(
@@ -204,16 +230,17 @@ internal object AgentsGetAgentAutomationOperation {
                 config = clientConfig,
                 operationId = "getAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -221,19 +248,18 @@ internal object AgentsGetAgentAutomationOperation {
 
 internal object AgentsUpdateAgentAutomationOperation {
     /**
-     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to select the automation;
-     * timing fields must match its stored type, and supplied `target` or `metadata` values replace the entire
-     * corresponding field.
+     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to
+     * select the automation; timing fields must match its stored type, and supplied `target` or
+     * `metadata` values replace the entire corresponding field.
      *
      * Updates supplied fields; target and metadata replace the whole field.
      *
-     * @param target Replaces the complete target, retaining its type and any creator
-     *   session.
+     * @param target Replaces the complete target, retaining its type and any creator session.
      * @param metadata Replaces all metadata; omit to leave unchanged.
      * @param expression Only accepted for periodic automations.
      * @param timezone Only accepted for periodic automations.
-     * @param runAt A future Unix timestamp in seconds; accepted only before a
-     *   one-time scheduled invocation exists.
+     * @param runAt A future Unix timestamp in seconds; accepted only before a one-time scheduled
+     *   invocation exists.
      */
     suspend fun updateAgentAutomation(
         clientConfig: ClientConfig,
@@ -244,22 +270,26 @@ internal object AgentsUpdateAgentAutomationOperation {
         expression: String? = null,
         timezone: String? = null,
         runAt: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource {
         return updateAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            name,
-            target,
-            metadata,
-            expression,
-            timezone,
-            runAt,
-            options
-        ).data
+                clientConfig,
+                automationId,
+                name,
+                target,
+                metadata,
+                expression,
+                timezone,
+                runAt,
+                options,
+            )
+            .data
     }
 
-    /** [updateAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
@@ -269,20 +299,32 @@ internal object AgentsUpdateAgentAutomationOperation {
         expression: String? = null,
         timezone: String? = null,
         runAt: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
         }
 
         if (expression != null) {
-            Validation.validateLength("expression", expression, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength(
+                "expression",
+                expression,
+                Validation.LengthOpts(min = 1, max = 256),
+            )
         }
 
         if (timezone != null) {
-            Validation.validateLength("timezone", timezone, Validation.LengthOpts(min = 1, max = 128))
+            Validation.validateLength(
+                "timezone",
+                timezone,
+                Validation.LengthOpts(min = 1, max = 128),
+            )
         }
 
         return SdkClient.request<AutomationResource>(
@@ -291,26 +333,28 @@ internal object AgentsUpdateAgentAutomationOperation {
                 "/agents/automations" +
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "target" to SdkClient.omitIfNull(target),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "expression" to SdkClient.omitIfNull(expression),
-                    "timezone" to SdkClient.omitIfNull(timezone),
-                    "run_at" to SdkClient.omitIfNull(runAt)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "target" to SdkClient.omitIfNull(target),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "expression" to SdkClient.omitIfNull(expression),
+                        "timezone" to SdkClient.omitIfNull(timezone),
+                        "run_at" to SdkClient.omitIfNull(runAt),
+                    ),
                 operationId = "updateAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -318,26 +362,34 @@ internal object AgentsUpdateAgentAutomationOperation {
 
 internal object AgentsDeleteAgentAutomationOperation {
     /**
-     * Deletes a saved automation and prevents its future invocations without deleting the target session. Use
-     * `automation_id` to identify the automation to remove; this does not stop a session that is already active.
+     * Deletes a saved automation and prevents its future invocations without deleting the target
+     * session. Use `automation_id` to identify the automation to remove; this does not stop a
+     * session that is already active.
      *
      * Deletes the automation and prevents future invocations without deleting its target session.
      */
     suspend fun deleteAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedAutomationResource {
         return deleteAgentAutomationWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [deleteAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedAutomationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedAutomationResource>(
             SdkClient.RequestSpec(
@@ -347,16 +399,17 @@ internal object AgentsDeleteAgentAutomationOperation {
                 config = clientConfig,
                 operationId = "deleteAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -364,26 +417,34 @@ internal object AgentsDeleteAgentAutomationOperation {
 
 internal object AgentsPauseAgentAutomationOperation {
     /**
-     * Pauses future scheduled delivery for an automation without stopping a session that is already active. Use
-     * `automation_id` to select the automation whose scheduled invocations you want to pause.
+     * Pauses future scheduled delivery for an automation without stopping a session that is already
+     * active. Use `automation_id` to select the automation whose scheduled invocations you want to
+     * pause.
      *
      * Pauses future scheduled delivery without stopping an active session.
      */
     suspend fun pauseAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource {
         return pauseAgentAutomationWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [pauseAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pauseAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pauseAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AutomationResource>(
             SdkClient.RequestSpec(
@@ -393,16 +454,17 @@ internal object AgentsPauseAgentAutomationOperation {
                 config = clientConfig,
                 operationId = "pauseAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -410,26 +472,35 @@ internal object AgentsPauseAgentAutomationOperation {
 
 internal object AgentsResumeAgentAutomationOperation {
     /**
-     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the automation; a one-time
-     * automation with no pending invocation must have a future `run_at` value to resume.
+     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the
+     * automation; a one-time automation with no pending invocation must have a future `run_at`
+     * value to resume.
      *
-     * Resumes scheduled delivery; one-time automations without a pending invocation require a future run_at.
+     * Resumes scheduled delivery; one-time automations without a pending invocation require a
+     * future run_at.
      */
     suspend fun resumeAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource {
         return resumeAgentAutomationWithRawResponse(clientConfig, automationId, options).data
     }
 
-    /** [resumeAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [resumeAgentAutomation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun resumeAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AutomationResource>(
             SdkClient.RequestSpec(
@@ -439,16 +510,17 @@ internal object AgentsResumeAgentAutomationOperation {
                 config = clientConfig,
                 operationId = "resumeAgentAutomation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -456,30 +528,35 @@ internal object AgentsResumeAgentAutomationOperation {
 
 internal object AgentsCreateAgentAutomationInvocationOperation {
     /**
-     * Triggers a manual invocation of a saved automation and queues its delivery without changing the saved schedule.
-     * Use `automation_id` to select the automation; inspect the returned invocation record to follow its delivery
-     * status.
+     * Triggers a manual invocation of a saved automation and queues its delivery without changing
+     * the saved schedule. Use `automation_id` to select the automation; inspect the returned
+     * invocation record to follow its delivery status.
      *
      * Queues a manual delivery without changing the saved schedule.
      */
     suspend fun createAgentAutomationInvocation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationInvocationResource {
-        return createAgentAutomationInvocationWithRawResponse(clientConfig, automationId, options).data
+        return createAgentAutomationInvocationWithRawResponse(clientConfig, automationId, options)
+            .data
     }
 
     /**
-     * [createAgentAutomationInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createAgentAutomationInvocation], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createAgentAutomationInvocationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationInvocationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AutomationInvocationResource>(
             SdkClient.RequestSpec(
@@ -490,16 +567,17 @@ internal object AgentsCreateAgentAutomationInvocationOperation {
                 config = clientConfig,
                 operationId = "createAgentAutomationInvocation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -507,13 +585,13 @@ internal object AgentsCreateAgentAutomationInvocationOperation {
 
 internal object AgentsListAgentAutomationInvocationsOperation {
     /**
-     * Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
-     * `after` with a prior page's `last_id` to retrieve later records, and use `order` to choose the sort direction.
+     * Lists delivery records for a project-owned automation, including manual and scheduled
+     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and
+     * use `order` to choose the sort direction.
      *
      * Lists delivery records for a project-owned automation.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -523,21 +601,22 @@ internal object AgentsListAgentAutomationInvocationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Agents.ListAgentAutomationInvocationsResponse {
         return listAgentAutomationInvocationsWithRawResponse(
-            clientConfig,
-            automationId,
-            limit,
-            order,
-            after,
-            options
-        ).data
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAgentAutomationInvocations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAgentAutomationInvocations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAgentAutomationInvocationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -545,9 +624,13 @@ internal object AgentsListAgentAutomationInvocationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Agents.ListAgentAutomationInvocationsResponse> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -564,36 +647,38 @@ internal object AgentsListAgentAutomationInvocationsOperation {
                     "/${SdkClient.encodePathSegment(automationId, name = "automation_id")}" +
                     "/invocations",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentAutomationInvocations",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "501" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "501" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
-     * `after` with a prior page's `last_id` to retrieve later records, and use `order` to choose the sort direction.
+     * Lists delivery records for a project-owned automation, including manual and scheduled
+     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and
+     * use `order` to choose the sort direction.
      *
      * Lists delivery records for a project-owned automation.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -603,9 +688,18 @@ internal object AgentsListAgentAutomationInvocationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationInvocationResource> =
-        sdkItems(listAgentAutomationInvocationsPages(clientConfig, automationId, limit, order, after, options))
+        sdkItems(
+            listAgentAutomationInvocationsPages(
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
+        )
 
     /** The pages of [listAgentAutomationInvocationsPaginated], each with the answer it came in. */
     fun listAgentAutomationInvocationsPages(
@@ -614,21 +708,30 @@ internal object AgentsListAgentAutomationInvocationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Agents.ListAgentAutomationInvocationsResponse, AutomationInvocationResource>> =
         sdkPages(after) { position ->
-        val answer = listAgentAutomationInvocations(clientConfig, automationId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+            val answer =
+                listAgentAutomationInvocations(
+                    clientConfig,
+                    automationId,
+                    limit,
+                    order,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsGetAgentAutomationInvocationOperation {
     /**
-     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and `invocation_id` to
-     * identify the automation invocation whose delivery status and outcome you need.
+     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and
+     * `invocation_id` to identify the automation invocation whose delivery status and outcome you
+     * need.
      *
      * Retrieves a delivery record for a project-owned automation.
      */
@@ -636,24 +739,38 @@ internal object AgentsGetAgentAutomationInvocationOperation {
         clientConfig: ClientConfig,
         automationId: String,
         invocationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationInvocationResource {
-        return getAgentAutomationInvocationWithRawResponse(clientConfig, automationId, invocationId, options).data
+        return getAgentAutomationInvocationWithRawResponse(
+                clientConfig,
+                automationId,
+                invocationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getAgentAutomationInvocation], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getAgentAutomationInvocation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getAgentAutomationInvocationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
         invocationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationInvocationResource> {
-        Validation.validateLength("automation_id", automationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "automation_id",
+            automationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("invocation_id", invocationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "invocation_id",
+            invocationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<AutomationInvocationResource>(
             SdkClient.RequestSpec(
@@ -665,16 +782,17 @@ internal object AgentsGetAgentAutomationInvocationOperation {
                 config = clientConfig,
                 operationId = "getAgentAutomationInvocation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }

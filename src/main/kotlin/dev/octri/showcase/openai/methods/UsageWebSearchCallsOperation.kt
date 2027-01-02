@@ -25,23 +25,22 @@ internal object UsageWebSearchCallsOperation {
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h`
-     *   and `1d` are supported, default to `1d`.
+     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h` and `1d` are
+     *   supported, default to `1d`.
      * @param projectIds Return only usage for these projects.
      * @param userIds Return only usage for these users.
      * @param apiKeyIds Return only usage for these API keys.
      * @param models Return only usage for these models.
      * @param contextLevels Return only web search usage for these context levels.
-     * @param groupBy Group the usage data by the specified fields. Support fields
-     *   include `project_id`, `user_id`, `api_key_id`, `model`, `context_level`,
-     *   `api_source` or any combination of them. When grouped by `api_source`, results
-     *   use `agents_api` for attributed Agents API activity and `unlabeled` for all
-     *   other activity. Without source grouping, `api_source` is null.
-     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`:
-     *   default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 -
-     *   `bucket_width=1m`: default: 60, max: 1440
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param groupBy Group the usage data by the specified fields. Support fields include
+     *   `project_id`, `user_id`, `api_key_id`, `model`, `context_level`, `api_source` or any
+     *   combination of them. When grouped by `api_source`, results use `agents_api` for attributed
+     *   Agents API activity and `unlabeled` for all other activity. Without source grouping,
+     *   `api_source` is null.
+     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max:
+     *   31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      */
     suspend fun usageWebSearchCalls(
         clientConfig: ClientConfig,
@@ -56,26 +55,30 @@ internal object UsageWebSearchCallsOperation {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse {
         return usageWebSearchCallsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            contextLevels,
-            groupBy,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                contextLevels,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [usageWebSearchCalls], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usageWebSearchCalls], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun usageWebSearchCallsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -89,33 +92,35 @@ internal object UsageWebSearchCallsOperation {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> {
         return SdkClient.request<UsageResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/usage/web_search_calls",
                 config = clientConfig,
-                query = mapOf(
-                    "start_time" to SdkClient.queryValue(startTime),
-                    "end_time" to SdkClient.queryValue(endTime),
-                    "bucket_width" to SdkClient.queryValue(bucketWidth),
-                    "project_ids" to SdkClient.queryValue(projectIds),
-                    "user_ids" to SdkClient.queryValue(userIds),
-                    "api_key_ids" to SdkClient.queryValue(apiKeyIds),
-                    "models" to SdkClient.queryValue(models),
-                    "context_levels" to SdkClient.queryValue(contextLevels),
-                    "group_by" to SdkClient.queryValue(groupBy),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "start_time" to SdkClient.queryValue(startTime),
+                        "end_time" to SdkClient.queryValue(endTime),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth),
+                        "project_ids" to SdkClient.queryValue(projectIds),
+                        "user_ids" to SdkClient.queryValue(userIds),
+                        "api_key_ids" to SdkClient.queryValue(apiKeyIds),
+                        "models" to SdkClient.queryValue(models),
+                        "context_levels" to SdkClient.queryValue(contextLevels),
+                        "group_by" to SdkClient.queryValue(groupBy),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usageWebSearchCalls",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -125,23 +130,22 @@ internal object UsageWebSearchCallsOperation {
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h`
-     *   and `1d` are supported, default to `1d`.
+     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h` and `1d` are
+     *   supported, default to `1d`.
      * @param projectIds Return only usage for these projects.
      * @param userIds Return only usage for these users.
      * @param apiKeyIds Return only usage for these API keys.
      * @param models Return only usage for these models.
      * @param contextLevels Return only web search usage for these context levels.
-     * @param groupBy Group the usage data by the specified fields. Support fields
-     *   include `project_id`, `user_id`, `api_key_id`, `model`, `context_level`,
-     *   `api_source` or any combination of them. When grouped by `api_source`, results
-     *   use `agents_api` for attributed Agents API activity and `unlabeled` for all
-     *   other activity. Without source grouping, `api_source` is null.
-     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`:
-     *   default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 -
-     *   `bucket_width=1m`: default: 60, max: 1440
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param groupBy Group the usage data by the specified fields. Support fields include
+     *   `project_id`, `user_id`, `api_key_id`, `model`, `context_level`, `api_source` or any
+     *   combination of them. When grouped by `api_source`, results use `agents_api` for attributed
+     *   Agents API activity and `unlabeled` for all other activity. Without source grouping,
+     *   `api_source` is null.
+     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max:
+     *   31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      */
     fun usageWebSearchCallsPaginated(
         clientConfig: ClientConfig,
@@ -156,7 +160,7 @@ internal object UsageWebSearchCallsOperation {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         sdkItems(
             usageWebSearchCallsPages(
@@ -172,7 +176,7 @@ internal object UsageWebSearchCallsOperation {
                 groupBy,
                 limit,
                 page,
-                options
+                options,
             )
         )
 
@@ -190,26 +194,28 @@ internal object UsageWebSearchCallsOperation {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> = sdkPages(page) { position ->
-        val answer = usageWebSearchCalls(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            contextLevels,
-            groupBy,
-            limit,
-            position,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
+        sdkPages(page) { position ->
+            val answer =
+                usageWebSearchCalls(
+                    clientConfig,
+                    startTime,
+                    endTime,
+                    bucketWidth,
+                    projectIds,
+                    userIds,
+                    apiKeyIds,
+                    models,
+                    contextLevels,
+                    groupBy,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

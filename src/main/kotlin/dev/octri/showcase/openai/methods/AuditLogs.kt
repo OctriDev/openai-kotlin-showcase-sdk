@@ -20,54 +20,48 @@ import kotlinx.coroutines.flow.Flow
 object AuditLogs {
 
     data class ListAuditLogsEffectiveAt(
-        /**
-         * Return only events whose `effective_at` (Unix seconds) is greater than this value.
-         */
+        /** Return only events whose `effective_at` (Unix seconds) is greater than this value. */
         val gt: Long? = null,
         /**
-         * Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.
+         * Return only events whose `effective_at` (Unix seconds) is greater than or equal to this
+         * value.
          */
         val gte: Long? = null,
-        /**
-         * Return only events whose `effective_at` (Unix seconds) is less than this value.
-         */
+        /** Return only events whose `effective_at` (Unix seconds) is less than this value. */
         val lt: Long? = null,
         /**
-         * Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.
+         * Return only events whose `effective_at` (Unix seconds) is less than or equal to this
+         * value.
          */
-        val lte: Long? = null
+        val lte: Long? = null,
     ) : SdkResource()
 
     /**
      * List user actions and configuration changes within this organization.
      *
-     * @param effectiveAt Return only events whose `effective_at` (Unix seconds) is
-     *   in this range.
+     * @param effectiveAt Return only events whose `effective_at` (Unix seconds) is in this range.
      * @param projectIds Return only events for these projects.
-     * @param eventTypes Return only events with a `type` in one of these values. For
-     *   example, `project.created`. For all options, see the documentation for the
-     *   audit log object.
-     * @param actorIds Return only events performed by these actors. Can be a user
-     *   ID, a service account ID, or an api key tracking ID.
+     * @param eventTypes Return only events with a `type` in one of these values. For example,
+     *   `project.created`. For all options, see the documentation for the audit log object.
+     * @param actorIds Return only events performed by these actors. Can be a user ID, a service
+     *   account ID, or an api key tracking ID.
      * @param actorEmails Return only events performed by users with these emails.
-     * @param resourceIds Return only events performed on these targets. For example,
-     *   a project ID updated. For ChatGPT connector role events, use the workspace
-     *   connector resource ID shown in `details.id`, such as
-     *   `<workspace_id>__<connector_id>`.
-     * @param tenantOnly Return only tenant-scoped events associated with this
-     *   organization. Required for tenant-scoped events such as
-     *   `role.bound_to_resource` and `role.unbound_from_resource`. When `true`, all
-     *   supplied event types must be tenant-scoped.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param resourceIds Return only events performed on these targets. For example, a project ID
+     *   updated. For ChatGPT connector role events, use the workspace connector resource ID shown
+     *   in `details.id`, such as `<workspace_id>__<connector_id>`.
+     * @param tenantOnly Return only tenant-scoped events associated with this organization.
+     *   Required for tenant-scoped events such as `role.bound_to_resource` and
+     *   `role.unbound_from_resource`. When `true`, all supplied event types must be tenant-scoped.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     suspend fun listAuditLogs(
         clientConfig: ClientConfig,
@@ -81,25 +75,29 @@ object AuditLogs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAuditLogsResponse {
         return listAuditLogsWithRawResponse(
-            clientConfig,
-            effectiveAt,
-            projectIds,
-            eventTypes,
-            actorIds,
-            actorEmails,
-            resourceIds,
-            tenantOnly,
-            limit,
-            after,
-            before,
-            options
-        ).data
+                clientConfig,
+                effectiveAt,
+                projectIds,
+                eventTypes,
+                actorIds,
+                actorEmails,
+                resourceIds,
+                tenantOnly,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [listAuditLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAuditLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAuditLogsWithRawResponse(
         clientConfig: ClientConfig,
         effectiveAt: ListAuditLogsEffectiveAt? = null,
@@ -112,32 +110,34 @@ object AuditLogs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAuditLogsResponse> {
         return SdkClient.request<ListAuditLogsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/audit_logs",
                 config = clientConfig,
-                query = mapOf(
-                    "effective_at" to SdkClient.queryValue(effectiveAt),
-                    "project_ids[]" to SdkClient.queryValue(projectIds),
-                    "event_types[]" to SdkClient.queryValue(eventTypes),
-                    "actor_ids[]" to SdkClient.queryValue(actorIds),
-                    "actor_emails[]" to SdkClient.queryValue(actorEmails),
-                    "resource_ids[]" to SdkClient.queryValue(resourceIds),
-                    "tenant_only" to SdkClient.queryValue(tenantOnly),
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "effective_at" to SdkClient.queryValue(effectiveAt),
+                        "project_ids[]" to SdkClient.queryValue(projectIds),
+                        "event_types[]" to SdkClient.queryValue(eventTypes),
+                        "actor_ids[]" to SdkClient.queryValue(actorIds),
+                        "actor_emails[]" to SdkClient.queryValue(actorEmails),
+                        "resource_ids[]" to SdkClient.queryValue(resourceIds),
+                        "tenant_only" to SdkClient.queryValue(tenantOnly),
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listAuditLogs",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -145,33 +145,29 @@ object AuditLogs {
     /**
      * List user actions and configuration changes within this organization.
      *
-     * @param effectiveAt Return only events whose `effective_at` (Unix seconds) is
-     *   in this range.
+     * @param effectiveAt Return only events whose `effective_at` (Unix seconds) is in this range.
      * @param projectIds Return only events for these projects.
-     * @param eventTypes Return only events with a `type` in one of these values. For
-     *   example, `project.created`. For all options, see the documentation for the
-     *   audit log object.
-     * @param actorIds Return only events performed by these actors. Can be a user
-     *   ID, a service account ID, or an api key tracking ID.
+     * @param eventTypes Return only events with a `type` in one of these values. For example,
+     *   `project.created`. For all options, see the documentation for the audit log object.
+     * @param actorIds Return only events performed by these actors. Can be a user ID, a service
+     *   account ID, or an api key tracking ID.
      * @param actorEmails Return only events performed by users with these emails.
-     * @param resourceIds Return only events performed on these targets. For example,
-     *   a project ID updated. For ChatGPT connector role events, use the workspace
-     *   connector resource ID shown in `details.id`, such as
-     *   `<workspace_id>__<connector_id>`.
-     * @param tenantOnly Return only tenant-scoped events associated with this
-     *   organization. Required for tenant-scoped events such as
-     *   `role.bound_to_resource` and `role.unbound_from_resource`. When `true`, all
-     *   supplied event types must be tenant-scoped.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param resourceIds Return only events performed on these targets. For example, a project ID
+     *   updated. For ChatGPT connector role events, use the workspace connector resource ID shown
+     *   in `details.id`, such as `<workspace_id>__<connector_id>`.
+     * @param tenantOnly Return only tenant-scoped events associated with this organization.
+     *   Required for tenant-scoped events such as `role.bound_to_resource` and
+     *   `role.unbound_from_resource`. When `true`, all supplied event types must be tenant-scoped.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     fun listAuditLogsPaginated(
         clientConfig: ClientConfig,
@@ -185,7 +181,7 @@ object AuditLogs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AuditLog> =
         sdkItems(
             listAuditLogsPages(
@@ -200,7 +196,7 @@ object AuditLogs {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         )
 
@@ -217,26 +213,27 @@ object AuditLogs {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListAuditLogsResponse, AuditLog>> = sdkPages(after) { position ->
-        val answer = listAuditLogs(
-            clientConfig,
-            effectiveAt,
-            projectIds,
-            eventTypes,
-            actorIds,
-            actorEmails,
-            resourceIds,
-            tenantOnly,
-            limit,
-            position,
-            before,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListAuditLogsResponse, AuditLog>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAuditLogs(
+                    clientConfig,
+                    effectiveAt,
+                    projectIds,
+                    eventTypes,
+                    actorIds,
+                    actorEmails,
+                    resourceIds,
+                    tenantOnly,
+                    limit,
+                    position,
+                    before,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

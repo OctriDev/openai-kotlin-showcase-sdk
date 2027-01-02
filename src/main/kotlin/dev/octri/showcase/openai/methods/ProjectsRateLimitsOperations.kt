@@ -18,23 +18,22 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ProjectsListProjectRateLimitsOperation {
     /**
-     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how many
-     * results are returned and to navigate the list. Results include pagination metadata and the rate limit settings
-     * for each model.
+     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before`
+     * to control how many results are returned and to navigate the list. Results include pagination
+     * metadata and the rate limit settings for each model.
      *
      * Returns the rate limits per model for a project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. The default is
-     *   100.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, beginning with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. The default is 100.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   beginning with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     suspend fun listProjectRateLimits(
         clientConfig: ClientConfig,
@@ -42,19 +41,30 @@ internal object ProjectsListProjectRateLimitsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRateLimitListResponse {
-        return listProjectRateLimitsWithRawResponse(clientConfig, projectId, limit, after, before, options).data
+        return listProjectRateLimitsWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectRateLimits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectRateLimits], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listProjectRateLimitsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRateLimitListResponse> {
         return SdkClient.request<ProjectRateLimitListResponse>(
             SdkClient.RequestSpec(
@@ -62,40 +72,41 @@ internal object ProjectsListProjectRateLimitsOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/rate_limits",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listProjectRateLimits",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before` to control how many
-     * results are returned and to navigate the list. Results include pagination metadata and the rate limit settings
-     * for each model.
+     * Lists rate limits configured for the models in a project. Use `limit`, `after`, and `before`
+     * to control how many results are returned and to navigate the list. Results include pagination
+     * metadata and the rate limit settings for each model.
      *
      * Returns the rate limits per model for a project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. The default is
-     *   100.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, beginning with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. The default is 100.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   beginning with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     fun listProjectRateLimitsPaginated(
         clientConfig: ClientConfig,
@@ -103,7 +114,7 @@ internal object ProjectsListProjectRateLimitsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectRateLimit> =
         sdkItems(listProjectRateLimitsPages(clientConfig, projectId, limit, after, before, options))
 
@@ -114,21 +125,23 @@ internal object ProjectsListProjectRateLimitsOperation {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>> = sdkPages(after) { position ->
-        val answer = listProjectRateLimits(clientConfig, projectId, limit, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>> =
+        sdkPages(after) { position ->
+            val answer =
+                listProjectRateLimits(clientConfig, projectId, limit, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object ProjectsUpdateProjectRateLimitsOperation {
     /**
-     * Updates the configured limits for a model in a project. Supply the limit fields you want to change; fields for
-     * audio, images, or batch input tokens apply only to relevant models. The response returns the updated rate limit
-     * configuration.
+     * Updates the configured limits for a model in a project. Supply the limit fields you want to
+     * change; fields for audio, images, or batch input tokens apply only to relevant models. The
+     * response returns the updated rate limit configuration.
      *
      * Updates a project rate limit.
      *
@@ -136,14 +149,12 @@ internal object ProjectsUpdateProjectRateLimitsOperation {
      * @param rateLimitId The ID of the rate limit.
      * @param maxRequestsPer1Minute The maximum requests per minute.
      * @param maxTokensPer1Minute The maximum tokens per minute.
-     * @param maxImagesPer1Minute The maximum images per minute. Only relevant for
+     * @param maxImagesPer1Minute The maximum images per minute. Only relevant for certain models.
+     * @param maxAudioMegabytesPer1Minute The maximum audio megabytes per minute. Only relevant for
      *   certain models.
-     * @param maxAudioMegabytesPer1Minute The maximum audio megabytes per minute.
-     *   Only relevant for certain models.
-     * @param maxRequestsPer1Day The maximum requests per day. Only relevant for
+     * @param maxRequestsPer1Day The maximum requests per day. Only relevant for certain models.
+     * @param batch1DayMaxInputTokens The maximum batch input tokens per day. Only relevant for
      *   certain models.
-     * @param batch1DayMaxInputTokens The maximum batch input tokens per day. Only
-     *   relevant for certain models.
      */
     suspend fun updateProjectRateLimits(
         clientConfig: ClientConfig,
@@ -155,24 +166,26 @@ internal object ProjectsUpdateProjectRateLimitsOperation {
         maxAudioMegabytesPer1Minute: Long? = null,
         maxRequestsPer1Day: Long? = null,
         batch1DayMaxInputTokens: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRateLimit {
         return updateProjectRateLimitsWithRawResponse(
-            clientConfig,
-            projectId,
-            rateLimitId,
-            maxRequestsPer1Minute,
-            maxTokensPer1Minute,
-            maxImagesPer1Minute,
-            maxAudioMegabytesPer1Minute,
-            maxRequestsPer1Day,
-            batch1DayMaxInputTokens,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                rateLimitId,
+                maxRequestsPer1Minute,
+                maxTokensPer1Minute,
+                maxImagesPer1Minute,
+                maxAudioMegabytesPer1Minute,
+                maxRequestsPer1Day,
+                batch1DayMaxInputTokens,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectRateLimits], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateProjectRateLimits], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectRateLimitsWithRawResponse(
         clientConfig: ClientConfig,
@@ -184,7 +197,7 @@ internal object ProjectsUpdateProjectRateLimitsOperation {
         maxAudioMegabytesPer1Minute: Long? = null,
         maxRequestsPer1Day: Long? = null,
         batch1DayMaxInputTokens: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRateLimit> {
         return SdkClient.request<ProjectRateLimit>(
             SdkClient.RequestSpec(
@@ -193,20 +206,25 @@ internal object ProjectsUpdateProjectRateLimitsOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/rate_limits" +
                     "/${SdkClient.encodePathSegment(rateLimitId, name = "rate_limit_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_requests_per_1_minute" to
-                        SdkClient.omitIfNull(maxRequestsPer1Minute), "max_tokens_per_1_minute" to
-                        SdkClient.omitIfNull(maxTokensPer1Minute), "max_images_per_1_minute" to
-                        SdkClient.omitIfNull(maxImagesPer1Minute), "max_audio_megabytes_per_1_minute" to
-                        SdkClient.omitIfNull(maxAudioMegabytesPer1Minute), "max_requests_per_1_day" to
-                        SdkClient.omitIfNull(maxRequestsPer1Day), "batch_1_day_max_input_tokens" to
-                        SdkClient.omitIfNull(batch1DayMaxInputTokens)),
+                body =
+                    SdkClient.bodyMap(
+                        "max_requests_per_1_minute" to SdkClient.omitIfNull(maxRequestsPer1Minute),
+                        "max_tokens_per_1_minute" to SdkClient.omitIfNull(maxTokensPer1Minute),
+                        "max_images_per_1_minute" to SdkClient.omitIfNull(maxImagesPer1Minute),
+                        "max_audio_megabytes_per_1_minute" to
+                            SdkClient.omitIfNull(maxAudioMegabytesPer1Minute),
+                        "max_requests_per_1_day" to SdkClient.omitIfNull(maxRequestsPer1Day),
+                        "batch_1_day_max_input_tokens" to
+                            SdkClient.omitIfNull(batch1DayMaxInputTokens),
+                    ),
                 operationId = "updateProjectRateLimits",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

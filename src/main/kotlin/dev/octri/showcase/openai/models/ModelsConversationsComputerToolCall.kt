@@ -21,51 +21,42 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A tool call to a computer use tool. See the computer use guide for more information.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool call to a computer use tool. See the computer use guide for more information. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerToolCall(
-    /**
-     * The type of the computer call. Always `computer_call`.
-     */
+    /** The type of the computer call. Always `computer_call`. */
     val type: ComputerToolCallTypeEnum,
-    /**
-     * The unique ID of the computer call.
-     */
+    /** The unique ID of the computer call. */
     val id: String,
-    /**
-     * An identifier used when responding to the tool call with output.
-     */
+    /** An identifier used when responding to the tool call with output. */
     @JsonProperty("call_id") val callId: String,
+    /** The pending safety checks for the computer call. */
+    @JsonProperty("pending_safety_checks")
+    val pendingSafetyChecks: List<ComputerCallSafetyCheckParam>,
     /**
-     * The pending safety checks for the computer call.
-     */
-    @JsonProperty("pending_safety_checks") val pendingSafetyChecks: List<ComputerCallSafetyCheckParam>,
-    /**
-     * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
-     * API.
+     * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when
+     * items are returned via API.
      */
     val status: ComputerToolCallStatusEnum,
     val action: ComputerAction? = null,
     /**
-     * Flattened batched actions for `computer_use`. Each action includes an `type` discriminator and action-specific
-     * fields.
+     * Flattened batched actions for `computer_use`. Each action includes an `type` discriminator
+     * and action-specific fields.
      */
-    val actions: ComputerActionList? = null
-) : SdkResource(),
-ConversationItem,
-Item,
-ItemResource,
-OutputItem,
-ItemField,
-ConversationInputItem,
-ConversationInputItemRequest,
-ItemRequest
+    val actions: ComputerActionList? = null,
+) :
+    SdkResource(),
+    ConversationItem,
+    Item,
+    ItemResource,
+    OutputItem,
+    ItemField,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest
 
-/**
- * The type of the computer call. Always `computer_call`.
- */
+/** The type of the computer call. Always `computer_call`. */
 enum class ComputerToolCallTypeEnum(@JsonValue val value: String) {
     COMPUTER_CALL("computer_call");
 
@@ -74,20 +65,22 @@ enum class ComputerToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
- * API.
+ * The status of the item. One of `in_progress`, `completed`, or `incomplete`. Populated when items
+ * are returned via API.
  */
-class ComputerToolCallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ComputerToolCallStatusEnum && value == other.value
+class ComputerToolCallStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ComputerToolCallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,47 +90,35 @@ class ComputerToolCallStatusEnum private constructor(
         @JvmField val INCOMPLETE = ComputerToolCallStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ComputerToolCallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ComputerToolCallStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerToolCallOutputResource(
-    /**
-     * The type of the computer tool call output. Always `computer_call_output`.
-     */
+    /** The type of the computer tool call output. Always `computer_call_output`. */
     val type: ComputerToolCallOutputTypeEnum,
-    /**
-     * The ID of the computer tool call output.
-     */
+    /** The ID of the computer tool call output. */
     val id: String,
-    /**
-     * The ID of the computer tool call that produced the output.
-     */
+    /** The ID of the computer tool call that produced the output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * A computer screenshot image used with the computer use tool.
-     */
+    /** A computer screenshot image used with the computer use tool. */
     val output: ComputerScreenshotImage,
     /**
-     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated when input items
-     * are returned via API.
+     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`.
+     * Populated when input items are returned via API.
      */
     val status: ComputerCallOutputStatus,
-    /**
-     * The safety checks reported by the API that have been acknowledged by the developer.
-     */
+    /** The safety checks reported by the API that have been acknowledged by the developer. */
     @JsonProperty("acknowledged_safety_checks")
     val acknowledgedSafetyChecks: List<ComputerCallSafetyCheckParam>? = null,
-    /**
-     * The identifier of the actor that created the item.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The identifier of the actor that created the item. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), ConversationItem, ItemResource, OutputItem, ItemField
 
-/**
- * The type of the computer tool call output. Always `computer_call_output`.
- */
+/** The type of the computer tool call output. Always `computer_call_output`. */
 enum class ComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
     COMPUTER_CALL_OUTPUT("computer_call_output");
 
@@ -146,16 +127,18 @@ enum class ComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ComputerCallOutputStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ComputerCallOutputStatus && value == other.value
+class ComputerCallOutputStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ComputerCallOutputStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,7 +148,8 @@ class ComputerCallOutputStatus private constructor(
         @JvmField val FAILED = ComputerCallOutputStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ComputerCallOutputStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ComputerCallOutputStatus(value)
     }
 }
 
@@ -179,58 +163,63 @@ sealed interface ConversationInputItemRequest {
         ): ConversationInputItemRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ConversationInputItemRequest>> = listOf(
-                EasyInputMessage::class.java,
-                InputMessage::class.java,
-                OutputMessage::class.java,
-                FileSearchToolCall::class.java,
-                ComputerToolCall::class.java,
-                ComputerCallOutputItemParam::class.java,
-                WebSearchToolCall::class.java,
-                FunctionToolCall::class.java,
-                FunctionCallOutputItemParam::class.java,
-                ToolSearchCallItemParam::class.java,
-                ToolSearchOutputItemParamRequest::class.java,
-                AdditionalToolsItemParam::class.java,
-                ReasoningItem::class.java,
-                CompactionSummaryItemParam::class.java,
-                ImageGenToolCall::class.java,
-                CodeInterpreterToolCall::class.java,
-                FunctionShellCallItemParam::class.java,
-                FunctionShellCallOutputItemParam::class.java,
-                ApplyPatchToolCallItemParam::class.java,
-                ApplyPatchToolCallOutputItemParam::class.java,
-                MCPListTools::class.java,
-                MCPApprovalRequest::class.java,
-                MCPApprovalResponse::class.java,
-                MCPToolCall::class.java,
-                CustomToolCallOutput::class.java,
-                CustomToolCall::class.java,
-                CompactionTriggerItemParam::class.java,
-                ItemReferenceParam::class.java,
-                ProgramItemParam::class.java,
-                ProgramOutputItemParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ConversationInputItemRequest>> =
+                listOf(
+                    EasyInputMessage::class.java,
+                    InputMessage::class.java,
+                    OutputMessage::class.java,
+                    FileSearchToolCall::class.java,
+                    ComputerToolCall::class.java,
+                    ComputerCallOutputItemParam::class.java,
+                    WebSearchToolCall::class.java,
+                    FunctionToolCall::class.java,
+                    FunctionCallOutputItemParam::class.java,
+                    ToolSearchCallItemParam::class.java,
+                    ToolSearchOutputItemParamRequest::class.java,
+                    AdditionalToolsItemParam::class.java,
+                    ReasoningItem::class.java,
+                    CompactionSummaryItemParam::class.java,
+                    ImageGenToolCall::class.java,
+                    CodeInterpreterToolCall::class.java,
+                    FunctionShellCallItemParam::class.java,
+                    FunctionShellCallOutputItemParam::class.java,
+                    ApplyPatchToolCallItemParam::class.java,
+                    ApplyPatchToolCallOutputItemParam::class.java,
+                    MCPListTools::class.java,
+                    MCPApprovalRequest::class.java,
+                    MCPApprovalResponse::class.java,
+                    MCPToolCall::class.java,
+                    CustomToolCallOutput::class.java,
+                    CustomToolCall::class.java,
+                    CompactionTriggerItemParam::class.java,
+                    ItemReferenceParam::class.java,
+                    ProgramItemParam::class.java,
+                    ProgramOutputItemParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ConversationInputItemRequest::class.java,
-                    "no ConversationInputItemRequest branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConversationInputItemRequest::class.java,
+                        "no ConversationInputItemRequest branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 /**
- * A single item within a conversation. The set of possible types are the same as the `output` type of a Response
- * object.
+ * A single item within a conversation. The set of possible types are the same as the `output` type
+ * of a Response object.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ConversationItem.Unknown::class
+    defaultImpl = ConversationItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Message::class, name = "message"),
@@ -259,48 +248,36 @@ sealed interface ConversationInputItemRequest {
     JsonSubTypes.Type(value = MCPApprovalResponseResource::class, name = "mcp_approval_response"),
     JsonSubTypes.Type(value = MCPToolCall::class, name = "mcp_call"),
     JsonSubTypes.Type(value = CustomToolCall::class, name = "custom_tool_call"),
-    JsonSubTypes.Type(value = CustomToolCallOutput::class, name = "custom_tool_call_output")
+    JsonSubTypes.Type(value = CustomToolCallOutput::class, name = "custom_tool_call_output"),
 )
 sealed interface ConversationItem {
     /** A [ConversationItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ConversationItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ConversationItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A list of Conversation items.
- */
+/** A list of Conversation items. */
 data class ConversationItemList(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: ConversationItemListObjectEnum,
-    /**
-     * A list of conversation items.
-     */
+    /** A list of conversation items. */
     val data: List<ConversationItem>,
-    /**
-     * Whether there are more items available.
-     */
+    /** Whether there are more items available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The ID of the first item in the list.
-     */
+    /** The ID of the first item in the list. */
     @JsonProperty("first_id") val firstId: String,
-    /**
-     * The ID of the last item in the list.
-     */
-    @JsonProperty("last_id") val lastId: String
+    /** The ID of the last item in the list. */
+    @JsonProperty("last_id") val lastId: String,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class ConversationItemListObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -309,35 +286,29 @@ enum class ConversationItemListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ConversationResource(
-    /**
-     * The unique ID of the conversation.
-     */
+    /** The unique ID of the conversation. */
     val id: String,
-    /**
-     * The object type, which is always `conversation`.
-     */
+    /** The object type, which is always `conversation`. */
     @JsonProperty("object") val `object`: ConversationResourceObjectEnum,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format, and querying for objects via API or the dashboard. Keys are
-     * strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format, and querying for objects via
+     * API or the dashboard. Keys are strings with a maximum length of 64 characters. Values are
+     * strings with a maximum length of 512 characters.
      */
     val metadata: Map<String, String>,
-    /**
-     * The time at which the conversation was created, measured in seconds since the Unix epoch.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** The time at which the conversation was created, measured in seconds since the Unix epoch. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
-/**
- * The object type, which is always `conversation`.
- */
+/** The object type, which is always `conversation`. */
 enum class ConversationResourceObjectEnum(@JsonValue val value: String) {
     CONVERSATION("conversation");
 
@@ -346,63 +317,46 @@ enum class ConversationResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A call to a custom tool created by the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A call to a custom tool created by the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomToolCall(
-    /**
-     * The type of the custom tool call. Always `custom_tool_call`.
-     */
+    /** The type of the custom tool call. Always `custom_tool_call`. */
     val type: CustomToolCallTypeEnum,
-    /**
-     * An identifier used to map this custom tool call to a tool call output.
-     */
+    /** An identifier used to map this custom tool call to a tool call output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The name of the custom tool being called.
-     */
+    /** The name of the custom tool being called. */
     val name: String,
-    /**
-     * The input for the custom tool call generated by the model.
-     */
+    /** The input for the custom tool call generated by the model. */
     val input: String,
-    /**
-     * The unique ID of the custom tool call in the OpenAI platform.
-     */
+    /** The unique ID of the custom tool call in the OpenAI platform. */
     val id: String? = null,
     val caller: ToolCallCaller? = null,
-    /**
-     * The namespace of the custom tool being called.
-     */
+    /** The namespace of the custom tool being called. */
     val namespace: String? = null,
-    /**
-     * Whether the custom tool call runs asynchronously.
-     */
+    /** Whether the custom tool call runs asynchronously. */
     val async: Boolean? = null,
     /** The fields to send as null, such as `CustomToolCall::caller`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CustomToolCall, Any?>> = emptySet()
-) : SdkResource(),
-ConversationItem,
-Item,
-OutputItem,
-ItemField,
-ConversationInputItem,
-ConversationInputItemRequest,
-ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @get:JsonIgnore val clear: Set<KProperty1<CustomToolCall, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ConversationItem,
+    Item,
+    OutputItem,
+    ItemField,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the custom tool call. Always `custom_tool_call`.
- */
+/** The type of the custom tool call. Always `custom_tool_call`. */
 enum class CustomToolCallTypeEnum(@JsonValue val value: String) {
     CUSTOM_TOOL_CALL("custom_tool_call");
 
@@ -411,47 +365,47 @@ enum class CustomToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The output of a custom tool call from your code, being sent back to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output of a custom tool call from your code, being sent back to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomToolCallOutput(
-    /**
-     * The type of the custom tool call output. Always `custom_tool_call_output`.
-     */
+    /** The type of the custom tool call output. Always `custom_tool_call_output`. */
     val type: CustomToolCallOutputTypeEnum,
-    /**
-     * The call ID, used to map this custom tool call output to a custom tool call.
-     */
+    /** The call ID, used to map this custom tool call output to a custom tool call. */
     @JsonProperty("call_id") val callId: String,
     /**
-     * The output from the custom tool call generated by your code. Can be a string or a list of text, image, file, or
-     * audio parts. Each audio part contains exactly one file ID or base64 data URL. Submit audio when creating a
-     * response over HTTP or WebSocket, counting input tokens, or compacting. Steering and direct Conversations writes
-     * do not support tool audio.
+     * The output from the custom tool call generated by your code. Can be a string or a list of
+     * text, image, file, or audio parts. Each audio part contains exactly one file ID or base64
+     * data URL. Submit audio when creating a response over HTTP or WebSocket, counting input
+     * tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
      */
     val output: CustomToolCallOutputOutput,
-    /**
-     * The unique ID of the custom tool call output in the OpenAI platform.
-     */
+    /** The unique ID of the custom tool call output in the OpenAI platform. */
     val id: String? = null,
     val caller: ToolCallCallerParam? = null,
-    /** The fields to send as null, such as `CustomToolCallOutput::caller`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CustomToolCallOutput, Any?>> = emptySet()
-) : SdkResource(), ConversationItem, Item, ItemField, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `CustomToolCallOutput::caller`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CustomToolCallOutput, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ConversationItem,
+    Item,
+    ItemField,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the custom tool call output. Always `custom_tool_call_output`.
- */
+/** The type of the custom tool call output. Always `custom_tool_call_output`. */
 enum class CustomToolCallOutputTypeEnum(@JsonValue val value: String) {
     CUSTOM_TOOL_CALL_OUTPUT("custom_tool_call_output");
 
@@ -460,55 +414,54 @@ enum class CustomToolCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A message input to the model with a role indicating instruction following hierarchy. Instructions given with the
- * `developer` or `system` role take precedence over instructions given with the `user` role. Messages with the
- * `assistant` role are presumed to have been generated by the model in previous interactions.
+ * A message input to the model with a role indicating instruction following hierarchy. Instructions
+ * given with the `developer` or `system` role take precedence over instructions given with the
+ * `user` role. Messages with the `assistant` role are presumed to have been generated by the model
+ * in previous interactions.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EasyInputMessage(
-    /**
-     * The role of the message input. One of `user`, `assistant`, `system`, or `developer`.
-     */
+    /** The role of the message input. One of `user`, `assistant`, `system`, or `developer`. */
     val role: EasyInputMessageRoleEnum,
     /**
-     * Text, image, or file input to the model, used to generate a response. Can also contain previous assistant
-     * responses.
+     * Text, image, or file input to the model, used to generate a response. Can also contain
+     * previous assistant responses.
      */
     val content: EasyInputMessageContent,
     val phase: MessagePhase? = null,
-    /**
-     * The type of the message input. Always `message`.
-     */
+    /** The type of the message input. Always `message`. */
     val type: EasyInputMessageTypeEnum? = null,
-    /** The fields to send as null, such as `EasyInputMessage::phase`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<EasyInputMessage, Any?>> = emptySet()
-) : SdkResource(),
-InputItem,
-ResponsesAudioInputItem,
-ResponsesWebSocketInputItem,
-ConversationInputItem,
-ConversationInputItemRequest,
-InputItemRequest,
-CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `EasyInputMessage::phase`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<EasyInputMessage, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    InputItem,
+    ResponsesAudioInputItem,
+    ResponsesWebSocketInputItem,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    InputItemRequest,
+    CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The role of the message input. One of `user`, `assistant`, `system`, or `developer`.
- */
-class EasyInputMessageRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EasyInputMessageRoleEnum && value == other.value
+/** The role of the message input. One of `user`, `assistant`, `system`, or `developer`. */
+class EasyInputMessageRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EasyInputMessageRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -519,20 +472,22 @@ class EasyInputMessageRoleEnum private constructor(
         @JvmField val DEVELOPER = EasyInputMessageRoleEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EasyInputMessageRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EasyInputMessageRoleEnum(value)
     }
 }
 
 /**
- * Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`). When
- * sending follow-up requests, preserve the phase of every assistant message that includes it. Dropping the phase can
- * degrade performance. User messages do not use this field.
+ * Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer
+ * (`final_answer`). When sending follow-up requests, preserve the phase of every assistant message
+ * that includes it. Dropping the phase can degrade performance. User messages do not use this
+ * field.
  */
-class MessagePhase private constructor(
-    @get:JsonValue val value: String,
-) {
+class MessagePhase private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MessagePhase && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -541,13 +496,12 @@ class MessagePhase private constructor(
         @JvmField val FINAL_ANSWER = MessagePhase("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagePhase(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagePhase(value)
     }
 }
 
-/**
- * The type of the message input. Always `message`.
- */
+/** The type of the message input. Always `message`. */
 enum class EasyInputMessageTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -556,87 +510,73 @@ enum class EasyInputMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FileSearchToolCallResultsItem(
-    /**
-     * The unique ID of the file.
-     */
+    /** The unique ID of the file. */
     @JsonProperty("file_id") val fileId: String? = null,
-    /**
-     * The text that was retrieved from the file.
-     */
+    /** The text that was retrieved from the file. */
     val text: String? = null,
-    /**
-     * The name of the file.
-     */
+    /** The name of the file. */
     val filename: String? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format, and querying for objects via API or the dashboard. Keys are
-     * strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters,
-     * booleans, or numbers.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format, and querying for objects via
+     * API or the dashboard. Keys are strings with a maximum length of 64 characters. Values are
+     * strings with a maximum length of 512 characters, booleans, or numbers.
      */
     val attributes: VectorStoreFileAttributes? = null,
-    /**
-     * The relevance score of the file - a value between 0 and 1.
-     */
+    /** The relevance score of the file - a value between 0 and 1. */
     val score: Double? = null,
-    /** The fields to send as null, such as `FileSearchToolCallResultsItem::attributes`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FileSearchToolCallResultsItem, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `FileSearchToolCallResultsItem::attributes`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FileSearchToolCallResultsItem, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The results of a file search tool call. See the file search guide for more information.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The results of a file search tool call. See the file search guide for more information. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileSearchToolCall(
-    /**
-     * The unique ID of the file search tool call.
-     */
+    /** The unique ID of the file search tool call. */
     val id: String,
-    /**
-     * The type of the file search tool call. Always `file_search_call`.
-     */
+    /** The type of the file search tool call. Always `file_search_call`. */
     val type: FileSearchToolCallTypeEnum,
     /**
-     * The status of the file search tool call. One of `in_progress`, `searching`, `incomplete` or `failed`,
+     * The status of the file search tool call. One of `in_progress`, `searching`, `incomplete` or
+     * `failed`,
      */
     val status: FileSearchToolCallStatusEnum,
-    /**
-     * The queries used to search for files.
-     */
+    /** The queries used to search for files. */
     val queries: List<String>,
-    /**
-     * The results of the file search tool call.
-     */
+    /** The results of the file search tool call. */
     val results: List<FileSearchToolCallResultsItem>? = null,
-    /** The fields to send as null, such as `FileSearchToolCall::results`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FileSearchToolCall, Any?>> = emptySet()
-) : SdkResource(),
-ConversationItem,
-Item,
-ItemResource,
-OutputItem,
-ItemField,
-ConversationInputItem,
-ConversationInputItemRequest,
-ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `FileSearchToolCall::results`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FileSearchToolCall, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ConversationItem,
+    Item,
+    ItemResource,
+    OutputItem,
+    ItemField,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the file search tool call. Always `file_search_call`.
- */
+/** The type of the file search tool call. Always `file_search_call`. */
 enum class FileSearchToolCallTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH_CALL("file_search_call");
 
@@ -645,19 +585,22 @@ enum class FileSearchToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the file search tool call. One of `in_progress`, `searching`, `incomplete` or `failed`,
+ * The status of the file search tool call. One of `in_progress`, `searching`, `incomplete` or
+ * `failed`,
  */
-class FileSearchToolCallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FileSearchToolCallStatusEnum && value == other.value
+class FileSearchToolCallStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FileSearchToolCallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -669,22 +612,18 @@ class FileSearchToolCallStatusEnum private constructor(
         @JvmField val FAILED = FileSearchToolCallStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FileSearchToolCallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FileSearchToolCallStatusEnum(value)
     }
 }
 
-/**
- * The output of a function tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output of a function tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionCallOutputItemParam(
-    /**
-     * The type of the function tool call output. Always `function_call_output`.
-     */
+    /** The type of the function tool call output. Always `function_call_output`. */
     val type: FunctionCallOutputItemParamTypeEnum,
-    /**
-     * Text, image, or file output of the function tool call.
-     */
+    /** Text, image, or file output of the function tool call. */
     val output: FunctionCallOutputItemParamOutput,
     val id: String? = null,
     @JsonProperty("call_id") val callId: String? = null,
@@ -692,17 +631,22 @@ data class FunctionCallOutputItemParam(
     val namespace: String? = null,
     val caller: ToolCallCallerParam? = null,
     val status: FunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `FunctionCallOutputItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionCallOutputItemParam, Any?>> = emptySet()
-) : SdkResource(), Item, ResponseSteerInputItem, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `FunctionCallOutputItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionCallOutputItemParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    Item,
+    ResponseSteerInputItem,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the function tool call output. Always `function_call_output`.
- */
+/** The type of the function tool call output. Always `function_call_output`. */
 enum class FunctionCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -711,7 +655,8 @@ enum class FunctionCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

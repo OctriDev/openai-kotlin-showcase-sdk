@@ -19,118 +19,120 @@ import kotlin.reflect.KProperty1
 
 data class CreateRunRequestTruncationStrategy(
     /**
-     * The truncation strategy to use for the thread. The default is `auto`. If set to `last_messages`, the thread will
-     * be truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the
-     * thread will be dropped to fit the context length of the model, `max_prompt_tokens`.
+     * The truncation strategy to use for the thread. The default is `auto`. If set to
+     * `last_messages`, the thread will be truncated to the n most recent messages in the thread.
+     * When set to `auto`, messages in the middle of the thread will be dropped to fit the context
+     * length of the model, `max_prompt_tokens`.
      */
     val type: TruncationObjectTypeEnum,
     @JsonProperty("last_messages") val lastMessages: Long? = null,
     /**
-     * The fields to send as null, such as `CreateRunRequestTruncationStrategy::undefined`. Any other null is left out.
+     * The fields to send as null, such as `CreateRunRequestTruncationStrategy::undefined`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateRunRequestTruncationStrategy, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateRunRequestTruncationStrategy, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class CreateRunRequest(
-    /**
-     * The ID of the assistant to use to execute this run.
-     */
+    /** The ID of the assistant to use to execute this run. */
     @JsonProperty("assistant_id") val assistantId: String,
     /**
-     * The ID of the Model to be used to execute this run. If a value is provided here, it will override the model
-     * associated with the assistant. If not, the model associated with the assistant will be used.
+     * The ID of the Model to be used to execute this run. If a value is provided here, it will
+     * override the model associated with the assistant. If not, the model associated with the
+     * assistant will be used.
      */
     val model: CreateRunRequestModelEnum? = null,
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
     /**
-     * Overrides the instructions of the assistant. This is useful for modifying the behavior on a per-run basis.
+     * Overrides the instructions of the assistant. This is useful for modifying the behavior on a
+     * per-run basis.
      */
     val instructions: String? = null,
     /**
-     * Appends additional instructions at the end of the instructions for the run. This is useful for modifying the
-     * behavior on a per-run basis without overriding other instructions.
+     * Appends additional instructions at the end of the instructions for the run. This is useful
+     * for modifying the behavior on a per-run basis without overriding other instructions.
      */
     @JsonProperty("additional_instructions") val additionalInstructions: String? = null,
-    /**
-     * Adds additional messages to the thread before creating the run.
-     */
+    /** Adds additional messages to the thread before creating the run. */
     @JsonProperty("additional_messages") val additionalMessages: List<CreateMessageRequest>? = null,
     /**
-     * Override the tools the assistant can use for this run. This is useful for modifying the behavior on a per-run
-     * basis.
+     * Override the tools the assistant can use for this run. This is useful for modifying the
+     * behavior on a per-run basis.
      */
     val tools: List<CreateRunRequestToolsItem>? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     /**
-     * What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while
-     * lower values like 0.2 will make it more focused and deterministic.
+     * What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the
+     * output more random, while lower values like 0.2 will make it more focused and deterministic.
      */
     val temperature: Double? = null,
     /**
-     * An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of
-     * the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are
-     * considered. We generally recommend altering this or temperature but not both.
+     * An alternative to sampling with temperature, called nucleus sampling, where the model
+     * considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens
+     * comprising the top 10% probability mass are considered. We generally recommend altering this
+     * or temperature but not both.
      */
     @JsonProperty("top_p") val topP: Double? = null,
     /**
-     * If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run
-     * enters a terminal state with a `data: [DONE]` message.
+     * If `true`, returns a stream of events that happen during the Run as server-sent events,
+     * terminating when the Run enters a terminal state with a `data: [DONE]` message.
      */
     val stream: Boolean? = null,
     /**
-     * The maximum number of prompt tokens that may be used over the course of the run. The run will make a best effort
-     * to use only the number of prompt tokens specified, across multiple turns of the run. If the run exceeds the
-     * number of prompt tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more
-     * info.
+     * The maximum number of prompt tokens that may be used over the course of the run. The run will
+     * make a best effort to use only the number of prompt tokens specified, across multiple turns
+     * of the run. If the run exceeds the number of prompt tokens specified, the run will end with
+     * status `incomplete`. See `incomplete_details` for more info.
      */
     @JsonProperty("max_prompt_tokens") val maxPromptTokens: Long? = null,
     /**
-     * The maximum number of completion tokens that may be used over the course of the run. The run will make a best
-     * effort to use only the number of completion tokens specified, across multiple turns of the run. If the run
-     * exceeds the number of completion tokens specified, the run will end with status `incomplete`. See
-     * `incomplete_details` for more info.
+     * The maximum number of completion tokens that may be used over the course of the run. The run
+     * will make a best effort to use only the number of completion tokens specified, across
+     * multiple turns of the run. If the run exceeds the number of completion tokens specified, the
+     * run will end with status `incomplete`. See `incomplete_details` for more info.
      */
     @JsonProperty("max_completion_tokens") val maxCompletionTokens: Long? = null,
-    @JsonProperty("truncation_strategy") val truncationStrategy: CreateRunRequestTruncationStrategy? = null,
+    @JsonProperty("truncation_strategy")
+    val truncationStrategy: CreateRunRequestTruncationStrategy? = null,
     @JsonProperty("tool_choice") val toolChoice: AssistantsApiToolChoiceOption? = null,
-    /**
-     * Whether to enable parallel function calling during tool use.
-     */
+    /** Whether to enable parallel function calling during tool use. */
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: ParallelToolCalls? = null,
     /**
-     * Specifies the format that the model must output. Compatible with GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo
-     * models since `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema", "json_schema": {...} }` enables
-     * Structured Outputs which ensures the model will match your supplied JSON schema. Learn more in the Structured
-     * Outputs guide. Setting to `{ "type": "json_object" }` enables JSON mode, which ensures the message the model
-     * generates is valid JSON. **Important:** when…
+     * Specifies the format that the model must output. Compatible with GPT-4o, GPT-4 Turbo, and all
+     * GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema",
+     * "json_schema": {...} }` enables Structured Outputs which ensures the model will match your
+     * supplied JSON schema. Learn more in the Structured Outputs guide. Setting to `{ "type":
+     * "json_object" }` enables JSON mode, which ensures the message the model generates is valid
+     * JSON. **Important:** when…
      */
     @JsonProperty("response_format") val responseFormat: AssistantsApiResponseFormatOption? = null,
-    /** The fields to send as null, such as `CreateRunRequest::model`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateRunRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateRunRequest::model`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateRunRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The ID of the Model to be used to execute this run. If a value is provided here, it will override the model
- * associated with the assistant. If not, the model associated with the assistant will be used.
+ * The ID of the Model to be used to execute this run. If a value is provided here, it will override
+ * the model associated with the assistant. If not, the model associated with the assistant will be
+ * used.
  */
-class CreateRunRequestModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateRunRequestModelEnum && value == other.value
+class CreateRunRequestModelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateRunRequestModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,7 +160,8 @@ class CreateRunRequestModelEnum private constructor(
         @JvmField val GPT_4O_MINI = CreateRunRequestModelEnum("gpt-4o-mini")
         @JvmField val GPT_4O_MINI_2024_07_18 = CreateRunRequestModelEnum("gpt-4o-mini-2024-07-18")
         @JvmField val GPT_4_5_PREVIEW = CreateRunRequestModelEnum("gpt-4.5-preview")
-        @JvmField val GPT_4_5_PREVIEW_2025_02_27 = CreateRunRequestModelEnum("gpt-4.5-preview-2025-02-27")
+        @JvmField
+        val GPT_4_5_PREVIEW_2025_02_27 = CreateRunRequestModelEnum("gpt-4.5-preview-2025-02-27")
         @JvmField val GPT_4_TURBO = CreateRunRequestModelEnum("gpt-4-turbo")
         @JvmField val GPT_4_TURBO_2024_04_09 = CreateRunRequestModelEnum("gpt-4-turbo-2024-04-09")
         @JvmField val GPT_4_0125_PREVIEW = CreateRunRequestModelEnum("gpt-4-0125-preview")
@@ -179,7 +182,8 @@ class CreateRunRequestModelEnum private constructor(
         @JvmField val GPT_3_5_TURBO_16K_0613 = CreateRunRequestModelEnum("gpt-3.5-turbo-16k-0613")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateRunRequestModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateRunRequestModelEnum(value)
     }
 }
 
@@ -187,20 +191,24 @@ class CreateRunRequestModelEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateRunRequestToolsItem.Unknown::class
+    defaultImpl = CreateRunRequestToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AssistantToolsCode::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = AssistantToolsFileSearch::class, name = "file_search"),
-    JsonSubTypes.Type(value = AssistantToolsFunction::class, name = "function")
+    JsonSubTypes.Type(value = AssistantToolsFunction::class, name = "function"),
 )
 sealed interface CreateRunRequestToolsItem {
-    /** A [CreateRunRequestToolsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateRunRequestToolsItem {
+    /**
+     * A [CreateRunRequestToolsItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateRunRequestToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -9,29 +9,22 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class WebhookLiveTransportConnectedData(
-    /**
-     * The session transport.
-     */
+    /** The session transport. */
     val type: WebhookLiveTransportConnectedDataTypeEnum,
-    /**
-     * The Live session ID to use with the sideband attach endpoint.
-     */
+    /** The Live session ID to use with the sideband attach endpoint. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * Opaque application data supplied on the activated Instant Connect ticket.
-     */
-    val app: LiveConnectionApp? = null
+    /** Opaque application data supplied on the activated Instant Connect ticket. */
+    val app: LiveConnectionApp? = null,
 ) : SdkResource()
 
-/**
- * The session transport.
- */
-class WebhookLiveTransportConnectedDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The session transport. */
+class WebhookLiveTransportConnectedDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookLiveTransportConnectedDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,26 +32,23 @@ class WebhookLiveTransportConnectedDataTypeEnum private constructor(
         @JvmField val WEBRTC = WebhookLiveTransportConnectedDataTypeEnum("webrtc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookLiveTransportConnectedDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookLiveTransportConnectedDataTypeEnum(value)
     }
 }
 
 /**
- * Sent when a direct Live WebRTC session is created or an Instant Connect session activates. Use its session ID to
- * attach a sideband observer.
+ * Sent when a direct Live WebRTC session is created or an Instant Connect session activates. Use
+ * its session ID to attach a sideband observer.
  */
 data class WebhookLiveTransportConnected(
-    /**
-     * The webhook event ID.
-     */
+    /** The webhook event ID. */
     val id: String,
     @JsonProperty("object") val `object`: WebhookLiveTransportConnectedObjectEnum,
-    /**
-     * Unix time in seconds when the event was created.
-     */
+    /** Unix time in seconds when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
     val type: WebhookLiveTransportConnectedTypeEnum,
-    val data: WebhookLiveTransportConnectedData
+    val data: WebhookLiveTransportConnectedData,
 ) : SdkResource()
 
 enum class WebhookLiveTransportConnectedObjectEnum(@JsonValue val value: String) {
@@ -69,8 +59,9 @@ enum class WebhookLiveTransportConnectedObjectEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -82,7 +73,8 @@ enum class WebhookLiveTransportConnectedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

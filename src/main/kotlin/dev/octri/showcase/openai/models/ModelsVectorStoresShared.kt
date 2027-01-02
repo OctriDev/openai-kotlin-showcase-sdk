@@ -19,20 +19,17 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * The default strategy. This strategy currently uses a `max_chunk_size_tokens` of `800` and `chunk_overlap_tokens` of
- * `400`.
+ * The default strategy. This strategy currently uses a `max_chunk_size_tokens` of `800` and
+ * `chunk_overlap_tokens` of `400`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutoChunkingStrategyRequestParam(
-    /**
-     * Always `auto`.
-     */
+    /** Always `auto`. */
     val type: AutoChunkingStrategyRequestParamTypeEnum
 ) : SdkResource(), ChunkingStrategyRequestParam, CreateVectorStoreRequestChunkingStrategy
 
-/**
- * Always `auto`.
- */
+/** Always `auto`. */
 enum class AutoChunkingStrategyRequestParamTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -41,39 +38,44 @@ enum class AutoChunkingStrategyRequestParamTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
- */
+/** The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ChunkingStrategyRequestParam.Unknown::class
+    defaultImpl = ChunkingStrategyRequestParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutoChunkingStrategyRequestParam::class, name = "auto"),
-    JsonSubTypes.Type(value = StaticChunkingStrategyRequestParam::class, name = "static")
+    JsonSubTypes.Type(value = StaticChunkingStrategyRequestParam::class, name = "static"),
 )
 sealed interface ChunkingStrategyRequestParam {
-    /** A [ChunkingStrategyRequestParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ChunkingStrategyRequestParam {
+    /**
+     * A [ChunkingStrategyRequestParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ChunkingStrategyRequestParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class CreateVectorStoreFileRequest(
     /**
-     * A File ID that the vector store should use. Useful for tools like `file_search` that can access files. For
-     * multi-file ingestion, we recommend `file_batches` to minimize per-vector-store write requests.
+     * A File ID that the vector store should use. Useful for tools like `file_search` that can
+     * access files. For multi-file ingestion, we recommend `file_batches` to minimize
+     * per-vector-store write requests.
      */
     @JsonProperty("file_id") val fileId: String,
     /**
@@ -81,18 +83,19 @@ data class CreateVectorStoreFileRequest(
      */
     @JsonProperty("chunking_strategy") val chunkingStrategy: ChunkingStrategyRequestParam? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format, and querying for objects via API or the dashboard. Keys are
-     * strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters,
-     * booleans, or numbers.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format, and querying for objects via
+     * API or the dashboard. Keys are strings with a maximum length of 64 characters. Values are
+     * strings with a maximum length of 512 characters, booleans, or numbers.
      */
     val attributes: VectorStoreFileAttributes? = null,
-    /** The fields to send as null, such as `CreateVectorStoreFileRequest::attributes`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateVectorStoreFileRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateVectorStoreFileRequest::attributes`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateVectorStoreFileRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class ListVectorStoreFilesResponse(
@@ -100,24 +103,21 @@ data class ListVectorStoreFilesResponse(
     val data: List<VectorStoreFileObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 /**
- * This is returned when the chunking strategy is unknown. Typically, this is because the file was indexed before the
- * `chunking_strategy` concept was introduced in the API.
+ * This is returned when the chunking strategy is unknown. Typically, this is because the file was
+ * indexed before the `chunking_strategy` concept was introduced in the API.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OtherChunkingStrategyResponseParam(
-    /**
-     * Always `other`.
-     */
+    /** Always `other`. */
     val type: OtherChunkingStrategyResponseParamTypeEnum
 ) : SdkResource(), VectorStoreFileObjectChunkingStrategy
 
-/**
- * Always `other`.
- */
+/** Always `other`. */
 enum class OtherChunkingStrategyResponseParamTypeEnum(@JsonValue val value: String) {
     OTHER("other");
 
@@ -126,39 +126,35 @@ enum class OtherChunkingStrategyResponseParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class StaticChunkingStrategy(
     /**
-     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is `100` and the
-     * maximum value is `4096`.
+     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is
+     * `100` and the maximum value is `4096`.
      */
     @JsonProperty("max_chunk_size_tokens") val maxChunkSizeTokens: Long,
     /**
-     * The number of tokens that overlap between chunks. The default value is `400`. Note that the overlap must not
-     * exceed half of `max_chunk_size_tokens`.
+     * The number of tokens that overlap between chunks. The default value is `400`. Note that the
+     * overlap must not exceed half of `max_chunk_size_tokens`.
      */
-    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long
+    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long,
 ) : SdkResource()
 
-/**
- * Customize your own chunking strategy by setting chunk size and chunk overlap.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Customize your own chunking strategy by setting chunk size and chunk overlap. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StaticChunkingStrategyRequestParam(
-    /**
-     * Always `static`.
-     */
+    /** Always `static`. */
     val type: StaticChunkingStrategyRequestParamTypeEnum,
-    val static: StaticChunkingStrategy
+    val static: StaticChunkingStrategy,
 ) : SdkResource(), ChunkingStrategyRequestParam, CreateVectorStoreRequestChunkingStrategy
 
-/**
- * Always `static`.
- */
+/** Always `static`. */
 enum class StaticChunkingStrategyRequestParamTypeEnum(@JsonValue val value: String) {
     STATIC("static");
 
@@ -167,23 +163,21 @@ enum class StaticChunkingStrategyRequestParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StaticChunkingStrategyResponseParam(
-    /**
-     * Always `static`.
-     */
+    /** Always `static`. */
     val type: StaticChunkingStrategyResponseParamTypeEnum,
-    val static: StaticChunkingStrategy
+    val static: StaticChunkingStrategy,
 ) : SdkResource(), VectorStoreFileObjectChunkingStrategy
 
-/**
- * Always `static`.
- */
+/** Always `static`. */
 enum class StaticChunkingStrategyResponseParamTypeEnum(@JsonValue val value: String) {
     STATIC("static");
 
@@ -192,79 +186,55 @@ enum class StaticChunkingStrategyResponseParamTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The expiration policy for a vector store.
- */
+/** The expiration policy for a vector store. */
 data class VectorStoreExpirationAfter(
     /**
-     * Anchor timestamp after which the expiration policy applies. Supported anchors: `last_active_at`.
+     * Anchor timestamp after which the expiration policy applies. Supported anchors:
+     * `last_active_at`.
      */
     val anchor: VectorStoreExpirationAfterAnchorEnum,
-    /**
-     * The number of days after the anchor time that the vector store will expire.
-     */
-    val days: Long
+    /** The number of days after the anchor time that the vector store will expire. */
+    val days: Long,
 ) : SdkResource()
 
 data class VectorStoreFileBatchObjectFileCounts(
-    /**
-     * The number of files that are currently being processed.
-     */
+    /** The number of files that are currently being processed. */
     @JsonProperty("in_progress") val inProgress: Long,
-    /**
-     * The number of files that have been processed.
-     */
+    /** The number of files that have been processed. */
     val completed: Long,
-    /**
-     * The number of files that have failed to process.
-     */
+    /** The number of files that have failed to process. */
     val failed: Long,
-    /**
-     * The number of files that where cancelled.
-     */
+    /** The number of files that where cancelled. */
     val cancelled: Long,
-    /**
-     * The total number of files.
-     */
-    val total: Long
+    /** The total number of files. */
+    val total: Long,
 ) : SdkResource()
 
-/**
- * A batch of files attached to a vector store.
- */
+/** A batch of files attached to a vector store. */
 data class VectorStoreFileBatchObject(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `vector_store.file_batch`.
-     */
+    /** The object type, which is always `vector_store.file_batch`. */
     @JsonProperty("object") val `object`: VectorStoreFileBatchObjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the vector store files batch was created.
-     */
+    /** The Unix timestamp (in seconds) for when the vector store files batch was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The ID of the vector store that the File is attached to.
-     */
+    /** The ID of the vector store that the File is attached to. */
     @JsonProperty("vector_store_id") val vectorStoreId: String,
     /**
-     * The status of the vector store files batch, which can be either `in_progress`, `completed`, `cancelled` or
-     * `failed`.
+     * The status of the vector store files batch, which can be either `in_progress`, `completed`,
+     * `cancelled` or `failed`.
      */
     val status: VectorStoreFileBatchObjectStatusEnum,
-    @JsonProperty("file_counts") val fileCounts: VectorStoreFileBatchObjectFileCounts
+    @JsonProperty("file_counts") val fileCounts: VectorStoreFileBatchObjectFileCounts,
 ) : SdkResource()
 
-/**
- * The object type, which is always `vector_store.file_batch`.
- */
+/** The object type, which is always `vector_store.file_batch`. */
 enum class VectorStoreFileBatchObjectObjectEnum(@JsonValue val value: String) {
     VECTOR_STORE_FILE_BATCH("vector_store.file_batch");
 
@@ -273,19 +243,22 @@ enum class VectorStoreFileBatchObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the vector store files batch, which can be either `in_progress`, `completed`, `cancelled` or `failed`.
+ * The status of the vector store files batch, which can be either `in_progress`, `completed`,
+ * `cancelled` or `failed`.
  */
-class VectorStoreFileBatchObjectStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VectorStoreFileBatchObjectStatusEnum && value == other.value
+class VectorStoreFileBatchObjectStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VectorStoreFileBatchObjectStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -296,32 +269,26 @@ class VectorStoreFileBatchObjectStatusEnum private constructor(
         @JvmField val FAILED = VectorStoreFileBatchObjectStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VectorStoreFileBatchObjectStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VectorStoreFileBatchObjectStatusEnum(value)
     }
 }
 
-/**
- * The last error associated with this vector store file. Will be `null` if there are no errors.
- */
+/** The last error associated with this vector store file. Will be `null` if there are no errors. */
 data class VectorStoreFileObjectLastError(
-    /**
-     * One of `server_error`, `unsupported_file`, or `invalid_file`.
-     */
+    /** One of `server_error`, `unsupported_file`, or `invalid_file`. */
     val code: VectorStoreFileObjectLastErrorCodeEnum,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * One of `server_error`, `unsupported_file`, or `invalid_file`.
- */
-class VectorStoreFileObjectLastErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VectorStoreFileObjectLastErrorCodeEnum && value == other.value
+/** One of `server_error`, `unsupported_file`, or `invalid_file`. */
+class VectorStoreFileObjectLastErrorCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VectorStoreFileObjectLastErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -331,59 +298,49 @@ class VectorStoreFileObjectLastErrorCodeEnum private constructor(
         @JvmField val INVALID_FILE = VectorStoreFileObjectLastErrorCodeEnum("invalid_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VectorStoreFileObjectLastErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VectorStoreFileObjectLastErrorCodeEnum(value)
     }
 }
 
-/**
- * A list of files attached to a vector store.
- */
+/** A list of files attached to a vector store. */
 data class VectorStoreFileObject(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `vector_store.file`.
-     */
+    /** The object type, which is always `vector_store.file`. */
     @JsonProperty("object") val `object`: VectorStoreFileObjectObjectEnum,
     /**
-     * The total vector store usage in bytes. Note that this may be different from the original file size.
+     * The total vector store usage in bytes. Note that this may be different from the original file
+     * size.
      */
     @JsonProperty("usage_bytes") val usageBytes: Long,
-    /**
-     * The Unix timestamp (in seconds) for when the vector store file was created.
-     */
+    /** The Unix timestamp (in seconds) for when the vector store file was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The ID of the vector store that the File is attached to.
-     */
+    /** The ID of the vector store that the File is attached to. */
     @JsonProperty("vector_store_id") val vectorStoreId: String,
     /**
-     * The status of the vector store file, which can be either `in_progress`, `completed`, `cancelled`, or `failed`.
-     * The status `completed` indicates that the vector store file is ready for use.
+     * The status of the vector store file, which can be either `in_progress`, `completed`,
+     * `cancelled`, or `failed`. The status `completed` indicates that the vector store file is
+     * ready for use.
      */
     val status: VectorStoreFileObjectStatusEnum,
     /**
      * The last error associated with this vector store file. Will be `null` if there are no errors.
      */
     @get:JsonInclude @JsonProperty("last_error") val lastError: VectorStoreFileObjectLastError?,
+    /** The strategy used to chunk the file. */
+    @JsonProperty("chunking_strategy")
+    val chunkingStrategy: VectorStoreFileObjectChunkingStrategy? = null,
     /**
-     * The strategy used to chunk the file.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format, and querying for objects via
+     * API or the dashboard. Keys are strings with a maximum length of 64 characters. Values are
+     * strings with a maximum length of 512 characters, booleans, or numbers.
      */
-    @JsonProperty("chunking_strategy") val chunkingStrategy: VectorStoreFileObjectChunkingStrategy? = null,
-    /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format, and querying for objects via API or the dashboard. Keys are
-     * strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters,
-     * booleans, or numbers.
-     */
-    val attributes: VectorStoreFileAttributes? = null
+    val attributes: VectorStoreFileAttributes? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `vector_store.file`.
- */
+/** The object type, which is always `vector_store.file`. */
 enum class VectorStoreFileObjectObjectEnum(@JsonValue val value: String) {
     VECTOR_STORE_FILE("vector_store.file");
 
@@ -392,20 +349,22 @@ enum class VectorStoreFileObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the vector store file, which can be either `in_progress`, `completed`, `cancelled`, or `failed`. The
- * status `completed` indicates that the vector store file is ready for use.
+ * The status of the vector store file, which can be either `in_progress`, `completed`, `cancelled`,
+ * or `failed`. The status `completed` indicates that the vector store file is ready for use.
  */
-class VectorStoreFileObjectStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VectorStoreFileObjectStatusEnum && value == other.value
+class VectorStoreFileObjectStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VectorStoreFileObjectStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -416,104 +375,82 @@ class VectorStoreFileObjectStatusEnum private constructor(
         @JvmField val FAILED = VectorStoreFileObjectStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VectorStoreFileObjectStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VectorStoreFileObjectStatusEnum(value)
     }
 }
 
-/**
- * The strategy used to chunk the file.
- */
+/** The strategy used to chunk the file. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = VectorStoreFileObjectChunkingStrategy.Unknown::class
+    defaultImpl = VectorStoreFileObjectChunkingStrategy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = StaticChunkingStrategyResponseParam::class, name = "static"),
-    JsonSubTypes.Type(value = OtherChunkingStrategyResponseParam::class, name = "other")
+    JsonSubTypes.Type(value = OtherChunkingStrategyResponseParam::class, name = "other"),
 )
 sealed interface VectorStoreFileObjectChunkingStrategy {
-    /** A [VectorStoreFileObjectChunkingStrategy] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : VectorStoreFileObjectChunkingStrategy {
+    /**
+     * A [VectorStoreFileObjectChunkingStrategy] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : VectorStoreFileObjectChunkingStrategy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class VectorStoreObjectFileCounts(
-    /**
-     * The number of files that are currently being processed.
-     */
+    /** The number of files that are currently being processed. */
     @JsonProperty("in_progress") val inProgress: Long,
-    /**
-     * The number of files that have been successfully processed.
-     */
+    /** The number of files that have been successfully processed. */
     val completed: Long,
-    /**
-     * The number of files that have failed to process.
-     */
+    /** The number of files that have failed to process. */
     val failed: Long,
-    /**
-     * The number of files that were cancelled.
-     */
+    /** The number of files that were cancelled. */
     val cancelled: Long,
-    /**
-     * The total number of files.
-     */
-    val total: Long
+    /** The total number of files. */
+    val total: Long,
 ) : SdkResource()
 
-/**
- * A vector store is a collection of processed files can be used by the `file_search` tool.
- */
+/** A vector store is a collection of processed files can be used by the `file_search` tool. */
 data class VectorStoreObject(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `vector_store`.
-     */
+    /** The object type, which is always `vector_store`. */
     @JsonProperty("object") val `object`: VectorStoreObjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the vector store was created.
-     */
+    /** The Unix timestamp (in seconds) for when the vector store was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The name of the vector store.
-     */
+    /** The name of the vector store. */
     val name: String,
-    /**
-     * The total number of bytes used by the files in the vector store.
-     */
+    /** The total number of bytes used by the files in the vector store. */
     @JsonProperty("usage_bytes") val usageBytes: Long,
     @JsonProperty("file_counts") val fileCounts: VectorStoreObjectFileCounts,
     /**
-     * The status of the vector store, which can be either `expired`, `in_progress`, or `completed`. A status of
-     * `completed` indicates that the vector store is ready for use.
+     * The status of the vector store, which can be either `expired`, `in_progress`, or `completed`.
+     * A status of `completed` indicates that the vector store is ready for use.
      */
     val status: VectorStoreObjectStatusEnum,
     @get:JsonInclude @JsonProperty("last_active_at") val lastActiveAt: Long?,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     @get:JsonInclude val metadata: Metadata?,
-    /**
-     * The expiration policy for a vector store.
-     */
+    /** The expiration policy for a vector store. */
     @JsonProperty("expires_after") val expiresAfter: VectorStoreExpirationAfter? = null,
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `vector_store`.
- */
+/** The object type, which is always `vector_store`. */
 enum class VectorStoreObjectObjectEnum(@JsonValue val value: String) {
     VECTOR_STORE("vector_store");
 
@@ -522,20 +459,22 @@ enum class VectorStoreObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the vector store, which can be either `expired`, `in_progress`, or `completed`. A status of `completed`
- * indicates that the vector store is ready for use.
+ * The status of the vector store, which can be either `expired`, `in_progress`, or `completed`. A
+ * status of `completed` indicates that the vector store is ready for use.
  */
-class VectorStoreObjectStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VectorStoreObjectStatusEnum && value == other.value
+class VectorStoreObjectStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VectorStoreObjectStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -545,6 +484,7 @@ class VectorStoreObjectStatusEnum private constructor(
         @JvmField val COMPLETED = VectorStoreObjectStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VectorStoreObjectStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VectorStoreObjectStatusEnum(value)
     }
 }

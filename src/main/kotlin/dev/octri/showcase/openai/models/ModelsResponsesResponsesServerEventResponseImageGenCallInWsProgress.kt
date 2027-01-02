@@ -14,668 +14,587 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseImageGenCallInWsProgress(
-    /**
-     * The type of the event. Always 'response.image_generation_call.in_progress'.
-     */
+    /** The type of the event. Always 'response.image_generation_call.in_progress'. */
     val type: ResponseImageGenCallInProgressEventTypeEnum,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the image generation item being processed.
-     */
+    /** The unique identifier of the image generation item being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the image generation item being processed.
-     */
+    /** The sequence number of the image generation item being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseImageGenCallPartialWsImage(
-    /**
-     * The type of the event. Always 'response.image_generation_call.partial_image'.
-     */
+    /** The type of the event. Always 'response.image_generation_call.partial_image'. */
     val type: ResponseImageGenCallPartialImageEventTypeEnum,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the image generation item being processed.
-     */
+    /** The unique identifier of the image generation item being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the image generation item being processed.
-     */
+    /** The sequence number of the image generation item being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
      * 0-based index for the partial image (backend is 1-based, but this is 0-based for the user).
      */
     @JsonProperty("partial_image_index") val partialImageIndex: Long,
-    /**
-     * Base64-encoded partial image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded partial image data, suitable for rendering as an image. */
     @JsonProperty("partial_image_b64") val partialImageB64: String,
-    /**
-     * The image size that was used.
-     */
+    /** The image size that was used. */
     val size: String? = null,
-    /**
-     * The image quality that was used.
-     */
+    /** The image quality that was used. */
     val quality: String? = null,
-    /**
-     * The background setting that was used.
-     */
+    /** The background setting that was used. */
     val background: String? = null,
-    /**
-     * The output format that was used.
-     */
+    /** The output format that was used. */
     @JsonProperty("output_format") val outputFormat: String? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpCallArgumentsWsDelta(
-    /**
-     * The type of the event. Always 'response.mcp_call_arguments.delta'.
-     */
+    /** The type of the event. Always 'response.mcp_call_arguments.delta'. */
     val type: ResponseMCPCallArgumentsDeltaEventTypeEnum,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the MCP tool call item being processed.
-     */
+    /** The unique identifier of the MCP tool call item being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * A JSON string containing the partial update to the arguments for the MCP tool call.
-     */
+    /** A JSON string containing the partial update to the arguments for the MCP tool call. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpCallArgumentsWsDone(
-    /**
-     * The type of the event. Always 'response.mcp_call_arguments.done'.
-     */
+    /** The type of the event. Always 'response.mcp_call_arguments.done'. */
     val type: ResponseMCPCallArgumentsDoneEventTypeEnum,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the MCP tool call item being processed.
-     */
+    /** The unique identifier of the MCP tool call item being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * A JSON string containing the finalized arguments for the MCP tool call.
-     */
+    /** A JSON string containing the finalized arguments for the MCP tool call. */
     val arguments: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpCallWsCompleted(
-    /**
-     * The type of the event. Always 'response.mcp_call.completed'.
-     */
+    /** The type of the event. Always 'response.mcp_call.completed'. */
     val type: ResponseMCPCallCompletedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that completed.
-     */
+    /** The ID of the MCP tool call item that completed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that completed.
-     */
+    /** The index of the output item that completed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpCallWsFailed(
-    /**
-     * The type of the event. Always 'response.mcp_call.failed'.
-     */
+    /** The type of the event. Always 'response.mcp_call.failed'. */
     val type: ResponseMCPCallFailedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that failed.
-     */
+    /** The ID of the MCP tool call item that failed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that failed.
-     */
+    /** The index of the output item that failed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpCallInWsProgress(
-    /**
-     * The type of the event. Always 'response.mcp_call.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_call.in_progress'. */
     val type: ResponseMCPCallInProgressEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the MCP tool call item being processed.
-     */
+    /** The unique identifier of the MCP tool call item being processed. */
     @JsonProperty("item_id") val itemId: String,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpListToolsWsCompleted(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.completed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.completed'. */
     val type: ResponseMCPListToolsCompletedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that produced this output.
-     */
+    /** The ID of the MCP tool call item that produced this output. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that was processed.
-     */
+    /** The index of the output item that was processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpListToolsWsFailed(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.failed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.failed'. */
     val type: ResponseMCPListToolsFailedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that failed.
-     */
+    /** The ID of the MCP tool call item that failed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that failed.
-     */
+    /** The index of the output item that failed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseMcpListToolsInWsProgress(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.in_progress'. */
     val type: ResponseMCPListToolsInProgressEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that is being processed.
-     */
+    /** The ID of the MCP tool call item that is being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that is being processed.
-     */
+    /** The index of the output item that is being processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseOutputTextAnnotationWsAdded(
-    /**
-     * The type of the event. Always 'response.output_text.annotation.added'.
-     */
+    /** The type of the event. Always 'response.output_text.annotation.added'. */
     val type: ResponseOutputTextAnnotationAddedEventTypeEnum,
-    /**
-     * The unique identifier of the item to which the annotation is being added.
-     */
+    /** The unique identifier of the item to which the annotation is being added. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part within the output item.
-     */
+    /** The index of the content part within the output item. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The index of the annotation within the content part.
-     */
+    /** The index of the annotation within the content part. */
     @JsonProperty("annotation_index") val annotationIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The annotation object being added. (See annotation schema for details.)
-     */
+    /** The annotation object being added. (See annotation schema for details.) */
     @get:JsonInclude val annotation: AnnotationModel?,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseWsQueued(
-    /**
-     * The type of the event. Always 'response.queued'.
-     */
+    /** The type of the event. Always 'response.queued'. */
     val type: ResponseQueuedEventTypeEnum,
-    /**
-     * The full response object that is queued.
-     */
+    /** The full response object that is queued. */
     val response: Response,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseCustomToolCallInputWsDelta(
-    /**
-     * The event type identifier.
-     */
+    /** The event type identifier. */
     val type: ResponseCustomToolCallInputDeltaEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output this delta applies to.
-     */
+    /** The index of the output this delta applies to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique identifier for the API item associated with this event.
-     */
+    /** Unique identifier for the API item associated with this event. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The incremental input data (delta) for the custom tool call.
-     */
+    /** The incremental input data (delta) for the custom tool call. */
     val delta: String,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsesServerEventResponseCustomToolCallInputWsDone(
-    /**
-     * The event type identifier.
-     */
+    /** The event type identifier. */
     val type: ResponseCustomToolCallInputDoneEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output this event applies to.
-     */
+    /** The index of the output this event applies to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique identifier for the API item associated with this event.
-     */
+    /** Unique identifier for the API item associated with this event. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The complete input data for the custom tool call.
-     */
+    /** The complete input data for the custom tool call. */
     val input: String,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-/**
- * Server events emitted by the Responses WebSocket server.
- */
+/** Server events emitted by the Responses WebSocket server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponsesServerEvent.Unknown::class
+    defaultImpl = ResponsesServerEvent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ResponsesServerEventResponseAudioWsDelta::class, name = "response.audio.delta"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseAudioWsDone::class, name = "response.audio.done"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseAudioWsDelta::class,
+        name = "response.audio.delta",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseAudioWsDone::class,
+        name = "response.audio.done",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseAudioTranscriptWsDelta::class,
-        name = "response.audio.transcript.delta"
+        name = "response.audio.transcript.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseAudioTranscriptWsDone::class,
-        name = "response.audio.transcript.done"
+        name = "response.audio.transcript.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta::class,
-        name = "response.code_interpreter_call_code.delta"
+        name = "response.code_interpreter_call_code.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCodeInterpreterCallCodeWsDone::class,
-        name = "response.code_interpreter_call_code.done"
+        name = "response.code_interpreter_call_code.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCodeInterpreterCallWsCompleted::class,
-        name = "response.code_interpreter_call.completed"
+        name = "response.code_interpreter_call.completed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCodeInterpreterCallInWsProgress::class,
-        name = "response.code_interpreter_call.in_progress"
+        name = "response.code_interpreter_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCodeInterpreterCallWsInterpreting::class,
-        name = "response.code_interpreter_call.interpreting"
+        name = "response.code_interpreter_call.interpreting",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCompactionWsCompacting::class,
-        name = "response.compaction.compacting"
+        name = "response.compaction.compacting",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseWsCompleted::class, name = "response.completed"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseWsCompleted::class,
+        name = "response.completed",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseContentPartWsAdded::class,
-        name = "response.content_part.added"
+        name = "response.content_part.added",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseContentPartWsDone::class,
-        name = "response.content_part.done"
+        name = "response.content_part.done",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseWsCreated::class, name = "response.created"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseWsCreated::class,
+        name = "response.created",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseFileSearchCallWsCompleted::class,
-        name = "response.file_search_call.completed"
+        name = "response.file_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseFileSearchCallInWsProgress::class,
-        name = "response.file_search_call.in_progress"
+        name = "response.file_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseFileSearchCallWsSearching::class,
-        name = "response.file_search_call.searching"
+        name = "response.file_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseFunctionCallArgumentsWsDelta::class,
-        name = "response.function_call_arguments.delta"
+        name = "response.function_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseFunctionCallArgumentsWsDone::class,
-        name = "response.function_call_arguments.done"
+        name = "response.function_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseShellCallCommandWsAdded::class,
-        name = "response.shell_call_command.added"
+        name = "response.shell_call_command.added",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseShellCallCommandWsDelta::class,
-        name = "response.shell_call_command.delta"
+        name = "response.shell_call_command.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseShellCallCommandWsDone::class,
-        name = "response.shell_call_command.done"
+        name = "response.shell_call_command.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseShellCallOutputContentWsDelta::class,
-        name = "response.shell_call_output_content.delta"
+        name = "response.shell_call_output_content.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseShellCallOutputContentWsDone::class,
-        name = "response.shell_call_output_content.done"
+        name = "response.shell_call_output_content.done",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseInWsProgress::class, name = "response.in_progress"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseWsFailed::class, name = "response.failed"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseWsIncomplete::class, name = "response.incomplete"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseInWsProgress::class,
+        name = "response.in_progress",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseWsFailed::class,
+        name = "response.failed",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseWsIncomplete::class,
+        name = "response.incomplete",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseOutputItemWsAdded::class,
-        name = "response.output_item.added"
+        name = "response.output_item.added",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseOutputItemWsDone::class, name = "response.output_item.done"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseOutputItemWsDone::class,
+        name = "response.output_item.done",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningSummaryPartWsAdded::class,
-        name = "response.reasoning_summary_part.added"
+        name = "response.reasoning_summary_part.added",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningSummaryPartWsDone::class,
-        name = "response.reasoning_summary_part.done"
+        name = "response.reasoning_summary_part.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningSummaryTextWsDelta::class,
-        name = "response.reasoning_summary_text.delta"
+        name = "response.reasoning_summary_text.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningSummaryTextWsDone::class,
-        name = "response.reasoning_summary_text.done"
+        name = "response.reasoning_summary_text.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningTextWsDelta::class,
-        name = "response.reasoning_text.delta"
+        name = "response.reasoning_text.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseReasoningTextWsDone::class,
-        name = "response.reasoning_text.done"
+        name = "response.reasoning_text.done",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseRefusalWsDelta::class, name = "response.refusal.delta"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseRefusalWsDone::class, name = "response.refusal.done"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseTextWsDelta::class, name = "response.output_text.delta"),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseTextWsDone::class, name = "response.output_text.done"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseRefusalWsDelta::class,
+        name = "response.refusal.delta",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseRefusalWsDone::class,
+        name = "response.refusal.done",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseTextWsDelta::class,
+        name = "response.output_text.delta",
+    ),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseTextWsDone::class,
+        name = "response.output_text.done",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseWebSearchCallWsCompleted::class,
-        name = "response.web_search_call.completed"
+        name = "response.web_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseWebSearchCallInWsProgress::class,
-        name = "response.web_search_call.in_progress"
+        name = "response.web_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseWebSearchCallWsSearching::class,
-        name = "response.web_search_call.searching"
+        name = "response.web_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseImageGenCallWsCompleted::class,
-        name = "response.image_generation_call.completed"
+        name = "response.image_generation_call.completed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseImageGenCallWsGenerating::class,
-        name = "response.image_generation_call.generating"
+        name = "response.image_generation_call.generating",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseImageGenCallInWsProgress::class,
-        name = "response.image_generation_call.in_progress"
+        name = "response.image_generation_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseImageGenCallPartialWsImage::class,
-        name = "response.image_generation_call.partial_image"
+        name = "response.image_generation_call.partial_image",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpCallArgumentsWsDelta::class,
-        name = "response.mcp_call_arguments.delta"
+        name = "response.mcp_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpCallArgumentsWsDone::class,
-        name = "response.mcp_call_arguments.done"
+        name = "response.mcp_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpCallWsCompleted::class,
-        name = "response.mcp_call.completed"
+        name = "response.mcp_call.completed",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseMcpCallWsFailed::class, name = "response.mcp_call.failed"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseMcpCallWsFailed::class,
+        name = "response.mcp_call.failed",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpCallInWsProgress::class,
-        name = "response.mcp_call.in_progress"
+        name = "response.mcp_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpListToolsWsCompleted::class,
-        name = "response.mcp_list_tools.completed"
+        name = "response.mcp_list_tools.completed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpListToolsWsFailed::class,
-        name = "response.mcp_list_tools.failed"
+        name = "response.mcp_list_tools.failed",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseMcpListToolsInWsProgress::class,
-        name = "response.mcp_list_tools.in_progress"
+        name = "response.mcp_list_tools.in_progress",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseOutputTextAnnotationWsAdded::class,
-        name = "response.output_text.annotation.added"
+        name = "response.output_text.annotation.added",
     ),
-    JsonSubTypes.Type(value = ResponsesServerEventResponseWsQueued::class, name = "response.queued"),
+    JsonSubTypes.Type(
+        value = ResponsesServerEventResponseWsQueued::class,
+        name = "response.queued",
+    ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCustomToolCallInputWsDelta::class,
-        name = "response.custom_tool_call_input.delta"
+        name = "response.custom_tool_call_input.delta",
     ),
     JsonSubTypes.Type(
         value = ResponsesServerEventResponseCustomToolCallInputWsDone::class,
-        name = "response.custom_tool_call_input.done"
+        name = "response.custom_tool_call_input.done",
     ),
     JsonSubTypes.Type(value = ResponseWsError::class, name = "error"),
     JsonSubTypes.Type(value = ResponseSteerAcceptedEvent::class, name = "response.steer.accepted"),
     JsonSubTypes.Type(value = ResponseSteerPendingEvent::class, name = "response.steer.pending"),
     JsonSubTypes.Type(value = ResponseSteerFailedEvent::class, name = "response.steer.failed"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferCreatedEvent::class, name = "content_part_buffer.created"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferAppendedEvent::class, name = "content_part_buffer.appended"),
-    JsonSubTypes.Type(value = ResponseContentPartBufferDeletedEvent::class, name = "content_part_buffer.deleted")
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferCreatedEvent::class,
+        name = "content_part_buffer.created",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferAppendedEvent::class,
+        name = "content_part_buffer.appended",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseContentPartBufferDeletedEvent::class,
+        name = "content_part_buffer.deleted",
+    ),
 )
 sealed interface ResponsesServerEvent {
     /** A [ResponsesServerEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponsesServerEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponsesServerEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The accepted steering submission.
- */
+/** The accepted steering submission. */
 data class ResponseSteerAcceptedEventSteer(
-    /**
-     * The ID assigned to the steering submission.
-     */
+    /** The ID assigned to the steering submission. */
     val id: String,
-    /**
-     * The ID of the response being steered.
-     */
-    @JsonProperty("previous_response_id") val previousResponseId: String
+    /** The ID of the response being steered. */
+    @JsonProperty("previous_response_id") val previousResponseId: String,
 ) : SdkResource()
 
 /**
- * Emitted when steering input has been validated and queued. Acceptance means the server owns the input, not that it
- * has been applied. The successor's `response.created` event is the commit point. If accepted input cannot be
- * committed, `response.steer.failed` returns it with the same steering ID. When the response stops for client-owned
- * tool output or approval, the input remains queued and `response.steer.pending` is emitted after `response.completed`.
- * Fill the pending event's…
+ * Emitted when steering input has been validated and queued. Acceptance means the server owns the
+ * input, not that it has been applied. The successor's `response.created` event is the commit
+ * point. If accepted input cannot be committed, `response.steer.failed` returns it with the same
+ * steering ID. When the response stops for client-owned tool output or approval, the input remains
+ * queued and `response.steer.pending` is emitted after `response.completed`. Fill the pending
+ * event's…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerAcceptedEvent(
-    /**
-     * The event discriminator. Always `response.steer.accepted`.
-     */
+    /** The event discriminator. Always `response.steer.accepted`. */
     val type: ResponseSteerAcceptedEventTypeEnum,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The accepted steering submission.
-     */
+    /** The accepted steering submission. */
     val steer: ResponseSteerAcceptedEventSteer,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the target response's `response.create`
-     * event supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the target response's
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), ResponsesServerEvent
 
-/**
- * The event discriminator. Always `response.steer.accepted`.
- */
+/** The event discriminator. Always `response.steer.accepted`. */
 enum class ResponseSteerAcceptedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER_ACCEPTED("response.steer.accepted");
 
@@ -684,41 +603,39 @@ enum class ResponseSteerAcceptedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Queues user input to steer a response on this WebSocket connection. Input can contain text, images, and files.
- * Steering is supported only for single-agent responses on models and execution modes that support steering. Responses
- * bound to a conversation or using automatic compaction do not support steering. A `response.steer.accepted` event
- * acknowledges that the server owns the queued input, not that it has been applied. The successor's `response.created`
- * event is the commit…
+ * Queues user input to steer a response on this WebSocket connection. Input can contain text,
+ * images, and files. Steering is supported only for single-agent responses on models and execution
+ * modes that support steering. Responses bound to a conversation or using automatic compaction do
+ * not support steering. A `response.steer.accepted` event acknowledges that the server owns the
+ * queued input, not that it has been applied. The successor's `response.created` event is the
+ * commit…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSteerEvent(
-    /**
-     * The event discriminator. Always `response.steer`.
-     */
+    /** The event discriminator. Always `response.steer`. */
     val type: ResponseSteerEventTypeEnum,
-    /**
-     * The ID of the response to steer on this WebSocket connection.
-     */
+    /** The ID of the response to steer on this WebSocket connection. */
     @JsonProperty("previous_response_id") val previousResponseId: String,
     /**
-     * Input to queue for a continuation of the response. Uses the same string or input-item shape as
-     * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with
-     * the `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an
-     * array of `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles,
-     * tool outputs, and item types are not supported…
+     * Input to queue for a continuation of the response. Uses the same string or input-item shape
+     * as `response.create.input`, with a non-empty array when supplying input items. Steering
+     * accepts only messages with the `user` role. Each message may contain only `type`, `role`, and
+     * `content`, with `content` as a string or an array of `input_text`, `input_image`, and
+     * `input_file` parts. The optional `type` must be `message`. Other roles, tool outputs, and
+     * item types are not supported…
      */
-    val input: ResponseSteerInput
+    val input: ResponseSteerInput,
 ) : SdkResource(), ResponsesClientEvent
 
-/**
- * The event discriminator. Always `response.steer`.
- */
+/** The event discriminator. Always `response.steer`. */
 enum class ResponseSteerEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER("response.steer");
 
@@ -727,58 +644,47 @@ enum class ResponseSteerEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The steering submission that could not be committed.
- */
+/** The steering submission that could not be committed. */
 data class ResponseSteerFailedEventSteer(
-    /**
-     * The ID of the response that was targeted for steering.
-     */
+    /** The ID of the response that was targeted for steering. */
     @JsonProperty("previous_response_id") val previousResponseId: String,
     /**
-     * Input to queue for a continuation of the response. Uses the same string or input-item shape as
-     * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with
-     * the `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an
-     * array of `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles,
-     * tool outputs, and item types are not supported…
+     * Input to queue for a continuation of the response. Uses the same string or input-item shape
+     * as `response.create.input`, with a non-empty array when supplying input items. Steering
+     * accepts only messages with the `user` role. Each message may contain only `type`, `role`, and
+     * `content`, with `content` as a string or an array of `input_text`, `input_image`, and
+     * `input_file` parts. The optional `type` must be `message`. Other roles, tool outputs, and
+     * item types are not supported…
      */
     val input: ResponseSteerInput,
-    /**
-     * The ID assigned to the steering submission, if one was allocated.
-     */
-    val id: String? = null
+    /** The ID assigned to the steering submission, if one was allocated. */
+    val id: String? = null,
 ) : SdkResource()
 
-/**
- * Information about why the input could not be committed.
- */
+/** Information about why the input could not be committed. */
 data class ResponseSteerFailedEventError(
-    /**
-     * The error type. Always `invalid_request_error`.
-     */
+    /** The error type. Always `invalid_request_error`. */
     val type: ResponseSteerFailedEventErrorTypeEnum,
     /**
-     * A machine-readable steering error code. Clients should handle unknown values because additional codes may be
-     * introduced. Known values include: - `response_not_found`: The target response is not available on this
-     * connection. - `invalid_input`: The event or input failed validation. - `steering_not_supported`: The model or
-     * response execution mode does not support steering. - `too_many_pending_steers`: Too much steering input is
-     * pending for the response. -…
+     * A machine-readable steering error code. Clients should handle unknown values because
+     * additional codes may be introduced. Known values include: - `response_not_found`: The target
+     * response is not available on this connection. - `invalid_input`: The event or input failed
+     * validation. - `steering_not_supported`: The model or response execution mode does not support
+     * steering. - `too_many_pending_steers`: Too much steering input is pending for the response.
+     * -…
      */
     val code: ResponseSteerErrorCode,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * The error type. Always `invalid_request_error`.
- */
+/** The error type. Always `invalid_request_error`. */
 enum class ResponseSteerFailedEventErrorTypeEnum(@JsonValue val value: String) {
     INVALID_REQUEST_ERROR("invalid_request_error");
 
@@ -787,7 +693,8 @@ enum class ResponseSteerFailedEventErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

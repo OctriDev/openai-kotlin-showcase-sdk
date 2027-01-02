@@ -13,37 +13,31 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Returned when a session.commentary.append command is accepted into the Live session timeline. Acknowledges the added
- * commentary without guaranteeing exact wording or completed audio playback.
+ * Returned when a session.commentary.append command is accepted into the Live session timeline.
+ * Acknowledges the added commentary without guaranteeing exact wording or completed audio playback.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveCommentaryAppended(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     /**
-     * The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
+     * The start of this event on the Live session timeline, in milliseconds from the beginning of
+     * the session.
      */
     @JsonProperty("start_ms") val startMs: Long,
     /**
-     * The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
-     * appended context, this can equal start_ms.
+     * The end of this event on the Live session timeline, in milliseconds from the beginning of the
+     * session. For appended context, this can equal start_ms.
      */
     @JsonProperty("end_ms") val endMs: Long,
-    /**
-     * The event type, always `session.commentary.appended`.
-     */
+    /** The event type, always `session.commentary.appended`. */
     val type: LiveCommentaryAppendedTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.commentary.appended`.
- */
+/** The event type, always `session.commentary.appended`. */
 enum class LiveCommentaryAppendedTypeEnum(@JsonValue val value: String) {
     SESSION_COMMENTARY_APPENDED("session.commentary.appended");
 
@@ -52,27 +46,29 @@ enum class LiveCommentaryAppendedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A Decision API event for a Live delegation or transcript trigger. For a trigger, source_event_id identifies the
- * transcript delta that caused this evaluation.
+ * A Decision API event for a Live delegation or transcript trigger. For a trigger, source_event_id
+ * identifies the transcript delta that caused this evaluation.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionEvent(
     val type: LiveDecisionEventTypeEnum,
-    /**
-     * The unique ID of this Live server event.
-     */
+    /** The unique ID of this Live server event. */
     @JsonProperty("event_id") val eventId: String,
     @get:JsonInclude @JsonProperty("delegation_id") val delegationId: String?,
     @get:JsonInclude @JsonProperty("trigger_id") val triggerId: String?,
-    @get:JsonInclude @JsonProperty("source_event_type") val sourceEventType: LiveDecisionEventSourceEventTypeEnum?,
+    @get:JsonInclude
+    @JsonProperty("source_event_type")
+    val sourceEventType: LiveDecisionEventSourceEventTypeEnum?,
     @get:JsonInclude @JsonProperty("source_event_id") val sourceEventId: String?,
-    val event: LiveDecisionCompleted
+    val event: LiveDecisionCompleted,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
 enum class LiveDecisionEventTypeEnum(@JsonValue val value: String) {
@@ -83,45 +79,45 @@ enum class LiveDecisionEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveDecisionEventSourceEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveDecisionEventSourceEventTypeEnum && value == other.value
+class LiveDecisionEventSourceEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveDecisionEventSourceEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SESSION_INPUT_TRANSCRIPT_DELTA = LiveDecisionEventSourceEventTypeEnum("session.input_transcript.delta")
+        val SESSION_INPUT_TRANSCRIPT_DELTA =
+            LiveDecisionEventSourceEventTypeEnum("session.input_transcript.delta")
         @JvmField
-        val SESSION_OUTPUT_TRANSCRIPT_DELTA = LiveDecisionEventSourceEventTypeEnum("session.output_transcript.delta")
+        val SESSION_OUTPUT_TRANSCRIPT_DELTA =
+            LiveDecisionEventSourceEventTypeEnum("session.output_transcript.delta")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveDecisionEventSourceEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveDecisionEventSourceEventTypeEnum(value)
     }
 }
 
-/**
- * An input item was appended for future decisions.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An input item was appended for future decisions. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionItemCreated(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     val type: LiveDecisionItemCreatedTypeEnum,
     val item: LiveDecisionStoredInputItemParam,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
 enum class LiveDecisionItemCreatedTypeEnum(@JsonValue val value: String) {
@@ -132,26 +128,22 @@ enum class LiveDecisionItemCreatedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An input item was removed from future decisions.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An input item was removed from future decisions. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionItemDeleted(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     val type: LiveDecisionItemDeletedTypeEnum,
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
 enum class LiveDecisionItemDeletedTypeEnum(@JsonValue val value: String) {
@@ -162,43 +154,39 @@ enum class LiveDecisionItemDeletedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when the Live model delegates work to your application, Responses, or Decisions. Contains delegation
- * metadata and the position on the session timeline where the work was delegated.
+ * Returned when the Live model delegates work to your application, Responses, or Decisions.
+ * Contains delegation metadata and the position on the session timeline where the work was
+ * delegated.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDelegationCreated(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, always `session.delegation.created`.
-     */
+    /** The event type, always `session.delegation.created`. */
     val type: LiveDelegationCreatedTypeEnum,
     /**
-     * The position on the Live session timeline where the delegation was created, in milliseconds from the beginning of
-     * the session.
+     * The position on the Live session timeline where the delegation was created, in milliseconds
+     * from the beginning of the session.
      */
     @JsonProperty("offset_ms") val offsetMs: Long,
     /**
-     * The delegated work identifier and destination. This object contains metadata, not the task text.
+     * The delegated work identifier and destination. This object contains metadata, not the task
+     * text.
      */
     val delegation: LiveDelegationItem,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.delegation.created`.
- */
+/** The event type, always `session.delegation.created`. */
 enum class LiveDelegationCreatedTypeEnum(@JsonValue val value: String) {
     SESSION_DELEGATION_CREATED("session.delegation.created");
 
@@ -207,54 +195,38 @@ enum class LiveDelegationCreatedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A chunk of a camera frame for client-owned work. Follows session.delegation.created. Concatenate the deltas for each
- * frame in chunk order and decode as base64.
+ * A chunk of a camera frame for client-owned work. Follows session.delegation.created. Concatenate
+ * the deltas for each frame in chunk order and decode as base64.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDelegationVideoDelta(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     val type: LiveDelegationVideoDeltaTypeEnum,
-    /**
-     * The client delegation ID.
-     */
+    /** The client delegation ID. */
     @JsonProperty("delegation_id") val delegationId: String,
-    /**
-     * Zero-based frame index in this delegation.
-     */
+    /** Zero-based frame index in this delegation. */
     @JsonProperty("frame_index") val frameIndex: Long,
-    /**
-     * Frame time in milliseconds on the media timeline.
-     */
+    /** Frame time in milliseconds on the media timeline. */
     @JsonProperty("offset_ms") val offsetMs: Long,
-    /**
-     * Image media type, image/jpeg or image/png.
-     */
+    /** Image media type, image/jpeg or image/png. */
     @JsonProperty("mime_type") val mimeType: String,
-    /**
-     * Zero-based chunk index within this frame.
-     */
+    /** Zero-based chunk index within this frame. */
     @JsonProperty("chunk_index") val chunkIndex: Long,
-    /**
-     * Total chunks in this frame.
-     */
+    /** Total chunks in this frame. */
     @JsonProperty("chunk_count") val chunkCount: Long,
-    /**
-     * Chunk of the base64-encoded image.
-     */
+    /** Chunk of the base64-encoded image. */
     val delta: String,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveServerEvent2
 
 enum class LiveDelegationVideoDeltaTypeEnum(@JsonValue val value: String) {
@@ -265,38 +237,30 @@ enum class LiveDelegationVideoDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Reports an error in the Live session, such as an invalid client command. Use error.client_event_id, when present, to
- * identify the command that caused the error.
+ * Reports an error in the Live session, such as an invalid client command. Use
+ * error.client_event_id, when present, to identify the command that caused the error.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveErrorEvent(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, always `error`.
-     */
+    /** The event type, always `error`. */
     val type: LiveErrorEventTypeEnum,
-    /**
-     * Details of the Live error and the client command that caused it, when known.
-     */
+    /** Details of the Live error and the client command that caused it, when known. */
     val error: LiveLiveError,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `error`.
- */
+/** The event type, always `error`. */
 enum class LiveErrorEventTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -305,41 +269,32 @@ enum class LiveErrorEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An informational notice about the Live session, such as the event permissions applied to a frontend data channel.
+ * An informational notice about the Live session, such as the event permissions applied to a
+ * frontend data channel.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInfoEvent(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, always `info`.
-     */
+    /** The event type, always `info`. */
     val type: LiveInfoEventTypeEnum,
-    /**
-     * A machine-readable code for the notice, such as `data_channel_permissions`.
-     */
+    /** A machine-readable code for the notice, such as `data_channel_permissions`. */
     val code: String,
-    /**
-     * A human-readable explanation of the Live session notice.
-     */
+    /** A human-readable explanation of the Live session notice. */
     val message: String,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `info`.
- */
+/** The event type, always `info`. */
 enum class LiveInfoEventTypeEnum(@JsonValue val value: String) {
     INFO("info");
 
@@ -348,32 +303,30 @@ enum class LiveInfoEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Input audio received from the primary transport and reflected to a Live sideband connection before model-input
- * muting.
+ * Input audio received from the primary transport and reflected to a Live sideband connection
+ * before model-input muting.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioAppend(
-    /**
-     * The event type, always `session.input_audio.append`.
-     */
+    /** The event type, always `session.input_audio.append`. */
     val type: LiveInputAudioAppendTypeEnum,
     /**
-     * Base64-encoded raw mono PCM16LE at 24 kHz received from the primary transport, reflected to the sideband before
-     * model-input muting. This server event uses the same audio key as the client command, but is not an acknowledgment
-     * of it.
+     * Base64-encoded raw mono PCM16LE at 24 kHz received from the primary transport, reflected to
+     * the sideband before model-input muting. This server event uses the same audio key as the
+     * client command, but is not an acknowledgment of it.
      */
-    val audio: String
+    val audio: String,
 ) : SdkResource(), LiveServerEvent2
 
-/**
- * The event type, always `session.input_audio.append`.
- */
+/** The event type, always `session.input_audio.append`. */
 enum class LiveInputAudioAppendTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_APPEND("session.input_audio.append");
 
@@ -382,34 +335,28 @@ enum class LiveInputAudioAppendTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Acknowledges a session.input_audio.mute command. An independent input mute sends silence to the model and preserves
- * sideband audio reflection. Fixture playback does not emit this event.
+ * Acknowledges a session.input_audio.mute command. An independent input mute sends silence to the
+ * model and preserves sideband audio reflection. Fixture playback does not emit this event.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioMuted(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, always `session.input_audio.muted`.
-     */
+    /** The event type, always `session.input_audio.muted`. */
     val type: LiveInputAudioMutedTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.input_audio.muted`.
- */
+/** The event type, always `session.input_audio.muted`. */
 enum class LiveInputAudioMutedTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_MUTED("session.input_audio.muted");
 
@@ -418,34 +365,29 @@ enum class LiveInputAudioMutedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Acknowledges a session.input_audio.unmute command, removing the independent input mute. An active audio fixture still
- * pauses inference until playback finishes. Fixture playback does not emit this event.
+ * Acknowledges a session.input_audio.unmute command, removing the independent input mute. An active
+ * audio fixture still pauses inference until playback finishes. Fixture playback does not emit this
+ * event.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioUnmuted(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, always `session.input_audio.unmuted`.
-     */
+    /** The event type, always `session.input_audio.unmuted`. */
     val type: LiveInputAudioUnmutedTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.input_audio.unmuted`.
- */
+/** The event type, always `session.input_audio.unmuted`. */
 enum class LiveInputAudioUnmutedTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_UNMUTED("session.input_audio.unmuted");
 
@@ -454,48 +396,43 @@ enum class LiveInputAudioUnmutedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A transcript fragment for user input audio in the Live session. Accumulate fragments in delivery order; these events
- * do not define complete turns or include a transcript-done event.
+ * A transcript fragment for user input audio in the Live session. Accumulate fragments in delivery
+ * order; these events do not define complete turns or include a transcript-done event.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputTranscriptDelta(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     /**
-     * The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
+     * The start of this event on the Live session timeline, in milliseconds from the beginning of
+     * the session.
      */
     @JsonProperty("start_ms") val startMs: Long,
     /**
-     * The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
-     * appended context, this can equal start_ms.
+     * The end of this event on the Live session timeline, in milliseconds from the beginning of the
+     * session. For appended context, this can equal start_ms.
      */
     @JsonProperty("end_ms") val endMs: Long,
     /**
-     * The transcript text fragment for the audio in this time range. Append fragments in delivery order to build the
-     * transcript.
+     * The transcript text fragment for the audio in this time range. Append fragments in delivery
+     * order to build the transcript.
      */
     val delta: String,
-    /**
-     * The event type, always `session.input_transcript.delta`.
-     */
+    /** The event type, always `session.input_transcript.delta`. */
     val type: LiveInputTranscriptDeltaTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.input_transcript.delta`.
- */
+/** The event type, always `session.input_transcript.delta`. */
 enum class LiveInputTranscriptDeltaTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_TRANSCRIPT_DELTA("session.input_transcript.delta");
 
@@ -504,43 +441,38 @@ enum class LiveInputTranscriptDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a session.instructions.append command is accepted into the Live session timeline. Acknowledges the
- * appended instructions without guaranteeing that the model has acted on them.
+ * Returned when a session.instructions.append command is accepted into the Live session timeline.
+ * Acknowledges the appended instructions without guaranteeing that the model has acted on them.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInstructionsAppended(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     /**
-     * The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
+     * The start of this event on the Live session timeline, in milliseconds from the beginning of
+     * the session.
      */
     @JsonProperty("start_ms") val startMs: Long,
     /**
-     * The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
-     * appended context, this can equal start_ms.
+     * The end of this event on the Live session timeline, in milliseconds from the beginning of the
+     * session. For appended context, this can equal start_ms.
      */
     @JsonProperty("end_ms") val endMs: Long,
-    /**
-     * The event type, always `session.instructions.appended`.
-     */
+    /** The event type, always `session.instructions.appended`. */
     val type: LiveInstructionsAppendedTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
-/**
- * The event type, always `session.instructions.appended`.
- */
+/** The event type, always `session.instructions.appended`. */
 enum class LiveInstructionsAppendedTypeEnum(@JsonValue val value: String) {
     SESSION_INSTRUCTIONS_APPENDED("session.instructions.appended");
 
@@ -549,41 +481,40 @@ enum class LiveInstructionsAppendedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An audio chunk generated by the Live model. Decode and play primary WebSocket chunks in delivery order using the
- * configured session audio format. Sideband connections receive reflected output audio with timestamps.
+ * An audio chunk generated by the Live model. Decode and play primary WebSocket chunks in delivery
+ * order using the configured session audio format. Sideband connections receive reflected output
+ * audio with timestamps.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveOutputAudioDelta(
-    /**
-     * The event type, always `session.output_audio.delta`.
-     */
+    /** The event type, always `session.output_audio.delta`. */
     val type: LiveOutputAudioDeltaTypeEnum,
     /**
-     * Base64-encoded raw audio. Primary WebSocket events use the session's configured format; reflected sideband events
-     * use mono PCM16LE at 24 kHz.
+     * Base64-encoded raw audio. Primary WebSocket events use the session's configured format;
+     * reflected sideband events use mono PCM16LE at 24 kHz.
      */
     val delta: String,
     /**
-     * Inclusive session-relative start in milliseconds. Required on reflected sideband events; omitted on the primary
-     * WebSocket.
+     * Inclusive session-relative start in milliseconds. Required on reflected sideband events;
+     * omitted on the primary WebSocket.
      */
     @JsonProperty("start_ms") val startMs: Long? = null,
     /**
-     * Exclusive session-relative end in milliseconds. Required on reflected sideband events; omitted on the primary
-     * WebSocket. Dropped output frames leave gaps between reflected ranges.
+     * Exclusive session-relative end in milliseconds. Required on reflected sideband events;
+     * omitted on the primary WebSocket. Dropped output frames leave gaps between reflected ranges.
      */
-    @JsonProperty("end_ms") val endMs: Long? = null
+    @JsonProperty("end_ms") val endMs: Long? = null,
 ) : SdkResource(), LiveServerEvent2
 
-/**
- * The event type, always `session.output_audio.delta`.
- */
+/** The event type, always `session.output_audio.delta`. */
 enum class LiveOutputAudioDeltaTypeEnum(@JsonValue val value: String) {
     SESSION_OUTPUT_AUDIO_DELTA("session.output_audio.delta");
 
@@ -592,27 +523,26 @@ enum class LiveOutputAudioDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The complete audio fixture has drained from the server mixer and normal inference has resumed. Transport buffers may
- * still contain audio; this event does not prove listener-side completion. The optional client_event_id echoes the play
- * command. This event is not emitted for canceled or failed playback.
+ * The complete audio fixture has drained from the server mixer and normal inference has resumed.
+ * Transport buffers may still contain audio; this event does not prove listener-side completion.
+ * The optional client_event_id echoes the play command. This event is not emitted for canceled or
+ * failed playback.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveOutputAudioFixturePlayed(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     val type: LiveOutputAudioFixturePlayedTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2
 
 enum class LiveOutputAudioFixturePlayedTypeEnum(@JsonValue val value: String) {
@@ -623,24 +553,23 @@ enum class LiveOutputAudioFixturePlayedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The existing playback path has accepted the validated audio fixture. This acknowledgment does not identify when the
- * listener receives the first sample. The optional client_event_id echoes the play command.
+ * The existing playback path has accepted the validated audio fixture. This acknowledgment does not
+ * identify when the listener receives the first sample. The optional client_event_id echoes the
+ * play command.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveOutputAudioFixturePlaying(
-    /**
-     * The unique ID of the Live server event.
-     */
+    /** The unique ID of the Live server event. */
     @JsonProperty("event_id") val eventId: String,
     val type: LiveOutputAudioFixturePlayingTypeEnum,
-    /**
-     * The event_id of the client command associated with this server event, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command associated with this server event, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource(), LiveSidebandServerEvent, LiveServerEvent2

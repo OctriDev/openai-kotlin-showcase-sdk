@@ -9,12 +9,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class VoiceConsentDeletedResource(
-    /**
-     * The consent recording identifier.
-     */
+    /** The consent recording identifier. */
     val id: String,
     @JsonProperty("object") val `object`: VoiceConsentDeletedResourceObjectEnum,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class VoiceConsentDeletedResourceObjectEnum(@JsonValue val value: String) {
@@ -25,7 +23,8 @@ enum class VoiceConsentDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -16,9 +16,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ContainersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from a
-     * container ID and `limit` to control the page size. The response includes pagination cursors and indicates whether
-     * more containers are available.
+     * Lists containers, with optional filtering by name and sorting by creation time. Use `after`
+     * to continue from a container ID and `limit` to control the page size. The response includes
+     * pagination cursors and indicates whether more containers are available.
      *
      * List Containers
      */
@@ -27,7 +27,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerListResource {
         return dev.octri.showcase.openai.methods.Containers.listContainers(
             clientConfig,
@@ -35,14 +35,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from a
-     * container ID and `limit` to control the page size. The response includes pagination cursors and indicates whether
-     * more containers are available.
+     * Lists containers, with optional filtering by name and sorting by creation time. Use `after`
+     * to continue from a container ID and `limit` to control the page size. The response includes
+     * pagination cursors and indicates whether more containers are available.
      *
      * List Containers
      */
@@ -51,7 +51,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContainerResource> {
         return dev.octri.showcase.openai.methods.Containers.listContainersPaginated(
             clientConfig,
@@ -59,14 +59,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from a
-     * container ID and `limit` to control the page size. The response includes pagination cursors and indicates whether
-     * more containers are available.
+     * Lists containers, with optional filtering by name and sorting by creation time. Use `after`
+     * to continue from a container ID and `limit` to control the page size. The response includes
+     * pagination cursors and indicates whether more containers are available.
      *
      * List Containers
      */
@@ -75,7 +75,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ContainerListResource, ContainerResource>> {
         return dev.octri.showcase.openai.methods.Containers.listContainersPages(
             clientConfig,
@@ -83,25 +83,27 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a container with the supplied name and optional configuration. Set `memory_limit`, `expires_after`,
-     * `network_policy`, or attach files and skills as needed. The response contains the new container's identifier,
-     * status, and configuration.
+     * Creates a container with the supplied name and optional configuration. Set `memory_limit`,
+     * `expires_after`, `network_policy`, or attach files and skills as needed. The response
+     * contains the new container's identifier, status, and configuration.
      *
      * Create Container
      */
     suspend fun create(
         name: String,
         fileIds: List<String>? = null,
-        expiresAfter: dev.octri.showcase.openai.methods.Containers.CreateContainerBodyExpiresAfter? = null,
+        expiresAfter:
+            dev.octri.showcase.openai.methods.Containers.CreateContainerBodyExpiresAfter? =
+            null,
         skills: List<CreateContainerBodySkillsItem>? = null,
         memoryLimit: CreateContainerBodyMemoryLimitEnum? = null,
         networkPolicy: CreateContainerBodyNetworkPolicy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerResource {
         return dev.octri.showcase.openai.methods.Containers.createContainer(
             clientConfig,
@@ -111,46 +113,56 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             skills,
             memoryLimit,
             networkPolicy,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a container by its identifier. Use `container_id` to select the container whose details you need. The
-     * response includes its name, status, timestamps, and configured settings.
+     * Retrieves a container by its identifier. Use `container_id` to select the container whose
+     * details you need. The response includes its name, status, timestamps, and configured
+     * settings.
      *
      * Retrieve Container
      */
     suspend fun retrieve(containerId: String, options: RequestOptions? = null): ContainerResource {
-        return dev.octri.showcase.openai.methods.Containers.retrieveContainer(clientConfig, containerId, options)
+        return dev.octri.showcase.openai.methods.Containers.retrieveContainer(
+            clientConfig,
+            containerId,
+            options,
+        )
     }
 
     /**
-     * Deletes a container by its identifier. Use `container_id` to select the container to remove. The response
-     * confirms deletion and includes the container ID.
+     * Deletes a container by its identifier. Use `container_id` to select the container to remove.
+     * The response confirms deletion and includes the container ID.
      *
      * Delete Container
      */
     suspend fun delete(
         containerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Containers.DeleteContainerResponse {
-        return dev.octri.showcase.openai.methods.Containers.deleteContainer(clientConfig, containerId, options)
+        return dev.octri.showcase.openai.methods.Containers.deleteContainer(
+            clientConfig,
+            containerId,
+            options,
+        )
     }
 
     /**
-     * Creates a file in a container using raw file content or a file ID. Send the raw file as multipart form data, or
-     * send a JSON request with `file_id`. A successful response returns the created container file object.
+     * Creates a file in a container using raw file content or a file ID. Send the raw file as
+     * multipart form data, or send a JSON request with `file_id`. A successful response returns the
+     * created container file object.
      *
-     * Create a Container File You can send either a multipart/form-data request with the raw file content, or a JSON
-     * request with a file ID.
+     * Create a Container File You can send either a multipart/form-data request with the raw file
+     * content, or a JSON request with a file ID.
      */
     suspend fun createFile(
         containerId: String,
         fileId: String? = null,
         file: ByteArray? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileResource {
         return dev.octri.showcase.openai.methods.Containers.createContainerFile(
             clientConfig,
@@ -158,13 +170,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             fileId,
             file,
             contentType,
-            options
+            options,
         )
     }
 
     /**
-     * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by creation
-     * time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+     * Lists files stored in a container. Use `limit` to control the number of results and `order`
+     * to sort by creation time. Use `after` with the ID of the last file from the previous response
+     * to retrieve the next page.
      *
      * List Container files
      */
@@ -173,7 +186,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileListResource {
         return dev.octri.showcase.openai.methods.Containers.listContainerFiles(
             clientConfig,
@@ -181,13 +194,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by creation
-     * time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+     * Lists files stored in a container. Use `limit` to control the number of results and `order`
+     * to sort by creation time. Use `after` with the ID of the last file from the previous response
+     * to retrieve the next page.
      *
      * List Container files
      */
@@ -196,7 +210,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContainerFileResource> {
         return dev.octri.showcase.openai.methods.Containers.listContainerFilesPaginated(
             clientConfig,
@@ -204,13 +218,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by creation
-     * time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+     * Lists files stored in a container. Use `limit` to control the number of results and `order`
+     * to sort by creation time. Use `after` with the ID of the last file from the previous response
+     * to retrieve the next page.
      *
      * List Container files
      */
@@ -219,7 +234,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ContainerFileListResource, ContainerFileResource>> {
         return dev.octri.showcase.openai.methods.Containers.listContainerFilesPages(
             clientConfig,
@@ -227,72 +242,83 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to identify the file. The response
-     * includes the file's size, path, source, and creation timestamp.
+     * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to identify
+     * the file. The response includes the file's size, path, source, and creation timestamp.
      *
      * Retrieve Container File
      */
     suspend fun retrieveFile(
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileResource {
         return dev.octri.showcase.openai.methods.Containers.retrieveContainerFile(
             clientConfig,
             containerId,
             fileId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a file from a container. Use `container_id` and `file_id` to identify the container-file pair to remove.
-     * The response confirms whether the file was deleted.
+     * Deletes a file from a container. Use `container_id` and `file_id` to identify the
+     * container-file pair to remove. The response confirms whether the file was deleted.
      *
      * Delete Container File
      */
     suspend fun deleteFile(
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Containers.DeleteContainerFileResponse {
         return dev.octri.showcase.openai.methods.Containers.deleteContainerFile(
             clientConfig,
             containerId,
             fileId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the raw content of a file stored in a container. Use `container_id` and `file_id` to identify the file
-     * whose contents you need. The response contains the file data as binary content.
+     * Retrieves the raw content of a file stored in a container. Use `container_id` and `file_id`
+     * to identify the file whose contents you need. The response contains the file data as binary
+     * content.
      *
      * Retrieve Container File Content
      */
-    suspend fun retrieveFileContent(containerId: String, fileId: String, options: RequestOptions? = null): ByteArray {
+    suspend fun retrieveFileContent(
+        containerId: String,
+        fileId: String,
+        options: RequestOptions? = null,
+    ): ByteArray {
         return dev.octri.showcase.openai.methods.Containers.retrieveContainerFileContent(
             clientConfig,
             containerId,
             fileId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ContainersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ContainersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from
-         * a container ID and `limit` to control the page size. The response includes pagination cursors and indicates
-         * whether more containers are available.
+         * Lists containers, with optional filtering by name and sorting by creation time. Use
+         * `after` to continue from a container ID and `limit` to control the page size. The
+         * response includes pagination cursors and indicates whether more containers are available.
          *
          * List Containers
          */
@@ -301,7 +327,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             order: ListContainersOrder? = null,
             after: String? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContainerListResource> {
             return dev.octri.showcase.openai.methods.Containers.listContainersWithRawResponse(
                 clientConfig,
@@ -309,25 +335,27 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
                 order,
                 after,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a container with the supplied name and optional configuration. Set `memory_limit`, `expires_after`,
-         * `network_policy`, or attach files and skills as needed. The response contains the new container's identifier,
-         * status, and configuration.
+         * Creates a container with the supplied name and optional configuration. Set
+         * `memory_limit`, `expires_after`, `network_policy`, or attach files and skills as needed.
+         * The response contains the new container's identifier, status, and configuration.
          *
          * Create Container
          */
         suspend fun create(
             name: String,
             fileIds: List<String>? = null,
-            expiresAfter: dev.octri.showcase.openai.methods.Containers.CreateContainerBodyExpiresAfter? = null,
+            expiresAfter:
+                dev.octri.showcase.openai.methods.Containers.CreateContainerBodyExpiresAfter? =
+                null,
             skills: List<CreateContainerBodySkillsItem>? = null,
             memoryLimit: CreateContainerBodyMemoryLimitEnum? = null,
             networkPolicy: CreateContainerBodyNetworkPolicy? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContainerResource> {
             return dev.octri.showcase.openai.methods.Containers.createContainerWithRawResponse(
                 clientConfig,
@@ -337,54 +365,59 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
                 skills,
                 memoryLimit,
                 networkPolicy,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a container by its identifier. Use `container_id` to select the container whose details you need.
-         * The response includes its name, status, timestamps, and configured settings.
+         * Retrieves a container by its identifier. Use `container_id` to select the container whose
+         * details you need. The response includes its name, status, timestamps, and configured
+         * settings.
          *
          * Retrieve Container
          */
-        suspend fun retrieve(containerId: String, options: RequestOptions? = null): SdkResponse<ContainerResource> {
+        suspend fun retrieve(
+            containerId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ContainerResource> {
             return dev.octri.showcase.openai.methods.Containers.retrieveContainerWithRawResponse(
                 clientConfig,
                 containerId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a container by its identifier. Use `container_id` to select the container to remove. The response
-         * confirms deletion and includes the container ID.
+         * Deletes a container by its identifier. Use `container_id` to select the container to
+         * remove. The response confirms deletion and includes the container ID.
          *
          * Delete Container
          */
         suspend fun delete(
             containerId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Containers.DeleteContainerResponse> {
             return dev.octri.showcase.openai.methods.Containers.deleteContainerWithRawResponse(
                 clientConfig,
                 containerId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a file in a container using raw file content or a file ID. Send the raw file as multipart form data,
-         * or send a JSON request with `file_id`. A successful response returns the created container file object.
+         * Creates a file in a container using raw file content or a file ID. Send the raw file as
+         * multipart form data, or send a JSON request with `file_id`. A successful response returns
+         * the created container file object.
          *
-         * Create a Container File You can send either a multipart/form-data request with the raw file content, or a
-         * JSON request with a file ID.
+         * Create a Container File You can send either a multipart/form-data request with the raw
+         * file content, or a JSON request with a file ID.
          */
         suspend fun createFile(
             containerId: String,
             fileId: String? = null,
             file: ByteArray? = null,
             contentType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContainerFileResource> {
             return dev.octri.showcase.openai.methods.Containers.createContainerFileWithRawResponse(
                 clientConfig,
@@ -392,13 +425,14 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
                 fileId,
                 file,
                 contentType,
-                options
+                options,
             )
         }
 
         /**
-         * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by
-         * creation time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+         * Lists files stored in a container. Use `limit` to control the number of results and
+         * `order` to sort by creation time. Use `after` with the ID of the last file from the
+         * previous response to retrieve the next page.
          *
          * List Container files
          */
@@ -407,7 +441,7 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: ListContainerFilesOrder? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContainerFileListResource> {
             return dev.octri.showcase.openai.methods.Containers.listContainerFilesWithRawResponse(
                 clientConfig,
@@ -415,66 +449,69 @@ class ContainersNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 order,
                 after,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to identify the file. The
-         * response includes the file's size, path, source, and creation timestamp.
+         * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to
+         * identify the file. The response includes the file's size, path, source, and creation
+         * timestamp.
          *
          * Retrieve Container File
          */
         suspend fun retrieveFile(
             containerId: String,
             fileId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContainerFileResource> {
-            return dev.octri.showcase.openai.methods.Containers.retrieveContainerFileWithRawResponse(
-                clientConfig,
-                containerId,
-                fileId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Containers
+                .retrieveContainerFileWithRawResponse(
+                    clientConfig,
+                    containerId,
+                    fileId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a file from a container. Use `container_id` and `file_id` to identify the container-file pair to
-         * remove. The response confirms whether the file was deleted.
+         * Deletes a file from a container. Use `container_id` and `file_id` to identify the
+         * container-file pair to remove. The response confirms whether the file was deleted.
          *
          * Delete Container File
          */
         suspend fun deleteFile(
             containerId: String,
             fileId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Containers.DeleteContainerFileResponse> {
             return dev.octri.showcase.openai.methods.Containers.deleteContainerFileWithRawResponse(
                 clientConfig,
                 containerId,
                 fileId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the raw content of a file stored in a container. Use `container_id` and `file_id` to identify the
-         * file whose contents you need. The response contains the file data as binary content.
+         * Retrieves the raw content of a file stored in a container. Use `container_id` and
+         * `file_id` to identify the file whose contents you need. The response contains the file
+         * data as binary content.
          *
          * Retrieve Container File Content
          */
         suspend fun retrieveFileContent(
             containerId: String,
             fileId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
-            return dev.octri.showcase.openai.methods.Containers.retrieveContainerFileContentWithRawResponse(
-                clientConfig,
-                containerId,
-                fileId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Containers
+                .retrieveContainerFileContentWithRawResponse(
+                    clientConfig,
+                    containerId,
+                    fileId,
+                    options,
+                )
         }
-
     }
 }

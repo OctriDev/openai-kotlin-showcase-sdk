@@ -14,36 +14,25 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 data class ContainerListResource(
-    /**
-     * The type of object returned, must be 'list'.
-     */
+    /** The type of object returned, must be 'list'. */
     @JsonProperty("object") val `object`: ContainerListResourceObjectEnum,
-    /**
-     * A list of containers.
-     */
+    /** A list of containers. */
     val data: List<ContainerResource>,
-    /**
-     * The ID of the first container in the list.
-     */
+    /** The ID of the first container in the list. */
     @JsonProperty("first_id") val firstId: String,
-    /**
-     * The ID of the last container in the list.
-     */
+    /** The ID of the last container in the list. */
     @JsonProperty("last_id") val lastId: String,
-    /**
-     * Whether there are more containers available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more containers available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be 'list'.
- */
-class ContainerListResourceObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerListResourceObjectEnum && value == other.value
+/** The type of object returned, must be 'list'. */
+class ContainerListResourceObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerListResourceObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,32 +40,28 @@ class ContainerListResourceObjectEnum private constructor(
         @JvmField val LIST = ContainerListResourceObjectEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerListResourceObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerListResourceObjectEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerNetworkPolicyAllowlistParam(
-    /**
-     * Allow outbound network access only to specified domains. Always `allowlist`.
-     */
+    /** Allow outbound network access only to specified domains. Always `allowlist`. */
     val type: ContainerNetworkPolicyAllowlistParamTypeEnum,
-    /**
-     * A list of allowed domains when type is `allowlist`.
-     */
+    /** A list of allowed domains when type is `allowlist`. */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>,
-    /**
-     * Optional domain-scoped secrets for allowlisted domains.
-     */
-    @JsonProperty("domain_secrets") val domainSecrets: List<ContainerNetworkPolicyDomainSecretParam>? = null
-) : SdkResource(),
-AutoCodeInterpreterToolParamNetworkPolicy,
-ContainerAutoParamNetworkPolicy,
-CreateContainerBodyNetworkPolicy
+    /** Optional domain-scoped secrets for allowlisted domains. */
+    @JsonProperty("domain_secrets")
+    val domainSecrets: List<ContainerNetworkPolicyDomainSecretParam>? = null,
+) :
+    SdkResource(),
+    AutoCodeInterpreterToolParamNetworkPolicy,
+    ContainerAutoParamNetworkPolicy,
+    CreateContainerBodyNetworkPolicy
 
-/**
- * Allow outbound network access only to specified domains. Always `allowlist`.
- */
+/** Allow outbound network access only to specified domains. Always `allowlist`. */
 enum class ContainerNetworkPolicyAllowlistParamTypeEnum(@JsonValue val value: String) {
     ALLOWLIST("allowlist");
 
@@ -85,25 +70,24 @@ enum class ContainerNetworkPolicyAllowlistParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerNetworkPolicyDisabledParam(
-    /**
-     * Disable outbound network access. Always `disabled`.
-     */
+    /** Disable outbound network access. Always `disabled`. */
     val type: ContainerNetworkPolicyDisabledParamTypeEnum
-) : SdkResource(),
-AutoCodeInterpreterToolParamNetworkPolicy,
-ContainerAutoParamNetworkPolicy,
-CreateContainerBodyNetworkPolicy
+) :
+    SdkResource(),
+    AutoCodeInterpreterToolParamNetworkPolicy,
+    ContainerAutoParamNetworkPolicy,
+    CreateContainerBodyNetworkPolicy
 
-/**
- * Disable outbound network access. Always `disabled`.
- */
+/** Disable outbound network access. Always `disabled`. */
 enum class ContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -112,34 +96,31 @@ enum class ContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The container will expire after this time period. The anchor is the reference point for the expiration. The minutes
- * is the number of minutes after the anchor before the container expires.
+ * The container will expire after this time period. The anchor is the reference point for the
+ * expiration. The minutes is the number of minutes after the anchor before the container expires.
  */
 data class ContainerResourceExpiresAfter(
-    /**
-     * The reference point for the expiration.
-     */
+    /** The reference point for the expiration. */
     val anchor: ContainerResourceExpiresAfterAnchorEnum? = null,
-    /**
-     * The number of minutes after the anchor before the container expires.
-     */
-    val minutes: Long? = null
+    /** The number of minutes after the anchor before the container expires. */
+    val minutes: Long? = null,
 ) : SdkResource()
 
-/**
- * The reference point for the expiration.
- */
-class ContainerResourceExpiresAfterAnchorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerResourceExpiresAfterAnchorEnum && value == other.value
+/** The reference point for the expiration. */
+class ContainerResourceExpiresAfterAnchorEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerResourceExpiresAfterAnchorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -147,32 +128,26 @@ class ContainerResourceExpiresAfterAnchorEnum private constructor(
         @JvmField val LAST_ACTIVE_AT = ContainerResourceExpiresAfterAnchorEnum("last_active_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerResourceExpiresAfterAnchorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerResourceExpiresAfterAnchorEnum(value)
     }
 }
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 data class ContainerResourceNetworkPolicy(
-    /**
-     * The network policy mode.
-     */
+    /** The network policy mode. */
     val type: ContainerResourceNetworkPolicyTypeEnum,
-    /**
-     * Allowed outbound domains when `type` is `allowlist`.
-     */
-    @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null
+    /** Allowed outbound domains when `type` is `allowlist`. */
+    @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The network policy mode.
- */
-class ContainerResourceNetworkPolicyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerResourceNetworkPolicyTypeEnum && value == other.value
+/** The network policy mode. */
+class ContainerResourceNetworkPolicyTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerResourceNetworkPolicyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,58 +156,43 @@ class ContainerResourceNetworkPolicyTypeEnum private constructor(
         @JvmField val DISABLED = ContainerResourceNetworkPolicyTypeEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerResourceNetworkPolicyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerResourceNetworkPolicyTypeEnum(value)
     }
 }
 
 data class ContainerResource(
-    /**
-     * Unique identifier for the container.
-     */
+    /** Unique identifier for the container. */
     val id: String,
-    /**
-     * The type of this object.
-     */
+    /** The type of this object. */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Name of the container.
-     */
+    /** Name of the container. */
     val name: String,
-    /**
-     * Unix timestamp (in seconds) when the container was created.
-     */
+    /** Unix timestamp (in seconds) when the container was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Status of the container (e.g., active, deleted).
-     */
+    /** Status of the container (e.g., active, deleted). */
     val status: String,
-    /**
-     * Unix timestamp (in seconds) when the container was last active.
-     */
+    /** Unix timestamp (in seconds) when the container was last active. */
     @JsonProperty("last_active_at") val lastActiveAt: Long? = null,
     /**
-     * The container will expire after this time period. The anchor is the reference point for the expiration. The
-     * minutes is the number of minutes after the anchor before the container expires.
+     * The container will expire after this time period. The anchor is the reference point for the
+     * expiration. The minutes is the number of minutes after the anchor before the container
+     * expires.
      */
     @JsonProperty("expires_after") val expiresAfter: ContainerResourceExpiresAfter? = null,
-    /**
-     * The memory limit configured for the container.
-     */
+    /** The memory limit configured for the container. */
     @JsonProperty("memory_limit") val memoryLimit: ContainerResourceMemoryLimitEnum? = null,
-    /**
-     * Network access policy for the container.
-     */
-    @JsonProperty("network_policy") val networkPolicy: ContainerResourceNetworkPolicy? = null
+    /** Network access policy for the container. */
+    @JsonProperty("network_policy") val networkPolicy: ContainerResourceNetworkPolicy? = null,
 ) : SdkResource()
 
-/**
- * The memory limit configured for the container.
- */
-class ContainerResourceMemoryLimitEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerResourceMemoryLimitEnum && value == other.value
+/** The memory limit configured for the container. */
+class ContainerResourceMemoryLimitEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerResourceMemoryLimitEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -243,30 +203,26 @@ class ContainerResourceMemoryLimitEnum private constructor(
         @JvmField val V64G = ContainerResourceMemoryLimitEnum("64g")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerResourceMemoryLimitEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerResourceMemoryLimitEnum(value)
     }
 }
 
-/**
- * The container expires after the specified number of minutes of inactivity.
- */
+/** The container expires after the specified number of minutes of inactivity. */
 data class CreateContainerBodyExpiresAfter(
-    /**
-     * Time anchor for the expiration time. Currently only 'last_active_at' is supported.
-     */
+    /** Time anchor for the expiration time. Currently only 'last_active_at' is supported. */
     val anchor: CreateContainerBodyExpiresAfterAnchorEnum,
-    val minutes: Long
+    val minutes: Long,
 ) : SdkResource()
 
-/**
- * Time anchor for the expiration time. Currently only 'last_active_at' is supported.
- */
-class CreateContainerBodyExpiresAfterAnchorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Time anchor for the expiration time. Currently only 'last_active_at' is supported. */
+class CreateContainerBodyExpiresAfterAnchorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateContainerBodyExpiresAfterAnchorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -274,45 +230,33 @@ class CreateContainerBodyExpiresAfterAnchorEnum private constructor(
         @JvmField val LAST_ACTIVE_AT = CreateContainerBodyExpiresAfterAnchorEnum("last_active_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContainerBodyExpiresAfterAnchorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContainerBodyExpiresAfterAnchorEnum(value)
     }
 }
 
 data class CreateContainerBody(
-    /**
-     * Name of the container to create.
-     */
+    /** Name of the container to create. */
     val name: String,
-    /**
-     * IDs of files to copy to the container.
-     */
+    /** IDs of files to copy to the container. */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
-    /**
-     * The container expires after the specified number of minutes of inactivity.
-     */
+    /** The container expires after the specified number of minutes of inactivity. */
     @JsonProperty("expires_after") val expiresAfter: CreateContainerBodyExpiresAfter? = null,
-    /**
-     * An optional list of skills referenced by id or inline data.
-     */
+    /** An optional list of skills referenced by id or inline data. */
     val skills: List<CreateContainerBodySkillsItem>? = null,
-    /**
-     * Optional memory limit for the container. Defaults to "1g".
-     */
+    /** Optional memory limit for the container. Defaults to "1g". */
     @JsonProperty("memory_limit") val memoryLimit: CreateContainerBodyMemoryLimitEnum? = null,
-    /**
-     * Network access policy for the container.
-     */
-    @JsonProperty("network_policy") val networkPolicy: CreateContainerBodyNetworkPolicy? = null
+    /** Network access policy for the container. */
+    @JsonProperty("network_policy") val networkPolicy: CreateContainerBodyNetworkPolicy? = null,
 ) : SdkResource()
 
-/**
- * Optional memory limit for the container. Defaults to "1g".
- */
-class CreateContainerBodyMemoryLimitEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateContainerBodyMemoryLimitEnum && value == other.value
+/** Optional memory limit for the container. Defaults to "1g". */
+class CreateContainerBodyMemoryLimitEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateContainerBodyMemoryLimitEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -323,31 +267,35 @@ class CreateContainerBodyMemoryLimitEnum private constructor(
         @JvmField val V64G = CreateContainerBodyMemoryLimitEnum("64g")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContainerBodyMemoryLimitEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContainerBodyMemoryLimitEnum(value)
     }
 }
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateContainerBodyNetworkPolicy.Unknown::class
+    defaultImpl = CreateContainerBodyNetworkPolicy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContainerNetworkPolicyDisabledParam::class, name = "disabled"),
-    JsonSubTypes.Type(value = ContainerNetworkPolicyAllowlistParam::class, name = "allowlist")
+    JsonSubTypes.Type(value = ContainerNetworkPolicyAllowlistParam::class, name = "allowlist"),
 )
 sealed interface CreateContainerBodyNetworkPolicy {
-    /** A [CreateContainerBodyNetworkPolicy] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateContainerBodyNetworkPolicy {
+    /**
+     * A [CreateContainerBodyNetworkPolicy] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateContainerBodyNetworkPolicy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -355,46 +303,42 @@ sealed interface CreateContainerBodyNetworkPolicy {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateContainerBodySkillsItem.Unknown::class
+    defaultImpl = CreateContainerBodySkillsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = SkillReferenceParam::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = InlineSkillParam::class, name = "inline")
+    JsonSubTypes.Type(value = InlineSkillParam::class, name = "inline"),
 )
 sealed interface CreateContainerBodySkillsItem {
-    /** A [CreateContainerBodySkillsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateContainerBodySkillsItem {
+    /**
+     * A [CreateContainerBodySkillsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateContainerBodySkillsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InlineSkillParam(
-    /**
-     * Defines an inline skill for this request.
-     */
+    /** Defines an inline skill for this request. */
     val type: InlineSkillParamTypeEnum,
-    /**
-     * The name of the skill.
-     */
+    /** The name of the skill. */
     val name: String,
-    /**
-     * The description of the skill.
-     */
+    /** The description of the skill. */
     val description: String,
-    /**
-     * Inline skill payload
-     */
-    val source: InlineSkillSourceParam
+    /** Inline skill payload */
+    val source: InlineSkillSourceParam,
 ) : SdkResource(), ContainerAutoParamSkillsItem, CreateContainerBodySkillsItem
 
-/**
- * Defines an inline skill for this request.
- */
+/** Defines an inline skill for this request. */
 enum class InlineSkillParamTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -403,30 +347,24 @@ enum class InlineSkillParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SkillReferenceParam(
-    /**
-     * References a skill created with the /v1/skills endpoint.
-     */
+    /** References a skill created with the /v1/skills endpoint. */
     val type: SkillReferenceParamTypeEnum,
-    /**
-     * The ID of the referenced skill.
-     */
+    /** The ID of the referenced skill. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Optional skill version. Use a positive integer or 'latest'. Omit for default.
-     */
-    val version: String? = null
+    /** Optional skill version. Use a positive integer or 'latest'. Omit for default. */
+    val version: String? = null,
 ) : SdkResource(), ContainerAutoParamSkillsItem, CreateContainerBodySkillsItem
 
-/**
- * References a skill created with the /v1/skills endpoint.
- */
+/** References a skill created with the /v1/skills endpoint. */
 enum class SkillReferenceParamTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -435,7 +373,8 @@ enum class SkillReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -12,36 +12,23 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Emitted when an MCP tool call is in progress.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an MCP tool call is in progress. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPCallInProgressEvent(
-    /**
-     * The type of the event. Always 'response.mcp_call.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_call.in_progress'. */
     val type: BetaResponseMCPCallInProgressEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the MCP tool call item being processed.
-     */
+    /** The unique identifier of the MCP tool call item being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_call.in_progress'.
- */
+/** The type of the event. Always 'response.mcp_call.in_progress'. */
 enum class BetaResponseMCPCallInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_CALL_IN_PROGRESS("response.mcp_call.in_progress");
 
@@ -50,41 +37,29 @@ enum class BetaResponseMCPCallInProgressEventTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the list of available MCP tools has been successfully retrieved.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the list of available MCP tools has been successfully retrieved. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPListToolsCompletedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.completed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.completed'. */
     val type: BetaResponseMCPListToolsCompletedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that produced this output.
-     */
+    /** The ID of the MCP tool call item that produced this output. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that was processed.
-     */
+    /** The index of the output item that was processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.completed'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.completed'. */
 enum class BetaResponseMCPListToolsCompletedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_COMPLETED("response.mcp_list_tools.completed");
 
@@ -93,41 +68,29 @@ enum class BetaResponseMCPListToolsCompletedEventTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the attempt to list available MCP tools has failed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the attempt to list available MCP tools has failed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPListToolsFailedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.failed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.failed'. */
     val type: BetaResponseMCPListToolsFailedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that failed.
-     */
+    /** The ID of the MCP tool call item that failed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that failed.
-     */
+    /** The index of the output item that failed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.failed'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.failed'. */
 enum class BetaResponseMCPListToolsFailedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_FAILED("response.mcp_list_tools.failed");
 
@@ -136,41 +99,29 @@ enum class BetaResponseMCPListToolsFailedEventTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the system is in the process of retrieving the list of available MCP tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the system is in the process of retrieving the list of available MCP tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPListToolsInProgressEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.in_progress'. */
     val type: BetaResponseMCPListToolsInProgressEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that is being processed.
-     */
+    /** The ID of the MCP tool call item that is being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that is being processed.
-     */
+    /** The index of the output item that is being processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.in_progress'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.in_progress'. */
 enum class BetaResponseMCPListToolsInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_IN_PROGRESS("response.mcp_list_tools.in_progress");
 
@@ -179,43 +130,33 @@ enum class BetaResponseMCPListToolsInProgressEventTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a new output item is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a new output item is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseOutputItemAddedEvent(
-    /**
-     * The type of the event. Always `response.output_item.added`.
-     */
+    /** The type of the event. Always `response.output_item.added`. */
     val type: BetaResponseOutputItemAddedEventTypeEnum,
-    /**
-     * The index of the output item that was added.
-     */
+    /** The index of the output item that was added. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete while the item is in
-     * progress. Use the reasoning item from the corresponding `response.output_item.done` event when passing it as
-     * input to a subsequent request.
+     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete
+     * while the item is in progress. Use the reasoning item from the corresponding
+     * `response.output_item.done` event when passing it as input to a subsequent request.
      */
     val item: BetaOutputItem,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.output_item.added`.
- */
+/** The type of the event. Always `response.output_item.added`. */
 enum class BetaResponseOutputItemAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_ADDED("response.output_item.added");
 
@@ -224,41 +165,29 @@ enum class BetaResponseOutputItemAddedEventTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output item is marked done.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output item is marked done. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseOutputItemDoneEvent(
-    /**
-     * The type of the event. Always `response.output_item.done`.
-     */
+    /** The type of the event. Always `response.output_item.done`. */
     val type: BetaResponseOutputItemDoneEventTypeEnum,
-    /**
-     * The index of the output item that was marked done.
-     */
+    /** The index of the output item that was marked done. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The output item that was marked done.
-     */
+    /** The output item that was marked done. */
     val item: BetaOutputItem,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.output_item.done`.
- */
+/** The type of the event. Always `response.output_item.done`. */
 enum class BetaResponseOutputItemDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_DONE("response.output_item.done");
 
@@ -267,53 +196,35 @@ enum class BetaResponseOutputItemDoneEventTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an annotation is added to output text content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an annotation is added to output text content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseOutputTextAnnotationAddedEvent(
-    /**
-     * The type of the event. Always 'response.output_text.annotation.added'.
-     */
+    /** The type of the event. Always 'response.output_text.annotation.added'. */
     val type: BetaResponseOutputTextAnnotationAddedEventTypeEnum,
-    /**
-     * The unique identifier of the item to which the annotation is being added.
-     */
+    /** The unique identifier of the item to which the annotation is being added. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part within the output item.
-     */
+    /** The index of the content part within the output item. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The index of the annotation within the content part.
-     */
+    /** The index of the annotation within the content part. */
     @JsonProperty("annotation_index") val annotationIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The annotation object being added. (See annotation schema for details.)
-     */
+    /** The annotation object being added. (See annotation schema for details.) */
     @get:JsonInclude val annotation: BetaAnnotation?,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.output_text.annotation.added'.
- */
+/** The type of the event. Always 'response.output_text.annotation.added'. */
 enum class BetaResponseOutputTextAnnotationAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_ANNOTATION_ADDED("response.output_text.annotation.added");
 
@@ -322,37 +233,27 @@ enum class BetaResponseOutputTextAnnotationAddedEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a response is queued and waiting to be processed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a response is queued and waiting to be processed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseQueuedEvent(
-    /**
-     * The type of the event. Always 'response.queued'.
-     */
+    /** The type of the event. Always 'response.queued'. */
     val type: BetaResponseQueuedEventTypeEnum,
-    /**
-     * The full response object that is queued.
-     */
+    /** The full response object that is queued. */
     val response: BetaResponse,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.queued'.
- */
+/** The type of the event. Always 'response.queued'. */
 enum class BetaResponseQueuedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_QUEUED("response.queued");
 
@@ -361,28 +262,21 @@ enum class BetaResponseQueuedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The summary part that was added.
- */
+/** The summary part that was added. */
 data class BetaResponseReasoningSummaryPartAddedEventPart(
-    /**
-     * The type of the summary part. Always `summary_text`.
-     */
+    /** The type of the summary part. Always `summary_text`. */
     val type: BetaResponseReasoningSummaryPartAddedEventPartTypeEnum,
-    /**
-     * The text of the summary part.
-     */
-    val text: String
+    /** The text of the summary part. */
+    val text: String,
 ) : SdkResource()
 
-/**
- * The type of the summary part. Always `summary_text`.
- */
+/** The type of the summary part. Always `summary_text`. */
 enum class BetaResponseReasoningSummaryPartAddedEventPartTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -391,49 +285,33 @@ enum class BetaResponseReasoningSummaryPartAddedEventPartTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a new reasoning summary part is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a new reasoning summary part is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseReasoningSummaryPartAddedEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.added`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.added`. */
     val type: BetaResponseReasoningSummaryPartAddedEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The summary part that was added.
-     */
+    /** The summary part that was added. */
     val part: BetaResponseReasoningSummaryPartAddedEventPart,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.reasoning_summary_part.added`.
- */
+/** The type of the event. Always `response.reasoning_summary_part.added`. */
 enum class BetaResponseReasoningSummaryPartAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_REASONING_SUMMARY_PART_ADDED("response.reasoning_summary_part.added");
 
@@ -442,28 +320,21 @@ enum class BetaResponseReasoningSummaryPartAddedEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The completed summary part.
- */
+/** The completed summary part. */
 data class BetaResponseReasoningSummaryPartDoneEventPart(
-    /**
-     * The type of the summary part. Always `summary_text`.
-     */
+    /** The type of the summary part. Always `summary_text`. */
     val type: BetaResponseReasoningSummaryPartDoneEventPartTypeEnum,
-    /**
-     * The text of the summary part.
-     */
-    val text: String
+    /** The text of the summary part. */
+    val text: String,
 ) : SdkResource()
 
-/**
- * The type of the summary part. Always `summary_text`.
- */
+/** The type of the summary part. Always `summary_text`. */
 enum class BetaResponseReasoningSummaryPartDoneEventPartTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -472,54 +343,38 @@ enum class BetaResponseReasoningSummaryPartDoneEventPartTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a reasoning summary part is completed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary part is completed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseReasoningSummaryPartDoneEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.done`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.done`. */
     val type: BetaResponseReasoningSummaryPartDoneEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The completed summary part.
-     */
+    /** The completed summary part. */
     val part: BetaResponseReasoningSummaryPartDoneEventPart,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The completion status of the summary part. Omitted when the part completed normally and set to `incomplete` when
-     * generation was interrupted.
+     * The completion status of the summary part. Omitted when the part completed normally and set
+     * to `incomplete` when generation was interrupted.
      */
-    val status: BetaResponseReasoningSummaryPartDoneEventStatusEnum? = null
+    val status: BetaResponseReasoningSummaryPartDoneEventStatusEnum? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.reasoning_summary_part.done`.
- */
+/** The type of the event. Always `response.reasoning_summary_part.done`. */
 enum class BetaResponseReasoningSummaryPartDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_REASONING_SUMMARY_PART_DONE("response.reasoning_summary_part.done");
 
@@ -528,21 +383,23 @@ enum class BetaResponseReasoningSummaryPartDoneEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The completion status of the summary part. Omitted when the part completed normally and set to `incomplete` when
- * generation was interrupted.
+ * The completion status of the summary part. Omitted when the part completed normally and set to
+ * `incomplete` when generation was interrupted.
  */
-class BetaResponseReasoningSummaryPartDoneEventStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaResponseReasoningSummaryPartDoneEventStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaResponseReasoningSummaryPartDoneEventStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -550,48 +407,32 @@ class BetaResponseReasoningSummaryPartDoneEventStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaResponseReasoningSummaryPartDoneEventStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaResponseReasoningSummaryPartDoneEventStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaResponseReasoningSummaryPartDoneEventStatusEnum(value)
     }
 }
 
-/**
- * Emitted when a delta is added to a reasoning summary text.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a delta is added to a reasoning summary text. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseReasoningSummaryTextDeltaEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_text.delta`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_text.delta`. */
     val type: BetaResponseReasoningSummaryTextDeltaEventTypeEnum,
-    /**
-     * The ID of the item this summary text delta is associated with.
-     */
+    /** The ID of the item this summary text delta is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary text delta is associated with.
-     */
+    /** The index of the output item this summary text delta is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The text delta that was added to the summary.
-     */
+    /** The text delta that was added to the summary. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.reasoning_summary_text.delta`.
- */
+/** The type of the event. Always `response.reasoning_summary_text.delta`. */
 enum class BetaResponseReasoningSummaryTextDeltaEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_REASONING_SUMMARY_TEXT_DELTA("response.reasoning_summary_text.delta");
 
@@ -600,42 +441,28 @@ enum class BetaResponseReasoningSummaryTextDeltaEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a reasoning summary text is completed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary text is completed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseReasoningSummaryTextDoneEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_text.done`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_text.done`. */
     val type: BetaResponseReasoningSummaryTextDoneEventTypeEnum,
-    /**
-     * The ID of the item this summary text is associated with.
-     */
+    /** The ID of the item this summary text is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary text is associated with.
-     */
+    /** The index of the output item this summary text is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The full text of the completed reasoning summary.
-     */
+    /** The full text of the completed reasoning summary. */
     val text: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue

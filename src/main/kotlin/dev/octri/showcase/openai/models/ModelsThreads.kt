@@ -14,20 +14,15 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Indicates that a thread is active.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that a thread is active. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActiveStatus(
-    /**
-     * Status discriminator that is always `active`.
-     */
+    /** Status discriminator that is always `active`. */
     val type: ActiveStatusTypeEnum
 ) : SdkResource(), ThreadResourceStatus
 
-/**
- * Status discriminator that is always `active`.
- */
+/** Status discriminator that is always `active`. */
 enum class ActiveStatusTypeEnum(@JsonValue val value: String) {
     ACTIVE("active");
 
@@ -36,26 +31,22 @@ enum class ActiveStatusTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Indicates that a thread has been closed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that a thread has been closed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ClosedStatus(
-    /**
-     * Status discriminator that is always `closed`.
-     */
+    /** Status discriminator that is always `closed`. */
     val type: ClosedStatusTypeEnum,
-    @get:JsonInclude val reason: String?
+    @get:JsonInclude val reason: String?,
 ) : SdkResource(), ThreadResourceStatus
 
-/**
- * Status discriminator that is always `closed`.
- */
+/** Status discriminator that is always `closed`. */
 enum class ClosedStatusTypeEnum(@JsonValue val value: String) {
     CLOSED("closed");
 
@@ -64,32 +55,23 @@ enum class ClosedStatusTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Confirmation payload returned after deleting a thread.
- */
+/** Confirmation payload returned after deleting a thread. */
 data class DeletedThreadResource(
-    /**
-     * Identifier of the deleted thread.
-     */
+    /** Identifier of the deleted thread. */
     val id: String,
-    /**
-     * Type discriminator that is always `chatkit.thread.deleted`.
-     */
+    /** Type discriminator that is always `chatkit.thread.deleted`. */
     @JsonProperty("object") val `object`: DeletedThreadResourceObjectEnum,
-    /**
-     * Indicates that the thread has been deleted.
-     */
-    val deleted: Boolean
+    /** Indicates that the thread has been deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Type discriminator that is always `chatkit.thread.deleted`.
- */
+/** Type discriminator that is always `chatkit.thread.deleted`. */
 enum class DeletedThreadResourceObjectEnum(@JsonValue val value: String) {
     CHATKIT_THREAD_DELETED("chatkit.thread.deleted");
 
@@ -98,26 +80,22 @@ enum class DeletedThreadResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Indicates that a thread is locked and cannot accept new input.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that a thread is locked and cannot accept new input. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LockedStatus(
-    /**
-     * Status discriminator that is always `locked`.
-     */
+    /** Status discriminator that is always `locked`. */
     val type: LockedStatusTypeEnum,
-    @get:JsonInclude val reason: String?
+    @get:JsonInclude val reason: String?,
 ) : SdkResource(), ThreadResourceStatus
 
-/**
- * Status discriminator that is always `locked`.
- */
+/** Status discriminator that is always `locked`. */
 enum class LockedStatusTypeEnum(@JsonValue val value: String) {
     LOCKED("locked");
 
@@ -126,34 +104,25 @@ enum class LockedStatusTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A paginated list of ChatKit threads.
- */
+/** A paginated list of ChatKit threads. */
 data class ThreadListResource(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: ThreadListResourceObjectEnum,
-    /**
-     * A list of items
-     */
+    /** A list of items */
     val data: List<ThreadResource>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more items available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more items available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class ThreadListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -162,41 +131,28 @@ enum class ThreadListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents a ChatKit thread and its current status.
- */
+/** Represents a ChatKit thread and its current status. */
 data class ThreadResource(
-    /**
-     * Identifier of the thread.
-     */
+    /** Identifier of the thread. */
     val id: String,
-    /**
-     * Type discriminator that is always `chatkit.thread`.
-     */
+    /** Type discriminator that is always `chatkit.thread`. */
     @JsonProperty("object") val `object`: ThreadResourceObjectEnum,
-    /**
-     * Unix timestamp (in seconds) for when the thread was created.
-     */
+    /** Unix timestamp (in seconds) for when the thread was created. */
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude val title: String?,
-    /**
-     * Current status for the thread. Defaults to `active` for newly created threads.
-     */
+    /** Current status for the thread. Defaults to `active` for newly created threads. */
     val status: ThreadResourceStatus,
-    /**
-     * Free-form string that identifies your end user who owns the thread.
-     */
-    val user: String
+    /** Free-form string that identifies your end user who owns the thread. */
+    val user: String,
 ) : SdkResource()
 
-/**
- * Type discriminator that is always `chatkit.thread`.
- */
+/** Type discriminator that is always `chatkit.thread`. */
 enum class ThreadResourceObjectEnum(@JsonValue val value: String) {
     CHATKIT_THREAD("chatkit.thread");
 
@@ -205,32 +161,33 @@ enum class ThreadResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Current status for the thread. Defaults to `active` for newly created threads.
- */
+/** Current status for the thread. Defaults to `active` for newly created threads. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ThreadResourceStatus.Unknown::class
+    defaultImpl = ThreadResourceStatus.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ActiveStatus::class, name = "active"),
     JsonSubTypes.Type(value = LockedStatus::class, name = "locked"),
-    JsonSubTypes.Type(value = ClosedStatus::class, name = "closed")
+    JsonSubTypes.Type(value = ClosedStatus::class, name = "closed"),
 )
 sealed interface ThreadResourceStatus {
     /** A [ThreadResourceStatus] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ThreadResourceStatus {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ThreadResourceStatus {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

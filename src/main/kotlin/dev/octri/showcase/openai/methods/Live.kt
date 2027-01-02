@@ -21,31 +21,35 @@ import dev.octri.showcase.openai.models.TargetUri
 object Live {
 
     /**
-     * Create a Live WebRTC session or place an outbound SIP call. Start with the Live prompting guide for session
-     * configuration and Telephony and SIP for trunk setup and call monitoring. Set transport.type to `webrtc` and
-     * supply an SDP offer, or set it to `sip` and supply an E.164 destination and trunk credentials. Ringing is limited
-     * to 3 minutes and connected calls to 2 hours; these limits are not configurable in the request. For video input on
-     * supported models, add a video track…
+     * Create a Live WebRTC session or place an outbound SIP call. Start with the Live prompting
+     * guide for session configuration and Telephony and SIP for trunk setup and call monitoring.
+     * Set transport.type to `webrtc` and supply an SDP offer, or set it to `sip` and supply an
+     * E.164 destination and trunk credentials. Ringing is limited to 3 minutes and connected calls
+     * to 2 hours; these limits are not configurable in the request. For video input on supported
+     * models, add a video track…
      *
      * @param session Startup configuration for the Live session.
-     * @param transport WebRTC transport with an SDP offer, or SIP transport with a
-     *   destination and per-call trunk credentials.
+     * @param transport WebRTC transport with an SDP offer, or SIP transport with a destination and
+     *   per-call trunk credentials.
      */
     suspend fun createLive(
         clientConfig: ClientConfig,
         session: LiveMediaSessionCreateParamsRequest,
         transport: LiveSessionCreateRequestTransportRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LiveSessionCreateResponse {
         return createLiveWithRawResponse(clientConfig, session, transport, options).data
     }
 
-    /** [createLive], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createLive], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createLiveWithRawResponse(
         clientConfig: ClientConfig,
         session: LiveMediaSessionCreateParamsRequest,
         transport: LiveSessionCreateRequestTransportRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<LiveSessionCreateResponse> {
         return SdkClient.request<LiveSessionCreateResponse>(
             SdkClient.RequestSpec(
@@ -55,43 +59,47 @@ object Live {
                 body = SdkClient.bodyMap("session" to session, "transport" to transport),
                 operationId = "createLive",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "413" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java,
-                    "504" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "413" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                        "504" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Accept an incoming SIP call. Supply session with type live, the model, and startup configuration. Before
-     * accepting calls, follow the Live prompting guide to write frontend conversation instructions and a separate
-     * backend prompt. SIP media format is negotiated; omit audio.format.
+     * Accept an incoming SIP call. Supply session with type live, the model, and startup
+     * configuration. Before accepting calls, follow the Live prompting guide to write frontend
+     * conversation instructions and a separate backend prompt. SIP media format is negotiated; omit
+     * audio.format.
      *
-     * @param sessionId Opaque Live session identifier from the creation response or
-     *   incoming-call webhook. Preserve the returned value unchanged, including its
-     *   prefix.
-     * @param session Model and startup configuration for the Live session that
-     *   answers the incoming SIP call.
+     * @param sessionId Opaque Live session identifier from the creation response or incoming-call
+     *   webhook. Preserve the returned value unchanged, including its prefix.
+     * @param session Model and startup configuration for the Live session that answers the incoming
+     *   SIP call.
      */
     suspend fun acceptLiveSession(
         clientConfig: ClientConfig,
         sessionId: String,
         session: LiveCallAcceptSessionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return acceptLiveSessionWithRawResponse(clientConfig, sessionId, session, options).data
     }
 
-    /** [acceptLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [acceptLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun acceptLiveSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         session: LiveCallAcceptSessionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -103,13 +111,14 @@ object Live {
                 operationId = "acceptLiveSession",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -118,28 +127,32 @@ object Live {
      * Fork a stored Live session onto a new WebRTC connection.
      *
      * @param sessionId The ID of the stored Live session to fork.
-     * @param transport WebRTC transport with an SDP offer for the new connection to
-     *   the forked session.
-     * @param session Optional configuration overrides for the new Live session. Omit
-     *   this object or send an empty object to inherit the stored session's settings.
+     * @param transport WebRTC transport with an SDP offer for the new connection to the forked
+     *   session.
+     * @param session Optional configuration overrides for the new Live session. Omit this object or
+     *   send an empty object to inherit the stored session's settings.
      */
     suspend fun forkLiveSession(
         clientConfig: ClientConfig,
         sessionId: String,
         transport: LiveWebRTCTransport,
         session: LiveMediaSessionForkParamsRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LiveCreateResponse {
-        return forkLiveSessionWithRawResponse(clientConfig, sessionId, transport, session, options).data
+        return forkLiveSessionWithRawResponse(clientConfig, sessionId, transport, session, options)
+            .data
     }
 
-    /** [forkLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [forkLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun forkLiveSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         transport: LiveWebRTCTransport,
         session: LiveMediaSessionForkParamsRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<LiveCreateResponse> {
         return SdkClient.request<LiveCreateResponse>(
             SdkClient.RequestSpec(
@@ -147,43 +160,50 @@ object Live {
                 "/live/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
                     "/fork",
                 config = clientConfig,
-                body = SdkClient.bodyMap("transport" to transport, "session" to SdkClient.omitIfNull(session)),
+                body =
+                    SdkClient.bodyMap(
+                        "transport" to transport,
+                        "session" to SdkClient.omitIfNull(session),
+                    ),
                 operationId = "forkLiveSession",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "413" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "413" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Ends the SIP call associated with a Live session. Use the `session_id` returned when creating the session or
-     * provided in an incoming-call webhook, preserving its prefix and value unchanged. A 200 response confirms that the
-     * hangup request was accepted.
+     * Ends the SIP call associated with a Live session. Use the `session_id` returned when creating
+     * the session or provided in an incoming-call webhook, preserving its prefix and value
+     * unchanged. A 200 response confirms that the hangup request was accepted.
      *
      * End a SIP call identified by session_id.
      *
-     * @param sessionId Opaque Live session identifier from the creation response or
-     *   incoming-call webhook. Preserve the returned value unchanged, including its
-     *   prefix.
+     * @param sessionId Opaque Live session identifier from the creation response or incoming-call
+     *   webhook. Preserve the returned value unchanged, including its prefix.
      */
     suspend fun hangupLiveSession(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return hangupLiveSessionWithRawResponse(clientConfig, sessionId, options).data
     }
 
-    /** [hangupLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [hangupLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun hangupLiveSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -194,35 +214,38 @@ object Live {
                 operationId = "hangupLiveSession",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java)
+                errors = mapOf("404" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
+     * Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To
+     * header.
      *
-     * @param sessionId Opaque Live session identifier from the creation response or
-     *   incoming-call webhook. Preserve the returned value unchanged, including its
-     *   prefix.
-     * @param targetUri Nonblank URI for the SIP Refer-To header, such as
-     *   tel:+14155550123 or sip:agent@example.com.
+     * @param sessionId Opaque Live session identifier from the creation response or incoming-call
+     *   webhook. Preserve the returned value unchanged, including its prefix.
+     * @param targetUri Nonblank URI for the SIP Refer-To header, such as tel:+14155550123 or
+     *   sip:agent@example.com.
      */
     suspend fun referLiveSession(
         clientConfig: ClientConfig,
         sessionId: String,
         targetUri: TargetUri,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return referLiveSessionWithRawResponse(clientConfig, sessionId, targetUri, options).data
     }
 
-    /** [referLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [referLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun referLiveSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         targetUri: TargetUri,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateLength("target_uri", targetUri, Validation.LengthOpts(min = 1))
         Validation.validatePattern("target_uri", targetUri, "\\S")
@@ -237,7 +260,8 @@ object Live {
                 operationId = "referLiveSession",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -245,29 +269,34 @@ object Live {
     /**
      * Reject an incoming SIP call. Send a required SIP rejection status_code between 300 and 699.
      *
-     * @param sessionId Opaque Live session identifier from the creation response or
-     *   incoming-call webhook. Preserve the returned value unchanged, including its
-     *   prefix.
-     * @param statusCode SIP rejection status sent to the caller. This field is
-     *   required.
+     * @param sessionId Opaque Live session identifier from the creation response or incoming-call
+     *   webhook. Preserve the returned value unchanged, including its prefix.
+     * @param statusCode SIP rejection status sent to the caller. This field is required.
      */
     suspend fun rejectLiveSession(
         clientConfig: ClientConfig,
         sessionId: String,
         statusCode: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return rejectLiveSessionWithRawResponse(clientConfig, sessionId, statusCode, options).data
     }
 
-    /** [rejectLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rejectLiveSession], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun rejectLiveSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         statusCode: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateRange("status_code", statusCode, Validation.RangeOpts(min = 300.0, max = 699.0))
+        Validation.validateRange(
+            "status_code",
+            statusCode,
+            Validation.RangeOpts(min = 300.0, max = 699.0),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -279,38 +308,42 @@ object Live {
                 operationId = "rejectLiveSession",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Downloads the recording for a stored Live session. Use the session ID returned when storage was enabled, and
-     * provide it in the documented `live_` identifier format. The response is a stereo WAV file with input audio in the
-     * left channel and output audio in the right channel.
+     * Downloads the recording for a stored Live session. Use the session ID returned when storage
+     * was enabled, and provide it in the documented `live_` identifier format. The response is a
+     * stereo WAV file with input audio in the left channel and output audio in the right channel.
      *
      * Get Live session content
      *
-     * @param sessionId The ID of the stored Live session to download. Use the
-     *   session ID returned when the session started with storage enabled.
+     * @param sessionId The ID of the stored Live session to download. Use the session ID returned
+     *   when the session started with storage enabled.
      */
     suspend fun downloadLiveRecording(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return downloadLiveRecordingWithRawResponse(clientConfig, sessionId, options).data
     }
 
-    /** [downloadLiveRecording], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [downloadLiveRecording], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun downloadLiveRecordingWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         Validation.validatePattern("session_id", sessionId, "^live_[A-Za-z0-9_-]{1,128}$")
 
@@ -323,15 +356,15 @@ object Live {
                 operationId = "downloadLiveRecording",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

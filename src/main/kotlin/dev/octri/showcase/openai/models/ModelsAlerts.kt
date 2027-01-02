@@ -20,35 +20,32 @@ data class AlertDimensions(
     @get:JsonInclude @JsonProperty("service_tier") val serviceTier: String?,
     @JsonProperty("observability_tag") val observabilityTag: String? = null,
     /**
-     * Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.
+     * Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other
+     * alert types.
      */
-    @JsonProperty("http_status") val httpStatus: Long? = null
+    @JsonProperty("http_status") val httpStatus: Long? = null,
 ) : SdkResource()
 
 data class AlertWindow(
-    /**
-     * Inclusive window start, in Unix seconds.
-     */
+    /** Inclusive window start, in Unix seconds. */
     @JsonProperty("started_at") val startedAt: Long,
-    /**
-     * Exclusive window end, in Unix seconds.
-     */
-    @JsonProperty("ended_at") val endedAt: Long
+    /** Exclusive window end, in Unix seconds. */
+    @JsonProperty("ended_at") val endedAt: Long,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ErrorRateMeasurement(
     val type: ErrorRateMeasurementTypeEnum,
     val value: Double,
     val threshold: Double,
-    /**
-     * All matching requests, including successes and other HTTP statuses.
-     */
+    /** All matching requests, including successes and other HTTP statuses. */
     @JsonProperty("request_count") val requestCount: Long,
     /**
-     * Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.
+     * Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy
+     * aggregate snapshots.
      */
-    @JsonProperty("error_count") val errorCount: Long
+    @JsonProperty("error_count") val errorCount: Long,
 ) : SdkResource(), HealthAlertResourceMeasurement
 
 enum class ErrorRateMeasurementTypeEnum(@JsonValue val value: String) {
@@ -59,38 +56,33 @@ enum class ErrorRateMeasurementTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class HealthAlertResource(
     val id: String,
     @JsonProperty("object") val `object`: HealthAlertObject,
-    /**
-     * Initial notification persistence, in Unix seconds.
-     */
+    /** Initial notification persistence, in Unix seconds. */
     @JsonProperty("created_at") val createdAt: Long,
     val type: TransitionType,
     @JsonProperty("alert_rule_id") val alertRuleId: String,
-    /**
-     * Evaluated transition time, in Unix seconds.
-     */
+    /** Evaluated transition time, in Unix seconds. */
     @JsonProperty("occurred_at") val occurredAt: Long,
     val dimensions: AlertDimensions,
     val window: AlertWindow,
     val measurement: HealthAlertResourceMeasurement,
-    /**
-     * Present only on legacy notifications.
-     */
-    @JsonProperty("group_by") val groupBy: List<String>? = null
+    /** Present only on legacy notifications. */
+    @JsonProperty("group_by") val groupBy: List<String>? = null,
 ) : SdkResource()
 
-class HealthAlertObject private constructor(
-    @get:JsonValue val value: String,
-) {
+class HealthAlertObject private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is HealthAlertObject && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,15 +91,16 @@ class HealthAlertObject private constructor(
         @JvmField val SERVICE_HEALTH_ALERT = HealthAlertObject("service_health.alert")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HealthAlertObject(value)
+        @JvmStatic
+        fun fromValue(value: String) = HealthAlertObject(value)
     }
 }
 
-class TransitionType private constructor(
-    @get:JsonValue val value: String,
-) {
+class TransitionType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TransitionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,7 +109,8 @@ class TransitionType private constructor(
         @JvmField val RESOLVED = TransitionType("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TransitionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = TransitionType(value)
     }
 }
 
@@ -124,32 +118,44 @@ class TransitionType private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HealthAlertResourceMeasurement.Unknown::class
+    defaultImpl = HealthAlertResourceMeasurement.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ErrorRateMeasurement::class, name = "error_rate"),
     JsonSubTypes.Type(value = PromptCacheHitRateMeasurement::class, name = "prompt_cache_hit_rate"),
-    JsonSubTypes.Type(value = RateLimitUtilizationMeasurement::class, name = "rate_limit_utilization"),
-    JsonSubTypes.Type(value = ServiceTierFallbackRateMeasurement::class, name = "service_tier_fallback_rate")
+    JsonSubTypes.Type(
+        value = RateLimitUtilizationMeasurement::class,
+        name = "rate_limit_utilization",
+    ),
+    JsonSubTypes.Type(
+        value = ServiceTierFallbackRateMeasurement::class,
+        name = "service_tier_fallback_rate",
+    ),
 )
 sealed interface HealthAlertResourceMeasurement {
-    /** A [HealthAlertResourceMeasurement] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HealthAlertResourceMeasurement {
+    /**
+     * A [HealthAlertResourceMeasurement] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HealthAlertResourceMeasurement {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheHitRateMeasurement(
     val type: PromptCacheHitRateMeasurementTypeEnum,
     val value: Double,
     val threshold: Double,
     @JsonProperty("input_token_count") val inputTokenCount: Long,
-    @JsonProperty("cached_input_token_count") val cachedInputTokenCount: Long
+    @JsonProperty("cached_input_token_count") val cachedInputTokenCount: Long,
 ) : SdkResource(), HealthAlertResourceMeasurement
 
 enum class PromptCacheHitRateMeasurementTypeEnum(@JsonValue val value: String) {
@@ -160,28 +166,24 @@ enum class PromptCacheHitRateMeasurementTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RateLimitUtilizationMeasurement(
     val type: RateLimitUtilizationMeasurementTypeEnum,
-    /**
-     * Peak utilization of the enforced bucket in the evaluated minute.
-     */
+    /** Peak utilization of the enforced bucket in the evaluated minute. */
     val value: Double,
     val threshold: Double,
     val metric: RateLimitMetric,
-    /**
-     * Enforced quota scope, which can be shared by multiple models.
-     */
+    /** Enforced quota scope, which can be shared by multiple models. */
     @JsonProperty("rate_limit_scope") val rateLimitScope: String,
-    /**
-     * Configured consecutive breaching minutes required to trigger.
-     */
-    @JsonProperty("consecutive_minutes") val consecutiveMinutes: Long
+    /** Configured consecutive breaching minutes required to trigger. */
+    @JsonProperty("consecutive_minutes") val consecutiveMinutes: Long,
 ) : SdkResource(), HealthAlertResourceMeasurement
 
 enum class RateLimitUtilizationMeasurementTypeEnum(@JsonValue val value: String) {
@@ -192,16 +194,17 @@ enum class RateLimitUtilizationMeasurementTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class RateLimitMetric private constructor(
-    @get:JsonValue val value: String,
-) {
+class RateLimitMetric private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RateLimitMetric && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,7 +213,8 @@ class RateLimitMetric private constructor(
         @JvmField val TPM = RateLimitMetric("tpm")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RateLimitMetric(value)
+        @JvmStatic
+        fun fromValue(value: String) = RateLimitMetric(value)
     }
 }
 
@@ -222,12 +226,13 @@ data class SafetyAlertResource(
     @JsonProperty("response_id") val responseId: String,
     val model: String,
     /**
-     * Whether block registration succeeded for this request. This does not confirm that response execution stopped.
+     * Whether block registration succeeded for this request. This does not confirm that response
+     * execution stopped.
      */
     @JsonProperty("request_paused") val requestPaused: Boolean,
     @JsonProperty("error_type") val errorType: SafetyAlertErrorType,
     @get:JsonInclude val reason: String?,
-    @JsonProperty("detailed_explanation") val detailedExplanation: String? = null
+    @JsonProperty("detailed_explanation") val detailedExplanation: String? = null,
 ) : SdkResource()
 
 enum class SafetyAlertResourceObjectEnum(@JsonValue val value: String) {
@@ -238,54 +243,52 @@ enum class SafetyAlertResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class SafetyAlertErrorType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SafetyAlertErrorType && value == other.value
+class SafetyAlertErrorType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SafetyAlertErrorType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val POTENTIALLY_UNINTENDED_DATA_TRANSFER = SafetyAlertErrorType("potentially_unintended_data_transfer")
-        @JvmField val POTENTIALLY_UNINTENDED_DATA_ACCESS = SafetyAlertErrorType("potentially_unintended_data_access")
+        val POTENTIALLY_UNINTENDED_DATA_TRANSFER =
+            SafetyAlertErrorType("potentially_unintended_data_transfer")
         @JvmField
-        val POTENTIALLY_UNINTENDED_DESTRUCTIVE_ACTIVITY = SafetyAlertErrorType(
-            "potentially_unintended_destructive_activity"
-        )
+        val POTENTIALLY_UNINTENDED_DATA_ACCESS =
+            SafetyAlertErrorType("potentially_unintended_data_access")
+        @JvmField
+        val POTENTIALLY_UNINTENDED_DESTRUCTIVE_ACTIVITY =
+            SafetyAlertErrorType("potentially_unintended_destructive_activity")
         @JvmField val OTHER = SafetyAlertErrorType("other")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SafetyAlertErrorType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SafetyAlertErrorType(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ServiceTierFallbackRateMeasurement(
     val type: ServiceTierFallbackRateMeasurementTypeEnum,
-    /**
-     * Fallback count divided by eligible attempt count.
-     */
+    /** Fallback count divided by eligible attempt count. */
     val value: Double,
     val threshold: Double,
-    /**
-     * Effective requested service tier.
-     */
+    /** Effective requested service tier. */
     @JsonProperty("source_tier") val sourceTier: FallbackSourceTier,
-    /**
-     * Eligible routing attempts in the evaluated window.
-     */
+    /** Eligible routing attempts in the evaluated window. */
     @JsonProperty("eligible_attempt_count") val eligibleAttemptCount: Long,
-    /**
-     * Eligible attempts downgraded to standard due to capacity.
-     */
-    @JsonProperty("fallback_count") val fallbackCount: Long
+    /** Eligible attempts downgraded to standard due to capacity. */
+    @JsonProperty("fallback_count") val fallbackCount: Long,
 ) : SdkResource(), HealthAlertResourceMeasurement
 
 enum class ServiceTierFallbackRateMeasurementTypeEnum(@JsonValue val value: String) {
@@ -296,16 +299,17 @@ enum class ServiceTierFallbackRateMeasurementTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class FallbackSourceTier private constructor(
-    @get:JsonValue val value: String,
-) {
+class FallbackSourceTier private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FallbackSourceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -313,6 +317,7 @@ class FallbackSourceTier private constructor(
         @JvmField val FAST = FallbackSourceTier("fast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FallbackSourceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = FallbackSourceTier(value)
     }
 }

@@ -9,15 +9,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-data class SafetyCaseNotice(
-    val type: SafetyCaseNoticeType
-) : SdkResource()
+data class SafetyCaseNotice(val type: SafetyCaseNoticeType) : SdkResource()
 
-class SafetyCaseNoticeType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SafetyCaseNoticeType && value == other.value
+class SafetyCaseNoticeType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SafetyCaseNoticeType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -26,7 +25,8 @@ class SafetyCaseNoticeType private constructor(
         @JvmField val DEACTIVATION = SafetyCaseNoticeType("deactivation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SafetyCaseNoticeType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SafetyCaseNoticeType(value)
     }
 }
 
@@ -36,7 +36,7 @@ data class SafetyCaseResource(
     @JsonProperty("created_at") val createdAt: Long,
     @JsonProperty("entity_identifier") val entityIdentifier: String,
     @get:JsonInclude val reason: String?,
-    val notice: SafetyCaseNotice
+    val notice: SafetyCaseNotice,
 ) : SdkResource()
 
 enum class SafetyCaseResourceObjectEnum(@JsonValue val value: String) {
@@ -47,7 +47,8 @@ enum class SafetyCaseResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -8,24 +8,19 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Starts inference when microphone speech is detected.
- */
+/** Starts inference when microphone speech is detected. */
 data class LiveSpeechWakePolicyParam(
-    /**
-     * The wake policy type, always `speech`.
-     */
+    /** The wake policy type, always `speech`. */
     val type: LiveSpeechWakePolicyParamTypeEnum,
     /**
-     * The speech detection threshold for the first wake and each later wake, from 0 to 1 inclusive. Defaults to 0.5.
-     * Higher values require stronger evidence of speech. This setting is independent of active turn detection.
+     * The speech detection threshold for the first wake and each later wake, from 0 to 1 inclusive.
+     * Defaults to 0.5. Higher values require stronger evidence of speech. This setting is
+     * independent of active turn detection.
      */
-    @JsonProperty("vad_threshold") val vadThreshold: Double? = null
+    @JsonProperty("vad_threshold") val vadThreshold: Double? = null,
 ) : SdkResource()
 
-/**
- * The wake policy type, always `speech`.
- */
+/** The wake policy type, always `speech`. */
 enum class LiveSpeechWakePolicyParamTypeEnum(@JsonValue val value: String) {
     SPEECH("speech");
 
@@ -34,7 +29,8 @@ enum class LiveSpeechWakePolicyParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.Flow
 
 class GroupUsersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response, and
-     * use `limit` and `order` to control the page size and sort direction.
+     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+     * previous response, and use `limit` and `order` to control the page size and sort direction.
      *
      * Lists the users assigned to a group.
      */
@@ -23,7 +23,7 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserListResource {
         return dev.octri.showcase.openai.methods.GroupUsers.listGroupUsers(
             clientConfig,
@@ -31,13 +31,13 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response, and
-     * use `limit` and `order` to control the page size and sort direction.
+     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+     * previous response, and use `limit` and `order` to control the page size and sort direction.
      *
      * Lists the users assigned to a group.
      */
@@ -46,7 +46,7 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GroupUser> {
         return dev.octri.showcase.openai.methods.GroupUsers.listGroupUsersPaginated(
             clientConfig,
@@ -54,13 +54,13 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response, and
-     * use `limit` and `order` to control the page size and sort direction.
+     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+     * previous response, and use `limit` and `order` to control the page size and sort direction.
      *
      * Lists the users assigned to a group.
      */
@@ -69,7 +69,7 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UserListResource, GroupUser>> {
         return dev.octri.showcase.openai.methods.GroupUsers.listGroupUsersPages(
             clientConfig,
@@ -77,48 +77,84 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and identify the target group with
-     * `group_id`. A 200 response confirms the group and user IDs associated with the membership.
+     * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and identify
+     * the target group with `group_id`. A 200 response confirms the group and user IDs associated
+     * with the membership.
      *
      * Adds a user to a group.
      */
-    suspend fun add(groupId: String, userId: String, options: RequestOptions? = null): GroupUserAssignment {
-        return dev.octri.showcase.openai.methods.GroupUsers.addGroupUser(clientConfig, groupId, userId, options)
+    suspend fun add(
+        groupId: String,
+        userId: String,
+        options: RequestOptions? = null,
+    ): GroupUserAssignment {
+        return dev.octri.showcase.openai.methods.GroupUsers.addGroupUser(
+            clientConfig,
+            groupId,
+            userId,
+            options,
+        )
     }
 
     /**
-     * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to identify the group
-     * membership to inspect.
+     * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to
+     * identify the group membership to inspect.
      *
      * Retrieves a user in a group.
      */
-    suspend fun retrieve(groupId: String, userId: String, options: RequestOptions? = null): GroupMemberUser {
-        return dev.octri.showcase.openai.methods.GroupUsers.retrieveGroupUser(clientConfig, groupId, userId, options)
+    suspend fun retrieve(
+        groupId: String,
+        userId: String,
+        options: RequestOptions? = null,
+    ): GroupMemberUser {
+        return dev.octri.showcase.openai.methods.GroupUsers.retrieveGroupUser(
+            clientConfig,
+            groupId,
+            userId,
+            options,
+        )
     }
 
     /**
-     * Removes a user’s membership from a group in the organization. Use `group_id` and `user_id` to identify the group
-     * membership to remove. A 200 response confirms that the membership was deleted.
+     * Removes a user’s membership from a group in the organization. Use `group_id` and `user_id` to
+     * identify the group membership to remove. A 200 response confirms that the membership was
+     * deleted.
      *
      * Removes a user from a group.
      */
-    suspend fun remove(groupId: String, userId: String, options: RequestOptions? = null): GroupUserDeletedResource {
-        return dev.octri.showcase.openai.methods.GroupUsers.removeGroupUser(clientConfig, groupId, userId, options)
+    suspend fun remove(
+        groupId: String,
+        userId: String,
+        options: RequestOptions? = null,
+    ): GroupUserDeletedResource {
+        return dev.octri.showcase.openai.methods.GroupUsers.removeGroupUser(
+            clientConfig,
+            groupId,
+            userId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [GroupUsersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [GroupUsersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response,
-         * and use `limit` and `order` to control the page size and sort direction.
+         * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+         * previous response, and use `limit` and `order` to control the page size and sort
+         * direction.
          *
          * Lists the users assigned to a group.
          */
@@ -127,7 +163,7 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListGroupUsersOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UserListResource> {
             return dev.octri.showcase.openai.methods.GroupUsers.listGroupUsersWithRawResponse(
                 clientConfig,
@@ -135,66 +171,67 @@ class GroupUsersNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and identify the target group
-         * with `group_id`. A 200 response confirms the group and user IDs associated with the membership.
+         * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and
+         * identify the target group with `group_id`. A 200 response confirms the group and user IDs
+         * associated with the membership.
          *
          * Adds a user to a group.
          */
         suspend fun add(
             groupId: String,
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupUserAssignment> {
             return dev.octri.showcase.openai.methods.GroupUsers.addGroupUserWithRawResponse(
                 clientConfig,
                 groupId,
                 userId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to identify the group
-         * membership to inspect.
+         * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to
+         * identify the group membership to inspect.
          *
          * Retrieves a user in a group.
          */
         suspend fun retrieve(
             groupId: String,
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupMemberUser> {
             return dev.octri.showcase.openai.methods.GroupUsers.retrieveGroupUserWithRawResponse(
                 clientConfig,
                 groupId,
                 userId,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a user’s membership from a group in the organization. Use `group_id` and `user_id` to identify the
-         * group membership to remove. A 200 response confirms that the membership was deleted.
+         * Removes a user’s membership from a group in the organization. Use `group_id` and
+         * `user_id` to identify the group membership to remove. A 200 response confirms that the
+         * membership was deleted.
          *
          * Removes a user from a group.
          */
         suspend fun remove(
             groupId: String,
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupUserDeletedResource> {
             return dev.octri.showcase.openai.methods.GroupUsers.removeGroupUserWithRawResponse(
                 clientConfig,
                 groupId,
                 userId,
-                options
+                options,
             )
         }
-
     }
 }

@@ -11,560 +11,376 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta(
-    /**
-     * The type of the event, always `response.shell_call_output_content.delta`.
-     */
+    /** The type of the event, always `response.shell_call_output_content.delta`. */
     val type: BetaResponseShellCallOutputContentDeltaStreamingEventTypeEnum,
-    /**
-     * The sequence number of the event that was emitted.
-     */
+    /** The sequence number of the event that was emitted. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The ID of the output item that was updated.
-     */
+    /** The ID of the output item that was updated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that was updated.
-     */
+    /** The index of the output item that was updated. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the shell command that produced output.
-     */
+    /** The index of the shell command that produced output. */
     @JsonProperty("command_index") val commandIndex: Long,
-    /**
-     * The stdout/stderr delta that was emitted.
-     */
+    /** The stdout/stderr delta that was emitted. */
     val delta: BetaShellCallOutputDelta,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseShellCallOutputContentWsDone(
-    /**
-     * The type of the event, always `response.shell_call_output_content.done`.
-     */
+    /** The type of the event, always `response.shell_call_output_content.done`. */
     val type: BetaResponseShellCallOutputContentDoneStreamingEventTypeEnum,
-    /**
-     * The sequence number of the event that was emitted.
-     */
+    /** The sequence number of the event that was emitted. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The ID of the output item that was updated.
-     */
+    /** The ID of the output item that was updated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that was updated.
-     */
+    /** The index of the output item that was updated. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the shell command that produced output.
-     */
+    /** The index of the shell command that produced output. */
     @JsonProperty("command_index") val commandIndex: Long,
-    /**
-     * The output contents emitted for the shell command.
-     */
+    /** The output contents emitted for the shell command. */
     val output: List<BetaFunctionShellCallOutputContent>,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseInWsProgress(
-    /**
-     * The type of the event. Always `response.in_progress`.
-     */
+    /** The type of the event. Always `response.in_progress`. */
     val type: BetaResponseInProgressEventTypeEnum,
-    /**
-     * The response that is in progress.
-     */
+    /** The response that is in progress. */
     val response: BetaResponse,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseWsFailed(
-    /**
-     * The type of the event. Always `response.failed`.
-     */
+    /** The type of the event. Always `response.failed`. */
     val type: BetaResponseFailedEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The response that failed.
-     */
+    /** The response that failed. */
     val response: BetaResponse,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseWsIncomplete(
-    /**
-     * The type of the event. Always `response.incomplete`.
-     */
+    /** The type of the event. Always `response.incomplete`. */
     val type: BetaResponseIncompleteEventTypeEnum,
-    /**
-     * The response that was incomplete.
-     */
+    /** The response that was incomplete. */
     val response: BetaResponse,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseOutputItemWsAdded(
-    /**
-     * The type of the event. Always `response.output_item.added`.
-     */
+    /** The type of the event. Always `response.output_item.added`. */
     val type: BetaResponseOutputItemAddedEventTypeEnum,
-    /**
-     * The index of the output item that was added.
-     */
+    /** The index of the output item that was added. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete while the item is in
-     * progress. Use the reasoning item from the corresponding `response.output_item.done` event when passing it as
-     * input to a subsequent request.
+     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete
+     * while the item is in progress. Use the reasoning item from the corresponding
+     * `response.output_item.done` event when passing it as input to a subsequent request.
      */
     val item: BetaOutputItem,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseOutputItemWsDone(
-    /**
-     * The type of the event. Always `response.output_item.done`.
-     */
+    /** The type of the event. Always `response.output_item.done`. */
     val type: BetaResponseOutputItemDoneEventTypeEnum,
-    /**
-     * The index of the output item that was marked done.
-     */
+    /** The index of the output item that was marked done. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The output item that was marked done.
-     */
+    /** The output item that was marked done. */
     val item: BetaOutputItem,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.added`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.added`. */
     val type: BetaResponseReasoningSummaryPartAddedEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The summary part that was added.
-     */
+    /** The summary part that was added. */
     val part: BetaResponseReasoningSummaryPartAddedEventPart,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.done`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.done`. */
     val type: BetaResponseReasoningSummaryPartDoneEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The completed summary part.
-     */
+    /** The completed summary part. */
     val part: BetaResponseReasoningSummaryPartDoneEventPart,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The completion status of the summary part. Omitted when the part completed normally and set to `incomplete` when
-     * generation was interrupted.
+     * The completion status of the summary part. Omitted when the part completed normally and set
+     * to `incomplete` when generation was interrupted.
      */
     val status: BetaResponseReasoningSummaryPartDoneEventStatusEnum? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta(
-    /**
-     * The type of the event. Always `response.reasoning_summary_text.delta`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_text.delta`. */
     val type: BetaResponseReasoningSummaryTextDeltaEventTypeEnum,
-    /**
-     * The ID of the item this summary text delta is associated with.
-     */
+    /** The ID of the item this summary text delta is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary text delta is associated with.
-     */
+    /** The index of the output item this summary text delta is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The text delta that was added to the summary.
-     */
+    /** The text delta that was added to the summary. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone(
-    /**
-     * The type of the event. Always `response.reasoning_summary_text.done`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_text.done`. */
     val type: BetaResponseReasoningSummaryTextDoneEventTypeEnum,
-    /**
-     * The ID of the item this summary text is associated with.
-     */
+    /** The ID of the item this summary text is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary text is associated with.
-     */
+    /** The index of the output item this summary text is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The full text of the completed reasoning summary.
-     */
+    /** The full text of the completed reasoning summary. */
     val text: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningTextWsDelta(
-    /**
-     * The type of the event. Always `response.reasoning_text.delta`.
-     */
+    /** The type of the event. Always `response.reasoning_text.delta`. */
     val type: BetaResponseReasoningTextDeltaEventTypeEnum,
-    /**
-     * The ID of the item this reasoning text delta is associated with.
-     */
+    /** The ID of the item this reasoning text delta is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this reasoning text delta is associated with.
-     */
+    /** The index of the output item this reasoning text delta is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the reasoning content part this delta is associated with.
-     */
+    /** The index of the reasoning content part this delta is associated with. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text delta that was added to the reasoning content.
-     */
+    /** The text delta that was added to the reasoning content. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseReasoningTextWsDone(
-    /**
-     * The type of the event. Always `response.reasoning_text.done`.
-     */
+    /** The type of the event. Always `response.reasoning_text.done`. */
     val type: BetaResponseReasoningTextDoneEventTypeEnum,
-    /**
-     * The ID of the item this reasoning text is associated with.
-     */
+    /** The ID of the item this reasoning text is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this reasoning text is associated with.
-     */
+    /** The index of the output item this reasoning text is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the reasoning content part.
-     */
+    /** The index of the reasoning content part. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The full text of the completed reasoning content.
-     */
+    /** The full text of the completed reasoning content. */
     val text: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseRefusalWsDelta(
-    /**
-     * The type of the event. Always `response.refusal.delta`.
-     */
+    /** The type of the event. Always `response.refusal.delta`. */
     val type: BetaResponseRefusalDeltaEventTypeEnum,
-    /**
-     * The ID of the output item that the refusal text is added to.
-     */
+    /** The ID of the output item that the refusal text is added to. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the refusal text is added to.
-     */
+    /** The index of the output item that the refusal text is added to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the refusal text is added to.
-     */
+    /** The index of the content part that the refusal text is added to. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The refusal text that is added.
-     */
+    /** The refusal text that is added. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseRefusalWsDone(
-    /**
-     * The type of the event. Always `response.refusal.done`.
-     */
+    /** The type of the event. Always `response.refusal.done`. */
     val type: BetaResponseRefusalDoneEventTypeEnum,
-    /**
-     * The ID of the output item that the refusal text is finalized.
-     */
+    /** The ID of the output item that the refusal text is finalized. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the refusal text is finalized.
-     */
+    /** The index of the output item that the refusal text is finalized. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the refusal text is finalized.
-     */
+    /** The index of the content part that the refusal text is finalized. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The refusal text that is finalized.
-     */
+    /** The refusal text that is finalized. */
     val refusal: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseTextWsDelta(
-    /**
-     * The type of the event. Always `response.output_text.delta`.
-     */
+    /** The type of the event. Always `response.output_text.delta`. */
     val type: BetaResponseTextDeltaEventTypeEnum,
-    /**
-     * The ID of the output item that the text delta was added to.
-     */
+    /** The ID of the output item that the text delta was added to. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the text delta was added to.
-     */
+    /** The index of the output item that the text delta was added to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the text delta was added to.
-     */
+    /** The index of the content part that the text delta was added to. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text delta that was added.
-     */
+    /** The text delta that was added. */
     val delta: String,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The log probabilities of the tokens in the delta.
-     */
+    /** The log probabilities of the tokens in the delta. */
     val logprobs: List<BetaResponseLogProb>,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The type of the event. Always `response.output_text.delta`.
- */
+/** The type of the event. Always `response.output_text.delta`. */
 enum class BetaResponseTextDeltaEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_DELTA("response.output_text.delta");
 
@@ -573,55 +389,39 @@ enum class BetaResponseTextDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseTextWsDone(
-    /**
-     * The type of the event. Always `response.output_text.done`.
-     */
+    /** The type of the event. Always `response.output_text.done`. */
     val type: BetaResponseTextDoneEventTypeEnum,
-    /**
-     * The ID of the output item that the text content is finalized.
-     */
+    /** The ID of the output item that the text content is finalized. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the text content is finalized.
-     */
+    /** The index of the output item that the text content is finalized. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the text content is finalized.
-     */
+    /** The index of the content part that the text content is finalized. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text content that is finalized.
-     */
+    /** The text content that is finalized. */
     val text: String,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The log probabilities of the tokens in the delta.
-     */
+    /** The log probabilities of the tokens in the delta. */
     val logprobs: List<BetaResponseLogProb>,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The type of the event. Always `response.output_text.done`.
- */
+/** The type of the event. Always `response.output_text.done`. */
 enum class BetaResponseTextDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_DONE("response.output_text.done");
 
@@ -630,36 +430,28 @@ enum class BetaResponseTextDoneEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted(
-    /**
-     * The type of the event. Always `response.web_search_call.completed`.
-     */
+    /** The type of the event. Always `response.web_search_call.completed`. */
     val type: BetaResponseWebSearchCallCompletedEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
+    /** The sequence number of the web search call being processed. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
+    /** The agent that owns this multi-agent streaming event. */
     val agent: BetaAgentTag? = null,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent

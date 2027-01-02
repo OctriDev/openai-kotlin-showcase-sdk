@@ -7,7 +7,7 @@ import dev.octri.showcase.openai.SdkResource
 
 data class OrganizationCostAmountModel(
     val value: Double,
-    val currency: String
+    val currency: String,
 ) : SdkResource()
 
 typealias OrganizationCostQuantityUnit = String

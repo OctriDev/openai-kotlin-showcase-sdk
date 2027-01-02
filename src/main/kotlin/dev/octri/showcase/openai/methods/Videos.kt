@@ -32,8 +32,7 @@ object Videos {
     /**
      * Create a new video generation job from a prompt and optional reference assets.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -41,18 +40,21 @@ object Videos {
         clientConfig: ClientConfig,
         body: CreateVideoBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoResource {
         return createVideoWithRawResponse(clientConfig, body, contentType, options).data
     }
 
-    /** [createVideo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVideo], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createVideoWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateVideoBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoResource> {
         return SdkClient.request<VideoResource>(
             SdkClient.RequestSpec(
@@ -63,19 +65,21 @@ object Videos {
                 contentType = contentType ?: body?.mediaType ?: "application/json",
                 operationId = "createVideo",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /** The request body: one of the values the operation accepts, each sent as its media type. */
-    class CreateVideoBody private constructor(internal val value: Any, internal val mediaType: String) {
+    class CreateVideoBody
+    private constructor(internal val value: Any, internal val mediaType: String) {
         companion object {
             /** Sent as `application/json`. */
             fun ofCreateVideoJsonBody(value: CreateVideoJsonBody): CreateVideoBody =
@@ -86,15 +90,15 @@ object Videos {
                 CreateVideoBody(value, "multipart/form-data")
         }
     }
+
     /**
      * List recently generated videos for the current project.
      *
      * @param limit Number of items to retrieve
-     * @param order Sort order of results by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
+     * @param order Sort order of results by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
      * @param after Identifier for the last item from the previous pagination request
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -103,19 +107,22 @@ object Videos {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoListResource {
         return listVideosWithRawResponse(clientConfig, limit, order, after, options).data
     }
 
-    /** [listVideos], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVideos], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listVideosWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -126,14 +133,16 @@ object Videos {
                 "GET",
                 "/videos",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listVideos",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -142,11 +151,10 @@ object Videos {
      * List recently generated videos for the current project.
      *
      * @param limit Number of items to retrieve
-     * @param order Sort order of results by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
+     * @param order Sort order of results by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
      * @param after Identifier for the last item from the previous pagination request
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -155,9 +163,8 @@ object Videos {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<VideoResource> =
-        sdkItems(listVideosPages(clientConfig, limit, order, after, options))
+        options: RequestOptions? = null,
+    ): Flow<VideoResource> = sdkItems(listVideosPages(clientConfig, limit, order, after, options))
 
     /** The pages of [listVideosPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -167,25 +174,25 @@ object Videos {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VideoListResource, VideoResource>> = sdkPages(after) { position ->
-        val answer = listVideos(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VideoListResource, VideoResource>> =
+        sdkPages(after) { position ->
+            val answer = listVideos(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a character from an uploaded video. Send the video and a `name` in a multipart form request; `name` must
-     * be 1 to 80 characters. This operation is deprecated.
+     * Creates a character from an uploaded video. Send the video and a `name` in a multipart form
+     * request; `name` must be 1 to 80 characters. This operation is deprecated.
      *
      * Create a character from an uploaded video.
      *
      * @param video Video file used to create a character.
      * @param name Display name for this API character.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -193,18 +200,21 @@ object Videos {
         clientConfig: ClientConfig,
         video: SdkClient.UploadFile,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoCharacterResource {
         return createVideoCharacterWithRawResponse(clientConfig, video, name, options).data
     }
 
-    /** [createVideoCharacter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVideoCharacter], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createVideoCharacterWithRawResponse(
         clientConfig: ClientConfig,
         video: SdkClient.UploadFile,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoCharacterResource> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 80))
 
@@ -217,42 +227,45 @@ object Videos {
                 contentType = "multipart/form-data",
                 operationId = "createVideoCharacter",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "504" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "504" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the metadata for a video character. Use `character_id` to identify the character; the response includes
-     * its identifier, name, and creation time. This operation is deprecated.
+     * Retrieves the metadata for a video character. Use `character_id` to identify the character;
+     * the response includes its identifier, name, and creation time. This operation is deprecated.
      *
      * Fetch a character.
      *
      * @param characterId The identifier of the character to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getVideoCharacter(
         clientConfig: ClientConfig,
         characterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoCharacterResource {
         return getVideoCharacterWithRawResponse(clientConfig, characterId, options).data
     }
 
-    /** [getVideoCharacter], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVideoCharacter], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getVideoCharacterWithRawResponse(
         clientConfig: ClientConfig,
         characterId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoCharacterResource> {
         return SdkClient.request<VideoCharacterResource>(
             SdkClient.RequestSpec(
@@ -262,7 +275,8 @@ object Videos {
                 config = clientConfig,
                 operationId = "getVideoCharacter",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -270,8 +284,7 @@ object Videos {
     /**
      * Create a new video generation job by editing a source video or existing generated video.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -279,18 +292,21 @@ object Videos {
         clientConfig: ClientConfig,
         body: CreateVideoEditBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoResource {
         return createVideoEditWithRawResponse(clientConfig, body, contentType, options).data
     }
 
-    /** [createVideoEdit], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVideoEdit], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createVideoEditWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateVideoEditBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoResource> {
         return SdkClient.request<VideoResource>(
             SdkClient.RequestSpec(
@@ -301,38 +317,41 @@ object Videos {
                 contentType = contentType ?: body?.mediaType ?: "application/json",
                 operationId = "createVideoEdit",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /** The request body: one of the values the operation accepts, each sent as its media type. */
-    class CreateVideoEditBody private constructor(internal val value: Any, internal val mediaType: String) {
+    class CreateVideoEditBody
+    private constructor(internal val value: Any, internal val mediaType: String) {
         companion object {
             /** Sent as `application/json`. */
             fun ofCreateVideoEditJsonBody(value: CreateVideoEditJsonBody): CreateVideoEditBody =
                 CreateVideoEditBody(value, "application/json")
 
             /** Sent as `multipart/form-data`. */
-            fun ofCreateVideoEditMultipartBody(value: CreateVideoEditMultipartBody): CreateVideoEditBody =
-                CreateVideoEditBody(value, "multipart/form-data")
+            fun ofCreateVideoEditMultipartBody(
+                value: CreateVideoEditMultipartBody
+            ): CreateVideoEditBody = CreateVideoEditBody(value, "multipart/form-data")
         }
     }
+
     /**
-     * Creates an extension of a completed video. Supply the source `video`, a `prompt` of 1 to 32,000 characters, and
-     * `seconds` set to an accepted duration. The response includes a video job; use GET /videos/{video_id} to retrieve
-     * its latest metadata.
+     * Creates an extension of a completed video. Supply the source `video`, a `prompt` of 1 to
+     * 32,000 characters, and `seconds` set to an accepted duration. The response includes a video
+     * job; use GET /videos/{video_id} to retrieve its latest metadata.
      *
      * Create an extension of a completed video.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -340,18 +359,21 @@ object Videos {
         clientConfig: ClientConfig,
         body: CreateVideoExtendBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoResource {
         return createVideoExtendWithRawResponse(clientConfig, body, contentType, options).data
     }
 
-    /** [createVideoExtend], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVideoExtend], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createVideoExtendWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateVideoExtendBody? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoResource> {
         return SdkClient.request<VideoResource>(
             SdkClient.RequestSpec(
@@ -362,51 +384,62 @@ object Videos {
                 contentType = contentType ?: body?.mediaType ?: "application/json",
                 operationId = "createVideoExtend",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /** The request body: one of the values the operation accepts, each sent as its media type. */
-    class CreateVideoExtendBody private constructor(internal val value: Any, internal val mediaType: String) {
+    class CreateVideoExtendBody
+    private constructor(internal val value: Any, internal val mediaType: String) {
         companion object {
             /** Sent as `application/json`. */
-            fun ofCreateVideoExtendJsonBody(value: CreateVideoExtendJsonBody): CreateVideoExtendBody =
-                CreateVideoExtendBody(value, "application/json")
+            fun ofCreateVideoExtendJsonBody(
+                value: CreateVideoExtendJsonBody
+            ): CreateVideoExtendBody = CreateVideoExtendBody(value, "application/json")
 
             /** Sent as `multipart/form-data`. */
-            fun ofCreateVideoExtendMultipartBody(value: CreateVideoExtendMultipartBody): CreateVideoExtendBody =
-                CreateVideoExtendBody(value, "multipart/form-data")
+            fun ofCreateVideoExtendMultipartBody(
+                value: CreateVideoExtendMultipartBody
+            ): CreateVideoExtendBody = CreateVideoExtendBody(value, "multipart/form-data")
         }
     }
+
     /**
-     * Retrieves the latest metadata for a generated video. Use `video_id` to identify the video and inspect its current
-     * status, progress, and other job details. This operation is deprecated.
+     * Retrieves the latest metadata for a generated video. Use `video_id` to identify the video and
+     * inspect its current status, progress, and other job details. This operation is deprecated.
      *
      * Fetch the latest metadata for a generated video.
      *
      * @param videoId The identifier of the video to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun getVideo(clientConfig: ClientConfig, videoId: String, options: RequestOptions? = null): VideoResource {
+    suspend fun getVideo(
+        clientConfig: ClientConfig,
+        videoId: String,
+        options: RequestOptions? = null,
+    ): VideoResource {
         return getVideoWithRawResponse(clientConfig, videoId, options).data
     }
 
-    /** [getVideo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVideo], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getVideoWithRawResponse(
         clientConfig: ClientConfig,
         videoId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoResource> {
         return SdkClient.request<VideoResource>(
             SdkClient.RequestSpec(
@@ -415,7 +448,8 @@ object Videos {
                 config = clientConfig,
                 operationId = "getVideo",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -424,25 +458,27 @@ object Videos {
      * Permanently delete a completed or failed video and its stored assets.
      *
      * @param videoId The identifier of the video to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteVideo(
         clientConfig: ClientConfig,
         videoId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedVideoResource {
         return deleteVideoWithRawResponse(clientConfig, videoId, options).data
     }
 
-    /** [deleteVideo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteVideo], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteVideoWithRawResponse(
         clientConfig: ClientConfig,
         videoId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedVideoResource> {
         return SdkClient.request<DeletedVideoResource>(
             SdkClient.RequestSpec(
@@ -451,23 +487,23 @@ object Videos {
                 config = clientConfig,
                 operationId = "deleteVideo",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Download the generated video bytes or a derived preview asset. Streams the rendered video content for the
-     * specified video job.
+     * Download the generated video bytes or a derived preview asset. Streams the rendered video
+     * content for the specified video job.
      *
      * @param videoId The identifier of the video whose media to download.
      * @param variant Which downloadable asset to return. Defaults to the MP4 video.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -475,18 +511,21 @@ object Videos {
         clientConfig: ClientConfig,
         videoId: String,
         variant: VideoContentVariant? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return retrieveVideoContentWithRawResponse(clientConfig, videoId, variant, options).data
     }
 
-    /** [retrieveVideoContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveVideoContent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun retrieveVideoContentWithRawResponse(
         clientConfig: ClientConfig,
         videoId: String,
         variant: VideoContentVariant? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -497,11 +536,12 @@ object Videos {
                 operationId = "retrieveVideoContent",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -511,8 +551,7 @@ object Videos {
      *
      * @param videoId The identifier of the completed video to remix.
      * @param prompt Updated text prompt that directs the remix generation.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -521,19 +560,23 @@ object Videos {
         videoId: String,
         prompt: String,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VideoResource {
-        return createVideoRemixWithRawResponse(clientConfig, videoId, prompt, contentType, options).data
+        return createVideoRemixWithRawResponse(clientConfig, videoId, prompt, contentType, options)
+            .data
     }
 
-    /** [createVideoRemix], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVideoRemix], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createVideoRemixWithRawResponse(
         clientConfig: ClientConfig,
         videoId: String,
         prompt: String,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VideoResource> {
         Validation.validateLength("prompt", prompt, Validation.LengthOpts(min = 1, max = 32000))
 
@@ -546,15 +589,15 @@ object Videos {
                 contentType = contentType ?: "application/json",
                 operationId = "createVideoRemix",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

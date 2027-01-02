@@ -13,7 +13,7 @@ data class VoiceConsentListResource(
     val data: List<VoiceConsentResource>,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class VoiceConsentListResourceObjectEnum(@JsonValue val value: String) {
@@ -24,7 +24,8 @@ enum class VoiceConsentListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -11,17 +11,14 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class BetaContextManagementParam(
-    /**
-     * The context management entry type. Currently only 'compaction' is supported.
-     */
+    /** The context management entry type. Currently only 'compaction' is supported. */
     val type: String,
     @JsonProperty("compact_threshold") val compactThreshold: Long? = null,
     /**
-     * The fields to send as null, such as `BetaContextManagementParam::compactThreshold`. Any other null is left out.
+     * The fields to send as null, such as `BetaContextManagementParam::compactThreshold`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaContextManagementParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaContextManagementParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

@@ -12,37 +12,30 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Metadata for work delegated by the Live model to your application, Responses, or Decisions.
- */
+/** Metadata for work delegated by the Live model to your application, Responses, or Decisions. */
 data class LiveDelegationItem(
     /**
-     * The unique ID of the delegation. Use this as delegation_id when replying to client-owned work or correlating
-     * backend events.
+     * The unique ID of the delegation. Use this as delegation_id when replying to client-owned work
+     * or correlating backend events.
      */
     val id: String,
-    /**
-     * The object type, always `delegation`.
-     */
+    /** The object type, always `delegation`. */
     val type: LiveDelegationItemTypeEnum,
-    /**
-     * Where the Live model delegated the work: `client`, `responses`, or `decisions`.
-     */
+    /** Where the Live model delegated the work: `client`, `responses`, or `decisions`. */
     val target: LiveDelegationItemTargetEnum,
     /**
-     * The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.
+     * The ID of the Responses API response associated with a Responses delegation. Omitted for
+     * client delegations.
      */
     @JsonProperty("response_id") val responseId: String? = null,
     /**
-     * Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when
-     * there are no frames.
+     * Number of camera frames sent in session.delegation.video.delta events for this client
+     * delegation. Omitted when there are no frames.
      */
-    @JsonProperty("video_frame_count") val videoFrameCount: Long? = null
+    @JsonProperty("video_frame_count") val videoFrameCount: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, always `delegation`.
- */
+/** The object type, always `delegation`. */
 enum class LiveDelegationItemTypeEnum(@JsonValue val value: String) {
     DELEGATION("delegation");
 
@@ -51,19 +44,19 @@ enum class LiveDelegationItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Where the Live model delegated the work: `client`, `responses`, or `decisions`.
- */
-class LiveDelegationItemTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveDelegationItemTargetEnum && value == other.value
+/** Where the Live model delegated the work: `client`, `responses`, or `decisions`. */
+class LiveDelegationItemTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveDelegationItemTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,29 +66,30 @@ class LiveDelegationItemTargetEnum private constructor(
         @JvmField val DECISIONS = LiveDelegationItemTargetEnum("decisions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveDelegationItemTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveDelegationItemTargetEnum(value)
     }
 }
 
-/**
- * Reasoning options for Responses requests made on behalf of the Live session.
- */
+/** Reasoning options for Responses requests made on behalf of the Live session. */
 data class LiveDelegationReasoningInputParam(
     val effort: LiveReasoningEffort? = null,
     val summary: LiveReasoningSummary? = null,
-    /** The fields to send as null, such as `LiveDelegationReasoningInputParam::effort`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `LiveDelegationReasoningInputParam::effort`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveDelegationReasoningInputParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveDelegationReasoningInputParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class LiveReasoningEffort private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveReasoningEffort private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LiveReasoningEffort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -108,15 +102,17 @@ class LiveReasoningEffort private constructor(
         @JvmField val XHIGH = LiveReasoningEffort("xhigh")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveReasoningEffort(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveReasoningEffort(value)
     }
 }
 
-class LiveReasoningSummary private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveReasoningSummary && value == other.value
+class LiveReasoningSummary private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveReasoningSummary && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,28 +122,28 @@ class LiveReasoningSummary private constructor(
         @JvmField val AUTO = LiveReasoningSummary("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveReasoningSummary(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveReasoningSummary(value)
     }
 }
 
-/**
- * Text generation options for the Live session’s Responses backend.
- */
+/** Text generation options for the Live session’s Responses backend. */
 data class LiveDelegationTextInputParam(
     val verbosity: LiveTextVerbosity? = null,
-    /** The fields to send as null, such as `LiveDelegationTextInputParam::verbosity`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveDelegationTextInputParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `LiveDelegationTextInputParam::verbosity`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveDelegationTextInputParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class LiveTextVerbosity private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveTextVerbosity private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LiveTextVerbosity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,6 +153,7 @@ class LiveTextVerbosity private constructor(
         @JvmField val HIGH = LiveTextVerbosity("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveTextVerbosity(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveTextVerbosity(value)
     }
 }

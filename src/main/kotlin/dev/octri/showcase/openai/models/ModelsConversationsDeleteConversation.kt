@@ -11,7 +11,7 @@ import dev.octri.showcase.openai.SdkResource
 data class DeletedConversationResource(
     @JsonProperty("object") val `object`: DeletedConversationResourceObjectEnum,
     val deleted: Boolean,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
 enum class DeletedConversationResourceObjectEnum(@JsonValue val value: String) {
@@ -22,7 +22,8 @@ enum class DeletedConversationResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

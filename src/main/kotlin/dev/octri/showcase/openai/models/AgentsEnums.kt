@@ -6,9 +6,7 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class ListAgentAutomationsResponseObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -17,14 +15,13 @@ enum class ListAgentAutomationsResponseObjectEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class ListAgentAutomationInvocationsResponseObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -33,14 +30,13 @@ enum class ListAgentAutomationInvocationsResponseObjectEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class ListAgentSessionSubagentsResponseObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -49,7 +45,8 @@ enum class ListAgentSessionSubagentsResponseObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

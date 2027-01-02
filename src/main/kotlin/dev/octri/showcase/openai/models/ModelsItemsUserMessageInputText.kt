@@ -14,24 +14,17 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Text block that a user contributed to the thread.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Text block that a user contributed to the thread. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserMessageInputText(
-    /**
-     * Type discriminator that is always `input_text`.
-     */
+    /** Type discriminator that is always `input_text`. */
     val type: UserMessageInputTextTypeEnum,
-    /**
-     * Plain-text content supplied by the user.
-     */
-    val text: String
+    /** Plain-text content supplied by the user. */
+    val text: String,
 ) : SdkResource(), UserMessageItemContentItem
 
-/**
- * Type discriminator that is always `input_text`.
- */
+/** Type discriminator that is always `input_text`. */
 enum class UserMessageInputTextTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -40,47 +33,33 @@ enum class UserMessageInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * User-authored messages within a thread.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** User-authored messages within a thread. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserMessageItem(
-    /**
-     * Identifier of the thread item.
-     */
+    /** Identifier of the thread item. */
     val id: String,
-    /**
-     * Type discriminator that is always `chatkit.thread_item`.
-     */
+    /** Type discriminator that is always `chatkit.thread_item`. */
     @JsonProperty("object") val `object`: UserMessageItemObjectEnum,
-    /**
-     * Unix timestamp (in seconds) for when the item was created.
-     */
+    /** Unix timestamp (in seconds) for when the item was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Identifier of the parent thread.
-     */
+    /** Identifier of the parent thread. */
     @JsonProperty("thread_id") val threadId: String,
     val type: UserMessageItemTypeEnum,
-    /**
-     * Ordered content elements supplied by the user.
-     */
+    /** Ordered content elements supplied by the user. */
     val content: List<UserMessageItemContentItem>,
-    /**
-     * Attachments associated with the user message. Defaults to an empty list.
-     */
+    /** Attachments associated with the user message. Defaults to an empty list. */
     val attachments: List<Attachment>,
-    @get:JsonInclude @JsonProperty("inference_options") val inferenceOptions: InferenceOptions?
+    @get:JsonInclude @JsonProperty("inference_options") val inferenceOptions: InferenceOptions?,
 ) : SdkResource(), ThreadItem
 
-/**
- * Type discriminator that is always `chatkit.thread_item`.
- */
+/** Type discriminator that is always `chatkit.thread_item`. */
 enum class UserMessageItemObjectEnum(@JsonValue val value: String) {
     CHATKIT_THREAD_ITEM("chatkit.thread_item");
 
@@ -89,8 +68,9 @@ enum class UserMessageItemObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -102,53 +82,49 @@ enum class UserMessageItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Content blocks that comprise a user message.
- */
+/** Content blocks that comprise a user message. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = UserMessageItemContentItem.Unknown::class
+    defaultImpl = UserMessageItemContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = UserMessageInputText::class, name = "input_text"),
-    JsonSubTypes.Type(value = UserMessageQuotedText::class, name = "quoted_text")
+    JsonSubTypes.Type(value = UserMessageQuotedText::class, name = "quoted_text"),
 )
 sealed interface UserMessageItemContentItem {
-    /** A [UserMessageItemContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UserMessageItemContentItem {
+    /**
+     * A [UserMessageItemContentItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UserMessageItemContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Quoted snippet that the user referenced in their message.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Quoted snippet that the user referenced in their message. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UserMessageQuotedText(
-    /**
-     * Type discriminator that is always `quoted_text`.
-     */
+    /** Type discriminator that is always `quoted_text`. */
     val type: UserMessageQuotedTextTypeEnum,
-    /**
-     * Quoted text content.
-     */
-    val text: String
+    /** Quoted text content. */
+    val text: String,
 ) : SdkResource(), UserMessageItemContentItem
 
-/**
- * Type discriminator that is always `quoted_text`.
- */
+/** Type discriminator that is always `quoted_text`. */
 enum class UserMessageQuotedTextTypeEnum(@JsonValue val value: String) {
     QUOTED_TEXT("quoted_text");
 
@@ -157,45 +133,31 @@ enum class UserMessageQuotedTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Thread item that renders a widget payload.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Thread item that renders a widget payload. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WidgetMessageItem(
-    /**
-     * Identifier of the thread item.
-     */
+    /** Identifier of the thread item. */
     val id: String,
-    /**
-     * Type discriminator that is always `chatkit.thread_item`.
-     */
+    /** Type discriminator that is always `chatkit.thread_item`. */
     @JsonProperty("object") val `object`: WidgetMessageItemObjectEnum,
-    /**
-     * Unix timestamp (in seconds) for when the item was created.
-     */
+    /** Unix timestamp (in seconds) for when the item was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Identifier of the parent thread.
-     */
+    /** Identifier of the parent thread. */
     @JsonProperty("thread_id") val threadId: String,
-    /**
-     * Type discriminator that is always `chatkit.widget`.
-     */
+    /** Type discriminator that is always `chatkit.widget`. */
     val type: WidgetMessageItemTypeEnum,
-    /**
-     * Serialized widget payload rendered in the UI.
-     */
-    val widget: String
+    /** Serialized widget payload rendered in the UI. */
+    val widget: String,
 ) : SdkResource(), ThreadItem
 
-/**
- * Type discriminator that is always `chatkit.thread_item`.
- */
+/** Type discriminator that is always `chatkit.thread_item`. */
 enum class WidgetMessageItemObjectEnum(@JsonValue val value: String) {
     CHATKIT_THREAD_ITEM("chatkit.thread_item");
 
@@ -204,14 +166,13 @@ enum class WidgetMessageItemObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Type discriminator that is always `chatkit.widget`.
- */
+/** Type discriminator that is always `chatkit.widget`. */
 enum class WidgetMessageItemTypeEnum(@JsonValue val value: String) {
     CHATKIT_WIDGET("chatkit.widget");
 
@@ -220,7 +181,8 @@ enum class WidgetMessageItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

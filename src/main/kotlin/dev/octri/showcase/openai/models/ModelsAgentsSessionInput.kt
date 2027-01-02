@@ -17,64 +17,65 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Input submitted to an existing session.
- */
+/** Input submitted to an existing session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = SessionInputParam.Unknown::class
+    defaultImpl = SessionInputParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = SessionInputParamAgentSessionInputSetOutcome::class,
-        name = "agent.session.input.set_outcome"
+        name = "agent.session.input.set_outcome",
     ),
     JsonSubTypes.Type(
         value = SessionInputParamAgentSessionInputClearOutcome::class,
-        name = "agent.session.input.clear_outcome"
+        name = "agent.session.input.clear_outcome",
     ),
     JsonSubTypes.Type(
         value = SessionInputParamAgentSessionInputMcpApprovalRequestResult::class,
-        name = "agent.session.input.mcp_approval_request_result"
+        name = "agent.session.input.mcp_approval_request_result",
     ),
     JsonSubTypes.Type(
         value = SessionInputParamAgentSessionInputComputerUseApprovalRequestResult::class,
-        name = "agent.session.input.computer_use_approval_request_result"
+        name = "agent.session.input.computer_use_approval_request_result",
     ),
-    JsonSubTypes.Type(value = SessionInputParamAgentSessionInputMessage::class, name = "agent.session.input.message"),
-    JsonSubTypes.Type(value = SessionInputParamAgentSessionInputCancel::class, name = "agent.session.input.cancel"),
+    JsonSubTypes.Type(
+        value = SessionInputParamAgentSessionInputMessage::class,
+        name = "agent.session.input.message",
+    ),
+    JsonSubTypes.Type(
+        value = SessionInputParamAgentSessionInputCancel::class,
+        name = "agent.session.input.cancel",
+    ),
     JsonSubTypes.Type(
         value = SessionInputParamAgentSessionInputToolResult::class,
-        name = "agent.session.input.tool_result"
-    )
+        name = "agent.session.input.tool_result",
+    ),
 )
 sealed interface SessionInputParam {
     /** A [SessionInputParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionInputParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionInputParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Cancels the session's active turn.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Cancels the session's active turn. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputCancel(
-    /**
-     * The type of the object. Always `agent.session.input.cancel`.
-     */
+    /** The type of the object. Always `agent.session.input.cancel`. */
     val type: SessionInputParamAgentSessionInputCancelTypeEnum
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.cancel`.
- */
+/** The type of the object. Always `agent.session.input.cancel`. */
 enum class SessionInputParamAgentSessionInputCancelTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_INPUT_CANCEL("agent.session.input.cancel");
 
@@ -83,25 +84,21 @@ enum class SessionInputParamAgentSessionInputCancelTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Stop pending evaluations and leave the writer running.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Stop pending evaluations and leave the writer running. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputClearOutcome(
-    /**
-     * The type of the object. Always `agent.session.input.clear_outcome`.
-     */
+    /** The type of the object. Always `agent.session.input.clear_outcome`. */
     val type: SessionInputParamAgentSessionInputClearOutcomeTypeEnum
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.clear_outcome`.
- */
+/** The type of the object. Always `agent.session.input.clear_outcome`. */
 enum class SessionInputParamAgentSessionInputClearOutcomeTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_INPUT_CLEAR_OUTCOME("agent.session.input.clear_outcome");
 
@@ -110,34 +107,30 @@ enum class SessionInputParamAgentSessionInputClearOutcomeTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Responds to a pending Computer Use approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Responds to a pending Computer Use approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
     /**
      * The type of the object. Always `agent.session.input.computer_use_approval_request_result`.
      */
     val type: SessionInputParamAgentSessionInputComputerUseApprovalRequestResultTypeEnum,
-    /**
-     * The registered request ID from the required action.
-     */
+    /** The registered request ID from the required action. */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * The response for this request type.
-     */
-    val response: ComputerUseApprovalResponseParam
+    /** The response for this request type. */
+    val response: ComputerUseApprovalResponseParam,
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.computer_use_approval_request_result`.
- */
-enum class SessionInputParamAgentSessionInputComputerUseApprovalRequestResultTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `agent.session.input.computer_use_approval_request_result`. */
+enum class SessionInputParamAgentSessionInputComputerUseApprovalRequestResultTypeEnum(
+    @JsonValue val value: String
+) {
     AGENT_SESSION_INPUT_COMPUTER_USE_APPROVAL_REQUEST_RESULT(
         "agent.session.input.computer_use_approval_request_result"
     );
@@ -147,64 +140,54 @@ enum class SessionInputParamAgentSessionInputComputerUseApprovalRequestResultTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Responds to a pending MCP tool-call approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Responds to a pending MCP tool-call approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputMcpApprovalRequestResult(
-    /**
-     * The type of the object. Always `agent.session.input.mcp_approval_request_result`.
-     */
+    /** The type of the object. Always `agent.session.input.mcp_approval_request_result`. */
     val type: SessionInputParamAgentSessionInputMcpApprovalRequestResultTypeEnum,
-    /**
-     * The opaque approval ID from the required action.
-     */
+    /** The opaque approval ID from the required action. */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * The user's decision for a pending MCP tool call.
-     */
-    val response: McpApprovalResponseParam
+    /** The user's decision for a pending MCP tool call. */
+    val response: McpApprovalResponseParam,
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.mcp_approval_request_result`.
- */
-enum class SessionInputParamAgentSessionInputMcpApprovalRequestResultTypeEnum(@JsonValue val value: String) {
-    AGENT_SESSION_INPUT_MCP_APPROVAL_REQUEST_RESULT("agent.session.input.mcp_approval_request_result");
+/** The type of the object. Always `agent.session.input.mcp_approval_request_result`. */
+enum class SessionInputParamAgentSessionInputMcpApprovalRequestResultTypeEnum(
+    @JsonValue val value: String
+) {
+    AGENT_SESSION_INPUT_MCP_APPROVAL_REQUEST_RESULT(
+        "agent.session.input.mcp_approval_request_result"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Adds one or more user messages and starts a turn.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Adds one or more user messages and starts a turn. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputMessage(
-    /**
-     * The type of the object. Always `agent.session.input.message`.
-     */
+    /** The type of the object. Always `agent.session.input.message`. */
     val type: SessionInputParamAgentSessionInputMessageTypeEnum,
-    /**
-     * The user messages to add to the session.
-     */
-    val input: List<InputMessageParam>
+    /** The user messages to add to the session. */
+    val input: List<InputMessageParam>,
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.message`.
- */
+/** The type of the object. Always `agent.session.input.message`. */
 enum class SessionInputParamAgentSessionInputMessageTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_INPUT_MESSAGE("agent.session.input.message");
 
@@ -213,29 +196,23 @@ enum class SessionInputParamAgentSessionInputMessageTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Install an outcome for the current and subsequent turns, replacing any previous outcome.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Install an outcome for the current and subsequent turns, replacing any previous outcome. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputSetOutcome(
-    /**
-     * The type of the object. Always `agent.session.input.set_outcome`.
-     */
+    /** The type of the object. Always `agent.session.input.set_outcome`. */
     val type: SessionInputParamAgentSessionInputSetOutcomeTypeEnum,
-    /**
-     * An outcome is evaluated after successful root turns until its iteration limit is reached.
-     */
-    val outcome: OutcomeParams
+    /** An outcome is evaluated after successful root turns until its iteration limit is reached. */
+    val outcome: OutcomeParams,
 ) : SdkResource(), SessionInputParam
 
-/**
- * The type of the object. Always `agent.session.input.set_outcome`.
- */
+/** The type of the object. Always `agent.session.input.set_outcome`. */
 enum class SessionInputParamAgentSessionInputSetOutcomeTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_INPUT_SET_OUTCOME("agent.session.input.set_outcome");
 
@@ -244,54 +221,39 @@ enum class SessionInputParamAgentSessionInputSetOutcomeTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Submits the result of a function call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Submits the result of a function call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputParamAgentSessionInputToolResult(
-    /**
-     * The type of the object. Always `agent.session.input.tool_result`.
-     */
+    /** The type of the object. Always `agent.session.input.tool_result`. */
     val type: SessionInputParamAgentSessionInputToolResultTypeEnum,
-    /**
-     * The ID of the turn that requested the function call.
-     */
+    /** The ID of the turn that requested the function call. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The ID of the function call.
-     */
+    /** The ID of the function call. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * Whether the function call succeeded.
-     */
+    /** Whether the function call succeeded. */
     val success: Boolean,
-    /**
-     * The function result when the call succeeded.
-     */
+    /** The function result when the call succeeded. */
     val output: FunctionCallOutputParam? = null,
-    /**
-     * The error message when the call failed.
-     */
+    /** The error message when the call failed. */
     val error: String? = null,
     /**
-     * The fields to send as null, such as `SessionInputParamAgentSessionInputToolResult::output`. Any other null is
-     * left out.
+     * The fields to send as null, such as `SessionInputParamAgentSessionInputToolResult::output`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<SessionInputParamAgentSessionInputToolResult, Any?>> = emptySet()
+    val clear: Set<KProperty1<SessionInputParamAgentSessionInputToolResult, Any?>> = emptySet(),
 ) : SdkResource(), SessionInputParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `agent.session.input.tool_result`.
- */
+/** The type of the object. Always `agent.session.input.tool_result`. */
 enum class SessionInputParamAgentSessionInputToolResultTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_INPUT_TOOL_RESULT("agent.session.input.tool_result");
 
@@ -300,8 +262,9 @@ enum class SessionInputParamAgentSessionInputToolResultTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -309,34 +272,31 @@ enum class SessionInputParamAgentSessionInputToolResultTypeEnum(@JsonValue val v
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = SessionInputTextParam.Unknown::class
+    defaultImpl = SessionInputTextParam.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = SessionInputTextParamInputText::class, name = "input_text")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = SessionInputTextParamInputText::class, name = "input_text"))
 sealed interface SessionInputTextParam {
     /** A [SessionInputTextParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionInputTextParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionInputTextParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionInputTextParamInputText(
-    /**
-     * The type of the object. Always `input_text`.
-     */
+    /** The type of the object. Always `input_text`. */
     val type: SessionInputTextParamInputTextTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), SessionInputTextParam
 
-/**
- * The type of the object. Always `input_text`.
- */
+/** The type of the object. Always `input_text`. */
 enum class SessionInputTextParamInputTextTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -345,7 +305,8 @@ enum class SessionInputTextParamInputTextTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -12,92 +12,83 @@ import dev.octri.showcase.openai.models.WebhookEndpointWithSecretResource
 import kotlinx.coroutines.flow.Flow
 
 class WebhookEndpointsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Returns webhook endpoints for the authenticated project in newest-first order.
-     */
+    /** Returns webhook endpoints for the authenticated project in newest-first order. */
     suspend fun list(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointListResource {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.listWebhookEndpoints(
             clientConfig,
             limit,
             after,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns webhook endpoints for the authenticated project in newest-first order.
-     */
+    /** Returns webhook endpoints for the authenticated project in newest-first order. */
     fun listPaginated(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WebhookEndpointBody> {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.listWebhookEndpointsPaginated(
             clientConfig,
             limit,
             after,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns webhook endpoints for the authenticated project in newest-first order.
-     */
+    /** Returns webhook endpoints for the authenticated project in newest-first order. */
     fun listPages(
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>> {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.listWebhookEndpointsPages(
             clientConfig,
             limit,
             after,
-            options
+            options,
         )
     }
 
-    /**
-     * Creates a webhook endpoint for the authenticated project.
-     */
+    /** Creates a webhook endpoint for the authenticated project. */
     suspend fun create(
         name: String,
         url: String,
         eventTypes: List<ProjectEventTypeEnum>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointWithSecretResource {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.createWebhookEndpoint(
             clientConfig,
             name,
             url,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves a webhook endpoint for the authenticated project.
-     */
-    suspend fun retrieve(webhookEndpointId: String, options: RequestOptions? = null): WebhookEndpointBody {
+    /** Retrieves a webhook endpoint for the authenticated project. */
+    suspend fun retrieve(
+        webhookEndpointId: String,
+        options: RequestOptions? = null,
+    ): WebhookEndpointBody {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.retrieveWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
-            options
+            options,
         )
     }
 
-    /**
-     * Updates a webhook endpoint for the authenticated project.
-     */
+    /** Updates a webhook endpoint for the authenticated project. */
     suspend fun update(
         webhookEndpointId: String,
         name: String? = null,
         url: String? = null,
         eventTypes: List<ProjectEventTypeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointBody {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.updateWebhookEndpoint(
             clientConfig,
@@ -105,171 +96,167 @@ class WebhookEndpointsNamespace(private val clientConfig: ClientConfig) {
             name,
             url,
             eventTypes,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes a webhook endpoint for the authenticated project.
-     */
-    suspend fun delete(webhookEndpointId: String, options: RequestOptions? = null): DeletedWebhookEndpointResource {
+    /** Deletes a webhook endpoint for the authenticated project. */
+    suspend fun delete(
+        webhookEndpointId: String,
+        options: RequestOptions? = null,
+    ): DeletedWebhookEndpointResource {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.deleteWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
-            options
+            options,
         )
     }
 
-    /**
-     * Rotates the signing secret for a webhook endpoint in the authenticated project.
-     */
+    /** Rotates the signing secret for a webhook endpoint in the authenticated project. */
     suspend fun rotateSigningSecret(
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointWithSecretResource {
-        return dev.octri.showcase.openai.methods.WebhookEndpoints.rotateWebhookEndpointSigningSecret(
-            clientConfig,
-            webhookEndpointId,
-            keepOldSecretActiveFor24Hours,
-            options
-        )
+        return dev.octri.showcase.openai.methods.WebhookEndpoints
+            .rotateWebhookEndpointSigningSecret(
+                clientConfig,
+                webhookEndpointId,
+                keepOldSecretActiveFor24Hours,
+                options,
+            )
     }
 
-    /**
-     * Sends a sample event to a webhook endpoint for the authenticated project.
-     */
+    /** Sends a sample event to a webhook endpoint for the authenticated project. */
     suspend fun test(
         webhookEndpointId: String,
         eventType: ProjectEventTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointTestResultResource {
         return dev.octri.showcase.openai.methods.WebhookEndpoints.testWebhookEndpoint(
             clientConfig,
             webhookEndpointId,
             eventType,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [WebhookEndpointsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [WebhookEndpointsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Returns webhook endpoints for the authenticated project in newest-first order.
-         */
+        /** Returns webhook endpoints for the authenticated project in newest-first order. */
         suspend fun list(
             limit: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointListResource> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.listWebhookEndpointsWithRawResponse(
-                clientConfig,
-                limit,
-                after,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .listWebhookEndpointsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    after,
+                    options,
+                )
         }
 
-        /**
-         * Creates a webhook endpoint for the authenticated project.
-         */
+        /** Creates a webhook endpoint for the authenticated project. */
         suspend fun create(
             name: String,
             url: String,
             eventTypes: List<ProjectEventTypeEnum>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointWithSecretResource> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.createWebhookEndpointWithRawResponse(
-                clientConfig,
-                name,
-                url,
-                eventTypes,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .createWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    name,
+                    url,
+                    eventTypes,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves a webhook endpoint for the authenticated project.
-         */
+        /** Retrieves a webhook endpoint for the authenticated project. */
         suspend fun retrieve(
             webhookEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointBody> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.retrieveWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .retrieveWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    options,
+                )
         }
 
-        /**
-         * Updates a webhook endpoint for the authenticated project.
-         */
+        /** Updates a webhook endpoint for the authenticated project. */
         suspend fun update(
             webhookEndpointId: String,
             name: String? = null,
             url: String? = null,
             eventTypes: List<ProjectEventTypeEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointBody> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.updateWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                name,
-                url,
-                eventTypes,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .updateWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    name,
+                    url,
+                    eventTypes,
+                    options,
+                )
         }
 
-        /**
-         * Deletes a webhook endpoint for the authenticated project.
-         */
+        /** Deletes a webhook endpoint for the authenticated project. */
         suspend fun delete(
             webhookEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedWebhookEndpointResource> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.deleteWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .deleteWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    options,
+                )
         }
 
-        /**
-         * Rotates the signing secret for a webhook endpoint in the authenticated project.
-         */
+        /** Rotates the signing secret for a webhook endpoint in the authenticated project. */
         suspend fun rotateSigningSecret(
             webhookEndpointId: String,
             keepOldSecretActiveFor24Hours: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointWithSecretResource> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.rotateWebhookEndpointSigningSecretWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                keepOldSecretActiveFor24Hours,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .rotateWebhookEndpointSigningSecretWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    keepOldSecretActiveFor24Hours,
+                    options,
+                )
         }
 
-        /**
-         * Sends a sample event to a webhook endpoint for the authenticated project.
-         */
+        /** Sends a sample event to a webhook endpoint for the authenticated project. */
         suspend fun test(
             webhookEndpointId: String,
             eventType: ProjectEventTypeEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookEndpointTestResultResource> {
-            return dev.octri.showcase.openai.methods.WebhookEndpoints.testWebhookEndpointWithRawResponse(
-                clientConfig,
-                webhookEndpointId,
-                eventType,
-                options
-            )
+            return dev.octri.showcase.openai.methods.WebhookEndpoints
+                .testWebhookEndpointWithRawResponse(
+                    clientConfig,
+                    webhookEndpointId,
+                    eventType,
+                    options,
+                )
         }
-
     }
 }

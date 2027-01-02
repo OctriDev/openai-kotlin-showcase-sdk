@@ -11,5 +11,5 @@ data class ListVectorStoresResponse(
     val data: List<VectorStoreObject>,
     @JsonProperty("first_id") val firstId: String,
     @JsonProperty("last_id") val lastId: String,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()

@@ -9,66 +9,47 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The canonical public representation of a session turn.
- */
+/** The canonical public representation of a session turn. */
 data class TurnResource(
-    /**
-     * The ID of the turn.
-     */
+    /** The ID of the turn. */
     val id: String,
-    /**
-     * The object type. Always `agent.session.turn`.
-     */
+    /** The object type. Always `agent.session.turn`. */
     @JsonProperty("object") val `object`: TurnObjectResource,
-    /**
-     * The ID of the session that owns the turn.
-     */
+    /** The ID of the session that owns the turn. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the agent that ran the turn.
-     */
+    /** The ID of the agent that ran the turn. */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * The ID of the subagent that ran the turn, if applicable.
-     */
+    /** The ID of the subagent that ran the turn, if applicable. */
     @get:JsonInclude @JsonProperty("subagent_id") val subagentId: String?,
-    /**
-     * The current status of the turn.
-     */
+    /** The current status of the turn. */
     val status: TurnStatusResource,
     /**
-     * The Unix timestamp, in seconds, used to order the turn by creation time. Subagent turns use their start time,
-     * falling back to completion time or the subagent opening time when the preceding timestamps are unavailable.
+     * The Unix timestamp, in seconds, used to order the turn by creation time. Subagent turns use
+     * their start time, falling back to completion time or the subagent opening time when the
+     * preceding timestamps are unavailable.
      */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The Unix timestamp, in seconds, when the turn started.
-     */
+    /** The Unix timestamp, in seconds, when the turn started. */
     @get:JsonInclude @JsonProperty("started_at") val startedAt: Long?,
-    /**
-     * The Unix timestamp, in seconds, when the turn reached a terminal state.
-     */
+    /** The Unix timestamp, in seconds, when the turn reached a terminal state. */
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: Long?,
-    /**
-     * A customer-safe error. Non-null only for a failed turn.
-     */
+    /** A customer-safe error. Non-null only for a failed turn. */
     @get:JsonInclude val error: SessionTurnErrorResource?,
     /**
-     * Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns
-     * attributed to it. A subagent turn reports its own usage. Recorded usage may change.
+     * Best-effort token usage for the turn, or null if unknown. A root turn includes usage from
+     * subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may
+     * change.
      */
     @get:JsonInclude val usage: TokenUsageResource?,
     /**
-     * Prompt cache lifetime selected when this turn started, including an inherited session TTL. Null when the turn
-     * used the model default or no TTL was recorded.
+     * Prompt cache lifetime selected when this turn started, including an inherited session TTL.
+     * Null when the turn used the model default or no TTL was recorded.
      */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: PromptCacheOptionsResource? = null
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: PromptCacheOptionsResource? = null,
 ) : SdkResource()
 
-/**
- * The object type for a turn.
- */
+/** The object type for a turn. */
 enum class TurnObjectResource(@JsonValue val value: String) {
     AGENT_SESSION_TURN("agent.session.turn");
 
@@ -77,19 +58,18 @@ enum class TurnObjectResource(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The current status of a turn.
- */
-class TurnStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of a turn. */
+class TurnStatusResource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TurnStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,6 +82,7 @@ class TurnStatusResource private constructor(
         @JvmField val CANCELLED = TurnStatusResource("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TurnStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = TurnStatusResource(value)
     }
 }

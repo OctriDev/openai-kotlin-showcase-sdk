@@ -15,36 +15,28 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Use this option to force the model to call a specific tool on a remote MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Use this option to force the model to call a specific tool on a remote MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceMCP(
-    /**
-     * For MCP tools, the type is always `mcp`.
-     */
+    /** For MCP tools, the type is always `mcp`. */
     val type: ToolChoiceMCPTypeEnum,
-    /**
-     * The label of the MCP server to use.
-     */
+    /** The label of the MCP server to use. */
     @JsonProperty("server_label") val serverLabel: String,
     val name: String? = null,
     /** The fields to send as null, such as `ToolChoiceMCP::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ToolChoiceMCP, Any?>> = emptySet()
-) : SdkResource(),
-ToolChoiceParam,
-RealtimeBetaResponseCreateParamsToolChoice,
-RealtimeSessionCreateRequestGAToolChoice,
-RealtimeResponseCreateParamsToolChoice,
-RealtimeSessionCreateResponseGAToolChoice {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @get:JsonIgnore val clear: Set<KProperty1<ToolChoiceMCP, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    ToolChoiceParam,
+    RealtimeBetaResponseCreateParamsToolChoice,
+    RealtimeSessionCreateRequestGAToolChoice,
+    RealtimeResponseCreateParamsToolChoice,
+    RealtimeSessionCreateResponseGAToolChoice {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * For MCP tools, the type is always `mcp`.
- */
+/** For MCP tools, the type is always `mcp`. */
 enum class ToolChoiceMCPTypeEnum(@JsonValue val value: String) {
     MCP("mcp");
 
@@ -53,7 +45,8 @@ enum class ToolChoiceMCPTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

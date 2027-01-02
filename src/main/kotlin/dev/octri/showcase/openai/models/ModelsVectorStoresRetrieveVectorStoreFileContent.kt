@@ -10,38 +10,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class VectorStoreFileContentResponseDataItem(
-    /**
-     * The content type (currently only `"text"`)
-     */
+    /** The content type (currently only `"text"`) */
     val type: String? = null,
-    /**
-     * The text content
-     */
-    val text: String? = null
+    /** The text content */
+    val text: String? = null,
 ) : SdkResource()
 
-/**
- * Represents the parsed content of a vector store file.
- */
+/** Represents the parsed content of a vector store file. */
 data class VectorStoreFileContentResponse(
-    /**
-     * The object type, which is always `vector_store.file_content.page`
-     */
+    /** The object type, which is always `vector_store.file_content.page` */
     @JsonProperty("object") val `object`: VectorStoreFileContentResponseObjectEnum,
-    /**
-     * Parsed content of the file.
-     */
+    /** Parsed content of the file. */
     val data: List<VectorStoreFileContentResponseDataItem>,
-    /**
-     * Indicates if there are more content pages to fetch.
-     */
+    /** Indicates if there are more content pages to fetch. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
-/**
- * The object type, which is always `vector_store.file_content.page`
- */
+/** The object type, which is always `vector_store.file_content.page` */
 enum class VectorStoreFileContentResponseObjectEnum(@JsonValue val value: String) {
     VECTOR_STORE_FILE_CONTENT_PAGE("vector_store.file_content.page");
 
@@ -50,7 +36,8 @@ enum class VectorStoreFileContentResponseObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

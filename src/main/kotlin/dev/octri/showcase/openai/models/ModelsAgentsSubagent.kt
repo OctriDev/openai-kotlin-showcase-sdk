@@ -9,58 +9,44 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A subagent created within a session.
- */
+/** A subagent created within a session. */
 data class SubagentResource(
-    /**
-     * The ID of the subagent.
-     */
+    /** The ID of the subagent. */
     val id: String,
-    /**
-     * The object type. Always `agent.session.subagent`.
-     */
+    /** The object type. Always `agent.session.subagent`. */
     @JsonProperty("object") val `object`: SubagentObjectResource,
-    /**
-     * The ID of the session that owns the subagent.
-     */
+    /** The ID of the session that owns the subagent. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The runner-assigned nickname, or null when unavailable.
-     */
+    /** The runner-assigned nickname, or null when unavailable. */
     @get:JsonInclude val name: String?,
     /**
-     * Initial task content, or null when unavailable. Text may contain placeholders for images or audio when only a
-     * preview is available.
+     * Initial task content, or null when unavailable. Text may contain placeholders for images or
+     * audio when only a preview is available.
      */
     @get:JsonInclude val instructions: List<AgentContentResource>?,
-    /**
-     * The ID of the agent that created this subagent.
-     */
+    /** The ID of the agent that created this subagent. */
     @JsonProperty("parent_agent_id") val parentAgentId: String,
-    /**
-     * The current status of the subagent.
-     */
+    /** The current status of the subagent. */
     val status: SubagentStatusResource,
     /**
-     * The Unix timestamp, in seconds, when the subagent was first opened. Resuming does not change it.
+     * The Unix timestamp, in seconds, when the subagent was first opened. Resuming does not change
+     * it.
      */
     @JsonProperty("opened_at") val openedAt: Long,
     /**
-     * The Unix timestamp, in seconds, when the subagent was closed. Null while active, including after resume.
+     * The Unix timestamp, in seconds, when the subagent was closed. Null while active, including
+     * after resume.
      */
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: Long?,
     /**
-     * Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve,
-     * null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes
-     * these tokens.
+     * Best-effort token usage across this subagent's own turns, including turns after a resume. On
+     * list and retrieve, null means a subtotal is unavailable. Nested subagents have their own
+     * subtotals. Session usage already includes these tokens.
      */
-    val usage: TokenUsageResource? = null
+    val usage: TokenUsageResource? = null,
 ) : SdkResource()
 
-/**
- * The object type for a subagent.
- */
+/** The object type for a subagent. */
 enum class SubagentObjectResource(@JsonValue val value: String) {
     AGENT_SESSION_SUBAGENT("agent.session.subagent");
 
@@ -69,19 +55,19 @@ enum class SubagentObjectResource(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The current status of a subagent.
- */
-class SubagentStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubagentStatusResource && value == other.value
+/** The current status of a subagent. */
+class SubagentStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubagentStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,6 +76,7 @@ class SubagentStatusResource private constructor(
         @JvmField val CLOSED = SubagentStatusResource("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubagentStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubagentStatusResource(value)
     }
 }

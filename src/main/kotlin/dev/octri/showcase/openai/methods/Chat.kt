@@ -29,16 +29,16 @@ import kotlinx.coroutines.flow.Flow
 object Chat {
 
     /**
-     * List chat completions stored with `store: true` or by default through your project's API call logging setting.
+     * List chat completions stored with `store: true` or by default through your project's API call
+     * logging setting.
      *
      * @param model The model used to generate the Chat Completions.
-     * @param metadata A list of metadata keys to filter the Chat Completions by.
-     *   Example: `metadata[key1]=value1&metadata[key2]=value2`
-     * @param after Identifier for the last chat completion from the previous
-     *   pagination request.
+     * @param metadata A list of metadata keys to filter the Chat Completions by. Example:
+     *   `metadata[key1]=value1&metadata[key2]=value2`
+     * @param after Identifier for the last chat completion from the previous pagination request.
      * @param limit Number of Chat Completions to retrieve.
-     * @param order Sort order for Chat Completions by timestamp. Use `asc` for
-     *   ascending order or `desc` for descending order. Defaults to `asc`.
+     * @param order Sort order for Chat Completions by timestamp. Use `asc` for ascending order or
+     *   `desc` for descending order. Defaults to `asc`.
      */
     suspend fun listChatCompletions(
         clientConfig: ClientConfig,
@@ -47,12 +47,24 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionList {
-        return listChatCompletionsWithRawResponse(clientConfig, model, metadata, after, limit, order, options).data
+        return listChatCompletionsWithRawResponse(
+                clientConfig,
+                model,
+                metadata,
+                after,
+                limit,
+                order,
+                options,
+            )
+            .data
     }
 
-    /** [listChatCompletions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listChatCompletions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listChatCompletionsWithRawResponse(
         clientConfig: ClientConfig,
         model: String? = null,
@@ -60,42 +72,44 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChatCompletionList> {
         return SdkClient.request<ChatCompletionList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/chat/completions",
                 config = clientConfig,
-                query = mapOf(
-                    "model" to SdkClient.queryValue(model),
-                    "metadata" to SdkClient.queryValue(metadata),
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "model" to SdkClient.queryValue(model),
+                        "metadata" to SdkClient.queryValue(metadata),
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listChatCompletions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List chat completions stored with `store: true` or by default through your project's API call logging setting.
+     * List chat completions stored with `store: true` or by default through your project's API call
+     * logging setting.
      *
      * @param model The model used to generate the Chat Completions.
-     * @param metadata A list of metadata keys to filter the Chat Completions by.
-     *   Example: `metadata[key1]=value1&metadata[key2]=value2`
-     * @param after Identifier for the last chat completion from the previous
-     *   pagination request.
+     * @param metadata A list of metadata keys to filter the Chat Completions by. Example:
+     *   `metadata[key1]=value1&metadata[key2]=value2`
+     * @param after Identifier for the last chat completion from the previous pagination request.
      * @param limit Number of Chat Completions to retrieve.
-     * @param order Sort order for Chat Completions by timestamp. Use `asc` for
-     *   ascending order or `desc` for descending order. Defaults to `asc`.
+     * @param order Sort order for Chat Completions by timestamp. Use `asc` for ascending order or
+     *   `desc` for descending order. Defaults to `asc`.
      */
     fun listChatCompletionsPaginated(
         clientConfig: ClientConfig,
@@ -104,9 +118,11 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CreateChatCompletionResponse> =
-        sdkItems(listChatCompletionsPages(clientConfig, model, metadata, after, limit, order, options))
+        sdkItems(
+            listChatCompletionsPages(clientConfig, model, metadata, after, limit, order, options)
+        )
 
     /** The pages of [listChatCompletionsPaginated], each with the answer it came in. */
     fun listChatCompletionsPages(
@@ -116,39 +132,46 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ChatCompletionList, CreateChatCompletionResponse>> = sdkPages(after) { position ->
-        val answer = listChatCompletions(clientConfig, model, metadata, position, limit, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ChatCompletionList, CreateChatCompletionResponse>> =
+        sdkPages(after) { position ->
+            val answer =
+                listChatCompletions(clientConfig, model, metadata, position, limit, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a model response from a chat conversation. Provide `model` and at least one message in `messages`; use
-     * `stream` to receive server-sent events instead of a single response object. The response contains a chat
-     * completion object or, when streaming, chat completion chunks.
+     * Creates a model response from a chat conversation. Provide `model` and at least one message
+     * in `messages`; use `stream` to receive server-sent events instead of a single response
+     * object. The response contains a chat completion object or, when streaming, chat completion
+     * chunks.
      *
-     * **Starting a new project?** We recommend trying Responses to take advantage of the latest OpenAI platform
-     * features. Compare Chat Completions with Responses. --- Creates a model response for the given chat conversation.
-     * Learn more in the text generation, vision, and audio guides. Parameter support can differ depending on the model
-     * used to generate the response, particularly for newer reasoning models. Parameters that are only supported for
+     * **Starting a new project?** We recommend trying Responses to take advantage of the latest
+     * OpenAI platform features. Compare Chat Completions with Responses. --- Creates a model
+     * response for the given chat conversation. Learn more in the text generation, vision, and
+     * audio guides. Parameter support can differ depending on the model used to generate the
+     * response, particularly for newer reasoning models. Parameters that are only supported for
      * reasoning models are noted below.…
      */
     suspend fun createChatCompletion(
         clientConfig: ClientConfig,
         body: CreateChatCompletionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateChatCompletionResponse {
         return createChatCompletionWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [createChatCompletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createChatCompletion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createChatCompletionWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateChatCompletionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateChatCompletionResponse> {
         return SdkClient.request<CreateChatCompletionResponse>(
             SdkClient.RequestSpec(
@@ -158,86 +181,96 @@ object Chat {
                 body = body,
                 operationId = "createChatCompletion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "401" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "401" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a model response from a chat conversation. Provide `model` and at least one message in `messages`; use
-     * `stream` to receive server-sent events instead of a single response object. The response contains a chat
-     * completion object or, when streaming, chat completion chunks.
+     * Creates a model response from a chat conversation. Provide `model` and at least one message
+     * in `messages`; use `stream` to receive server-sent events instead of a single response
+     * object. The response contains a chat completion object or, when streaming, chat completion
+     * chunks.
      *
-     * **Starting a new project?** We recommend trying Responses to take advantage of the latest OpenAI platform
-     * features. Compare Chat Completions with Responses. --- Creates a model response for the given chat conversation.
-     * Learn more in the text generation, vision, and audio guides. Parameter support can differ depending on the model
-     * used to generate the response, particularly for newer reasoning models. Parameters that are only supported for
+     * **Starting a new project?** We recommend trying Responses to take advantage of the latest
+     * OpenAI platform features. Compare Chat Completions with Responses. --- Creates a model
+     * response for the given chat conversation. Learn more in the text generation, vision, and
+     * audio guides. Parameter support can differ depending on the model used to generate the
+     * response, particularly for newer reasoning models. Parameters that are only supported for
      * reasoning models are noted below.…
      */
     fun createChatCompletionStream(
         clientConfig: ClientConfig,
         body: CreateChatCompletionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<CreateChatCompletionStreamResponse> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "POST",
-                "/chat/completions",
-                config = clientConfig,
-                body = body,
-                contentType = "application/json",
-                operationId = "createChatCompletionStream",
-                streamFormat = "sse",
-                streamMediaType = "text/event-stream",
-                chunkDomain = "bytes",
-                options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "401" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
+                SdkClient.RequestSpec(
+                    "POST",
+                    "/chat/completions",
+                    config = clientConfig,
+                    body = body,
+                    contentType = "application/json",
+                    operationId = "createChatCompletionStream",
+                    streamFormat = "sse",
+                    streamMediaType = "text/event-stream",
+                    chunkDomain = "bytes",
+                    options = options,
+                    errors =
+                        mapOf(
+                            "400" to ErrorResponse::class.java,
+                            "401" to ErrorResponse::class.java,
+                            "404" to ErrorResponse::class.java,
+                            "429" to ErrorResponse::class.java,
+                            "500" to ErrorResponse::class.java,
+                            "503" to ErrorResponse::class.java,
+                        ),
                 )
-            )
-        ),
+            ),
             errorFrames = true,
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, CreateChatCompletionStreamResponse::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(
+                    event.data,
+                    CreateChatCompletionStreamResponse::class.java,
+                )
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 
     /**
-     * Get a chat completion stored with `store: true` or by default through your project's API call logging setting.
+     * Get a chat completion stored with `store: true` or by default through your project's API call
+     * logging setting.
      *
      * @param completionId The ID of the chat completion to retrieve.
      */
     suspend fun getChatCompletion(
         clientConfig: ClientConfig,
         completionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateChatCompletionResponse {
         return getChatCompletionWithRawResponse(clientConfig, completionId, options).data
     }
 
-    /** [getChatCompletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getChatCompletion], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getChatCompletionWithRawResponse(
         clientConfig: ClientConfig,
         completionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateChatCompletionResponse> {
         return SdkClient.request<CreateChatCompletionResponse>(
             SdkClient.RequestSpec(
@@ -247,43 +280,49 @@ object Chat {
                 config = clientConfig,
                 operationId = "getChatCompletion",
                 options = options,
-                errors = mapOf(
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the metadata on a stored chat completion; metadata is the only field you can modify. Provide `metadata`
-     * in the request body, using key-value strings or `null` to clear it. The response contains the chat completion
-     * object with its updated metadata.
+     * Updates the metadata on a stored chat completion; metadata is the only field you can modify.
+     * Provide `metadata` in the request body, using key-value strings or `null` to clear it. The
+     * response contains the chat completion object with its updated metadata.
      *
-     * Update the `metadata` field of a stored chat completion. This is the only field you can modify.
+     * Update the `metadata` field of a stored chat completion. This is the only field you can
+     * modify.
      *
      * @param completionId The ID of the chat completion to update.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
      */
     suspend fun updateChatCompletion(
         clientConfig: ClientConfig,
         completionId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateChatCompletionResponse {
-        return updateChatCompletionWithRawResponse(clientConfig, completionId, metadata, options).data
+        return updateChatCompletionWithRawResponse(clientConfig, completionId, metadata, options)
+            .data
     }
 
-    /** [updateChatCompletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateChatCompletion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateChatCompletionWithRawResponse(
         clientConfig: ClientConfig,
         completionId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateChatCompletionResponse> {
         return SdkClient.request<CreateChatCompletionResponse>(
             SdkClient.RequestSpec(
@@ -294,19 +333,20 @@ object Chat {
                 body = SdkClient.bodyMap("metadata" to metadata),
                 operationId = "updateChatCompletion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a stored chat completion. Use `completion_id` to identify the completion to remove. The response confirms
-     * whether it was deleted and includes its identifier.
+     * Deletes a stored chat completion. Use `completion_id` to identify the completion to remove.
+     * The response confirms whether it was deleted and includes its identifier.
      *
      * Delete a stored chat completion.
      *
@@ -315,16 +355,19 @@ object Chat {
     suspend fun deleteChatCompletion(
         clientConfig: ClientConfig,
         completionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionDeleted {
         return deleteChatCompletionWithRawResponse(clientConfig, completionId, options).data
     }
 
-    /** [deleteChatCompletion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteChatCompletion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteChatCompletionWithRawResponse(
         clientConfig: ClientConfig,
         completionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChatCompletionDeleted> {
         return SdkClient.request<ChatCompletionDeleted>(
             SdkClient.RequestSpec(
@@ -334,28 +377,28 @@ object Chat {
                 config = clientConfig,
                 operationId = "deleteChatCompletion",
                 options = options,
-                errors = mapOf(
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-     * control the number of messages returned; select `order` to choose timestamp sorting. The response includes the
-     * messages and pagination identifiers.
+     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID
+     * and `limit` to control the number of messages returned; select `order` to choose timestamp
+     * sorting. The response includes the messages and pagination identifiers.
      *
      * Get the messages in a stored chat completion.
      *
      * @param completionId The ID of the chat completion to retrieve messages from.
-     * @param after Identifier for the last message from the previous pagination
-     *   request.
+     * @param after Identifier for the last message from the previous pagination request.
      * @param limit Number of messages to retrieve.
-     * @param order Sort order for messages by timestamp. Use `asc` for ascending
-     *   order or `desc` for descending order. Defaults to `asc`.
+     * @param order Sort order for messages by timestamp. Use `asc` for ascending order or `desc`
+     *   for descending order. Defaults to `asc`.
      */
     suspend fun getChatCompletionMessages(
         clientConfig: ClientConfig,
@@ -363,13 +406,22 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionMessageList {
-        return getChatCompletionMessagesWithRawResponse(clientConfig, completionId, after, limit, order, options).data
+        return getChatCompletionMessagesWithRawResponse(
+                clientConfig,
+                completionId,
+                after,
+                limit,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getChatCompletionMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getChatCompletionMessages], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getChatCompletionMessagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -377,7 +429,7 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChatCompletionMessageList> {
         return SdkClient.request<ChatCompletionMessageList>(
             SdkClient.RequestSpec(
@@ -385,36 +437,37 @@ object Chat {
                 "/chat/completions" +
                     "/${SdkClient.encodePathSegment(completionId, name = "completion_id")}/messages",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "getChatCompletionMessages",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-     * control the number of messages returned; select `order` to choose timestamp sorting. The response includes the
-     * messages and pagination identifiers.
+     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID
+     * and `limit` to control the number of messages returned; select `order` to choose timestamp
+     * sorting. The response includes the messages and pagination identifiers.
      *
      * Get the messages in a stored chat completion.
      *
      * @param completionId The ID of the chat completion to retrieve messages from.
-     * @param after Identifier for the last message from the previous pagination
-     *   request.
+     * @param after Identifier for the last message from the previous pagination request.
      * @param limit Number of messages to retrieve.
-     * @param order Sort order for messages by timestamp. Use `asc` for ascending
-     *   order or `desc` for descending order. Defaults to `asc`.
+     * @param order Sort order for messages by timestamp. Use `asc` for ascending order or `desc`
+     *   for descending order. Defaults to `asc`.
      */
     fun getChatCompletionMessagesPaginated(
         clientConfig: ClientConfig,
@@ -422,9 +475,11 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ChatCompletionMessageListDataItem> =
-        sdkItems(getChatCompletionMessagesPages(clientConfig, completionId, after, limit, order, options))
+        sdkItems(
+            getChatCompletionMessagesPages(clientConfig, completionId, after, limit, order, options)
+        )
 
     /** The pages of [getChatCompletionMessagesPaginated], each with the answer it came in. */
     fun getChatCompletionMessagesPages(
@@ -433,13 +488,21 @@ object Chat {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ChatCompletionMessageList, ChatCompletionMessageListDataItem>> = sdkPages(after) { position ->
-        val answer = getChatCompletionMessages(clientConfig, completionId, position, limit, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ChatCompletionMessageList, ChatCompletionMessageListDataItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                getChatCompletionMessages(
+                    clientConfig,
+                    completionId,
+                    position,
+                    limit,
+                    order,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

@@ -9,30 +9,20 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class CodeInterpreterFileOutputFilesItem(
-    /**
-     * The MIME type of the file.
-     */
+    /** The MIME type of the file. */
     @JsonProperty("mime_type") val mimeType: String,
-    /**
-     * The ID of the file.
-     */
-    @JsonProperty("file_id") val fileId: String
+    /** The ID of the file. */
+    @JsonProperty("file_id") val fileId: String,
 ) : SdkResource()
 
-/**
- * The output of a code interpreter tool call that is a file.
- */
+/** The output of a code interpreter tool call that is a file. */
 data class CodeInterpreterFileOutput(
-    /**
-     * The type of the code interpreter file output. Always `files`.
-     */
+    /** The type of the code interpreter file output. Always `files`. */
     val type: CodeInterpreterFileOutputTypeEnum,
-    val files: List<CodeInterpreterFileOutputFilesItem>
+    val files: List<CodeInterpreterFileOutputFilesItem>,
 ) : SdkResource()
 
-/**
- * The type of the code interpreter file output. Always `files`.
- */
+/** The type of the code interpreter file output. Always `files`. */
 enum class CodeInterpreterFileOutputTypeEnum(@JsonValue val value: String) {
     FILES("files");
 
@@ -41,28 +31,21 @@ enum class CodeInterpreterFileOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The output of a code interpreter tool call that is text.
- */
+/** The output of a code interpreter tool call that is text. */
 data class CodeInterpreterTextOutput(
-    /**
-     * The type of the code interpreter text output. Always `logs`.
-     */
+    /** The type of the code interpreter text output. Always `logs`. */
     val type: CodeInterpreterTextOutputTypeEnum,
-    /**
-     * The logs of the code interpreter tool call.
-     */
-    val logs: String
+    /** The logs of the code interpreter tool call. */
+    val logs: String,
 ) : SdkResource()
 
-/**
- * The type of the code interpreter text output. Always `logs`.
- */
+/** The type of the code interpreter text output. Always `logs`. */
 enum class CodeInterpreterTextOutputTypeEnum(@JsonValue val value: String) {
     LOGS("logs");
 
@@ -71,7 +54,8 @@ enum class CodeInterpreterTextOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

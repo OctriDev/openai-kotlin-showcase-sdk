@@ -13,164 +13,218 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A realtime server event.
- */
+/** A realtime server event. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeServerEvent.Unknown::class
+    defaultImpl = RealtimeServerEvent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RealtimeServerEventConversationCreated::class, name = "conversation.created"),
-    JsonSubTypes.Type(value = RealtimeServerEventConversationItemCreated::class, name = "conversation.item.created"),
-    JsonSubTypes.Type(value = RealtimeServerEventConversationItemDeleted::class, name = "conversation.item.deleted"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventConversationCreated::class,
+        name = "conversation.created",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventConversationItemCreated::class,
+        name = "conversation.item.created",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventConversationItemDeleted::class,
+        name = "conversation.item.deleted",
+    ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemInputAudioTranscriptionCompleted::class,
-        name = "conversation.item.input_audio_transcription.completed"
+        name = "conversation.item.input_audio_transcription.completed",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemInputAudioTranscriptionDelta::class,
-        name = "conversation.item.input_audio_transcription.delta"
+        name = "conversation.item.input_audio_transcription.delta",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemInputAudioTranscriptionFailed::class,
-        name = "conversation.item.input_audio_transcription.failed"
+        name = "conversation.item.input_audio_transcription.failed",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemRetrieved::class,
-        name = "conversation.item.retrieved"
+        name = "conversation.item.retrieved",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemTruncated::class,
-        name = "conversation.item.truncated"
+        name = "conversation.item.truncated",
     ),
     JsonSubTypes.Type(value = RealtimeServerEventError::class, name = "error"),
-    JsonSubTypes.Type(value = RealtimeServerEventInputAudioBufferCleared::class, name = "input_audio_buffer.cleared"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventInputAudioBufferCleared::class,
+        name = "input_audio_buffer.cleared",
+    ),
     JsonSubTypes.Type(
         value = RealtimeServerEventInputAudioBufferCommitted::class,
-        name = "input_audio_buffer.committed"
+        name = "input_audio_buffer.committed",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventInputAudioBufferDtmfEventReceived::class,
-        name = "input_audio_buffer.dtmf_event_received"
+        name = "input_audio_buffer.dtmf_event_received",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventInputAudioBufferSpeechStarted::class,
-        name = "input_audio_buffer.speech_started"
+        name = "input_audio_buffer.speech_started",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventInputAudioBufferSpeechStopped::class,
-        name = "input_audio_buffer.speech_stopped"
+        name = "input_audio_buffer.speech_stopped",
     ),
-    JsonSubTypes.Type(value = RealtimeServerEventRateLimitsUpdated::class, name = "rate_limits.updated"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseAudioDelta::class, name = "response.output_audio.delta"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseAudioDone::class, name = "response.output_audio.done"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventRateLimitsUpdated::class,
+        name = "rate_limits.updated",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseAudioDelta::class,
+        name = "response.output_audio.delta",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseAudioDone::class,
+        name = "response.output_audio.done",
+    ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseAudioTranscriptDelta::class,
-        name = "response.output_audio_transcript.delta"
+        name = "response.output_audio_transcript.delta",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseAudioTranscriptDone::class,
-        name = "response.output_audio_transcript.done"
+        name = "response.output_audio_transcript.done",
     ),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseContentPartAdded::class, name = "response.content_part.added"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseContentPartDone::class, name = "response.content_part.done"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseContentPartAdded::class,
+        name = "response.content_part.added",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseContentPartDone::class,
+        name = "response.content_part.done",
+    ),
     JsonSubTypes.Type(value = RealtimeServerEventResponseCreated::class, name = "response.created"),
     JsonSubTypes.Type(value = RealtimeServerEventResponseDone::class, name = "response.done"),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseFunctionCallArgumentsDelta::class,
-        name = "response.function_call_arguments.delta"
+        name = "response.function_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseFunctionCallArgumentsDone::class,
-        name = "response.function_call_arguments.done"
+        name = "response.function_call_arguments.done",
     ),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseOutputItemAdded::class, name = "response.output_item.added"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseOutputItemDone::class, name = "response.output_item.done"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseTextDelta::class, name = "response.output_text.delta"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseTextDone::class, name = "response.output_text.done"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseOutputItemAdded::class,
+        name = "response.output_item.added",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseOutputItemDone::class,
+        name = "response.output_item.done",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseTextDelta::class,
+        name = "response.output_text.delta",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseTextDone::class,
+        name = "response.output_text.done",
+    ),
     JsonSubTypes.Type(value = RealtimeServerEventSessionCreated::class, name = "session.created"),
     JsonSubTypes.Type(value = RealtimeServerEventSessionUpdated::class, name = "session.updated"),
-    JsonSubTypes.Type(value = RealtimeServerEventOutputAudioBufferStarted::class, name = "output_audio_buffer.started"),
-    JsonSubTypes.Type(value = RealtimeServerEventOutputAudioBufferStopped::class, name = "output_audio_buffer.stopped"),
-    JsonSubTypes.Type(value = RealtimeServerEventOutputAudioBufferCleared::class, name = "output_audio_buffer.cleared"),
-    JsonSubTypes.Type(value = RealtimeServerEventConversationItemAdded::class, name = "conversation.item.added"),
-    JsonSubTypes.Type(value = RealtimeServerEventConversationItemDone::class, name = "conversation.item.done"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventOutputAudioBufferStarted::class,
+        name = "output_audio_buffer.started",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventOutputAudioBufferStopped::class,
+        name = "output_audio_buffer.stopped",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventOutputAudioBufferCleared::class,
+        name = "output_audio_buffer.cleared",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventConversationItemAdded::class,
+        name = "conversation.item.added",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventConversationItemDone::class,
+        name = "conversation.item.done",
+    ),
     JsonSubTypes.Type(
         value = RealtimeServerEventInputAudioBufferTimeoutTriggered::class,
-        name = "input_audio_buffer.timeout_triggered"
+        name = "input_audio_buffer.timeout_triggered",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventConversationItemInputAudioTranscriptionSegment::class,
-        name = "conversation.item.input_audio_transcription.segment"
+        name = "conversation.item.input_audio_transcription.segment",
     ),
-    JsonSubTypes.Type(value = RealtimeServerEventMCPListToolsInProgress::class, name = "mcp_list_tools.in_progress"),
-    JsonSubTypes.Type(value = RealtimeServerEventMCPListToolsCompleted::class, name = "mcp_list_tools.completed"),
-    JsonSubTypes.Type(value = RealtimeServerEventMCPListToolsFailed::class, name = "mcp_list_tools.failed"),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventMCPListToolsInProgress::class,
+        name = "mcp_list_tools.in_progress",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventMCPListToolsCompleted::class,
+        name = "mcp_list_tools.completed",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventMCPListToolsFailed::class,
+        name = "mcp_list_tools.failed",
+    ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseMCPCallArgumentsDelta::class,
-        name = "response.mcp_call_arguments.delta"
+        name = "response.mcp_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseMCPCallArgumentsDone::class,
-        name = "response.mcp_call_arguments.done"
+        name = "response.mcp_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = RealtimeServerEventResponseMCPCallInProgress::class,
-        name = "response.mcp_call.in_progress"
+        name = "response.mcp_call.in_progress",
     ),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseMCPCallCompleted::class, name = "response.mcp_call.completed"),
-    JsonSubTypes.Type(value = RealtimeServerEventResponseMCPCallFailed::class, name = "response.mcp_call.failed")
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseMCPCallCompleted::class,
+        name = "response.mcp_call.completed",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeServerEventResponseMCPCallFailed::class,
+        name = "response.mcp_call.failed",
+    ),
 )
 sealed interface RealtimeServerEvent {
     /** A [RealtimeServerEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeServerEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeServerEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The conversation resource.
- */
+/** The conversation resource. */
 data class RealtimeServerEventConversationCreatedConversation(
-    /**
-     * The unique ID of the conversation.
-     */
+    /** The unique ID of the conversation. */
     val id: String? = null,
-    /**
-     * The object type, must be `realtime.conversation`.
-     */
-    @JsonProperty("object") val `object`: String? = null
+    /** The object type, must be `realtime.conversation`. */
+    @JsonProperty("object") val `object`: String? = null,
 ) : SdkResource()
 
-/**
- * Returned when a conversation is created. Emitted right after session creation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when a conversation is created. Emitted right after session creation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationCreated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.created`.
-     */
+    /** The event type, must be `conversation.created`. */
     val type: RealtimeServerEventConversationCreatedTypeEnum,
-    /**
-     * The conversation resource.
-     */
-    val conversation: RealtimeServerEventConversationCreatedConversation
+    /** The conversation resource. */
+    val conversation: RealtimeServerEventConversationCreatedConversation,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.created`.
- */
+/** The event type, must be `conversation.created`. */
 enum class RealtimeServerEventConversationCreatedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_CREATED("conversation.created");
 
@@ -179,38 +233,33 @@ enum class RealtimeServerEventConversationCreatedTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Sent by the server when an Item is added to the default Conversation. This can happen in several cases: - When the
- * client sends a `conversation.item.create` event. - When the input audio buffer is committed. In this case the item
- * will be a user message containing the audio from the buffer. - When the model is generating a Response. In this case
- * the `conversation.item.added` event will be sent when the model starts generating a specific Item, and thus it will
- * not yet have any…
+ * Sent by the server when an Item is added to the default Conversation. This can happen in several
+ * cases: - When the client sends a `conversation.item.create` event. - When the input audio buffer
+ * is committed. In this case the item will be a user message containing the audio from the
+ * buffer. - When the model is generating a Response. In this case the `conversation.item.added`
+ * event will be sent when the model starts generating a specific Item, and thus it will not yet
+ * have any…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemAdded(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.added`.
-     */
+    /** The event type, must be `conversation.item.added`. */
     val type: RealtimeServerEventConversationItemAddedTypeEnum,
-    /**
-     * A single item within a Realtime conversation.
-     */
+    /** A single item within a Realtime conversation. */
     val item: RealtimeConversationItem,
-    @JsonProperty("previous_item_id") val previousItemId: String? = null
+    @JsonProperty("previous_item_id") val previousItemId: String? = null,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.added`.
- */
+/** The event type, must be `conversation.item.added`. */
 enum class RealtimeServerEventConversationItemAddedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_ADDED("conversation.item.added");
 
@@ -219,38 +268,33 @@ enum class RealtimeServerEventConversationItemAddedTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a conversation item is created. There are several scenarios that produce this event: - The server is
- * generating a Response, which if successful will produce either one or two Items, which will be of type `message`
- * (role `assistant`) or type `function_call`. - The input audio buffer has been committed, either by the client or the
- * server (in `server_vad` mode). The server will take the content of the input audio buffer and add it to a new user
- * message Item. - The…
+ * Returned when a conversation item is created. There are several scenarios that produce this
+ * event: - The server is generating a Response, which if successful will produce either one or two
+ * Items, which will be of type `message` (role `assistant`) or type `function_call`. - The input
+ * audio buffer has been committed, either by the client or the server (in `server_vad` mode). The
+ * server will take the content of the input audio buffer and add it to a new user message Item. -
+ * The…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemCreated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.created`.
-     */
+    /** The event type, must be `conversation.item.created`. */
     val type: RealtimeServerEventConversationItemCreatedTypeEnum,
-    /**
-     * A single item within a Realtime conversation.
-     */
+    /** A single item within a Realtime conversation. */
     val item: RealtimeConversationItem,
-    @JsonProperty("previous_item_id") val previousItemId: String? = null
+    @JsonProperty("previous_item_id") val previousItemId: String? = null,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.created`.
- */
+/** The event type, must be `conversation.item.created`. */
 enum class RealtimeServerEventConversationItemCreatedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_CREATED("conversation.item.created");
 
@@ -259,34 +303,29 @@ enum class RealtimeServerEventConversationItemCreatedTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when an item in the conversation is deleted by the client with a `conversation.item.delete` event. This
- * event is used to synchronize the server's understanding of the conversation history with the client's view.
+ * Returned when an item in the conversation is deleted by the client with a
+ * `conversation.item.delete` event. This event is used to synchronize the server's understanding of
+ * the conversation history with the client's view.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemDeleted(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.deleted`.
-     */
+    /** The event type, must be `conversation.item.deleted`. */
     val type: RealtimeServerEventConversationItemDeletedTypeEnum,
-    /**
-     * The ID of the item that was deleted.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The ID of the item that was deleted. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.deleted`.
- */
+/** The event type, must be `conversation.item.deleted`. */
 enum class RealtimeServerEventConversationItemDeletedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_DELETED("conversation.item.deleted");
 
@@ -295,35 +334,30 @@ enum class RealtimeServerEventConversationItemDeletedTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a conversation item is finalized. The event will include the full content of the Item except for audio
- * data, which can be retrieved separately with a `conversation.item.retrieve` event if needed.
+ * Returned when a conversation item is finalized. The event will include the full content of the
+ * Item except for audio data, which can be retrieved separately with a `conversation.item.retrieve`
+ * event if needed.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.done`.
-     */
+    /** The event type, must be `conversation.item.done`. */
     val type: RealtimeServerEventConversationItemDoneTypeEnum,
-    /**
-     * A single item within a Realtime conversation.
-     */
+    /** A single item within a Realtime conversation. */
     val item: RealtimeConversationItem,
-    @JsonProperty("previous_item_id") val previousItemId: String? = null
+    @JsonProperty("previous_item_id") val previousItemId: String? = null,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.done`.
- */
+/** The event type, must be `conversation.item.done`. */
 enum class RealtimeServerEventConversationItemDoneTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_DONE("conversation.item.done");
 
@@ -332,300 +366,255 @@ enum class RealtimeServerEventConversationItemDoneTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * This event is the output of audio transcription for user audio written to the user audio buffer. Transcription begins
- * when the input audio buffer is committed by the client or server (when VAD is enabled). Transcription runs
- * asynchronously with Response creation, so this event may come before or after the Response events. Realtime API
- * models accept audio natively, and thus input transcription is a separate process run on a separate ASR (Automatic
- * Speech Recognition) model.…
+ * This event is the output of audio transcription for user audio written to the user audio buffer.
+ * Transcription begins when the input audio buffer is committed by the client or server (when VAD
+ * is enabled). Transcription runs asynchronously with Response creation, so this event may come
+ * before or after the Response events. Realtime API models accept audio natively, and thus input
+ * transcription is a separate process run on a separate ASR (Automatic Speech Recognition) model.…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.input_audio_transcription.completed`.
-     */
+    /** The event type, must be `conversation.item.input_audio_transcription.completed`. */
     val type: RealtimeServerEventConversationItemInputAudioTranscriptionCompletedTypeEnum,
-    /**
-     * The ID of the item containing the audio that is being transcribed.
-     */
+    /** The ID of the item containing the audio that is being transcribed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the content part containing the audio.
-     */
+    /** The index of the content part containing the audio. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The transcribed text.
-     */
+    /** The transcribed text. */
     val transcript: String,
     /**
-     * Usage statistics for the transcription, this is billed according to the ASR model's pricing rather than the
-     * realtime model's pricing.
+     * Usage statistics for the transcription, this is billed according to the ASR model's pricing
+     * rather than the realtime model's pricing.
      */
     val usage: RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage,
     /**
-     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language
-     * could be reliably detected.
+     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates
+     * that no language could be reliably detected.
      */
     val languages: List<TranscriptionLanguage>? = null,
-    /**
-     * The log probabilities of the transcription.
-     */
-    val logprobs: List<LogProbProperties>? = null
+    /** The log probabilities of the transcription. */
+    val logprobs: List<LogProbProperties>? = null,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.input_audio_transcription.completed`.
- */
-enum class RealtimeServerEventConversationItemInputAudioTranscriptionCompletedTypeEnum(@JsonValue val value: String) {
-    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_COMPLETED("conversation.item.input_audio_transcription.completed");
+/** The event type, must be `conversation.item.input_audio_transcription.completed`. */
+enum class RealtimeServerEventConversationItemInputAudioTranscriptionCompletedTypeEnum(
+    @JsonValue val value: String
+) {
+    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_COMPLETED(
+        "conversation.item.input_audio_transcription.completed"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Usage statistics for the transcription, this is billed according to the ASR model's pricing rather than the realtime
- * model's pricing.
+ * Usage statistics for the transcription, this is billed according to the ASR model's pricing
+ * rather than the realtime model's pricing.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage.Unknown::class
+    defaultImpl =
+        RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TranscriptTextUsageTokens::class, name = "tokens"),
-    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration")
+    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration"),
 )
 sealed interface RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage {
     /**
-     * A [RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage] whose `type` names no branch this
-     * SDK knows, kept as received.
+     * A [RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage] whose `type`
+     * names no branch this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Returned when the text value of an input audio transcription content part is updated with incremental transcription
- * results.
+ * Returned when the text value of an input audio transcription content part is updated with
+ * incremental transcription results.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemInputAudioTranscriptionDelta(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.input_audio_transcription.delta`.
-     */
+    /** The event type, must be `conversation.item.input_audio_transcription.delta`. */
     val type: RealtimeServerEventConversationItemInputAudioTranscriptionDeltaTypeEnum,
-    /**
-     * The ID of the item containing the audio that is being transcribed.
-     */
+    /** The ID of the item containing the audio that is being transcribed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long? = null,
-    /**
-     * The text delta.
-     */
+    /** The text delta. */
     val delta: String? = null,
     /**
-     * The log probabilities of the transcription. These can be enabled by configuring the session with `"include":
-     * ["item.input_audio_transcription.logprobs"]`. Each entry in the array corresponds a log probability of which
-     * token would be selected for this chunk of transcription. This can help to identify if it was possible there were
-     * multiple valid options for a given chunk of transcription.
+     * The log probabilities of the transcription. These can be enabled by configuring the session
+     * with `"include": ["item.input_audio_transcription.logprobs"]`. Each entry in the array
+     * corresponds a log probability of which token would be selected for this chunk of
+     * transcription. This can help to identify if it was possible there were multiple valid options
+     * for a given chunk of transcription.
      */
-    val logprobs: List<LogProbProperties>? = null
+    val logprobs: List<LogProbProperties>? = null,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.input_audio_transcription.delta`.
- */
-enum class RealtimeServerEventConversationItemInputAudioTranscriptionDeltaTypeEnum(@JsonValue val value: String) {
-    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_DELTA("conversation.item.input_audio_transcription.delta");
+/** The event type, must be `conversation.item.input_audio_transcription.delta`. */
+enum class RealtimeServerEventConversationItemInputAudioTranscriptionDeltaTypeEnum(
+    @JsonValue val value: String
+) {
+    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_DELTA(
+        "conversation.item.input_audio_transcription.delta"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Details of the transcription error.
- */
+/** Details of the transcription error. */
 data class RealtimeServerEventConversationItemInputAudioTranscriptionFailedError(
-    /**
-     * The type of error.
-     */
+    /** The type of error. */
     val type: String? = null,
-    /**
-     * Error code, if any.
-     */
+    /** Error code, if any. */
     val code: String? = null,
-    /**
-     * A human-readable error message.
-     */
+    /** A human-readable error message. */
     val message: String? = null,
-    /**
-     * Parameter related to the error, if any.
-     */
-    val param: String? = null
+    /** Parameter related to the error, if any. */
+    val param: String? = null,
 ) : SdkResource()
 
 /**
- * Returned when input audio transcription is configured, and a transcription request for a user message failed. These
- * events are separate from other `error` events so that the client can identify the related Item.
+ * Returned when input audio transcription is configured, and a transcription request for a user
+ * message failed. These events are separate from other `error` events so that the client can
+ * identify the related Item.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemInputAudioTranscriptionFailed(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.input_audio_transcription.failed`.
-     */
+    /** The event type, must be `conversation.item.input_audio_transcription.failed`. */
     val type: RealtimeServerEventConversationItemInputAudioTranscriptionFailedTypeEnum,
-    /**
-     * The ID of the user message item.
-     */
+    /** The ID of the user message item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the content part containing the audio.
-     */
+    /** The index of the content part containing the audio. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * Details of the transcription error.
-     */
-    val error: RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+    /** Details of the transcription error. */
+    val error: RealtimeServerEventConversationItemInputAudioTranscriptionFailedError,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.input_audio_transcription.failed`.
- */
-enum class RealtimeServerEventConversationItemInputAudioTranscriptionFailedTypeEnum(@JsonValue val value: String) {
-    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_FAILED("conversation.item.input_audio_transcription.failed");
+/** The event type, must be `conversation.item.input_audio_transcription.failed`. */
+enum class RealtimeServerEventConversationItemInputAudioTranscriptionFailedTypeEnum(
+    @JsonValue val value: String
+) {
+    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_FAILED(
+        "conversation.item.input_audio_transcription.failed"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when an input audio transcription segment is identified for an item.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when an input audio transcription segment is identified for an item. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemInputAudioTranscriptionSegment(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.input_audio_transcription.segment`.
-     */
+    /** The event type, must be `conversation.item.input_audio_transcription.segment`. */
     val type: RealtimeServerEventConversationItemInputAudioTranscriptionSegmentTypeEnum,
-    /**
-     * The ID of the item containing the input audio content.
-     */
+    /** The ID of the item containing the input audio content. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the input audio content part within the item.
-     */
+    /** The index of the input audio content part within the item. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text for this segment.
-     */
+    /** The text for this segment. */
     val text: String,
-    /**
-     * The segment identifier.
-     */
+    /** The segment identifier. */
     val id: String,
-    /**
-     * The detected speaker label for this segment.
-     */
+    /** The detected speaker label for this segment. */
     val speaker: String,
-    /**
-     * Start time of the segment in seconds.
-     */
+    /** Start time of the segment in seconds. */
     val start: Double,
-    /**
-     * End time of the segment in seconds.
-     */
-    val end: Double
+    /** End time of the segment in seconds. */
+    val end: Double,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.input_audio_transcription.segment`.
- */
-enum class RealtimeServerEventConversationItemInputAudioTranscriptionSegmentTypeEnum(@JsonValue val value: String) {
-    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_SEGMENT("conversation.item.input_audio_transcription.segment");
+/** The event type, must be `conversation.item.input_audio_transcription.segment`. */
+enum class RealtimeServerEventConversationItemInputAudioTranscriptionSegmentTypeEnum(
+    @JsonValue val value: String
+) {
+    CONVERSATION_ITEM_INPUT_AUDIO_TRANSCRIPTION_SEGMENT(
+        "conversation.item.input_audio_transcription.segment"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a conversation item is retrieved with `conversation.item.retrieve`. This is provided as a way to fetch
- * the server's representation of an item, for example to get access to the post-processed audio data after noise
- * cancellation and VAD. It includes the full content of the Item, including audio data.
+ * Returned when a conversation item is retrieved with `conversation.item.retrieve`. This is
+ * provided as a way to fetch the server's representation of an item, for example to get access to
+ * the post-processed audio data after noise cancellation and VAD. It includes the full content of
+ * the Item, including audio data.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemRetrieved(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.retrieved`.
-     */
+    /** The event type, must be `conversation.item.retrieved`. */
     val type: RealtimeServerEventConversationItemRetrievedTypeEnum,
-    /**
-     * A single item within a Realtime conversation.
-     */
-    val item: RealtimeConversationItem
+    /** A single item within a Realtime conversation. */
+    val item: RealtimeConversationItem,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.retrieved`.
- */
+/** The event type, must be `conversation.item.retrieved`. */
 enum class RealtimeServerEventConversationItemRetrievedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_RETRIEVED("conversation.item.retrieved");
 
@@ -634,44 +623,35 @@ enum class RealtimeServerEventConversationItemRetrievedTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when an earlier assistant audio message item is truncated by the client with a `conversation.item.truncate`
- * event. This event is used to synchronize the server's understanding of the audio with the client's playback. This
- * action will truncate the audio and remove the server-side text transcript to ensure there is no text in the context
- * that hasn't been heard by the user.
+ * Returned when an earlier assistant audio message item is truncated by the client with a
+ * `conversation.item.truncate` event. This event is used to synchronize the server's understanding
+ * of the audio with the client's playback. This action will truncate the audio and remove the
+ * server-side text transcript to ensure there is no text in the context that hasn't been heard by
+ * the user.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventConversationItemTruncated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `conversation.item.truncated`.
-     */
+    /** The event type, must be `conversation.item.truncated`. */
     val type: RealtimeServerEventConversationItemTruncatedTypeEnum,
-    /**
-     * The ID of the assistant message item that was truncated.
-     */
+    /** The ID of the assistant message item that was truncated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the content part that was truncated.
-     */
+    /** The index of the content part that was truncated. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The duration up to which the audio was truncated, in milliseconds.
-     */
-    @JsonProperty("audio_end_ms") val audioEndMs: Long
+    /** The duration up to which the audio was truncated, in milliseconds. */
+    @JsonProperty("audio_end_ms") val audioEndMs: Long,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `conversation.item.truncated`.
- */
+/** The event type, must be `conversation.item.truncated`. */
 enum class RealtimeServerEventConversationItemTruncatedTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_TRUNCATED("conversation.item.truncated");
 
@@ -680,29 +660,26 @@ enum class RealtimeServerEventConversationItemTruncatedTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when the input audio buffer is cleared by the client with a `input_audio_buffer.clear` event.
+ * Returned when the input audio buffer is cleared by the client with a `input_audio_buffer.clear`
+ * event.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventInputAudioBufferCleared(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `input_audio_buffer.cleared`.
-     */
-    val type: RealtimeServerEventInputAudioBufferClearedTypeEnum
+    /** The event type, must be `input_audio_buffer.cleared`. */
+    val type: RealtimeServerEventInputAudioBufferClearedTypeEnum,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `input_audio_buffer.cleared`.
- */
+/** The event type, must be `input_audio_buffer.cleared`. */
 enum class RealtimeServerEventInputAudioBufferClearedTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO_BUFFER_CLEARED("input_audio_buffer.cleared");
 
@@ -711,7 +688,8 @@ enum class RealtimeServerEventInputAudioBufferClearedTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

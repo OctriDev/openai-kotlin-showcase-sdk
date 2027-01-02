@@ -18,43 +18,27 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Parameters for creating a character from an uploaded video.
- */
+/** Parameters for creating a character from an uploaded video. */
 data class CreateVideoCharacterBody(
-    /**
-     * Video file used to create a character.
-     */
+    /** Video file used to create a character. */
     val video: ByteArray,
-    /**
-     * Display name for this API character.
-     */
-    val name: String
+    /** Display name for this API character. */
+    val name: String,
 ) : SdkResource()
 
-/**
- * JSON parameters for editing an existing generated video.
- */
+/** JSON parameters for editing an existing generated video. */
 data class CreateVideoEditJsonBody(
-    /**
-     * Reference to the completed video to edit.
-     */
+    /** Reference to the completed video to edit. */
     val video: VideoReferenceInputParam,
-    /**
-     * Text prompt that describes how to edit the source video.
-     */
-    val prompt: String
+    /** Text prompt that describes how to edit the source video. */
+    val prompt: String,
 ) : SdkResource()
 
-/**
- * Parameters for editing an existing generated video.
- */
+/** Parameters for editing an existing generated video. */
 data class CreateVideoEditMultipartBody(
     val video: CreateVideoEditMultipartBodyVideo,
-    /**
-     * Text prompt that describes how to edit the source video.
-     */
-    val prompt: String
+    /** Text prompt that describes how to edit the source video. */
+    val prompt: String,
 ) : SdkResource()
 
 @JsonDeserialize(using = CreateVideoEditMultipartBodyVideo.Deserializer::class)
@@ -77,18 +61,20 @@ sealed interface CreateVideoEditMultipartBodyVideo {
                 }
             }
             return when {
-                node.isTextual || node.isBinary -> BytesValue(
-                    mapper.convertValue(node, object : TypeReference<ByteArray>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateVideoEditMultipartBodyVideo::class.java,
-                    "no CreateVideoEditMultipartBodyVideo branch accepts this payload")
+                node.isTextual || node.isBinary ->
+                    BytesValue(mapper.convertValue(node, object : TypeReference<ByteArray>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateVideoEditMultipartBodyVideo::class.java,
+                        "no CreateVideoEditMultipartBodyVideo branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BytesValue(@get:JsonValue val value: ByteArray) : CreateVideoEditMultipartBodyVideo
 
     companion object {
@@ -96,29 +82,24 @@ sealed interface CreateVideoEditMultipartBodyVideo {
     }
 }
 
-/**
- * JSON parameters for extending an existing generated video.
- */
+/** JSON parameters for extending an existing generated video. */
 data class CreateVideoExtendJsonBody(
-    /**
-     * Reference to the completed video to extend.
-     */
+    /** Reference to the completed video to extend. */
     val video: VideoReferenceInputParam,
-    /**
-     * Updated text prompt that directs the extension generation.
-     */
+    /** Updated text prompt that directs the extension generation. */
     val prompt: String,
     /**
-     * Length of the newly generated extension segment in seconds (allowed values: 4, 8, 12, 16, 20).
+     * Length of the newly generated extension segment in seconds (allowed values: 4, 8, 12, 16,
+     * 20).
      */
-    val seconds: VideoSeconds
+    val seconds: VideoSeconds,
 ) : SdkResource()
 
-class VideoSeconds private constructor(
-    @get:JsonValue val value: String,
-) {
+class VideoSeconds private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VideoSeconds && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,23 +109,21 @@ class VideoSeconds private constructor(
         @JvmField val V12 = VideoSeconds("12")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VideoSeconds(value)
+        @JvmStatic
+        fun fromValue(value: String) = VideoSeconds(value)
     }
 }
 
-/**
- * Multipart parameters for extending an existing generated video.
- */
+/** Multipart parameters for extending an existing generated video. */
 data class CreateVideoExtendMultipartBody(
     val video: CreateVideoExtendMultipartBodyVideo,
-    /**
-     * Updated text prompt that directs the extension generation.
-     */
+    /** Updated text prompt that directs the extension generation. */
     val prompt: String,
     /**
-     * Length of the newly generated extension segment in seconds (allowed values: 4, 8, 12, 16, 20).
+     * Length of the newly generated extension segment in seconds (allowed values: 4, 8, 12, 16,
+     * 20).
      */
-    val seconds: VideoSeconds
+    val seconds: VideoSeconds,
 ) : SdkResource()
 
 @JsonDeserialize(using = CreateVideoExtendMultipartBodyVideo.Deserializer::class)
@@ -167,18 +146,20 @@ sealed interface CreateVideoExtendMultipartBodyVideo {
                 }
             }
             return when {
-                node.isTextual || node.isBinary -> BytesValue(
-                    mapper.convertValue(node, object : TypeReference<ByteArray>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateVideoExtendMultipartBodyVideo::class.java,
-                    "no CreateVideoExtendMultipartBodyVideo branch accepts this payload")
+                node.isTextual || node.isBinary ->
+                    BytesValue(mapper.convertValue(node, object : TypeReference<ByteArray>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateVideoExtendMultipartBodyVideo::class.java,
+                        "no CreateVideoExtendMultipartBodyVideo branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BytesValue(@get:JsonValue val value: ByteArray) : CreateVideoExtendMultipartBodyVideo
 
     companion object {
@@ -186,38 +167,33 @@ sealed interface CreateVideoExtendMultipartBodyVideo {
     }
 }
 
-/**
- * JSON parameters for creating a new video generation job.
- */
+/** JSON parameters for creating a new video generation job. */
 data class CreateVideoJsonBody(
-    /**
-     * Text prompt that describes the video to generate.
-     */
+    /** Text prompt that describes the video to generate. */
     val prompt: String,
     /**
      * The video generation model to use (allowed values: sora-2, sora-2-pro). Defaults to `sora-2`.
      */
     val model: VideoModel? = null,
     /**
-     * Optional reference object that guides generation. Provide exactly one of `image_url` or `file_id`.
+     * Optional reference object that guides generation. Provide exactly one of `image_url` or
+     * `file_id`.
      */
     @JsonProperty("input_reference") val inputReference: ImageRefParam2? = null,
-    /**
-     * Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds.
-     */
+    /** Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds. */
     val seconds: VideoSeconds? = null,
     /**
-     * Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792, 1792x1024).
-     * Defaults to 720x1280.
+     * Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792,
+     * 1792x1024). Defaults to 720x1280.
      */
-    val size: VideoSize? = null
+    val size: VideoSize? = null,
 ) : SdkResource()
 
-class VideoSize private constructor(
-    @get:JsonValue val value: String,
-) {
+class VideoSize private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VideoSize && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -228,32 +204,28 @@ class VideoSize private constructor(
         @JvmField val V1792X1024 = VideoSize("1792x1024")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VideoSize(value)
+        @JvmStatic
+        fun fromValue(value: String) = VideoSize(value)
     }
 }
 
-/**
- * Multipart parameters for creating a new video generation job.
- */
+/** Multipart parameters for creating a new video generation job. */
 data class CreateVideoMultipartBody(
-    /**
-     * Text prompt that describes the video to generate.
-     */
+    /** Text prompt that describes the video to generate. */
     val prompt: String,
     /**
      * The video generation model to use (allowed values: sora-2, sora-2-pro). Defaults to `sora-2`.
      */
     val model: VideoModel? = null,
-    @JsonProperty("input_reference") val inputReference: CreateVideoMultipartBodyInputReference? = null,
-    /**
-     * Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds.
-     */
+    @JsonProperty("input_reference")
+    val inputReference: CreateVideoMultipartBodyInputReference? = null,
+    /** Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds. */
     val seconds: VideoSeconds? = null,
     /**
-     * Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792, 1792x1024).
-     * Defaults to 720x1280.
+     * Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792,
+     * 1792x1024). Defaults to 720x1280.
      */
-    val size: VideoSize? = null
+    val size: VideoSize? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = CreateVideoMultipartBodyInputReference.Deserializer::class)
@@ -276,56 +248,45 @@ sealed interface CreateVideoMultipartBodyInputReference {
                 }
             }
             return when {
-                node.isTextual || node.isBinary -> BytesValue(
-                    mapper.convertValue(node, object : TypeReference<ByteArray>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateVideoMultipartBodyInputReference::class.java,
-                    "no CreateVideoMultipartBodyInputReference branch accepts this payload")
+                node.isTextual || node.isBinary ->
+                    BytesValue(mapper.convertValue(node, object : TypeReference<ByteArray>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateVideoMultipartBodyInputReference::class.java,
+                        "no CreateVideoMultipartBodyInputReference branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BytesValue(@get:JsonValue val value: ByteArray) : CreateVideoMultipartBodyInputReference
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BytesValue(@get:JsonValue val value: ByteArray) :
+        CreateVideoMultipartBodyInputReference
 
     companion object {
         fun of(value: ByteArray): CreateVideoMultipartBodyInputReference = BytesValue(value)
     }
 }
 
-/**
- * Parameters for remixing an existing generated video.
- */
+/** Parameters for remixing an existing generated video. */
 data class CreateVideoRemixBody(
-    /**
-     * Updated text prompt that directs the remix generation.
-     */
+    /** Updated text prompt that directs the remix generation. */
     val prompt: String
 ) : SdkResource()
 
-/**
- * Confirmation payload returned after deleting a video.
- */
+/** Confirmation payload returned after deleting a video. */
 data class DeletedVideoResource(
-    /**
-     * The object type that signals the deletion response.
-     */
+    /** The object type that signals the deletion response. */
     @JsonProperty("object") val `object`: DeletedVideoResourceObjectEnum,
-    /**
-     * Indicates that the video resource was deleted.
-     */
+    /** Indicates that the video resource was deleted. */
     val deleted: Boolean,
-    /**
-     * Identifier of the deleted video.
-     */
-    val id: String
+    /** Identifier of the deleted video. */
+    val id: String,
 ) : SdkResource()
 
-/**
- * The object type that signals the deletion response.
- */
+/** The object type that signals the deletion response. */
 enum class DeletedVideoResourceObjectEnum(@JsonValue val value: String) {
     VIDEO_DELETED("video.deleted");
 
@@ -334,71 +295,55 @@ enum class DeletedVideoResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An error that occurred while generating the response.
- */
+/** An error that occurred while generating the response. */
 data class Error2(
-    /**
-     * A machine-readable error code that was returned.
-     */
+    /** A machine-readable error code that was returned. */
     val code: String,
-    /**
-     * A human-readable description of the error that was returned.
-     */
+    /** A human-readable description of the error that was returned. */
     val message: String,
     val type: String? = null,
     val param: String? = null,
     /**
-     * Headers returned with the original error. These can include Retry-After, Retry-After-Ms, and, on opted-in
-     * deployments, x-openai-inference-capacity-reason.
+     * Headers returned with the original error. These can include Retry-After, Retry-After-Ms, and,
+     * on opted-in deployments, x-openai-inference-capacity-reason.
      */
     val headers: Map<String, String>? = null,
-    val misalignment: MisalignmentErrorDetailsResource? = null
+    val misalignment: MisalignmentErrorDetailsResource? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageRefParam2(
-    /**
-     * A fully qualified URL or base64-encoded data URL.
-     */
+    /** A fully qualified URL or base64-encoded data URL. */
     @JsonProperty("image_url") val imageUrl: String? = null,
-    @JsonProperty("file_id") val fileId: String? = null
+    @JsonProperty("file_id") val fileId: String? = null,
 ) : SdkResource(), CreateVideoMultipartBodyInputReference
 
 data class VideoCharacterResource(
     @get:JsonInclude val id: String?,
     @get:JsonInclude val name: String?,
-    /**
-     * Unix timestamp (in seconds) when the character was created.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** Unix timestamp (in seconds) when the character was created. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
 data class VideoListResource(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: VideoListResourceObjectEnum,
-    /**
-     * A list of items
-     */
+    /** A list of items */
     val data: List<VideoResource>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more items available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more items available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class VideoListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -407,70 +352,51 @@ enum class VideoListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 typealias VideoModel = String
 
-/**
- * Reference to the completed video.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Reference to the completed video. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VideoReferenceInputParam(
-    /**
-     * The identifier of the completed video.
-     */
+    /** The identifier of the completed video. */
     val id: String
 ) : SdkResource(), CreateVideoEditMultipartBodyVideo, CreateVideoExtendMultipartBodyVideo
 
-/**
- * Structured information describing a generated video job.
- */
+/** Structured information describing a generated video job. */
 data class VideoResource(
-    /**
-     * Unique identifier for the video job.
-     */
+    /** Unique identifier for the video job. */
     val id: String,
-    /**
-     * The object type, which is always `video`.
-     */
+    /** The object type, which is always `video`. */
     @JsonProperty("object") val `object`: VideoResourceObjectEnum,
-    /**
-     * The video generation model that produced the job.
-     */
+    /** The video generation model that produced the job. */
     val model: VideoModel,
-    /**
-     * Current lifecycle status of the video job.
-     */
+    /** Current lifecycle status of the video job. */
     val status: VideoStatus,
-    /**
-     * Approximate completion percentage for the generation task.
-     */
+    /** Approximate completion percentage for the generation task. */
     val progress: Long,
-    /**
-     * Unix timestamp (seconds) for when the job was created.
-     */
+    /** Unix timestamp (seconds) for when the job was created. */
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: Long?,
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
     @get:JsonInclude val prompt: String?,
-    /**
-     * The resolution of the generated video.
-     */
+    /** The resolution of the generated video. */
     val size: VideoSize,
     /**
-     * Duration of the generated clip in seconds. For extensions, this is the stitched total duration.
+     * Duration of the generated clip in seconds. For extensions, this is the stitched total
+     * duration.
      */
     val seconds: String,
     @get:JsonInclude @JsonProperty("remixed_from_video_id") val remixedFromVideoId: String?,
-    @get:JsonInclude val error: Error2?
+    @get:JsonInclude val error: Error2?,
 ) : SdkResource()
 
-/**
- * The object type, which is always `video`.
- */
+/** The object type, which is always `video`. */
 enum class VideoResourceObjectEnum(@JsonValue val value: String) {
     VIDEO("video");
 
@@ -479,16 +405,17 @@ enum class VideoResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class VideoStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class VideoStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VideoStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -499,6 +426,7 @@ class VideoStatus private constructor(
         @JvmField val FAILED = VideoStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VideoStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = VideoStatus(value)
     }
 }

@@ -12,44 +12,27 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Emitted when a turn completes.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a turn completes. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnCompleted(
-    /**
-     * The type of the object. Always `agent.session.turn.completed`.
-     */
+    /** The type of the object. Always `agent.session.turn.completed`. */
     val type: SessionEventAgentSessionTurnCompletedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event.
-     */
+    /** The ID of the turn associated with the event. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The completed turn.
-     */
+    /** The completed turn. */
     val turn: TurnResource,
-    /**
-     * Token usage by the root agent during the turn, when available.
-     */
+    /** Token usage by the root agent during the turn, when available. */
     @get:JsonInclude val usage: TokenUsageResource?,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.completed`.
- */
+/** The type of the object. Always `agent.session.turn.completed`. */
 enum class SessionEventAgentSessionTurnCompletedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_COMPLETED("agent.session.turn.completed");
 
@@ -58,57 +41,37 @@ enum class SessionEventAgentSessionTurnCompletedTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output text content part is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output text content part is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnContentPartAdded(
-    /**
-     * The type of the object. Always `agent.session.turn.content_part.added`.
-     */
+    /** The type of the object. Always `agent.session.turn.content_part.added`. */
     val type: SessionEventAgentSessionTurnContentPartAddedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the message item.
-     */
+    /** The ID of the message item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the message.
-     */
+    /** The index of the content part in the message. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The initial content part.
-     */
+    /** The initial content part. */
     val part: OutputTextResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.content_part.added`.
- */
+/** The type of the object. Always `agent.session.turn.content_part.added`. */
 enum class SessionEventAgentSessionTurnContentPartAddedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_CONTENT_PART_ADDED("agent.session.turn.content_part.added");
 
@@ -117,57 +80,37 @@ enum class SessionEventAgentSessionTurnContentPartAddedTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output content part is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output content part is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnContentPartDone(
-    /**
-     * The type of the object. Always `agent.session.turn.content_part.done`.
-     */
+    /** The type of the object. Always `agent.session.turn.content_part.done`. */
     val type: SessionEventAgentSessionTurnContentPartDoneTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the message item.
-     */
+    /** The ID of the message item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the message.
-     */
+    /** The index of the content part in the message. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The completed content part.
-     */
+    /** The completed content part. */
     val part: OutputTextResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.content_part.done`.
- */
+/** The type of the object. Always `agent.session.turn.content_part.done`. */
 enum class SessionEventAgentSessionTurnContentPartDoneTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_CONTENT_PART_DONE("agent.session.turn.content_part.done");
 
@@ -176,45 +119,31 @@ enum class SessionEventAgentSessionTurnContentPartDoneTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a turn is created.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a turn is created. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnCreated(
-    /**
-     * The type of the object. Always `agent.session.turn.created`.
-     */
+    /** The type of the object. Always `agent.session.turn.created`. */
     val type: SessionEventAgentSessionTurnCreatedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event.
-     */
+    /** The ID of the turn associated with the event. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The turn at the time it was created.
-     */
+    /** The turn at the time it was created. */
     val turn: TurnResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.created`.
- */
+/** The type of the object. Always `agent.session.turn.created`. */
 enum class SessionEventAgentSessionTurnCreatedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_CREATED("agent.session.turn.created");
 
@@ -223,49 +152,33 @@ enum class SessionEventAgentSessionTurnCreatedTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a turn fails.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a turn fails. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnFailed(
-    /**
-     * The type of the object. Always `agent.session.turn.failed`.
-     */
+    /** The type of the object. Always `agent.session.turn.failed`. */
     val type: SessionEventAgentSessionTurnFailedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event.
-     */
+    /** The ID of the turn associated with the event. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The failed turn.
-     */
+    /** The failed turn. */
     val turn: TurnResource,
-    /**
-     * Token usage by the root agent during the turn, when available.
-     */
+    /** Token usage by the root agent during the turn, when available. */
     @get:JsonInclude val usage: TokenUsageResource?,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.failed`.
- */
+/** The type of the object. Always `agent.session.turn.failed`. */
 enum class SessionEventAgentSessionTurnFailedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_FAILED("agent.session.turn.failed");
 
@@ -274,45 +187,31 @@ enum class SessionEventAgentSessionTurnFailedTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a turn starts running.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a turn starts running. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnInProgress(
-    /**
-     * The type of the object. Always `agent.session.turn.in_progress`.
-     */
+    /** The type of the object. Always `agent.session.turn.in_progress`. */
     val type: SessionEventAgentSessionTurnInProgressTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event.
-     */
+    /** The ID of the turn associated with the event. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The turn at the time it started running.
-     */
+    /** The turn at the time it started running. */
     val turn: TurnResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.in_progress`.
- */
+/** The type of the object. Always `agent.session.turn.in_progress`. */
 enum class SessionEventAgentSessionTurnInProgressTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_IN_PROGRESS("agent.session.turn.in_progress");
 
@@ -321,49 +220,33 @@ enum class SessionEventAgentSessionTurnInProgressTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an item is added to a turn.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an item is added to a turn. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnItemAdded(
-    /**
-     * The type of the object. Always `agent.session.turn.item.added`.
-     */
+    /** The type of the object. Always `agent.session.turn.item.added`. */
     val type: SessionEventAgentSessionTurnItemAddedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The index of the item in the turn output, when the item is agent output.
-     */
+    /** The index of the item in the turn output, when the item is agent output. */
     @get:JsonInclude @JsonProperty("output_index") val outputIndex: Long?,
-    /**
-     * The item that was added.
-     */
+    /** The item that was added. */
     val item: SessionTurnItemResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.item.added`.
- */
+/** The type of the object. Always `agent.session.turn.item.added`. */
 enum class SessionEventAgentSessionTurnItemAddedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_ITEM_ADDED("agent.session.turn.item.added");
 
@@ -372,49 +255,33 @@ enum class SessionEventAgentSessionTurnItemAddedTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output item is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output item is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnItemDone(
-    /**
-     * The type of the object. Always `agent.session.turn.item.done`.
-     */
+    /** The type of the object. Always `agent.session.turn.item.done`. */
     val type: SessionEventAgentSessionTurnItemDoneTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The index of the output item in the turn output.
-     */
+    /** The index of the output item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The completed output item.
-     */
+    /** The completed output item. */
     val item: AgentOutputItemResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.item.done`.
- */
+/** The type of the object. Always `agent.session.turn.item.done`. */
 enum class SessionEventAgentSessionTurnItemDoneTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_ITEM_DONE("agent.session.turn.item.done");
 
@@ -423,57 +290,37 @@ enum class SessionEventAgentSessionTurnItemDoneTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when text is appended to an output text content part.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when text is appended to an output text content part. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnOutputTextDelta(
-    /**
-     * The type of the object. Always `agent.session.turn.output_text.delta`.
-     */
+    /** The type of the object. Always `agent.session.turn.output_text.delta`. */
     val type: SessionEventAgentSessionTurnOutputTextDeltaTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the message item.
-     */
+    /** The ID of the message item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the message.
-     */
+    /** The index of the content part in the message. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text that was appended.
-     */
+    /** The text that was appended. */
     val delta: String,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.output_text.delta`.
- */
+/** The type of the object. Always `agent.session.turn.output_text.delta`. */
 enum class SessionEventAgentSessionTurnOutputTextDeltaTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_OUTPUT_TEXT_DELTA("agent.session.turn.output_text.delta");
 
@@ -482,57 +329,37 @@ enum class SessionEventAgentSessionTurnOutputTextDeltaTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output text content part is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output text content part is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnOutputTextDone(
-    /**
-     * The type of the object. Always `agent.session.turn.output_text.done`.
-     */
+    /** The type of the object. Always `agent.session.turn.output_text.done`. */
     val type: SessionEventAgentSessionTurnOutputTextDoneTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the message item.
-     */
+    /** The ID of the message item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the message.
-     */
+    /** The index of the content part in the message. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The complete output text.
-     */
+    /** The complete output text. */
     val text: String,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.output_text.done`.
- */
+/** The type of the object. Always `agent.session.turn.output_text.done`. */
 enum class SessionEventAgentSessionTurnOutputTextDoneTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_TURN_OUTPUT_TEXT_DONE("agent.session.turn.output_text.done");
 
@@ -541,66 +368,51 @@ enum class SessionEventAgentSessionTurnOutputTextDoneTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a reasoning summary content part is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary content part is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnReasoningSummaryPartAdded(
-    /**
-     * The type of the object. Always `agent.session.turn.reasoning_summary_part.added`.
-     */
+    /** The type of the object. Always `agent.session.turn.reasoning_summary_part.added`. */
     val type: SessionEventAgentSessionTurnReasoningSummaryPartAddedTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the reasoning item.
-     */
+    /** The ID of the reasoning item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary content part.
-     */
+    /** The index of the summary content part. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The initial summary part.
-     */
+    /** The initial summary part. */
     val part: SummaryTextResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.reasoning_summary_part.added`.
- */
-enum class SessionEventAgentSessionTurnReasoningSummaryPartAddedTypeEnum(@JsonValue val value: String) {
-    AGENT_SESSION_TURN_REASONING_SUMMARY_PART_ADDED("agent.session.turn.reasoning_summary_part.added");
+/** The type of the object. Always `agent.session.turn.reasoning_summary_part.added`. */
+enum class SessionEventAgentSessionTurnReasoningSummaryPartAddedTypeEnum(
+    @JsonValue val value: String
+) {
+    AGENT_SESSION_TURN_REASONING_SUMMARY_PART_ADDED(
+        "agent.session.turn.reasoning_summary_part.added"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

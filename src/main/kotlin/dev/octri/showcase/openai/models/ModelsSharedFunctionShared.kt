@@ -23,38 +23,33 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerAutoParam(
-    /**
-     * Automatically creates a container for this request
-     */
+    /** Automatically creates a container for this request */
     val type: ContainerAutoParamTypeEnum,
-    /**
-     * An optional list of uploaded files to make available to your code.
-     */
+    /** An optional list of uploaded files to make available to your code. */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     @JsonProperty("memory_limit") val memoryLimit: ContainerMemoryLimit? = null,
-    /**
-     * Network access policy for the container.
-     */
+    /** Network access policy for the container. */
     @JsonProperty("network_policy") val networkPolicy: ContainerAutoParamNetworkPolicy? = null,
     /**
-     * An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP
-     * data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks.
-     * Skill references do not count toward these limits.
+     * An optional list of skills referenced by id or inline data. Across all inline skills in this
+     * list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most
+     * 70,254,592 characters, including line breaks. Skill references do not count toward these
+     * limits.
      */
     val skills: List<ContainerAutoParamSkillsItem>? = null,
-    /** The fields to send as null, such as `ContainerAutoParam::memoryLimit`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ContainerAutoParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ContainerAutoParam::memoryLimit`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ContainerAutoParam, Any?>> = emptySet(),
 ) : SdkResource(), FunctionShellToolParamEnvironment {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Automatically creates a container for this request
- */
+/** Automatically creates a container for this request */
 enum class ContainerAutoParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_AUTO("container_auto");
 
@@ -63,26 +58,22 @@ enum class ContainerAutoParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerReferenceParam(
-    /**
-     * References a container created with the /v1/containers endpoint
-     */
+    /** References a container created with the /v1/containers endpoint */
     val type: ContainerReferenceParamTypeEnum,
-    /**
-     * The ID of the referenced container.
-     */
-    @JsonProperty("container_id") val containerId: String
+    /** The ID of the referenced container. */
+    @JsonProperty("container_id") val containerId: String,
 ) : SdkResource(), FunctionShellToolParamEnvironment, FunctionShellCallItemParamEnvironment
 
-/**
- * References a container created with the /v1/containers endpoint
- */
+/** References a container created with the /v1/containers endpoint */
 enum class ContainerReferenceParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_REFERENCE("container_reference");
 
@@ -91,26 +82,22 @@ enum class ContainerReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents a container created with /v1/containers.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Represents a container created with /v1/containers. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerReferenceResource(
-    /**
-     * The environment type. Always `container_reference`.
-     */
+    /** The environment type. Always `container_reference`. */
     val type: ContainerReferenceResourceTypeEnum,
-    @JsonProperty("container_id") val containerId: String
+    @JsonProperty("container_id") val containerId: String,
 ) : SdkResource(), FunctionShellCallEnvironment
 
-/**
- * The environment type. Always `container_reference`.
- */
+/** The environment type. Always `container_reference`. */
 enum class ContainerReferenceResourceTypeEnum(@JsonValue val value: String) {
     CONTAINER_REFERENCE("container_reference");
 
@@ -119,8 +106,9 @@ enum class ContainerReferenceResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -128,28 +116,31 @@ enum class ContainerReferenceResourceTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionAndCustomToolCallOutput.Unknown::class
+    defaultImpl = FunctionAndCustomToolCallOutput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputTextContent::class, name = "input_text"),
     JsonSubTypes.Type(value = InputImageContent::class, name = "input_image"),
     JsonSubTypes.Type(value = InputFileContent::class, name = "input_file"),
-    JsonSubTypes.Type(value = ToolAudioContent::class, name = "input_audio")
+    JsonSubTypes.Type(value = ToolAudioContent::class, name = "input_audio"),
 )
 sealed interface FunctionAndCustomToolCallOutput {
-    /** A [FunctionAndCustomToolCallOutput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionAndCustomToolCallOutput {
+    /**
+     * A [FunctionAndCustomToolCallOutput] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionAndCustomToolCallOutput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Text, image, or file output of the function tool call.
- */
+/** Text, image, or file output of the function tool call. */
 @JsonDeserialize(using = FunctionCallOutputItemParamOutput.Deserializer::class)
 sealed interface FunctionCallOutputItemParamOutput {
     /** Chooses the branch this payload is shaped like. */
@@ -161,238 +152,239 @@ sealed interface FunctionCallOutputItemParamOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<FunctionCallOutputItemParamOutputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FunctionCallOutputItemParamOutput::class.java,
-                    "no FunctionCallOutputItemParamOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<List<FunctionCallOutputItemParamOutputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FunctionCallOutputItemParamOutput::class.java,
+                        "no FunctionCallOutputItemParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FunctionCallOutputItemParamOutput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<FunctionCallOutputItemParamOutputItem>
-    ) : FunctionCallOutputItemParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<FunctionCallOutputItemParamOutputItem>) :
+        FunctionCallOutputItemParamOutput
 
     companion object {
         fun of(value: String): FunctionCallOutputItemParamOutput = StringValue(value)
-        fun of(value: List<FunctionCallOutputItemParamOutputItem>): FunctionCallOutputItemParamOutput = ListValue(value)
+
+        fun of(
+            value: List<FunctionCallOutputItemParamOutputItem>
+        ): FunctionCallOutputItemParamOutput = ListValue(value)
     }
 }
 
-/**
- * A piece of message content, such as text, an image, or a file.
- */
+/** A piece of message content, such as text, an image, or a file. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionCallOutputItemParamOutputItem.Unknown::class
+    defaultImpl = FunctionCallOutputItemParamOutputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputTextContentParam::class, name = "input_text"),
     JsonSubTypes.Type(value = InputImageContentParamAutoParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = InputFileContentParam::class, name = "input_file")
+    JsonSubTypes.Type(value = InputFileContentParam::class, name = "input_file"),
 )
 sealed interface FunctionCallOutputItemParamOutputItem {
-    /** A [FunctionCallOutputItemParamOutputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionCallOutputItemParamOutputItem {
+    /**
+     * A [FunctionCallOutputItemParamOutputItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionCallOutputItemParamOutputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class FunctionObject(
     /**
-     * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum
-     * length of 64.
+     * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and
+     * dashes, with a maximum length of 64.
      */
     val name: String,
     /**
-     * A description of what the function does, used by the model to choose when and how to call the function.
+     * A description of what the function does, used by the model to choose when and how to call the
+     * function.
      */
     val description: String? = null,
     /**
-     * The parameters the functions accepts, described as a JSON Schema object. See the guide for examples, and the JSON
-     * Schema reference for documentation about the format. Omitting `parameters` defines a function with an empty
-     * parameter list.
+     * The parameters the functions accepts, described as a JSON Schema object. See the guide for
+     * examples, and the JSON Schema reference for documentation about the format. Omitting
+     * `parameters` defines a function with an empty parameter list.
      */
     val parameters: FunctionParameters? = null,
     val strict: Boolean? = null,
     /** The fields to send as null, such as `FunctionObject::strict`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionObject, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionObject, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 typealias FunctionParameters = Map<String, Any>
 
-/**
- * Execute a shell command.
- */
+/** Execute a shell command. */
 data class FunctionShellAction(
     val commands: List<String>,
     @get:JsonInclude @JsonProperty("timeout_ms") val timeoutMs: Long?,
-    @get:JsonInclude @JsonProperty("max_output_length") val maxOutputLength: Long?
+    @get:JsonInclude @JsonProperty("max_output_length") val maxOutputLength: Long?,
 ) : SdkResource()
 
-/**
- * Commands and limits describing how to run the shell tool call.
- */
+/** Commands and limits describing how to run the shell tool call. */
 data class FunctionShellActionParam(
-    /**
-     * Ordered shell commands for the execution environment to run.
-     */
+    /** Ordered shell commands for the execution environment to run. */
     val commands: List<String>,
     @JsonProperty("timeout_ms") val timeoutMs: Long? = null,
     @JsonProperty("max_output_length") val maxOutputLength: Long? = null,
-    /** The fields to send as null, such as `FunctionShellActionParam::timeoutMs`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<FunctionShellActionParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `FunctionShellActionParam::timeoutMs`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<FunctionShellActionParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionShellCallEnvironment.Unknown::class
+    defaultImpl = FunctionShellCallEnvironment.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LocalEnvironmentResource::class, name = "local"),
-    JsonSubTypes.Type(value = ContainerReferenceResource::class, name = "container_reference")
+    JsonSubTypes.Type(value = ContainerReferenceResource::class, name = "container_reference"),
 )
 sealed interface FunctionShellCallEnvironment {
-    /** A [FunctionShellCallEnvironment] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionShellCallEnvironment {
+    /**
+     * A [FunctionShellCallEnvironment] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionShellCallEnvironment {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The environment to execute the shell commands in.
- */
+/** The environment to execute the shell commands in. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionShellCallItemParamEnvironment.Unknown::class
+    defaultImpl = FunctionShellCallItemParamEnvironment.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LocalEnvironmentParam::class, name = "local"),
-    JsonSubTypes.Type(value = ContainerReferenceParam::class, name = "container_reference")
+    JsonSubTypes.Type(value = ContainerReferenceParam::class, name = "container_reference"),
 )
 sealed interface FunctionShellCallItemParamEnvironment {
-    /** A [FunctionShellCallItemParamEnvironment] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionShellCallItemParamEnvironment {
+    /**
+     * A [FunctionShellCallItemParamEnvironment] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionShellCallItemParamEnvironment {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The content of a shell tool call output that was emitted.
- */
+/** The content of a shell tool call output that was emitted. */
 data class FunctionShellCallOutputContent(
-    /**
-     * The standard output that was captured.
-     */
+    /** The standard output that was captured. */
     val stdout: String,
-    /**
-     * The standard error output that was captured.
-     */
+    /** The standard error output that was captured. */
     val stderr: String,
     /**
-     * Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.
+     * Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call
+     * output chunk.
      */
     val outcome: FunctionShellCallOutputContentOutcome,
-    /**
-     * The identifier of the actor that created the item.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The identifier of the actor that created the item. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource()
 
 /**
- * Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.
+ * Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call
+ * output chunk.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionShellCallOutputContentOutcome.Unknown::class
+    defaultImpl = FunctionShellCallOutputContentOutcome.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionShellCallOutputTimeoutOutcome::class, name = "timeout"),
-    JsonSubTypes.Type(value = FunctionShellCallOutputExitOutcome::class, name = "exit")
+    JsonSubTypes.Type(value = FunctionShellCallOutputExitOutcome::class, name = "exit"),
 )
 sealed interface FunctionShellCallOutputContentOutcome {
-    /** A [FunctionShellCallOutputContentOutcome] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionShellCallOutputContentOutcome {
+    /**
+     * A [FunctionShellCallOutputContentOutcome] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionShellCallOutputContentOutcome {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Captured stdout and stderr for a portion of a shell tool call output.
- */
+/** Captured stdout and stderr for a portion of a shell tool call output. */
 data class FunctionShellCallOutputContentParam(
-    /**
-     * Captured stdout output for the shell call.
-     */
+    /** Captured stdout output for the shell call. */
     val stdout: String,
-    /**
-     * Captured stderr output for the shell call.
-     */
+    /** Captured stderr output for the shell call. */
     val stderr: String,
-    /**
-     * The exit or timeout outcome associated with this shell call.
-     */
-    val outcome: FunctionShellCallOutputOutcomeParam
+    /** The exit or timeout outcome associated with this shell call. */
+    val outcome: FunctionShellCallOutputOutcomeParam,
 ) : SdkResource()
 
-/**
- * Indicates that the shell commands finished and returned an exit code.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that the shell commands finished and returned an exit code. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionShellCallOutputExitOutcome(
-    /**
-     * The outcome type. Always `exit`.
-     */
+    /** The outcome type. Always `exit`. */
     val type: FunctionShellCallOutputExitOutcomeTypeEnum,
-    /**
-     * Exit code from the shell process.
-     */
-    @JsonProperty("exit_code") val exitCode: Long
+    /** Exit code from the shell process. */
+    @JsonProperty("exit_code") val exitCode: Long,
 ) : SdkResource(), FunctionShellCallOutputContentOutcome
 
-/**
- * The outcome type. Always `exit`.
- */
+/** The outcome type. Always `exit`. */
 enum class FunctionShellCallOutputExitOutcomeTypeEnum(@JsonValue val value: String) {
     EXIT("exit");
 
@@ -401,29 +393,23 @@ enum class FunctionShellCallOutputExitOutcomeTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Indicates that the shell commands finished and returned an exit code.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that the shell commands finished and returned an exit code. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionShellCallOutputExitOutcomeParam(
-    /**
-     * The outcome type. Always `exit`.
-     */
+    /** The outcome type. Always `exit`. */
     val type: FunctionShellCallOutputExitOutcomeParamTypeEnum,
-    /**
-     * The exit code returned by the shell process.
-     */
-    @JsonProperty("exit_code") val exitCode: Long
+    /** The exit code returned by the shell process. */
+    @JsonProperty("exit_code") val exitCode: Long,
 ) : SdkResource(), FunctionShellCallOutputOutcomeParam
 
-/**
- * The outcome type. Always `exit`.
- */
+/** The outcome type. Always `exit`. */
 enum class FunctionShellCallOutputExitOutcomeParamTypeEnum(@JsonValue val value: String) {
     EXIT("exit");
 
@@ -432,49 +418,48 @@ enum class FunctionShellCallOutputExitOutcomeParamTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The exit or timeout outcome associated with this shell call.
- */
+/** The exit or timeout outcome associated with this shell call. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionShellCallOutputOutcomeParam.Unknown::class
+    defaultImpl = FunctionShellCallOutputOutcomeParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionShellCallOutputTimeoutOutcomeParam::class, name = "timeout"),
-    JsonSubTypes.Type(value = FunctionShellCallOutputExitOutcomeParam::class, name = "exit")
+    JsonSubTypes.Type(value = FunctionShellCallOutputExitOutcomeParam::class, name = "exit"),
 )
 sealed interface FunctionShellCallOutputOutcomeParam {
-    /** A [FunctionShellCallOutputOutcomeParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionShellCallOutputOutcomeParam {
+    /**
+     * A [FunctionShellCallOutputOutcomeParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionShellCallOutputOutcomeParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Indicates that the shell call exceeded its configured time limit.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that the shell call exceeded its configured time limit. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionShellCallOutputTimeoutOutcome(
-    /**
-     * The outcome type. Always `timeout`.
-     */
+    /** The outcome type. Always `timeout`. */
     val type: FunctionShellCallOutputTimeoutOutcomeTypeEnum
 ) : SdkResource(), FunctionShellCallOutputContentOutcome
 
-/**
- * The outcome type. Always `timeout`.
- */
+/** The outcome type. Always `timeout`. */
 enum class FunctionShellCallOutputTimeoutOutcomeTypeEnum(@JsonValue val value: String) {
     TIMEOUT("timeout");
 
@@ -483,25 +468,21 @@ enum class FunctionShellCallOutputTimeoutOutcomeTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Indicates that the shell call exceeded its configured time limit.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates that the shell call exceeded its configured time limit. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionShellCallOutputTimeoutOutcomeParam(
-    /**
-     * The outcome type. Always `timeout`.
-     */
+    /** The outcome type. Always `timeout`. */
     val type: FunctionShellCallOutputTimeoutOutcomeParamTypeEnum
 ) : SdkResource(), FunctionShellCallOutputOutcomeParam
 
-/**
- * The outcome type. Always `timeout`.
- */
+/** The outcome type. Always `timeout`. */
 enum class FunctionShellCallOutputTimeoutOutcomeParamTypeEnum(@JsonValue val value: String) {
     TIMEOUT("timeout");
 
@@ -510,8 +491,9 @@ enum class FunctionShellCallOutputTimeoutOutcomeParamTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -519,29 +501,34 @@ enum class FunctionShellCallOutputTimeoutOutcomeParamTypeEnum(@JsonValue val val
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FunctionShellToolParamEnvironment.Unknown::class
+    defaultImpl = FunctionShellToolParamEnvironment.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContainerAutoParam::class, name = "container_auto"),
     JsonSubTypes.Type(value = LocalEnvironmentParam::class, name = "local"),
-    JsonSubTypes.Type(value = ContainerReferenceParam::class, name = "container_reference")
+    JsonSubTypes.Type(value = ContainerReferenceParam::class, name = "container_reference"),
 )
 sealed interface FunctionShellToolParamEnvironment {
-    /** A [FunctionShellToolParamEnvironment] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FunctionShellToolParamEnvironment {
+    /**
+     * A [FunctionShellToolParamEnvironment] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FunctionShellToolParamEnvironment {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * The output from the function call generated by your code. Can be a string or a list of text, image, file, or audio
- * parts. Each audio part contains exactly one file ID or base64 data URL. Submit audio when creating a response over
- * HTTP or WebSocket, counting input tokens, or compacting. Steering and direct Conversations writes do not support tool
- * audio.
+ * The output from the function call generated by your code. Can be a string or a list of text,
+ * image, file, or audio parts. Each audio part contains exactly one file ID or base64 data URL.
+ * Submit audio when creating a response over HTTP or WebSocket, counting input tokens, or
+ * compacting. Steering and direct Conversations writes do not support tool audio.
  */
 @JsonDeserialize(using = FunctionToolCallOutputOutput.Deserializer::class)
 sealed interface FunctionToolCallOutputOutput {
@@ -554,79 +541,84 @@ sealed interface FunctionToolCallOutputOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<FunctionAndCustomToolCallOutput>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FunctionToolCallOutputOutput::class.java,
-                    "no FunctionToolCallOutputOutput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<FunctionAndCustomToolCallOutput>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FunctionToolCallOutputOutput::class.java,
+                        "no FunctionToolCallOutputOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FunctionToolCallOutputOutput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<FunctionAndCustomToolCallOutput>) : FunctionToolCallOutputOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<FunctionAndCustomToolCallOutput>) :
+        FunctionToolCallOutputOutput
 
     companion object {
         fun of(value: String): FunctionToolCallOutputOutput = StringValue(value)
-        fun of(value: List<FunctionAndCustomToolCallOutput>): FunctionToolCallOutputOutput = ListValue(value)
+
+        fun of(value: List<FunctionAndCustomToolCallOutput>): FunctionToolCallOutputOutput =
+            ListValue(value)
     }
 }
 
-/**
- * A file input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputFileContent(
-    /**
-     * The type of the input item. Always `input_file`.
-     */
+    /** The type of the input item. Always `input_file`. */
     val type: InputFileContentTypeEnum,
     @JsonProperty("file_id") val fileId: String? = null,
-    /**
-     * The name of the file to be sent to the model.
-     */
+    /** The name of the file to be sent to the model. */
     val filename: String? = null,
-    /**
-     * The content of the file to be sent to the model.
-     */
+    /** The content of the file to be sent to the model. */
     @JsonProperty("file_data") val fileData: String? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
-    /**
-     * The URL of the file to be sent to the model.
-     */
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
+    /** The URL of the file to be sent to the model. */
     @JsonProperty("file_url") val fileUrl: String? = null,
     /**
-     * The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for
-     * GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for
-     * lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.
+     * The detail level of the file to be sent to the model. Use `auto` to let the system select the
+     * detail level; for GPT-5.6 and later models, `auto` uses high-quality rendering, which may
+     * increase input token usage. Use `low` for lower-cost rendering, or `high` to render the file
+     * at higher quality. Defaults to `auto`.
      */
     val detail: FileInputDetail? = null,
-    /** The fields to send as null, such as `InputFileContent::fileId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<InputFileContent, Any?>> = emptySet()
-) : SdkResource(),
-FunctionAndCustomToolCallOutput,
-InputContent,
-ReturnedInputContent,
-MessageContentItem,
-ResponsePromptVariablesValue {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `InputFileContent::fileId`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<InputFileContent, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    FunctionAndCustomToolCallOutput,
+    InputContent,
+    ReturnedInputContent,
+    MessageContentItem,
+    ResponsePromptVariablesValue {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_file`.
- */
+/** The type of the input item. Always `input_file`. */
 enum class InputFileContentTypeEnum(@JsonValue val value: String) {
     INPUT_FILE("input_file");
 
@@ -635,16 +627,17 @@ enum class InputFileContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class FileInputDetail private constructor(
-    @get:JsonValue val value: String,
-) {
+class FileInputDetail private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FileInputDetail && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -654,47 +647,47 @@ class FileInputDetail private constructor(
         @JvmField val HIGH = FileInputDetail("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FileInputDetail(value)
+        @JvmStatic
+        fun fromValue(value: String) = FileInputDetail(value)
     }
 }
 
-/**
- * An image input to the model. Learn about image inputs.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An image input to the model. Learn about image inputs. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputImageContent(
-    /**
-     * The type of the input item. Always `input_image`.
-     */
+    /** The type of the input item. Always `input_image`. */
     val type: InputImageContentTypeEnum,
     /**
-     * The detail level of the image to be sent to the model. One of `high`, `low`, `auto`, or `original`. Defaults to
-     * `auto`.
+     * The detail level of the image to be sent to the model. One of `high`, `low`, `auto`, or
+     * `original`. Defaults to `auto`.
      */
     val detail: ImageDetail,
     @JsonProperty("image_url") val imageUrl: String? = null,
     @JsonProperty("file_id") val fileId: String? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
-    /** The fields to send as null, such as `InputImageContent::imageUrl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<InputImageContent, Any?>> = emptySet()
-) : SdkResource(),
-FunctionAndCustomToolCallOutput,
-InputContent,
-ReturnedInputContent,
-MessageContentItem,
-ResponsePromptVariablesValue {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
+    /**
+     * The fields to send as null, such as `InputImageContent::imageUrl`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<InputImageContent, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    FunctionAndCustomToolCallOutput,
+    InputContent,
+    ReturnedInputContent,
+    MessageContentItem,
+    ResponsePromptVariablesValue {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_image`.
- */
+/** The type of the input item. Always `input_image`. */
 enum class InputImageContentTypeEnum(@JsonValue val value: String) {
     INPUT_IMAGE("input_image");
 
@@ -703,7 +696,8 @@ enum class InputImageContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

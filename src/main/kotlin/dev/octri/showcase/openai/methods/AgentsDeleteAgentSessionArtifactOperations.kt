@@ -31,8 +31,8 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsDeleteAgentSessionArtifactOperation {
     /**
-     * Deletes an immutable session artifact without deleting its live environment file or original Files API object.
-     * See session artifacts.
+     * Deletes an immutable session artifact without deleting its live environment file or original
+     * Files API object. See session artifacts.
      *
      * @param sessionId The ID of the session that owns the artifact.
      * @param artifactId The immutable session artifact ID.
@@ -41,23 +41,38 @@ internal object AgentsDeleteAgentSessionArtifactOperation {
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSessionArtifactResource {
-        return deleteAgentSessionArtifactWithRawResponse(clientConfig, sessionId, artifactId, options).data
+        return deleteAgentSessionArtifactWithRawResponse(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAgentSessionArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteAgentSessionArtifact], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteAgentSessionArtifactWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedSessionArtifactResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("artifact_id", artifactId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "artifact_id",
+            artifactId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedSessionArtifactResource>(
             SdkClient.RequestSpec(
@@ -67,16 +82,17 @@ internal object AgentsDeleteAgentSessionArtifactOperation {
                 config = clientConfig,
                 operationId = "deleteAgentSessionArtifact",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -84,7 +100,8 @@ internal object AgentsDeleteAgentSessionArtifactOperation {
 
 internal object AgentsRetrieveAgentSessionArtifactContentOperation {
     /**
-     * Downloads immutable session artifact bytes after the execution environment expires. See session artifacts.
+     * Downloads immutable session artifact bytes after the execution environment expires. See
+     * session artifacts.
      *
      * @param sessionId The ID of the session that owns the artifact.
      * @param artifactId The immutable session artifact ID.
@@ -93,24 +110,38 @@ internal object AgentsRetrieveAgentSessionArtifactContentOperation {
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
-        return retrieveAgentSessionArtifactContentWithRawResponse(clientConfig, sessionId, artifactId, options).data
+        return retrieveAgentSessionArtifactContentWithRawResponse(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveAgentSessionArtifactContent], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveAgentSessionArtifactContent], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveAgentSessionArtifactContentWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("artifact_id", artifactId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "artifact_id",
+            artifactId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -122,16 +153,17 @@ internal object AgentsRetrieveAgentSessionArtifactContentOperation {
                 operationId = "retrieveAgentSessionArtifactContent",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -142,94 +174,111 @@ internal object AgentsListAgentSessionEventsOperation {
      * Streams live events for an agent session. See session events.
      *
      * @param sessionId The ID of the session.
-     * @param includeObfuscation Whether to include obfuscation padding in events on
-     *   this connection. Defaults to `true`.
+     * @param includeObfuscation Whether to include obfuscation padding in events on this
+     *   connection. Defaults to `true`.
      */
     fun listAgentSessionEvents(
         clientConfig: ClientConfig,
         sessionId: String,
         includeObfuscation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<SessionEvent> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "GET",
-                "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-                    "/events",
-                config = clientConfig,
-                query = mapOf("include_obfuscation" to SdkClient.queryValue(includeObfuscation)),
-                operationId = "listAgentSessionEvents",
-                streamFormat = "sse",
-                streamMediaType = "text/event-stream",
-                chunkDomain = "bytes",
-                options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
+                SdkClient.RequestSpec(
+                    "GET",
+                    "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                        "/events",
+                    config = clientConfig,
+                    query =
+                        mapOf("include_obfuscation" to SdkClient.queryValue(includeObfuscation)),
+                    operationId = "listAgentSessionEvents",
+                    streamFormat = "sse",
+                    streamMediaType = "text/event-stream",
+                    chunkDomain = "bytes",
+                    options = options,
+                    errors =
+                        mapOf(
+                            "400" to ErrorResponse2::class.java,
+                            "401" to ErrorResponse2::class.java,
+                            "403" to ErrorResponse2::class.java,
+                            "404" to ErrorResponse2::class.java,
+                            "409" to ErrorResponse2::class.java,
+                            "429" to ErrorResponse2::class.java,
+                            "500" to ErrorResponse2::class.java,
+                            "503" to ErrorResponse2::class.java,
+                        ),
                 )
             )
-        )
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, SessionEvent::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(event.data, SessionEvent::class.java)
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 }
 
 internal object AgentsCreateAgentSessionEventsOperation {
     /**
-     * Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
-     * Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and
-     * abandoning unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved.
-     * HTTP 202 confirms acceptance, not durable completion. See session events.
+     * Submits message, cancellation, tool-result, or computer-use approval-response events to a
+     * managed agent session. Cancellation can recover a still-open turn whose backend execution has
+     * ended by marking it cancelled and abandoning unpublished outputs. Saved results, published
+     * files, and existing terminal outcomes are preserved. HTTP 202 confirms acceptance, not
+     * durable completion. See session events.
      *
      * @param sessionId The ID of the session.
      * @param events The input events to submit to the session.
-     * @param idempotencyKey An optional client-generated key for message
-     *   submissions. Retry the same message with the same key and identical input
-     *   within the 24-hour replay window; a retry replays the original outcome if it
-     *   is available. After the window expires, a key whose outcome is unavailable may
-     *   return 409. After a timeout or server error, inspect the session history and
-     *   items before resubmitting. Use a new key for a new message, or only after
-     *   confirming the earlier message did not execute.
+     * @param idempotencyKey An optional client-generated key for message submissions. Retry the
+     *   same message with the same key and identical input within the 24-hour replay window; a
+     *   retry replays the original outcome if it is available. After the window expires, a key
+     *   whose outcome is unavailable may return 409. After a timeout or server error, inspect the
+     *   session history and items before resubmitting. Use a new key for a new message, or only
+     *   after confirming the earlier message did not execute.
      */
     suspend fun createAgentSessionEvents(
         clientConfig: ClientConfig,
         sessionId: String,
         events: List<SessionInputParam>,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return createAgentSessionEventsWithRawResponse(clientConfig, sessionId, events, idempotencyKey, options).data
+        return createAgentSessionEventsWithRawResponse(
+                clientConfig,
+                sessionId,
+                events,
+                idempotencyKey,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAgentSessionEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createAgentSessionEvents], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAgentSessionEventsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         events: List<SessionInputParam>,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateItems("events", events, Validation.LengthOpts(min = 0, max = 16384))
 
         if (idempotencyKey != null) {
-            Validation.validateLength("Idempotency-Key", idempotencyKey, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength(
+                "Idempotency-Key",
+                idempotencyKey,
+                Validation.LengthOpts(min = 1, max = 256),
+            )
         }
 
         return SdkClient.request<Unit>(
@@ -241,18 +290,22 @@ internal object AgentsCreateAgentSessionEventsOperation {
                 body = SdkClient.bodyMap("events" to events),
                 operationId = "createAgentSessionEvents",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Idempotency-Key" to SdkClient.headerValue(idempotencyKey, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -260,12 +313,11 @@ internal object AgentsCreateAgentSessionEventsOperation {
 
 internal object AgentsListAgentSessionItemsOperation {
     /**
-     * Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
-     * its own item history. See inspecting agent output.
+     * Lists items produced by the session's root agent, including its interactions with subagents.
+     * Each subagent has its own item history. See inspecting agent output.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -275,21 +327,36 @@ internal object AgentsListAgentSessionItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource {
-        return listAgentSessionItemsWithRawResponse(clientConfig, sessionId, limit, order, after, options).data
+        return listAgentSessionItemsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
-    /** [listAgentSessionItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgentSessionItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAgentSessionItemsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -305,34 +372,35 @@ internal object AgentsListAgentSessionItemsOperation {
                 "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
                     "/items",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentSessionItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
-     * its own item history. See inspecting agent output.
+     * Lists items produced by the session's root agent, including its interactions with subagents.
+     * Each subagent has its own item history. See inspecting agent output.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -342,7 +410,7 @@ internal object AgentsListAgentSessionItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
         sdkItems(listAgentSessionItemsPages(clientConfig, sessionId, limit, order, after, options))
 
@@ -353,25 +421,27 @@ internal object AgentsListAgentSessionItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> = sdkPages(after) { position ->
-        val answer = listAgentSessionItems(clientConfig, sessionId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentSessionItems(clientConfig, sessionId, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
     /**
-     * Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use `limit`,
-     * `order`, and `after` to control page size, sort order, and the cursor for retrieving subsequent results.
+     * Lists evaluations for a session outcome in turn order, including evaluations that are still
+     * pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor
+     * for retrieving subsequent results.
      *
      * Lists evaluations in turn order, including pending evaluations.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -382,22 +452,23 @@ internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutcomeEvaluationListResource {
         return listAgentSessionOutcomeEvaluationsWithRawResponse(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            after,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAgentSessionOutcomeEvaluations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAgentSessionOutcomeEvaluations], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listAgentSessionOutcomeEvaluationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -406,11 +477,19 @@ internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutcomeEvaluationListResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("outcome_id", outcomeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "outcome_id",
+            outcomeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -427,34 +506,36 @@ internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
                     "/outcomes/${SdkClient.encodePathSegment(outcomeId, name = "outcome_id")}" +
                     "/evaluations",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentSessionOutcomeEvaluations",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use `limit`,
-     * `order`, and `after` to control page size, sort order, and the cursor for retrieving subsequent results.
+     * Lists evaluations for a session outcome in turn order, including evaluations that are still
+     * pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor
+     * for retrieving subsequent results.
      *
      * Lists evaluations in turn order, including pending evaluations.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -465,13 +546,23 @@ internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OutcomeEvaluationResource> =
         sdkItems(
-            listAgentSessionOutcomeEvaluationsPages(clientConfig, sessionId, outcomeId, limit, order, after, options)
+            listAgentSessionOutcomeEvaluationsPages(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
         )
 
-    /** The pages of [listAgentSessionOutcomeEvaluationsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listAgentSessionOutcomeEvaluationsPaginated], each with the answer it came in.
+     */
     fun listAgentSessionOutcomeEvaluationsPages(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -479,28 +570,30 @@ internal object AgentsListAgentSessionOutcomeEvaluationsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OutcomeEvaluationListResource, OutcomeEvaluationResource>> = sdkPages(after) { position ->
-        val answer = listAgentSessionOutcomeEvaluations(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            position,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OutcomeEvaluationListResource, OutcomeEvaluationResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentSessionOutcomeEvaluations(
+                    clientConfig,
+                    sessionId,
+                    outcomeId,
+                    limit,
+                    order,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsGetAgentSessionOutcomeEvaluationOperation {
     /**
-     * Retrieves a single evaluation for a session outcome, including its latest status. Use the `session_id`,
-     * `outcome_id`, and `evaluation_id` path values to identify the evaluation.
+     * Retrieves a single evaluation for a session outcome, including its latest status. Use the
+     * `session_id`, `outcome_id`, and `evaluation_id` path values to identify the evaluation.
      *
      * Returns one evaluation and its latest status.
      */
@@ -509,33 +602,46 @@ internal object AgentsGetAgentSessionOutcomeEvaluationOperation {
         sessionId: String,
         outcomeId: String,
         evaluationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutcomeEvaluationResource {
         return getAgentSessionOutcomeEvaluationWithRawResponse(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            evaluationId,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                outcomeId,
+                evaluationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getAgentSessionOutcomeEvaluation], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getAgentSessionOutcomeEvaluation], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getAgentSessionOutcomeEvaluationWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         outcomeId: String,
         evaluationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutcomeEvaluationResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("outcome_id", outcomeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "outcome_id",
+            outcomeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("evaluation_id", evaluationId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "evaluation_id",
+            evaluationId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<OutcomeEvaluationResource>(
             SdkClient.RequestSpec(
@@ -547,15 +653,16 @@ internal object AgentsGetAgentSessionOutcomeEvaluationOperation {
                 config = clientConfig,
                 operationId = "getAgentSessionOutcomeEvaluation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -563,15 +670,15 @@ internal object AgentsGetAgentSessionOutcomeEvaluationOperation {
 
 internal object AgentsListAgentSessionTracesOperation {
     /**
-     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-     * skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
-     * traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to
-     * continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns
-     * a `trace_too_large` error.
+     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
+     * Unpublished traces are skipped. Each page returns data available when read; it does not wait
+     * for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response
+     * limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace
+     * exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a
+     * `trace_too_large` error.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -581,21 +688,36 @@ internal object AgentsListAgentSessionTracesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionTraceListResource {
-        return listAgentSessionTracesWithRawResponse(clientConfig, sessionId, limit, order, after, options).data
+        return listAgentSessionTracesWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
-    /** [listAgentSessionTraces], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgentSessionTraces], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAgentSessionTracesWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionTraceListResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -611,37 +733,39 @@ internal object AgentsListAgentSessionTracesOperation {
                 "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
                     "/traces",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentSessionTraces",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-     * skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
-     * traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to
-     * continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns
-     * a `trace_too_large` error.
+     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
+     * Unpublished traces are skipped. Each page returns data available when read; it does not wait
+     * for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response
+     * limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace
+     * exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a
+     * `trace_too_large` error.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -651,7 +775,7 @@ internal object AgentsListAgentSessionTracesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnTraceResource> =
         sdkItems(listAgentSessionTracesPages(clientConfig, sessionId, limit, order, after, options))
 
@@ -662,23 +786,25 @@ internal object AgentsListAgentSessionTracesOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SessionTraceListResource, SessionTurnTraceResource>> = sdkPages(after) { position ->
-        val answer = listAgentSessionTraces(clientConfig, sessionId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SessionTraceListResource, SessionTurnTraceResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentSessionTraces(clientConfig, sessionId, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsListAgentSessionTurnsOperation {
     /**
-     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session turns.
+     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected
+     * order. See session turns.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -688,21 +814,36 @@ internal object AgentsListAgentSessionTurnsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionTurnListResource {
-        return listAgentSessionTurnsWithRawResponse(clientConfig, sessionId, limit, order, after, options).data
+        return listAgentSessionTurnsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
-    /** [listAgentSessionTurns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAgentSessionTurns], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listAgentSessionTurnsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionTurnListResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -718,33 +859,35 @@ internal object AgentsListAgentSessionTurnsOperation {
                 "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
                     "/turns",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentSessionTurns",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session turns.
+     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected
+     * order. See session turns.
      *
      * @param sessionId The ID of the session.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -754,7 +897,7 @@ internal object AgentsListAgentSessionTurnsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TurnResource> =
         sdkItems(listAgentSessionTurnsPages(clientConfig, sessionId, limit, order, after, options))
 
@@ -765,20 +908,22 @@ internal object AgentsListAgentSessionTurnsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SessionTurnListResource, TurnResource>> = sdkPages(after) { position ->
-        val answer = listAgentSessionTurns(clientConfig, sessionId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SessionTurnListResource, TurnResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentSessionTurns(clientConfig, sessionId, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsRetrieveAgentSessionTurnOperation {
     /**
-     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
-     * session. See session turns.
+     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does
+     * not belong to the session. See session turns.
      *
      * @param sessionId The ID of the session that owns the turn.
      * @param turnId The ID of the turn.
@@ -787,21 +932,27 @@ internal object AgentsRetrieveAgentSessionTurnOperation {
         clientConfig: ClientConfig,
         sessionId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TurnResource {
-        return retrieveAgentSessionTurnWithRawResponse(clientConfig, sessionId, turnId, options).data
+        return retrieveAgentSessionTurnWithRawResponse(clientConfig, sessionId, turnId, options)
+            .data
     }
 
     /**
-     * [retrieveAgentSessionTurn], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveAgentSessionTurn], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveAgentSessionTurnWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TurnResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("turn_id", turnId, Validation.LengthOpts(min = 0, max = 1048576))
 
@@ -813,16 +964,17 @@ internal object AgentsRetrieveAgentSessionTurnOperation {
                 config = clientConfig,
                 operationId = "retrieveAgentSessionTurn",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -830,13 +982,12 @@ internal object AgentsRetrieveAgentSessionTurnOperation {
 
 internal object AgentsListAgentSessionTurnItemsOperation {
     /**
-     * Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
-     * output.
+     * Lists items belonging to one root-agent turn, including its interactions with subagents. See
+     * inspecting agent output.
      *
      * @param sessionId The ID of the session that owns the turn.
      * @param turnId The ID of the turn.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -847,21 +998,23 @@ internal object AgentsListAgentSessionTurnItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource {
         return listAgentSessionTurnItemsWithRawResponse(
-            clientConfig,
-            sessionId,
-            turnId,
-            limit,
-            order,
-            after,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAgentSessionTurnItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAgentSessionTurnItems], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAgentSessionTurnItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -870,9 +1023,13 @@ internal object AgentsListAgentSessionTurnItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> {
-        Validation.validateLength("session_id", sessionId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "session_id",
+            sessionId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("turn_id", turnId, Validation.LengthOpts(min = 0, max = 1048576))
 
@@ -890,35 +1047,36 @@ internal object AgentsListAgentSessionTurnItemsOperation {
                 "/agents/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
                     "/turns/${SdkClient.encodePathSegment(turnId, name = "turn_id")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listAgentSessionTurnItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
-     * output.
+     * Lists items belonging to one root-agent turn, including its interactions with subagents. See
+     * inspecting agent output.
      *
      * @param sessionId The ID of the session that owns the turn.
      * @param turnId The ID of the turn.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
      */
@@ -929,9 +1087,19 @@ internal object AgentsListAgentSessionTurnItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
-        sdkItems(listAgentSessionTurnItemsPages(clientConfig, sessionId, turnId, limit, order, after, options))
+        sdkItems(
+            listAgentSessionTurnItemsPages(
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
+        )
 
     /** The pages of [listAgentSessionTurnItemsPaginated], each with the answer it came in. */
     fun listAgentSessionTurnItemsPages(
@@ -941,12 +1109,22 @@ internal object AgentsListAgentSessionTurnItemsOperation {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> = sdkPages(after) { position ->
-        val answer = listAgentSessionTurnItems(clientConfig, sessionId, turnId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listAgentSessionTurnItems(
+                    clientConfig,
+                    sessionId,
+                    turnId,
+                    limit,
+                    order,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.Flow
 
 class RolesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-     * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-     * cursor when another page is available.
+     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+     * continue from the previous response's `next` cursor, and `order` to choose the sort
+     * direction. The response includes a `next` cursor when another page is available.
      *
      * Lists the roles configured for the organization.
      */
@@ -22,15 +22,21 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicRoleListResource {
-        return dev.octri.showcase.openai.methods.Roles.listRoles(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Roles.listRoles(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-     * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-     * cursor when another page is available.
+     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+     * continue from the previous response's `next` cursor, and `order` to choose the sort
+     * direction. The response includes a `next` cursor when another page is available.
      *
      * Lists the roles configured for the organization.
      */
@@ -38,15 +44,21 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Role> {
-        return dev.octri.showcase.openai.methods.Roles.listRolesPaginated(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Roles.listRolesPaginated(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-     * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-     * cursor when another page is available.
+     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+     * continue from the previous response's `next` cursor, and `order` to choose the sort
+     * direction. The response includes a `next` cursor when another page is available.
      *
      * Lists the roles configured for the organization.
      */
@@ -54,14 +66,21 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicRoleListResource, Role>> {
-        return dev.octri.showcase.openai.methods.Roles.listRolesPages(clientConfig, limit, after, order, options)
+        return dev.octri.showcase.openai.methods.Roles.listRolesPages(
+            clientConfig,
+            limit,
+            after,
+            order,
+            options,
+        )
     }
 
     /**
-     * Creates a custom role for the organization. Supply a unique `role_name` and a `permissions` array containing the
-     * permissions to grant. You can also include an optional description for the role.
+     * Creates a custom role for the organization. Supply a unique `role_name` and a `permissions`
+     * array containing the permissions to grant. You can also include an optional description for
+     * the role.
      *
      * Creates a custom role for the organization.
      */
@@ -69,20 +88,21 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.openai.methods.Roles.createRole(
             clientConfig,
             roleName,
             permissions,
             description,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a role configured for the organization or project. Supply `role_id` to identify the role. The response
-     * includes the role's name, description, permissions, resource type, and whether it is predefined.
+     * Retrieves a role configured for the organization or project. Supply `role_id` to identify the
+     * role. The response includes the role's name, description, permissions, resource type, and
+     * whether it is predefined.
      *
      * Retrieves an organization role.
      */
@@ -91,8 +111,9 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Updates an existing organization role. Supply `role_id` to identify the role and include any role fields you want
-     * to change in the request body. The body can update the role name, description, or permissions.
+     * Updates an existing organization role. Supply `role_id` to identify the role and include any
+     * role fields you want to change in the request body. The body can update the role name,
+     * description, or permissions.
      *
      * Updates an existing organization role.
      */
@@ -101,7 +122,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.openai.methods.Roles.updateRole(
             clientConfig,
@@ -109,13 +130,13 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             permissions,
             description,
             roleName,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a custom role from the organization. Supply `role_id` to identify the role to remove. The response
-     * confirms whether the role was deleted and includes its identifier.
+     * Deletes a custom role from the organization. Supply `role_id` to identify the role to remove.
+     * The response confirms whether the role was deleted and includes its identifier.
      *
      * Deletes a custom role from the organization.
      */
@@ -124,9 +145,9 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after` to
-     * continue from a previous page, and `order` to choose the sort direction. The response provides a cursor and a
-     * `has_more` value for pagination.
+     * Lists the roles configured for a project. Use `limit` to control the number of roles in the
+     * response, `after` to continue from a previous page, and `order` to choose the sort direction.
+     * The response provides a cursor and a `has_more` value for pagination.
      *
      * Lists the roles configured for a project.
      */
@@ -135,7 +156,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicRoleListResource {
         return dev.octri.showcase.openai.methods.Roles.listRolesProjectRoles(
             clientConfig,
@@ -143,14 +164,14 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after` to
-     * continue from a previous page, and `order` to choose the sort direction. The response provides a cursor and a
-     * `has_more` value for pagination.
+     * Lists the roles configured for a project. Use `limit` to control the number of roles in the
+     * response, `after` to continue from a previous page, and `order` to choose the sort direction.
+     * The response provides a cursor and a `has_more` value for pagination.
      *
      * Lists the roles configured for a project.
      */
@@ -159,7 +180,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Role> {
         return dev.octri.showcase.openai.methods.Roles.listRolesProjectRolesPaginated(
             clientConfig,
@@ -167,14 +188,14 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after` to
-     * continue from a previous page, and `order` to choose the sort direction. The response provides a cursor and a
-     * `has_more` value for pagination.
+     * Lists the roles configured for a project. Use `limit` to control the number of roles in the
+     * response, `after` to continue from a previous page, and `order` to choose the sort direction.
+     * The response provides a cursor and a `has_more` value for pagination.
      *
      * Lists the roles configured for a project.
      */
@@ -183,7 +204,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicRoleListResource, Role>> {
         return dev.octri.showcase.openai.methods.Roles.listRolesProjectRolesPages(
             clientConfig,
@@ -191,13 +212,14 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a custom role for a project. Provide a unique `role_name` and the `permissions` to grant; you can also
-     * include a `description` for the role. The response returns the created role and its project resource type.
+     * Creates a custom role for a project. Provide a unique `role_name` and the `permissions` to
+     * grant; you can also include a `description` for the role. The response returns the created
+     * role and its project resource type.
      *
      * Creates a custom role for a project.
      */
@@ -206,7 +228,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.openai.methods.Roles.createRolesProjectRole(
             clientConfig,
@@ -214,28 +236,32 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             roleName,
             permissions,
             description,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify the project role you
-     * want to inspect.
+     * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify the
+     * project role you want to inspect.
      *
      * Retrieves a project role.
      */
-    suspend fun retrieveProjectRole(projectId: String, roleId: String, options: RequestOptions? = null): Role {
+    suspend fun retrieveProjectRole(
+        projectId: String,
+        roleId: String,
+        options: RequestOptions? = null,
+    ): Role {
         return dev.octri.showcase.openai.methods.Roles.retrieveRolesProjectRole(
             clientConfig,
             projectId,
             roleId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing project role. Send any changes through `role_name`, `description`, or `permissions`; fields
-     * you omit are not specified for update.
+     * Updates an existing project role. Send any changes through `role_name`, `description`, or
+     * `permissions`; fields you omit are not specified for update.
      *
      * Updates an existing project role.
      */
@@ -245,7 +271,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.openai.methods.Roles.updateRolesProjectRole(
             clientConfig,
@@ -254,33 +280,44 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             permissions,
             description,
             roleName,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project and role to remove.
-     * The response confirms whether the role was deleted and identifies the removed role.
+     * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project
+     * and role to remove. The response confirms whether the role was deleted and identifies the
+     * removed role.
      *
      * Deletes a custom role from a project.
      */
     suspend fun deleteProjectRole(
         projectId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleDeletedResource {
-        return dev.octri.showcase.openai.methods.Roles.deleteRolesProjectRole(clientConfig, projectId, roleId, options)
+        return dev.octri.showcase.openai.methods.Roles.deleteRolesProjectRole(
+            clientConfig,
+            projectId,
+            roleId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [RolesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [RolesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-         * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-         * cursor when another page is available.
+         * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+         * continue from the previous response's `next` cursor, and `order` to choose the sort
+         * direction. The response includes a `next` cursor when another page is available.
          *
          * Lists the roles configured for the organization.
          */
@@ -288,20 +325,21 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListRolesOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PublicRoleListResource> {
             return dev.octri.showcase.openai.methods.Roles.listRolesWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a custom role for the organization. Supply a unique `role_name` and a `permissions` array containing
-         * the permissions to grant. You can also include an optional description for the role.
+         * Creates a custom role for the organization. Supply a unique `role_name` and a
+         * `permissions` array containing the permissions to grant. You can also include an optional
+         * description for the role.
          *
          * Creates a custom role for the organization.
          */
@@ -309,30 +347,36 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             roleName: String,
             permissions: List<String>,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
             return dev.octri.showcase.openai.methods.Roles.createRoleWithRawResponse(
                 clientConfig,
                 roleName,
                 permissions,
                 description,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a role configured for the organization or project. Supply `role_id` to identify the role. The
-         * response includes the role's name, description, permissions, resource type, and whether it is predefined.
+         * Retrieves a role configured for the organization or project. Supply `role_id` to identify
+         * the role. The response includes the role's name, description, permissions, resource type,
+         * and whether it is predefined.
          *
          * Retrieves an organization role.
          */
         suspend fun retrieve(roleId: String, options: RequestOptions? = null): SdkResponse<Role> {
-            return dev.octri.showcase.openai.methods.Roles.retrieveRoleWithRawResponse(clientConfig, roleId, options)
+            return dev.octri.showcase.openai.methods.Roles.retrieveRoleWithRawResponse(
+                clientConfig,
+                roleId,
+                options,
+            )
         }
 
         /**
-         * Updates an existing organization role. Supply `role_id` to identify the role and include any role fields you
-         * want to change in the request body. The body can update the role name, description, or permissions.
+         * Updates an existing organization role. Supply `role_id` to identify the role and include
+         * any role fields you want to change in the request body. The body can update the role
+         * name, description, or permissions.
          *
          * Updates an existing organization role.
          */
@@ -341,7 +385,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             permissions: List<String>? = null,
             description: String? = null,
             roleName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
             return dev.octri.showcase.openai.methods.Roles.updateRoleWithRawResponse(
                 clientConfig,
@@ -349,24 +393,31 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
                 permissions,
                 description,
                 roleName,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a custom role from the organization. Supply `role_id` to identify the role to remove. The response
-         * confirms whether the role was deleted and includes its identifier.
+         * Deletes a custom role from the organization. Supply `role_id` to identify the role to
+         * remove. The response confirms whether the role was deleted and includes its identifier.
          *
          * Deletes a custom role from the organization.
          */
-        suspend fun delete(roleId: String, options: RequestOptions? = null): SdkResponse<RoleDeletedResource> {
-            return dev.octri.showcase.openai.methods.Roles.deleteRoleWithRawResponse(clientConfig, roleId, options)
+        suspend fun delete(
+            roleId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RoleDeletedResource> {
+            return dev.octri.showcase.openai.methods.Roles.deleteRoleWithRawResponse(
+                clientConfig,
+                roleId,
+                options,
+            )
         }
 
         /**
-         * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after`
-         * to continue from a previous page, and `order` to choose the sort direction. The response provides a cursor
-         * and a `has_more` value for pagination.
+         * Lists the roles configured for a project. Use `limit` to control the number of roles in
+         * the response, `after` to continue from a previous page, and `order` to choose the sort
+         * direction. The response provides a cursor and a `has_more` value for pagination.
          *
          * Lists the roles configured for a project.
          */
@@ -375,7 +426,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListRolesProjectRolesOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PublicRoleListResource> {
             return dev.octri.showcase.openai.methods.Roles.listRolesProjectRolesWithRawResponse(
                 clientConfig,
@@ -383,14 +434,14 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a custom role for a project. Provide a unique `role_name` and the `permissions` to grant; you can
-         * also include a `description` for the role. The response returns the created role and its project resource
-         * type.
+         * Creates a custom role for a project. Provide a unique `role_name` and the `permissions`
+         * to grant; you can also include a `description` for the role. The response returns the
+         * created role and its project resource type.
          *
          * Creates a custom role for a project.
          */
@@ -399,7 +450,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             roleName: String,
             permissions: List<String>,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
             return dev.octri.showcase.openai.methods.Roles.createRolesProjectRoleWithRawResponse(
                 clientConfig,
@@ -407,32 +458,32 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
                 roleName,
                 permissions,
                 description,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify the project role you
-         * want to inspect.
+         * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify
+         * the project role you want to inspect.
          *
          * Retrieves a project role.
          */
         suspend fun retrieveProjectRole(
             projectId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
             return dev.octri.showcase.openai.methods.Roles.retrieveRolesProjectRoleWithRawResponse(
                 clientConfig,
                 projectId,
                 roleId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing project role. Send any changes through `role_name`, `description`, or `permissions`;
-         * fields you omit are not specified for update.
+         * Updates an existing project role. Send any changes through `role_name`, `description`, or
+         * `permissions`; fields you omit are not specified for update.
          *
          * Updates an existing project role.
          */
@@ -442,7 +493,7 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
             permissions: List<String>? = null,
             description: String? = null,
             roleName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
             return dev.octri.showcase.openai.methods.Roles.updateRolesProjectRoleWithRawResponse(
                 clientConfig,
@@ -451,28 +502,28 @@ class RolesNamespace(private val clientConfig: ClientConfig) {
                 permissions,
                 description,
                 roleName,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project and role to
-         * remove. The response confirms whether the role was deleted and identifies the removed role.
+         * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the
+         * project and role to remove. The response confirms whether the role was deleted and
+         * identifies the removed role.
          *
          * Deletes a custom role from a project.
          */
         suspend fun deleteProjectRole(
             projectId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleDeletedResource> {
             return dev.octri.showcase.openai.methods.Roles.deleteRolesProjectRoleWithRawResponse(
                 clientConfig,
                 projectId,
                 roleId,
-                options
+                options,
             )
         }
-
     }
 }

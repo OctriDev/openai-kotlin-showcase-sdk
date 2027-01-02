@@ -18,54 +18,58 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A tool that can be stored on a reusable agent without session credentials.
- */
+/** A tool that can be stored on a reusable agent without session credentials. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PersistedAgentToolConfigParam.Unknown::class
+    defaultImpl = PersistedAgentToolConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PersistedAgentToolConfigParamFunction::class, name = "function"),
     JsonSubTypes.Type(value = PersistedAgentToolConfigParamToolSearch::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = PersistedAgentToolConfigParamProgrammaticToolCalling::class,
-        name = "programmatic_tool_calling"
+        name = "programmatic_tool_calling",
     ),
     JsonSubTypes.Type(value = PersistedAgentToolConfigParamMcp::class, name = "mcp"),
     JsonSubTypes.Type(value = PersistedAgentToolConfigParamWebSearch::class, name = "web_search"),
-    JsonSubTypes.Type(value = PersistedAgentToolConfigParamComputerUse::class, name = "computer_use"),
-    JsonSubTypes.Type(value = PersistedAgentToolConfigParamAutomations::class, name = "automations"),
+    JsonSubTypes.Type(
+        value = PersistedAgentToolConfigParamComputerUse::class,
+        name = "computer_use",
+    ),
+    JsonSubTypes.Type(
+        value = PersistedAgentToolConfigParamAutomations::class,
+        name = "automations",
+    ),
     JsonSubTypes.Type(value = PersistedAgentToolConfigParamMemory::class, name = "memory"),
-    JsonSubTypes.Type(value = PersistedAgentToolConfigParamHistory::class, name = "history")
+    JsonSubTypes.Type(value = PersistedAgentToolConfigParamHistory::class, name = "history"),
 )
 sealed interface PersistedAgentToolConfigParam {
-    /** A [PersistedAgentToolConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PersistedAgentToolConfigParam {
+    /**
+     * A [PersistedAgentToolConfigParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PersistedAgentToolConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Lets the agent manage its own scheduled wakeups.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Lets the agent manage its own scheduled wakeups. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamAutomations(
-    /**
-     * The type of the object. Always `automations`.
-     */
+    /** The type of the object. Always `automations`. */
     val type: PersistedAgentToolConfigParamAutomationsTypeEnum
 ) : SdkResource(), PersistedAgentToolConfigParam
 
-/**
- * The type of the object. Always `automations`.
- */
+/** The type of the object. Always `automations`. */
 enum class PersistedAgentToolConfigParamAutomationsTypeEnum(@JsonValue val value: String) {
     AUTOMATIONS("automations");
 
@@ -74,29 +78,23 @@ enum class PersistedAgentToolConfigParamAutomationsTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Browser use in an OpenAI-hosted session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Browser use in an OpenAI-hosted session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamComputerUse(
-    /**
-     * The type of the object. Always `computer_use`.
-     */
+    /** The type of the object. Always `computer_use`. */
     val type: PersistedAgentToolConfigParamComputerUseTypeEnum,
-    /**
-     * Whether computer tool outputs include screenshots. Defaults to `false`.
-     */
-    @JsonProperty("include_screenshots") val includeScreenshots: Boolean? = null
+    /** Whether computer tool outputs include screenshots. Defaults to `false`. */
+    @JsonProperty("include_screenshots") val includeScreenshots: Boolean? = null,
 ) : SdkResource(), PersistedAgentToolConfigParam
 
-/**
- * The type of the object. Always `computer_use`.
- */
+/** The type of the object. Always `computer_use`. */
 enum class PersistedAgentToolConfigParamComputerUseTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE("computer_use");
 
@@ -105,45 +103,33 @@ enum class PersistedAgentToolConfigParamComputerUseTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function defined by the application.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function defined by the application. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamFunction(
-    /**
-     * The type of the object. Always `function`.
-     */
+    /** The type of the object. Always `function`. */
     val type: PersistedAgentToolConfigParamFunctionTypeEnum,
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String,
-    /**
-     * A description of what the function does.
-     */
+    /** A description of what the function does. */
     val description: String,
-    /**
-     * A JSON Schema object describing the function's arguments.
-     */
+    /** A JSON Schema object describing the function's arguments. */
     val parameters: Map<String, Any>,
     /**
      * Whether this function is deferred and discovered through tool search. Defaults to `false`.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Whether the agent continues without waiting for the function result. Defaults to `false`.
-     */
-    val async: Boolean? = null
+    /** Whether the agent continues without waiting for the function result. Defaults to `false`. */
+    val async: Boolean? = null,
 ) : SdkResource(), PersistedAgentToolConfigParam
 
-/**
- * The type of the object. Always `function`.
- */
+/** The type of the object. Always `function`. */
 enum class PersistedAgentToolConfigParamFunctionTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -152,37 +138,31 @@ enum class PersistedAgentToolConfigParamFunctionTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Search, list, and read indexed session history.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Search, list, and read indexed session history. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamHistory(
-    /**
-     * The type of the object. Always `history`.
-     */
+    /** The type of the object. Always `history`. */
     val type: PersistedAgentToolConfigParamHistoryTypeEnum,
-    /**
-     * Reuse a project-owned history store, or omit to create one.
-     */
+    /** Reuse a project-owned history store, or omit to create one. */
     @JsonProperty("store_id") val storeId: String? = null,
     /**
-     * The fields to send as null, such as `PersistedAgentToolConfigParamHistory::storeId`. Any other null is left out.
+     * The fields to send as null, such as `PersistedAgentToolConfigParamHistory::storeId`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedAgentToolConfigParamHistory, Any?>> = emptySet()
+    val clear: Set<KProperty1<PersistedAgentToolConfigParamHistory, Any?>> = emptySet(),
 ) : SdkResource(), PersistedAgentToolConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `history`.
- */
+/** The type of the object. Always `history`. */
 enum class PersistedAgentToolConfigParamHistoryTypeEnum(@JsonValue val value: String) {
     HISTORY("history");
 
@@ -191,62 +171,45 @@ enum class PersistedAgentToolConfigParamHistoryTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Tools provided by a remote MCP server without stored credentials.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Tools provided by a remote MCP server without stored credentials. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamMcp(
-    /**
-     * The type of the object. Always `mcp`.
-     */
+    /** The type of the object. Always `mcp`. */
     val type: PersistedAgentToolConfigParamMcpTypeEnum,
-    /**
-     * A label used to identify the MCP server in tool calls.
-     */
+    /** A label used to identify the MCP server in tool calls. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The credential-free transport used to connect to the MCP server.
-     */
+    /** The credential-free transport used to connect to the MCP server. */
     val transport: PersistedMcpTransportConfigParam,
     /**
-     * The vault credential selected for this MCP server. Optional when exactly one attached credential matches the
-     * server URL.
+     * The vault credential selected for this MCP server. Optional when exactly one attached
+     * credential matches the server URL.
      */
     @JsonProperty("credential_id") val credentialId: String? = null,
-    /**
-     * Metadata included with requests to this MCP server.
-     */
+    /** Metadata included with requests to this MCP server. */
     @JsonProperty("request_metadata") val requestMetadata: Map<String, Any>? = null,
-    /**
-     * The MCP tools the agent may call. All server tools are allowed when omitted.
-     */
+    /** The MCP tools the agent may call. All server tools are allowed when omitted. */
     @JsonProperty("allowed_tools") val allowedTools: List<String>? = null,
-    /**
-     * Whether this MCP server must initialize before the first turn. Defaults to `false`.
-     */
+    /** Whether this MCP server must initialize before the first turn. Defaults to `false`. */
     val required: Boolean? = null,
-    /**
-     * Selects where outbound MCP HTTP connections originate.
-     */
+    /** Selects where outbound MCP HTTP connections originate. */
     @JsonProperty("connection_origin") val connectionOrigin: McpConnectionOriginParam? = null,
     /**
-     * The fields to send as null, such as `PersistedAgentToolConfigParamMcp::credentialId`. Any other null is left out.
+     * The fields to send as null, such as `PersistedAgentToolConfigParamMcp::credentialId`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedAgentToolConfigParamMcp, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<PersistedAgentToolConfigParamMcp, Any?>> = emptySet(),
 ) : SdkResource(), PersistedAgentToolConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `mcp`.
- */
+/** The type of the object. Always `mcp`. */
 enum class PersistedAgentToolConfigParamMcpTypeEnum(@JsonValue val value: String) {
     MCP("mcp");
 
@@ -255,41 +218,33 @@ enum class PersistedAgentToolConfigParamMcpTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Enables notes in a project-owned memory store.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Enables notes in a project-owned memory store. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamMemory(
-    /**
-     * The type of the object. Always `memory`.
-     */
+    /** The type of the object. Always `memory`. */
     val type: PersistedAgentToolConfigParamMemoryTypeEnum,
-    /**
-     * Share an existing store in this project, or omit to create a store for the session.
-     */
+    /** Share an existing store in this project, or omit to create a store for the session. */
     @JsonProperty("store_id") val storeId: String? = null,
-    /**
-     * Additional instructions for this memory store.
-     */
+    /** Additional instructions for this memory store. */
     val instructions: String? = null,
     /**
-     * The fields to send as null, such as `PersistedAgentToolConfigParamMemory::storeId`. Any other null is left out.
+     * The fields to send as null, such as `PersistedAgentToolConfigParamMemory::storeId`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedAgentToolConfigParamMemory, Any?>> = emptySet()
+    val clear: Set<KProperty1<PersistedAgentToolConfigParamMemory, Any?>> = emptySet(),
 ) : SdkResource(), PersistedAgentToolConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `memory`.
- */
+/** The type of the object. Always `memory`. */
 enum class PersistedAgentToolConfigParamMemoryTypeEnum(@JsonValue val value: String) {
     MEMORY("memory");
 
@@ -298,30 +253,26 @@ enum class PersistedAgentToolConfigParamMemoryTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Enables calling tools from model-generated code.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Enables calling tools from model-generated code. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamProgrammaticToolCalling(
-    /**
-     * The type of the object. Always `programmatic_tool_calling`.
-     */
+    /** The type of the object. Always `programmatic_tool_calling`. */
     val type: PersistedAgentToolConfigParamProgrammaticToolCallingTypeEnum,
-    /**
-     * Whether tools can be called from model-generated code. Defaults to `true`.
-     */
-    val enabled: Boolean? = null
+    /** Whether tools can be called from model-generated code. Defaults to `true`. */
+    val enabled: Boolean? = null,
 ) : SdkResource(), PersistedAgentToolConfigParam
 
-/**
- * The type of the object. Always `programmatic_tool_calling`.
- */
-enum class PersistedAgentToolConfigParamProgrammaticToolCallingTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `programmatic_tool_calling`. */
+enum class PersistedAgentToolConfigParamProgrammaticToolCallingTypeEnum(
+    @JsonValue val value: String
+) {
     PROGRAMMATIC_TOOL_CALLING("programmatic_tool_calling");
 
     override fun toString() = value
@@ -329,25 +280,21 @@ enum class PersistedAgentToolConfigParamProgrammaticToolCallingTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Discovers deferred function tools and loads them into the model context.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Discovers deferred function tools and loads them into the model context. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamToolSearch(
-    /**
-     * The type of the object. Always `tool_search`.
-     */
+    /** The type of the object. Always `tool_search`. */
     val type: PersistedAgentToolConfigParamToolSearchTypeEnum
 ) : SdkResource(), PersistedAgentToolConfigParam
 
-/**
- * The type of the object. Always `tool_search`.
- */
+/** The type of the object. Always `tool_search`. */
 enum class PersistedAgentToolConfigParamToolSearchTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH("tool_search");
 
@@ -356,49 +303,37 @@ enum class PersistedAgentToolConfigParamToolSearchTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Web search.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Web search. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolConfigParamWebSearch(
-    /**
-     * The type of the object. Always `web_search`.
-     */
+    /** The type of the object. Always `web_search`. */
     val type: PersistedAgentToolConfigParamWebSearchTypeEnum,
-    /**
-     * The source used for web search results. Defaults to `live`.
-     */
+    /** The source used for web search results. Defaults to `live`. */
     val mode: WebSearchModeParam? = null,
-    /**
-     * The amount of search context made available to the model. Defaults to `medium`.
-     */
+    /** The amount of search context made available to the model. Defaults to `medium`. */
     @JsonProperty("context_size") val contextSize: WebSearchContextSizeParam? = null,
-    /**
-     * Domains the search may include.
-     */
+    /** Domains the search may include. */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * Approximate location used to localize search results.
-     */
+    /** Approximate location used to localize search results. */
     val location: WebSearchLocationParam? = null,
     /**
-     * The fields to send as null, such as `PersistedAgentToolConfigParamWebSearch::mode`. Any other null is left out.
+     * The fields to send as null, such as `PersistedAgentToolConfigParamWebSearch::mode`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedAgentToolConfigParamWebSearch, Any?>> = emptySet()
+    val clear: Set<KProperty1<PersistedAgentToolConfigParamWebSearch, Any?>> = emptySet(),
 ) : SdkResource(), PersistedAgentToolConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `web_search`.
- */
+/** The type of the object. Always `web_search`. */
 enum class PersistedAgentToolConfigParamWebSearchTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -407,59 +342,57 @@ enum class PersistedAgentToolConfigParamWebSearchTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A credential-free tool available to a reusable agent.
- */
+/** A credential-free tool available to a reusable agent. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PersistedAgentToolResource.Unknown::class
+    defaultImpl = PersistedAgentToolResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PersistedAgentToolResourceFunction::class, name = "function"),
     JsonSubTypes.Type(value = PersistedAgentToolResourceToolSearch::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = PersistedAgentToolResourceProgrammaticToolCalling::class,
-        name = "programmatic_tool_calling"
+        name = "programmatic_tool_calling",
     ),
     JsonSubTypes.Type(value = PersistedAgentToolResourceMcp::class, name = "mcp"),
     JsonSubTypes.Type(value = PersistedAgentToolResourceWebSearch::class, name = "web_search"),
     JsonSubTypes.Type(value = PersistedAgentToolResourceComputerUse::class, name = "computer_use"),
     JsonSubTypes.Type(value = PersistedAgentToolResourceAutomations::class, name = "automations"),
     JsonSubTypes.Type(value = PersistedAgentToolResourceMemory::class, name = "memory"),
-    JsonSubTypes.Type(value = PersistedAgentToolResourceHistory::class, name = "history")
+    JsonSubTypes.Type(value = PersistedAgentToolResourceHistory::class, name = "history"),
 )
 sealed interface PersistedAgentToolResource {
-    /** A [PersistedAgentToolResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PersistedAgentToolResource {
+    /**
+     * A [PersistedAgentToolResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PersistedAgentToolResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Lets the agent manage its own scheduled wakeups.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Lets the agent manage its own scheduled wakeups. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceAutomations(
-    /**
-     * The type of the object. Always `automations`.
-     */
+    /** The type of the object. Always `automations`. */
     val type: PersistedAgentToolResourceAutomationsTypeEnum
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `automations`.
- */
+/** The type of the object. Always `automations`. */
 enum class PersistedAgentToolResourceAutomationsTypeEnum(@JsonValue val value: String) {
     AUTOMATIONS("automations");
 
@@ -468,29 +401,23 @@ enum class PersistedAgentToolResourceAutomationsTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Browser use in an OpenAI-hosted session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Browser use in an OpenAI-hosted session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceComputerUse(
-    /**
-     * The type of the object. Always `computer_use`.
-     */
+    /** The type of the object. Always `computer_use`. */
     val type: PersistedAgentToolResourceComputerUseTypeEnum,
-    /**
-     * Whether computer tool outputs include screenshots.
-     */
-    @JsonProperty("include_screenshots") val includeScreenshots: Boolean
+    /** Whether computer tool outputs include screenshots. */
+    @JsonProperty("include_screenshots") val includeScreenshots: Boolean,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `computer_use`.
- */
+/** The type of the object. Always `computer_use`. */
 enum class PersistedAgentToolResourceComputerUseTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE("computer_use");
 
@@ -499,45 +426,31 @@ enum class PersistedAgentToolResourceComputerUseTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function defined by the application.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function defined by the application. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceFunction(
-    /**
-     * The type of the object. Always `function`.
-     */
+    /** The type of the object. Always `function`. */
     val type: PersistedAgentToolResourceFunctionTypeEnum,
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String,
-    /**
-     * A description of what the function does.
-     */
+    /** A description of what the function does. */
     val description: String,
-    /**
-     * A JSON Schema object describing the function's arguments.
-     */
+    /** A JSON Schema object describing the function's arguments. */
     val parameters: Map<String, Any>,
-    /**
-     * Whether the function is deferred and discovered through tool search.
-     */
+    /** Whether the function is deferred and discovered through tool search. */
     @JsonProperty("defer_loading") val deferLoading: Boolean,
-    /**
-     * Whether the agent continues without waiting for the function result.
-     */
-    val async: Boolean? = null
+    /** Whether the agent continues without waiting for the function result. */
+    val async: Boolean? = null,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `function`.
- */
+/** The type of the object. Always `function`. */
 enum class PersistedAgentToolResourceFunctionTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -546,26 +459,22 @@ enum class PersistedAgentToolResourceFunctionTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Search, list, and read indexed session history.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Search, list, and read indexed session history. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceHistory(
-    /**
-     * The type of the object. Always `history`.
-     */
+    /** The type of the object. Always `history`. */
     val type: PersistedAgentToolResourceHistoryTypeEnum,
-    @get:JsonInclude @JsonProperty("store_id") val storeId: String?
+    @get:JsonInclude @JsonProperty("store_id") val storeId: String?,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `history`.
- */
+/** The type of the object. Always `history`. */
 enum class PersistedAgentToolResourceHistoryTypeEnum(@JsonValue val value: String) {
     HISTORY("history");
 
@@ -574,53 +483,35 @@ enum class PersistedAgentToolResourceHistoryTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Tools provided by a remote MCP server without stored credentials.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Tools provided by a remote MCP server without stored credentials. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceMcp(
-    /**
-     * The type of the object. Always `mcp`.
-     */
+    /** The type of the object. Always `mcp`. */
     val type: PersistedAgentToolResourceMcpTypeEnum,
-    /**
-     * A label used to identify the MCP server in tool calls.
-     */
+    /** A label used to identify the MCP server in tool calls. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The vault credential selected for this MCP server, if any.
-     */
+    /** The vault credential selected for this MCP server, if any. */
     @get:JsonInclude @JsonProperty("credential_id") val credentialId: String?,
-    /**
-     * The credential-free transport used to connect to the MCP server.
-     */
+    /** The credential-free transport used to connect to the MCP server. */
     val transport: PersistedMcpTransportResource,
-    /**
-     * Metadata included with requests to this MCP server.
-     */
+    /** Metadata included with requests to this MCP server. */
     @JsonProperty("request_metadata") val requestMetadata: Map<String, Any>,
-    /**
-     * The MCP tools the agent may call, or null when all server tools are allowed.
-     */
+    /** The MCP tools the agent may call, or null when all server tools are allowed. */
     @get:JsonInclude @JsonProperty("allowed_tools") val allowedTools: List<String>?,
-    /**
-     * Whether this MCP server must initialize before the first turn.
-     */
+    /** Whether this MCP server must initialize before the first turn. */
     val required: Boolean,
-    /**
-     * Where outbound MCP HTTP connections originate.
-     */
-    @JsonProperty("connection_origin") val connectionOrigin: McpConnectionOriginResource
+    /** Where outbound MCP HTTP connections originate. */
+    @JsonProperty("connection_origin") val connectionOrigin: McpConnectionOriginResource,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `mcp`.
- */
+/** The type of the object. Always `mcp`. */
 enum class PersistedAgentToolResourceMcpTypeEnum(@JsonValue val value: String) {
     MCP("mcp");
 
@@ -629,30 +520,22 @@ enum class PersistedAgentToolResourceMcpTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Enables notes in a project-owned memory store.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Enables notes in a project-owned memory store. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceMemory(
-    /**
-     * The type of the object. Always `memory`.
-     */
+    /** The type of the object. Always `memory`. */
     val type: PersistedAgentToolResourceMemoryTypeEnum,
-    /**
-     * Share an existing store in this project, or omit to create a store for the session.
-     */
+    /** Share an existing store in this project, or omit to create a store for the session. */
     @get:JsonInclude @JsonProperty("store_id") val storeId: String?,
-    /**
-     * Additional instructions for this memory store.
-     */
+    /** Additional instructions for this memory store. */
     @get:JsonInclude val instructions: String?,
-    /**
-     * Deprecated response alias for `store_id`.
-     */
-    @JsonProperty("memory_store_id") val memoryStoreId: String? = null
+    /** Deprecated response alias for `store_id`. */
+    @JsonProperty("memory_store_id") val memoryStoreId: String? = null,
 ) : SdkResource(), PersistedAgentToolResource

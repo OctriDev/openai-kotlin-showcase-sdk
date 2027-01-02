@@ -23,34 +23,30 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Configuration for a code interpreter container. Optionally specify the IDs of the files to run the code on.
+ * Configuration for a code interpreter container. Optionally specify the IDs of the files to run
+ * the code on.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutoCodeInterpreterToolParam(
-    /**
-     * Always `auto`.
-     */
+    /** Always `auto`. */
     val type: AutoCodeInterpreterToolParamTypeEnum,
-    /**
-     * An optional list of uploaded files to make available to your code.
-     */
+    /** An optional list of uploaded files to make available to your code. */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     @JsonProperty("memory_limit") val memoryLimit: ContainerMemoryLimit? = null,
+    /** Network access policy for the container. */
+    @JsonProperty("network_policy")
+    val networkPolicy: AutoCodeInterpreterToolParamNetworkPolicy? = null,
     /**
-     * Network access policy for the container.
+     * The fields to send as null, such as `AutoCodeInterpreterToolParam::memoryLimit`. Any other
+     * null is left out.
      */
-    @JsonProperty("network_policy") val networkPolicy: AutoCodeInterpreterToolParamNetworkPolicy? = null,
-    /** The fields to send as null, such as `AutoCodeInterpreterToolParam::memoryLimit`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AutoCodeInterpreterToolParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<AutoCodeInterpreterToolParam, Any?>> = emptySet(),
 ) : SdkResource(), CodeInterpreterToolContainer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Always `auto`.
- */
+/** Always `auto`. */
 enum class AutoCodeInterpreterToolParamTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -59,16 +55,18 @@ enum class AutoCodeInterpreterToolParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ContainerMemoryLimit private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerMemoryLimit && value == other.value
+class ContainerMemoryLimit private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerMemoryLimit && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,28 +77,22 @@ class ContainerMemoryLimit private constructor(
         @JvmField val V64G = ContainerMemoryLimit("64g")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerMemoryLimit(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerMemoryLimit(value)
     }
 }
 
-/**
- * The image output from the code interpreter.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The image output from the code interpreter. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeInterpreterOutputImage(
-    /**
-     * The type of the output. Always `image`.
-     */
+    /** The type of the output. Always `image`. */
     val type: CodeInterpreterOutputImageTypeEnum,
-    /**
-     * The URL of the image output from the code interpreter.
-     */
-    val url: String
+    /** The URL of the image output from the code interpreter. */
+    val url: String,
 ) : SdkResource(), CodeInterpreterToolCallOutputsItem
 
-/**
- * The type of the output. Always `image`.
- */
+/** The type of the output. Always `image`. */
 enum class CodeInterpreterOutputImageTypeEnum(@JsonValue val value: String) {
     IMAGE("image");
 
@@ -109,29 +101,23 @@ enum class CodeInterpreterOutputImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The logs output from the code interpreter.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The logs output from the code interpreter. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeInterpreterOutputLogs(
-    /**
-     * The type of the output. Always `logs`.
-     */
+    /** The type of the output. Always `logs`. */
     val type: CodeInterpreterOutputLogsTypeEnum,
-    /**
-     * The logs output from the code interpreter.
-     */
-    val logs: String
+    /** The logs output from the code interpreter. */
+    val logs: String,
 ) : SdkResource(), CodeInterpreterToolCallOutputsItem
 
-/**
- * The type of the output. Always `logs`.
- */
+/** The type of the output. Always `logs`. */
 enum class CodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     LOGS("logs");
 
@@ -140,8 +126,9 @@ enum class CodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -149,26 +136,31 @@ enum class CodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CodeInterpreterToolCallOutputsItem.Unknown::class
+    defaultImpl = CodeInterpreterToolCallOutputsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CodeInterpreterOutputLogs::class, name = "logs"),
-    JsonSubTypes.Type(value = CodeInterpreterOutputImage::class, name = "image")
+    JsonSubTypes.Type(value = CodeInterpreterOutputImage::class, name = "image"),
 )
 sealed interface CodeInterpreterToolCallOutputsItem {
-    /** A [CodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CodeInterpreterToolCallOutputsItem {
+    /**
+     * A [CodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CodeInterpreterToolCallOutputsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * The code interpreter container. Can be a container ID or an object that specifies uploaded file IDs to make available
- * to your code, along with an optional `memory_limit` setting.
+ * The code interpreter container. Can be a container ID or an object that specifies uploaded file
+ * IDs to make available to your code, along with an optional `memory_limit` setting.
  */
 @JsonDeserialize(using = CodeInterpreterToolContainer.Deserializer::class)
 sealed interface CodeInterpreterToolContainer {
@@ -180,9 +172,8 @@ sealed interface CodeInterpreterToolContainer {
         ): CodeInterpreterToolContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CodeInterpreterToolContainer>> = listOf(
-                AutoCodeInterpreterToolParam::class.java
-            )
+            val objectTypes: List<Class<out CodeInterpreterToolContainer>> =
+                listOf(AutoCodeInterpreterToolParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -191,16 +182,20 @@ sealed interface CodeInterpreterToolContainer {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CodeInterpreterToolContainer::class.java,
-                    "no CodeInterpreterToolContainer branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CodeInterpreterToolContainer::class.java,
+                        "no CodeInterpreterToolContainer branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CodeInterpreterToolContainer
 
     companion object {

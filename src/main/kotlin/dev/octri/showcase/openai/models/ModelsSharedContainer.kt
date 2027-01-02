@@ -12,27 +12,30 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContainerAutoParamNetworkPolicy.Unknown::class
+    defaultImpl = ContainerAutoParamNetworkPolicy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContainerNetworkPolicyDisabledParam::class, name = "disabled"),
-    JsonSubTypes.Type(value = ContainerNetworkPolicyAllowlistParam::class, name = "allowlist")
+    JsonSubTypes.Type(value = ContainerNetworkPolicyAllowlistParam::class, name = "allowlist"),
 )
 sealed interface ContainerAutoParamNetworkPolicy {
-    /** A [ContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContainerAutoParamNetworkPolicy {
+    /**
+     * A [ContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContainerAutoParamNetworkPolicy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -40,34 +43,33 @@ sealed interface ContainerAutoParamNetworkPolicy {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContainerAutoParamSkillsItem.Unknown::class
+    defaultImpl = ContainerAutoParamSkillsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = SkillReferenceParam::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = InlineSkillParam::class, name = "inline")
+    JsonSubTypes.Type(value = InlineSkillParam::class, name = "inline"),
 )
 sealed interface ContainerAutoParamSkillsItem {
-    /** A [ContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContainerAutoParamSkillsItem {
+    /**
+     * A [ContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContainerAutoParamSkillsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class ContainerNetworkPolicyDomainSecretParam(
-    /**
-     * The domain associated with the secret.
-     */
+    /** The domain associated with the secret. */
     val domain: String,
-    /**
-     * The name of the secret to inject for the domain.
-     */
+    /** The name of the secret to inject for the domain. */
     val name: String,
-    /**
-     * The secret value to inject for the domain.
-     */
-    val value: String
+    /** The secret value to inject for the domain. */
+    val value: String,
 ) : SdkResource()

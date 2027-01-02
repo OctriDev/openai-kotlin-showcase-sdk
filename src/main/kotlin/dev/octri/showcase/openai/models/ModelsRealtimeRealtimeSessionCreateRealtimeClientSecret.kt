@@ -19,8 +19,9 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide an integer between
- * 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens for a given model. Defaults to `inf`.
+ * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide
+ * an integer between 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens
+ * for a given model. Defaults to `inf`.
  */
 @JsonDeserialize(using = RealtimeSessionCreateResponseGAMaxOutputTokens.Deserializer::class)
 sealed interface RealtimeSessionCreateResponseGAMaxOutputTokens {
@@ -33,30 +34,40 @@ sealed interface RealtimeSessionCreateResponseGAMaxOutputTokens {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateResponseGAMaxOutputTokens::class.java,
-                    "no RealtimeSessionCreateResponseGAMaxOutputTokens branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateResponseGAMaxOutputTokens::class.java,
+                        "no RealtimeSessionCreateResponseGAMaxOutputTokens branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : RealtimeSessionCreateResponseGAMaxOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        RealtimeSessionCreateResponseGAMaxOutputTokens
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateResponseGAMaxOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RealtimeSessionCreateResponseGAMaxOutputTokens
 
     companion object {
         fun of(value: Long): RealtimeSessionCreateResponseGAMaxOutputTokens = LongValue(value)
+
         fun of(value: String): RealtimeSessionCreateResponseGAMaxOutputTokens = StringValue(value)
     }
 }
 
 /**
- * How the model chooses tools. Provide one of the string modes or force a specific function/MCP tool.
+ * How the model chooses tools. Provide one of the string modes or force a specific function/MCP
+ * tool.
  */
 @JsonDeserialize(using = RealtimeSessionCreateResponseGAToolChoice.Deserializer::class)
 sealed interface RealtimeSessionCreateResponseGAToolChoice {
@@ -68,63 +79,73 @@ sealed interface RealtimeSessionCreateResponseGAToolChoice {
         ): RealtimeSessionCreateResponseGAToolChoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out RealtimeSessionCreateResponseGAToolChoice>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function" -> ToolChoiceFunction::class.java
-                "mcp" -> ToolChoiceMCP::class.java
-                else -> null
-            }
+            val taggedType: Class<out RealtimeSessionCreateResponseGAToolChoice>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function" -> ToolChoiceFunction::class.java
+                    "mcp" -> ToolChoiceMCP::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out RealtimeSessionCreateResponseGAToolChoice>> = listOf(
-                ToolChoiceOptions::class.java,
-                ToolChoiceFunction::class.java,
-                ToolChoiceMCP::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out RealtimeSessionCreateResponseGAToolChoice>> =
+                listOf(
+                    ToolChoiceOptions::class.java,
+                    ToolChoiceFunction::class.java,
+                    ToolChoiceMCP::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [RealtimeSessionCreateResponseGAToolChoice] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeSessionCreateResponseGAToolChoice {
+    /**
+     * A [RealtimeSessionCreateResponseGAToolChoice] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeSessionCreateResponseGAToolChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeFunctionTool::class, name = "function"),
-    JsonSubTypes.Type(value = MCPTool::class, name = "mcp")
+    JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
 )
 sealed interface RealtimeSessionCreateResponseGAToolsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeSessionCreateResponseGATracingTracingConfiguration(
     /**
-     * The name of the workflow to attach to this trace. This is used to name the trace in the Traces Dashboard.
+     * The name of the workflow to attach to this trace. This is used to name the trace in the
+     * Traces Dashboard.
      */
     @JsonProperty("workflow_name") val workflowName: String? = null,
     /**
-     * The group id to attach to this trace to enable filtering and grouping in the Traces Dashboard.
+     * The group id to attach to this trace to enable filtering and grouping in the Traces
+     * Dashboard.
      */
     @JsonProperty("group_id") val groupId: String? = null,
     /**
      * The arbitrary metadata to attach to this trace to enable filtering in the Traces Dashboard.
      */
-    val metadata: Map<String, Any>? = null
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), RealtimeSessionCreateResponseGATracing
 
 /**
- * Realtime API can write session traces to the Traces Dashboard. Set to null to disable tracing. Once tracing is
- * enabled for a session, the configuration cannot be modified. `auto` will create a trace for the session with default
- * values for the workflow name, group id, and metadata.
+ * Realtime API can write session traces to the Traces Dashboard. Set to null to disable tracing.
+ * Once tracing is enabled for a session, the configuration cannot be modified. `auto` will create a
+ * trace for the session with default values for the workflow name, group id, and metadata.
  */
 @JsonDeserialize(using = RealtimeSessionCreateResponseGATracing.Deserializer::class)
 sealed interface RealtimeSessionCreateResponseGATracing {
@@ -136,9 +157,8 @@ sealed interface RealtimeSessionCreateResponseGATracing {
         ): RealtimeSessionCreateResponseGATracing {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RealtimeSessionCreateResponseGATracing>> = listOf(
-                RealtimeSessionCreateResponseGATracingTracingConfiguration::class.java
-            )
+            val objectTypes: List<Class<out RealtimeSessionCreateResponseGATracing>> =
+                listOf(RealtimeSessionCreateResponseGATracingTracingConfiguration::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -147,17 +167,22 @@ sealed interface RealtimeSessionCreateResponseGATracing {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateResponseGATracing::class.java,
-                    "no RealtimeSessionCreateResponseGATracing branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateResponseGATracing::class.java,
+                        "no RealtimeSessionCreateResponseGATracing branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateResponseGATracing
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RealtimeSessionCreateResponseGATracing
 
     companion object {
         fun of(value: String): RealtimeSessionCreateResponseGATracing = StringValue(value)

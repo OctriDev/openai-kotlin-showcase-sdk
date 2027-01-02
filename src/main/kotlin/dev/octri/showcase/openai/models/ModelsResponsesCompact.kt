@@ -14,37 +14,23 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class CompactResource(
-    /**
-     * The unique identifier for the compacted response.
-     */
+    /** The unique identifier for the compacted response. */
     val id: String,
-    /**
-     * The object type. Always `response.compaction`.
-     */
+    /** The object type. Always `response.compaction`. */
     @JsonProperty("object") val `object`: CompactResourceObjectEnum,
     @get:JsonInclude @JsonProperty("safety_identifier") val safetyIdentifier: String?,
-    /**
-     * The compacted list of output items.
-     */
+    /** The compacted list of output items. */
     val output: List<ItemField>,
-    /**
-     * Unix timestamp (in seconds) when the compacted conversation was created.
-     */
+    /** Unix timestamp (in seconds) when the compacted conversation was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Token accounting for the compaction pass, including cached, reasoning, and total tokens.
-     */
+    /** Token accounting for the compaction pass, including cached, reasoning, and total tokens. */
     val usage: ResponseUsage,
     val image: ResolvedImageOptions? = null,
-    /**
-     * The service tier used for compaction, when reported.
-     */
-    @JsonProperty("service_tier") val serviceTier: String? = null
+    /** The service tier used for compaction, when reported. */
+    @JsonProperty("service_tier") val serviceTier: String? = null,
 ) : SdkResource()
 
-/**
- * The object type. Always `response.compaction`.
- */
+/** The object type. Always `response.compaction`. */
 enum class CompactResourceObjectEnum(@JsonValue val value: String) {
     RESPONSE_COMPACTION("response.compaction");
 
@@ -53,41 +39,40 @@ enum class CompactResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CompactResponseMethodPublicBodyRequest(
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project.
      */
     @get:JsonInclude val model: ModelIdsCompaction?,
     val input: InputParamRequest? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     val instructions: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
-    /**
-     * A list of tools that the model may call while generating the response.
-     */
+    /** A list of tools that the model may call while generating the response. */
     val tools: List<Tool>? = null,
     val reasoning: Reasoning? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: ImageOptionsParam? = null,
     @JsonProperty("prompt_cache_key") val promptCacheKey: String? = null,
-    @JsonProperty("prompt_cache_retention") val promptCacheRetention: PromptCacheRetentionEnum? = null,
+    @JsonProperty("prompt_cache_retention")
+    val promptCacheRetention: PromptCacheRetentionEnum? = null,
     @JsonProperty("prompt_cache_options") val promptCacheOptions: PromptCacheOptionsParam? = null,
     @JsonProperty("service_tier") val serviceTier: ServiceTierEnum? = null,
     /**
-     * The fields to send as null, such as `CompactResponseMethodPublicBodyRequest::input`. Any other null is left out.
+     * The fields to send as null, such as `CompactResponseMethodPublicBodyRequest::input`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CompactResponseMethodPublicBodyRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<CompactResponseMethodPublicBodyRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

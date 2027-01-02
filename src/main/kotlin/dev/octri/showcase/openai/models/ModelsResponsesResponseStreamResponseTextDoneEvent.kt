@@ -11,44 +11,27 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Emitted when text content is finalized.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when text content is finalized. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextDoneEvent(
-    /**
-     * The type of the event. Always `response.output_text.done`.
-     */
+    /** The type of the event. Always `response.output_text.done`. */
     val type: ResponseTextDoneEventTypeEnum,
-    /**
-     * The ID of the output item that the text content is finalized.
-     */
+    /** The ID of the output item that the text content is finalized. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the text content is finalized.
-     */
+    /** The index of the output item that the text content is finalized. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that the text content is finalized.
-     */
+    /** The index of the content part that the text content is finalized. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text content that is finalized.
-     */
+    /** The text content that is finalized. */
     val text: String,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The log probabilities of the tokens in the delta.
-     */
-    val logprobs: List<ResponseLogProb>
+    /** The log probabilities of the tokens in the delta. */
+    val logprobs: List<ResponseLogProb>,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.output_text.done`.
- */
+/** The type of the event. Always `response.output_text.done`. */
 enum class ResponseTextDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_DONE("response.output_text.done");
 
@@ -57,37 +40,27 @@ enum class ResponseTextDoneEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a web search call is completed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is completed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchCallCompletedEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.completed`.
-     */
+    /** The type of the event. Always `response.web_search_call.completed`. */
     val type: ResponseWebSearchCallCompletedEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of the web search call being processed. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.web_search_call.completed`.
- */
+/** The type of the event. Always `response.web_search_call.completed`. */
 enum class ResponseWebSearchCallCompletedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_WEB_SEARCH_CALL_COMPLETED("response.web_search_call.completed");
 
@@ -96,37 +69,27 @@ enum class ResponseWebSearchCallCompletedEventTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a web search call is initiated.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is initiated. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchCallInProgressEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.in_progress`.
-     */
+    /** The type of the event. Always `response.web_search_call.in_progress`. */
     val type: ResponseWebSearchCallInProgressEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of the web search call being processed. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.web_search_call.in_progress`.
- */
+/** The type of the event. Always `response.web_search_call.in_progress`. */
 enum class ResponseWebSearchCallInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_WEB_SEARCH_CALL_IN_PROGRESS("response.web_search_call.in_progress");
 
@@ -135,37 +98,27 @@ enum class ResponseWebSearchCallInProgressEventTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a web search call is executing.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a web search call is executing. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchCallSearchingEvent(
-    /**
-     * The type of the event. Always `response.web_search_call.searching`.
-     */
+    /** The type of the event. Always `response.web_search_call.searching`. */
     val type: ResponseWebSearchCallSearchingEventTypeEnum,
-    /**
-     * The index of the output item that the web search call is associated with.
-     */
+    /** The index of the output item that the web search call is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique ID for the output item associated with the web search call.
-     */
+    /** Unique ID for the output item associated with the web search call. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of the web search call being processed.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of the web search call being processed. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.web_search_call.searching`.
- */
+/** The type of the event. Always `response.web_search_call.searching`. */
 enum class ResponseWebSearchCallSearchingEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_WEB_SEARCH_CALL_SEARCHING("response.web_search_call.searching");
 
@@ -174,7 +127,8 @@ enum class ResponseWebSearchCallSearchingEventTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

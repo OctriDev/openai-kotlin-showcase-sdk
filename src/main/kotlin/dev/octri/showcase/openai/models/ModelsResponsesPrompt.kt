@@ -13,12 +13,15 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheComparisonResponseNotFoundDiagnosticsBody(
     val type: PromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum
 ) : SdkResource(), PromptCacheDiagnostics
 
-enum class PromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
+enum class PromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(
+    @JsonValue val value: String
+) {
     COMPARISON_RESPONSE_NOT_FOUND("comparison_response_not_found");
 
     override fun toString() = value
@@ -26,44 +29,45 @@ enum class PromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Prompt cache diagnostics requested for this response.
- */
+/** Prompt cache diagnostics requested for this response. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PromptCacheDiagnostics.Unknown::class
+    defaultImpl = PromptCacheDiagnostics.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PromptCacheMissDiagnosticsBody::class, name = "cache_miss"),
     JsonSubTypes.Type(value = PromptCacheHitDiagnosticsBody::class, name = "cache_hit"),
     JsonSubTypes.Type(
         value = PromptCacheComparisonResponseNotFoundDiagnosticsBody::class,
-        name = "comparison_response_not_found"
+        name = "comparison_response_not_found",
     ),
-    JsonSubTypes.Type(value = PromptCacheUnavailableDiagnosticsBody::class, name = "unavailable")
+    JsonSubTypes.Type(value = PromptCacheUnavailableDiagnosticsBody::class, name = "unavailable"),
 )
 sealed interface PromptCacheDiagnostics {
     /** A [PromptCacheDiagnostics] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PromptCacheDiagnostics {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PromptCacheDiagnostics {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class PromptCacheHitDiagnosticsBody(
-    val type: PromptCacheHitDiagnosticsBodyTypeEnum
-) : SdkResource(), PromptCacheDiagnostics
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class PromptCacheHitDiagnosticsBody(val type: PromptCacheHitDiagnosticsBodyTypeEnum) :
+    SdkResource(), PromptCacheDiagnostics
 
 enum class PromptCacheHitDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
     CACHE_HIT("cache_hit");
@@ -73,26 +77,22 @@ enum class PromptCacheHitDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheMissDiagnosticsBody(
     val type: PromptCacheMissDiagnosticsBodyTypeEnum,
-    /**
-     * The reason prompt cache reuse did not occur.
-     */
+    /** The reason prompt cache reuse did not occur. */
     val reason: CacheMissReasonTypeEnum,
-    /**
-     * The estimated number of input tokens affected after the first detected divergence.
-     */
+    /** The estimated number of input tokens affected after the first detected divergence. */
     @JsonProperty("cache_missed_tokens") val cacheMissedTokens: Long,
-    /**
-     * The raw token count of the reusable prefix in the compared response.
-     */
-    @JsonProperty("comparison_reusable_tokens") val comparisonReusableTokens: Long? = null
+    /** The raw token count of the reusable prefix in the compared response. */
+    @JsonProperty("comparison_reusable_tokens") val comparisonReusableTokens: Long? = null,
 ) : SdkResource(), PromptCacheDiagnostics
 
 enum class PromptCacheMissDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
@@ -103,16 +103,18 @@ enum class PromptCacheMissDiagnosticsBodyTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CacheMissReasonTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CacheMissReasonTypeEnum && value == other.value
+class CacheMissReasonTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CacheMissReasonTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,33 +130,30 @@ class CacheMissReasonTypeEnum private constructor(
         @JvmField val SERVICE_TIER_CHANGED = CacheMissReasonTypeEnum("service_tier_changed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CacheMissReasonTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CacheMissReasonTypeEnum(value)
     }
 }
 
 /**
- * The prompt-caching options that were applied to the response. Supported for `gpt-5.6` and later models.
+ * The prompt-caching options that were applied to the response. Supported for `gpt-5.6` and later
+ * models.
  */
 data class PromptCacheOptions(
-    /**
-     * The minimum lifetime applied to each cache breakpoint.
-     */
+    /** The minimum lifetime applied to each cache breakpoint. */
     val ttl: PromptCacheOptionsTtlEnum,
-    /**
-     * Whether implicit prompt-cache breakpoints were enabled.
-     */
+    /** Whether implicit prompt-cache breakpoints were enabled. */
     val mode: PromptCacheModeEnum,
-    @JsonProperty("comparison_response_id") val comparisonResponseId: String? = null
+    @JsonProperty("comparison_response_id") val comparisonResponseId: String? = null,
 ) : SdkResource()
 
-/**
- * The minimum lifetime applied to each cache breakpoint.
- */
-class PromptCacheOptionsTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromptCacheOptionsTtlEnum && value == other.value
+/** The minimum lifetime applied to each cache breakpoint. */
+class PromptCacheOptionsTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromptCacheOptionsTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,15 +162,16 @@ class PromptCacheOptionsTtlEnum private constructor(
         @JvmField val V12H = PromptCacheOptionsTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheOptionsTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheOptionsTtlEnum(value)
     }
 }
 
-class PromptCacheModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PromptCacheModeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PromptCacheModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -180,11 +180,13 @@ class PromptCacheModeEnum private constructor(
         @JvmField val EXPLICIT = PromptCacheModeEnum("explicit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheModeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheUnavailableDiagnosticsBody(
     val type: PromptCacheUnavailableDiagnosticsBodyTypeEnum
 ) : SdkResource(), PromptCacheDiagnostics
@@ -197,7 +199,8 @@ enum class PromptCacheUnavailableDiagnosticsBodyTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

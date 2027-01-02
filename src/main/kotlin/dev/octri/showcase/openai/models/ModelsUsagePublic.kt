@@ -13,7 +13,7 @@ data class PublicOrganizationCostBucketModel(
     @JsonProperty("object") val `object`: PublicOrganizationCostBucketModelObjectEnum,
     @JsonProperty("start_time") val startTime: Long,
     @JsonProperty("end_time") val endTime: Long,
-    val results: List<PublicOrganizationCostResultModel>
+    val results: List<PublicOrganizationCostResultModel>,
 ) : SdkResource()
 
 enum class PublicOrganizationCostBucketModelObjectEnum(@JsonValue val value: String) {
@@ -24,8 +24,9 @@ enum class PublicOrganizationCostBucketModelObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -43,7 +44,7 @@ data class PublicOrganizationCostResultModel(
     @JsonProperty("user_id") val userId: String? = null,
     @JsonProperty("api_key_id") val apiKeyId: String? = null,
     val quantity: Double? = null,
-    @JsonProperty("quantity_unit") val quantityUnit: OrganizationCostQuantityUnit? = null
+    @JsonProperty("quantity_unit") val quantityUnit: OrganizationCostQuantityUnit? = null,
 ) : SdkResource()
 
 enum class PublicOrganizationCostResultModelObjectEnum(@JsonValue val value: String) {
@@ -54,8 +55,9 @@ enum class PublicOrganizationCostResultModelObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -63,7 +65,7 @@ data class PublicOrganizationCostsResource(
     @JsonProperty("object") val `object`: PublicOrganizationCostsResourceObjectEnum,
     val data: List<PublicOrganizationCostBucketModel>,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 enum class PublicOrganizationCostsResourceObjectEnum(@JsonValue val value: String) {
@@ -74,7 +76,8 @@ enum class PublicOrganizationCostsResourceObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -9,28 +9,18 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Settings for compacting the agent's context.
- */
+/** Settings for compacting the agent's context. */
 data class CompactionParam(
-    /**
-     * Accepted for compatibility and ignored. Context compaction is always blocking.
-     */
+    /** Accepted for compatibility and ignored. Context compaction is always blocking. */
     val async: Boolean? = null,
     /** The fields to send as null, such as `CompactionParam::async`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CompactionParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CompactionParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The effective settings for compacting the agent's context.
- */
+/** The effective settings for compacting the agent's context. */
 data class CompactionResource(
-    /**
-     * Always false. Context compaction is blocking.
-     */
+    /** Always false. Context compaction is blocking. */
     val async: Boolean
 ) : SdkResource()

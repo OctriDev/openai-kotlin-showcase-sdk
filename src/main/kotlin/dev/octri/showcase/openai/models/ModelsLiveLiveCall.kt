@@ -12,77 +12,65 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Accept an incoming SIP call with Live startup configuration.
- */
+/** Accept an incoming SIP call with Live startup configuration. */
 data class LiveCallAcceptRequest(
-    /**
-     * Model and startup configuration for the Live session that answers the incoming SIP call.
-     */
+    /** Model and startup configuration for the Live session that answers the incoming SIP call. */
     val session: LiveCallAcceptSession
 ) : SdkResource()
 
-/**
- * Accept an incoming SIP call with Live startup configuration.
- */
+/** Accept an incoming SIP call with Live startup configuration. */
 data class LiveCallAcceptRequestRequest(
-    /**
-     * Model and startup configuration for the Live session that answers the incoming SIP call.
-     */
+    /** Model and startup configuration for the Live session that answers the incoming SIP call. */
     val session: LiveCallAcceptSessionRequest
 ) : SdkResource()
 
 /**
- * Startup configuration for accepting an incoming Live SIP call. Follow the Live prompting guide when writing frontend
- * and backend instructions.
+ * Startup configuration for accepting an incoming Live SIP call. Follow the Live prompting guide
+ * when writing frontend and backend instructions.
  */
 data class LiveCallAcceptSession(
-    /**
-     * The Live model to use for the accepted call.
-     */
+    /** The Live model to use for the accepted call. */
     val model: ModelIdsLive,
-    /**
-     * The session type. Always `live`.
-     */
+    /** The session type. Always `live`. */
     val type: LiveCallAcceptSessionTypeEnum,
     @JsonProperty("safety_identifier") val safetyIdentifier: SafetyIdentifier? = null,
     val instructions: Instructions? = null,
     /**
-     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the
-     * caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses
-     * to think. Immutable after startup.
+     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the
+     * model gives the caller more time to continue speaking. With `high`, the model may reply
+     * sooner or interrupt a caller who pauses to think. Immutable after startup.
      */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness? = null,
     /**
-     * Startup audio output configuration. SIP negotiates the media format; audio.format is only accepted for primary
-     * WebSockets. Voice cannot change after startup.
+     * Startup audio output configuration. SIP negotiates the media format; audio.format is only
+     * accepted for primary WebSockets. Voice cannot change after startup.
      */
     val audio: LiveMediaSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: Delegation? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: Triggers? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Store? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
-    val input: Input? = null
+    val input: Input? = null,
 ) : SdkResource()
 
-/**
- * The session type. Always `live`.
- */
+/** The session type. Always `live`. */
 enum class LiveCallAcceptSessionTypeEnum(@JsonValue val value: String) {
     LIVE("live");
 
@@ -91,16 +79,17 @@ enum class LiveCallAcceptSessionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveSpeechEagerness private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveSpeechEagerness private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LiveSpeechEagerness && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,68 +99,62 @@ class LiveSpeechEagerness private constructor(
         @JvmField val HIGH = LiveSpeechEagerness("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveSpeechEagerness(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveSpeechEagerness(value)
     }
 }
 
-/**
- * Model and startup configuration for the Live session that answers the incoming SIP call.
- */
+/** Model and startup configuration for the Live session that answers the incoming SIP call. */
 data class LiveCallAcceptSessionRequest(
-    /**
-     * The Live model to use for the accepted call.
-     */
+    /** The Live model to use for the accepted call. */
     val model: ModelIdsLive,
-    /**
-     * The session type. Always `live`.
-     */
+    /** The session type. Always `live`. */
     val type: LiveCallAcceptSessionRequestTypeEnum,
     @JsonProperty("safety_identifier") val safetyIdentifier: SafetyIdentifier? = null,
     val instructions: Instructions? = null,
     /**
-     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the
-     * caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses
-     * to think. Immutable after startup.
+     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the
+     * model gives the caller more time to continue speaking. With `high`, the model may reply
+     * sooner or interrupt a caller who pauses to think. Immutable after startup.
      */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness? = null,
     /**
-     * Startup audio output configuration. SIP negotiates the media format; audio.format is only accepted for primary
-     * WebSockets. Voice cannot change after startup.
+     * Startup audio output configuration. SIP negotiates the media format; audio.format is only
+     * accepted for primary WebSockets. Voice cannot change after startup.
      */
     val audio: LiveMediaSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: DelegationRequest? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: Triggers? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Store? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
     val input: Input? = null,
     /**
-     * The fields to send as null, such as `LiveCallAcceptSessionRequest::safetyIdentifier`. Any other null is left out.
+     * The fields to send as null, such as `LiveCallAcceptSessionRequest::safetyIdentifier`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveCallAcceptSessionRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<LiveCallAcceptSessionRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The session type. Always `live`.
- */
+/** The session type. Always `live`. */
 enum class LiveCallAcceptSessionRequestTypeEnum(@JsonValue val value: String) {
     LIVE("live");
 
@@ -180,14 +163,13 @@ enum class LiveCallAcceptSessionRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Parameters used to transfer a Live SIP call to another destination.
- */
+/** Parameters used to transfer a Live SIP call to another destination. */
 data class LiveCallReferRequest(
     /**
      * Nonblank URI for the SIP Refer-To header, such as tel:+14155550123 or sip:agent@example.com.
@@ -195,12 +177,8 @@ data class LiveCallReferRequest(
     @JsonProperty("target_uri") val targetUri: TargetUri
 ) : SdkResource()
 
-/**
- * Parameters used to reject an incoming Live SIP call.
- */
+/** Parameters used to reject an incoming Live SIP call. */
 data class LiveCallRejectRequest(
-    /**
-     * SIP rejection status sent to the caller. This field is required.
-     */
+    /** SIP rejection status sent to the caller. This field is required. */
     @JsonProperty("status_code") val statusCode: Long
 ) : SdkResource()

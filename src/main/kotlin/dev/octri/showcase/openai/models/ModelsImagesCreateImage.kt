@@ -18,115 +18,121 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class CreateImageRequest(
-    /**
-     * A text description of the desired image(s). The maximum length is 32000 characters.
-     */
+    /** A text description of the desired image(s). The maximum length is 32000 characters. */
     val prompt: String,
     /**
-     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail. Specify the model
-     * explicitly.
+     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+     * Specify the model explicitly.
      */
     val model: String,
     /**
-     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported
-     * with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not
-     * support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for
-     * the selected model.
+     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when
+     * omitted. Only supported with output_format=gif. The requested size must satisfy the selected
+     * model's GIF size limits. GIF output does not support streaming, partial images, masks, or
+     * custom output compression. Requires access to the GIF preview for the selected model.
      */
     @JsonProperty("frame_count") val frameCount: FrameCount? = null,
     /**
-     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10
-     * ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
+     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output
+     * rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only
+     * supported with output_format=gif.
      */
     @JsonProperty("frame_duration_ms") val frameDurationMs: FrameDurationMs? = null,
     /**
-     * Computation spent planning the image, independently of rendering quality. Uses the image model's configured
-     * default when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning.
+     * Computation spent planning the image, independently of rendering quality. Uses the image
+     * model's configured default when omitted. For SVG output, controls the reference image,
+     * independently of the SVG author's reasoning.
      */
     val complexity: Complexity? = null,
     /**
-     * Selects the model and reasoning effort used to author SVG output. Requires output_format=svg and access to SVG
-     * model selection. When model selection is enabled, supply svg.model. When model selection is disabled, omit this
-     * object. The top-level model selects the image model that creates the reference image. SVG generation requires n=1
-     * and does not support streaming, partial images, prompt_rewriter, or output_compression.
+     * Selects the model and reasoning effort used to author SVG output. Requires output_format=svg
+     * and access to SVG model selection. When model selection is enabled, supply svg.model. When
+     * model selection is disabled, omit this object. The top-level model selects the image model
+     * that creates the reference image. SVG generation requires n=1 and does not support streaming,
+     * partial images, prompt_rewriter, or output_compression.
      */
     val svg: Svg? = null,
-    /**
-     * The number of images to generate. Must be between 1 and 10.
-     */
+    /** The number of images to generate. Must be between 1 and 10. */
     val n: Long? = null,
     /**
-     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare
-     * also support `xhigh` and `max`.
+     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5
+     * Sunburst and Flare also support `xhigh` and `max`.
      */
     val quality: CreateImageRequestQualityPresetEnum? = null,
     /**
-     * Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
-     * base64-encoded images.
+     * Legacy response format parameter for retired image models. Unsupported for GPT image models,
+     * which always return base64-encoded images.
      */
-    @JsonProperty("response_format") val responseFormat: CreateImageRequestResponseFormatEnum? = null,
+    @JsonProperty("response_format")
+    val responseFormat: CreateImageRequestResponseFormatEnum? = null,
     /**
-     * The format in which the generated images are returned. This parameter is only supported for the GPT image models.
+     * The format in which the generated images are returned. This parameter is only supported for
+     * the GPT image models.
      */
     @JsonProperty("output_format") val outputFormat: ImagesApiOutputFormat? = null,
     /**
-     * The compression level (0-100%) for the generated images. This parameter is only supported for the GPT image
-     * models with the `webp` or `jpeg` output formats, and defaults to 100.
+     * The compression level (0-100%) for the generated images. This parameter is only supported for
+     * the GPT image models with the `webp` or `jpeg` output formats, and defaults to 100.
      */
     @JsonProperty("output_compression") val outputCompression: Long? = null,
     /**
-     * Generate the image in streaming mode. Defaults to `false`. See the Image generation guide for more information.
-     * This parameter is only supported for the GPT image models.
+     * Generate the image in streaming mode. Defaults to `false`. See the Image generation guide for
+     * more information. This parameter is only supported for the GPT image models.
      */
     val stream: Boolean? = null,
     @JsonProperty("partial_images") val partialImages: PartialImages? = null,
     /**
-     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`. Sunburst and Flare also
-     * support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21`
-     * models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of
-     * 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
+     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+     * Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The
+     * deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their
+     * scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840
+     * pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
      * total. For GPT Image 2.5,…
      */
     val size: String? = null,
     /**
-     * Control the content-moderation level for images generated by the GPT image models. Must be either `low` for less
-     * restrictive filtering or `auto` (default value).
+     * Control the content-moderation level for images generated by the GPT image models. Must be
+     * either `low` for less restrictive filtering or `auto` (default value).
      */
     val moderation: CreateImageRequestModerationPresetEnum? = null,
     /**
-     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as
-     * GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
+     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a
+     * supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or
+     * `webp`.
      */
     val background: CreateImageRequestBackgroundPresetEnum? = null,
     /**
-     * Legacy style parameter for retired image models. Unsupported for GPT image models; describe the desired style in
-     * the prompt instead.
+     * Legacy style parameter for retired image models. Unsupported for GPT image models; describe
+     * the desired style in the prompt instead.
      */
     val style: CreateImageRequestStyleEnum? = null,
     /**
-     * A stable identifier for an end user in your organization, used for safety monitoring and abuse detection. Hash a
-     * username or email address to avoid sending identifying information. A non-empty value takes precedence over the
-     * deprecated `user` parameter. If omitted, null, or empty, the API uses `user` when available. Learn more.
+     * A stable identifier for an end user in your organization, used for safety monitoring and
+     * abuse detection. Hash a username or email address to avoid sending identifying information. A
+     * non-empty value takes precedence over the deprecated `user` parameter. If omitted, null, or
+     * empty, the API uses `user` when available. Learn more.
      */
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     /**
-     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward compatibility and is
-     * used when `safety_identifier` is omitted, null, or empty. Learn more.
+     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward
+     * compatibility and is used when `safety_identifier` is omitted, null, or empty. Learn more.
      */
     val user: String? = null,
-    /** The fields to send as null, such as `CreateImageRequest::frameCount`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateImageRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateImageRequest::frameCount`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateImageRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class CreateImageRequestQualityPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestQualityPresetEnum && value == other.value
+class CreateImageRequestQualityPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestQualityPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,19 +147,21 @@ class CreateImageRequestQualityPresetEnum private constructor(
         @JvmField val HD = CreateImageRequestQualityPresetEnum("hd")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestQualityPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestQualityPresetEnum(value)
     }
 }
 
 /**
- * Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
- * base64-encoded images.
+ * Legacy response format parameter for retired image models. Unsupported for GPT image models,
+ * which always return base64-encoded images.
  */
-class CreateImageRequestResponseFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestResponseFormatEnum && value == other.value
+class CreateImageRequestResponseFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestResponseFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -162,15 +170,17 @@ class CreateImageRequestResponseFormatEnum private constructor(
         @JvmField val B64_JSON = CreateImageRequestResponseFormatEnum("b64_json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestResponseFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestResponseFormatEnum(value)
     }
 }
 
-class CreateImageRequestModerationPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestModerationPresetEnum && value == other.value
+class CreateImageRequestModerationPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestModerationPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,15 +189,17 @@ class CreateImageRequestModerationPresetEnum private constructor(
         @JvmField val AUTO = CreateImageRequestModerationPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestModerationPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestModerationPresetEnum(value)
     }
 }
 
-class CreateImageRequestBackgroundPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestBackgroundPresetEnum && value == other.value
+class CreateImageRequestBackgroundPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestBackgroundPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -197,19 +209,21 @@ class CreateImageRequestBackgroundPresetEnum private constructor(
         @JvmField val AUTO = CreateImageRequestBackgroundPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestBackgroundPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestBackgroundPresetEnum(value)
     }
 }
 
 /**
- * Legacy style parameter for retired image models. Unsupported for GPT image models; describe the desired style in the
- * prompt instead.
+ * Legacy style parameter for retired image models. Unsupported for GPT image models; describe the
+ * desired style in the prompt instead.
  */
-class CreateImageRequestStyleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageRequestStyleEnum && value == other.value
+class CreateImageRequestStyleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageRequestStyleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -218,63 +232,45 @@ class CreateImageRequestStyleEnum private constructor(
         @JvmField val NATURAL = CreateImageRequestStyleEnum("natural")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageRequestStyleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageRequestStyleEnum(value)
     }
 }
 
-/**
- * Emitted when image generation has completed and the final image is available.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when image generation has completed and the final image is available. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageGenCompletedEvent(
-    /**
-     * The type of the event. Always `image_generation.completed`.
-     */
+    /** The type of the event. Always `image_generation.completed`. */
     val type: ImageGenCompletedEventTypeEnum,
-    /**
-     * Base64-encoded image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded image data, suitable for rendering as an image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The Unix timestamp when the event was created.
-     */
+    /** The Unix timestamp when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
-     */
+    /** The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`. */
     val size: String,
-    /**
-     * The quality setting for the generated image.
-     */
+    /** The quality setting for the generated image. */
     val quality: ImageGenCompletedEventQualityEnum,
-    /**
-     * The background setting for the generated image.
-     */
+    /** The background setting for the generated image. */
     val background: ImageGenCompletedEventBackgroundEnum,
-    /**
-     * The output format for the generated image.
-     */
+    /** The output format for the generated image. */
     @JsonProperty("output_format") val outputFormat: ImageGenCompletedEventOutputFormatEnum,
-    /**
-     * For the GPT image models only, the token usage information for the image generation.
-     */
+    /** For the GPT image models only, the token usage information for the image generation. */
     val usage: ImagesUsage,
     /**
-     * The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the
-     * endpoint’s default model ID.
+     * The model used to generate the image. The API may return a dated snapshot in place of the
+     * requested alias or the endpoint’s default model ID.
      */
     val model: ModelValue? = null,
     /**
-     * The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty
-     * `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null,
-     * or empty.
+     * The effective safety identifier used for safety monitoring and abuse detection. This is the
+     * non-empty `safety_identifier` from the request, or the deprecated `user` value when
+     * `safety_identifier` is omitted, null, or empty.
      */
-    @JsonProperty("safety_identifier") val safetyIdentifier: String? = null
+    @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
 ) : SdkResource(), ImageGenStreamEvent
 
-/**
- * The type of the event. Always `image_generation.completed`.
- */
+/** The type of the event. Always `image_generation.completed`. */
 enum class ImageGenCompletedEventTypeEnum(@JsonValue val value: String) {
     IMAGE_GENERATION_COMPLETED("image_generation.completed");
 
@@ -283,19 +279,19 @@ enum class ImageGenCompletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The quality setting for the generated image.
- */
-class ImageGenCompletedEventQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenCompletedEventQualityEnum && value == other.value
+/** The quality setting for the generated image. */
+class ImageGenCompletedEventQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenCompletedEventQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -308,18 +304,18 @@ class ImageGenCompletedEventQualityEnum private constructor(
         @JvmField val AUTO = ImageGenCompletedEventQualityEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenCompletedEventQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenCompletedEventQualityEnum(value)
     }
 }
 
-/**
- * The background setting for the generated image.
- */
-class ImageGenCompletedEventBackgroundEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenCompletedEventBackgroundEnum && value == other.value
+/** The background setting for the generated image. */
+class ImageGenCompletedEventBackgroundEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenCompletedEventBackgroundEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -329,18 +325,18 @@ class ImageGenCompletedEventBackgroundEnum private constructor(
         @JvmField val AUTO = ImageGenCompletedEventBackgroundEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenCompletedEventBackgroundEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenCompletedEventBackgroundEnum(value)
     }
 }
 
-/**
- * The output format for the generated image.
- */
-class ImageGenCompletedEventOutputFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenCompletedEventOutputFormatEnum && value == other.value
+/** The output format for the generated image. */
+class ImageGenCompletedEventOutputFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenCompletedEventOutputFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,52 +346,34 @@ class ImageGenCompletedEventOutputFormatEnum private constructor(
         @JvmField val JPEG = ImageGenCompletedEventOutputFormatEnum("jpeg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenCompletedEventOutputFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenCompletedEventOutputFormatEnum(value)
     }
 }
 
-/**
- * Emitted when a partial image is available during image generation streaming.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a partial image is available during image generation streaming. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageGenPartialImageEvent(
-    /**
-     * The type of the event. Always `image_generation.partial_image`.
-     */
+    /** The type of the event. Always `image_generation.partial_image`. */
     val type: ImageGenPartialImageEventTypeEnum,
-    /**
-     * Base64-encoded partial image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded partial image data, suitable for rendering as an image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The Unix timestamp when the event was created.
-     */
+    /** The Unix timestamp when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
-     */
+    /** The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`. */
     val size: String,
-    /**
-     * The quality setting for the requested image.
-     */
+    /** The quality setting for the requested image. */
     val quality: ImageGenPartialImageEventQualityEnum,
-    /**
-     * The background setting for the requested image.
-     */
+    /** The background setting for the requested image. */
     val background: ImageGenPartialImageEventBackgroundEnum,
-    /**
-     * The output format for the requested image.
-     */
+    /** The output format for the requested image. */
     @JsonProperty("output_format") val outputFormat: ImageGenPartialImageEventOutputFormatEnum,
-    /**
-     * 0-based index for the partial image (streaming).
-     */
-    @JsonProperty("partial_image_index") val partialImageIndex: Long
+    /** 0-based index for the partial image (streaming). */
+    @JsonProperty("partial_image_index") val partialImageIndex: Long,
 ) : SdkResource(), ImageGenStreamEvent
 
-/**
- * The type of the event. Always `image_generation.partial_image`.
- */
+/** The type of the event. Always `image_generation.partial_image`. */
 enum class ImageGenPartialImageEventTypeEnum(@JsonValue val value: String) {
     IMAGE_GENERATION_PARTIAL_IMAGE("image_generation.partial_image");
 
@@ -404,19 +382,19 @@ enum class ImageGenPartialImageEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The quality setting for the requested image.
- */
-class ImageGenPartialImageEventQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventQualityEnum && value == other.value
+/** The quality setting for the requested image. */
+class ImageGenPartialImageEventQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -429,18 +407,19 @@ class ImageGenPartialImageEventQualityEnum private constructor(
         @JvmField val AUTO = ImageGenPartialImageEventQualityEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventQualityEnum(value)
     }
 }
 
-/**
- * The background setting for the requested image.
- */
-class ImageGenPartialImageEventBackgroundEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageGenPartialImageEventBackgroundEnum && value == other.value
+/** The background setting for the requested image. */
+class ImageGenPartialImageEventBackgroundEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageGenPartialImageEventBackgroundEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -450,19 +429,19 @@ class ImageGenPartialImageEventBackgroundEnum private constructor(
         @JvmField val AUTO = ImageGenPartialImageEventBackgroundEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventBackgroundEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventBackgroundEnum(value)
     }
 }
 
-/**
- * The output format for the requested image.
- */
-class ImageGenPartialImageEventOutputFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The output format for the requested image. */
+class ImageGenPartialImageEventOutputFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ImageGenPartialImageEventOutputFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -472,7 +451,8 @@ class ImageGenPartialImageEventOutputFormatEnum private constructor(
         @JvmField val JPEG = ImageGenPartialImageEventOutputFormatEnum("jpeg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageGenPartialImageEventOutputFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageGenPartialImageEventOutputFormatEnum(value)
     }
 }
 
@@ -480,47 +460,50 @@ class ImageGenPartialImageEventOutputFormatEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ImageGenStreamEvent.Unknown::class
+    defaultImpl = ImageGenStreamEvent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ImageGenPartialImageEvent::class, name = "image_generation.partial_image"),
-    JsonSubTypes.Type(value = ImageGenCompletedEvent::class, name = "image_generation.completed")
+    JsonSubTypes.Type(
+        value = ImageGenPartialImageEvent::class,
+        name = "image_generation.partial_image",
+    ),
+    JsonSubTypes.Type(value = ImageGenCompletedEvent::class, name = "image_generation.completed"),
 )
 sealed interface ImageGenStreamEvent {
     /** A [ImageGenStreamEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ImageGenStreamEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ImageGenStreamEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Reasoning settings for the SVG author, independent of image complexity. Omitted or null effort uses the author
- * model's default. Supported efforts depend on the selected author model.
+ * Reasoning settings for the SVG author, independent of image complexity. Omitted or null effort
+ * uses the author model's default. Supported efforts depend on the selected author model.
  */
 data class SvgReasoning(
     /**
-     * Controls how much effort the SVG author spends on reasoning. Uses the author model's default when omitted or
-     * null.
+     * Controls how much effort the SVG author spends on reasoning. Uses the author model's default
+     * when omitted or null.
      */
     val effort: ReasoningEffortEnum? = null,
     /** The fields to send as null, such as `SvgReasoning::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SvgReasoning, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<SvgReasoning, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class ReasoningEffortEnum private constructor(
-    @get:JsonValue val value: String,
-) : Effort {
+class ReasoningEffortEnum private constructor(@get:JsonValue val value: String) : Effort {
     override fun equals(other: Any?): Boolean = other is ReasoningEffortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -534,30 +517,29 @@ class ReasoningEffortEnum private constructor(
         @JvmField val MAX = ReasoningEffortEnum("max")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningEffortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningEffortEnum(value)
     }
 }
 
 /**
- * Selects the model and reasoning effort used to author SVG output. Requires output_format=svg and access to SVG model
- * selection. When model selection is enabled, supply svg.model. When model selection is disabled, omit this object. The
- * top-level model selects the image model that creates the reference image. SVG generation requires n=1 and does not
- * support streaming, partial images, prompt_rewriter, or output_compression.
+ * Selects the model and reasoning effort used to author SVG output. Requires output_format=svg and
+ * access to SVG model selection. When model selection is enabled, supply svg.model. When model
+ * selection is disabled, omit this object. The top-level model selects the image model that creates
+ * the reference image. SVG generation requires n=1 and does not support streaming, partial images,
+ * prompt_rewriter, or output_compression.
  */
 data class Svg(
-    /**
-     * Model used to author the SVG. Required when SVG model selection is enabled.
-     */
+    /** Model used to author the SVG. Required when SVG model selection is enabled. */
     val model: String,
     /**
-     * Reasoning settings for the SVG author, independent of image complexity. Omitted or null effort uses the author
-     * model's default. Supported efforts depend on the selected author model.
+     * Reasoning settings for the SVG author, independent of image complexity. Omitted or null
+     * effort uses the author model's default. Supported efforts depend on the selected author
+     * model.
      */
     val reasoning: SvgReasoning? = null,
     /** The fields to send as null, such as `Svg::reasoning`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<Svg, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<Svg, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

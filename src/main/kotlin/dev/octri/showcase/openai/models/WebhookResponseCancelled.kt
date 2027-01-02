@@ -8,45 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookResponseCancelledData(
-    /**
-     * The unique ID of the model response.
-     */
+    /** The unique ID of the model response. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when a background response has been cancelled.
- */
+/** Sent when a background response has been cancelled. */
 data class WebhookResponseCancelled(
-    /**
-     * The Unix timestamp (in seconds) of when the model response was cancelled.
-     */
+    /** The Unix timestamp (in seconds) of when the model response was cancelled. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookResponseCancelledData,
-    /**
-     * The type of the event. Always `response.cancelled`.
-     */
+    /** The type of the event. Always `response.cancelled`. */
     val type: WebhookResponseCancelledTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookResponseCancelledObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookResponseCancelledObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `response.cancelled`.
- */
+/** The type of the event. Always `response.cancelled`. */
 enum class WebhookResponseCancelledTypeEnum(@JsonValue val value: String) {
     RESPONSE_CANCELLED("response.cancelled");
 
@@ -55,14 +37,13 @@ enum class WebhookResponseCancelledTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookResponseCancelledObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -71,7 +52,8 @@ enum class WebhookResponseCancelledObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

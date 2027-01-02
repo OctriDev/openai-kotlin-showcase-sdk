@@ -18,42 +18,30 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A click action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A click action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClickParam(
-    /**
-     * Specifies the event type. For a click action, this property is always `click`.
-     */
+    /** Specifies the event type. For a click action, this property is always `click`. */
     val type: BetaClickParamTypeEnum,
     /**
-     * Indicates which mouse button was pressed during the click. One of `left`, `right`, `wheel`, `back`, or `forward`.
+     * Indicates which mouse button was pressed during the click. One of `left`, `right`, `wheel`,
+     * `back`, or `forward`.
      */
     val button: BetaClickButtonType,
-    /**
-     * The x-coordinate where the click occurred.
-     */
+    /** The x-coordinate where the click occurred. */
     val x: Long,
-    /**
-     * The y-coordinate where the click occurred.
-     */
+    /** The y-coordinate where the click occurred. */
     val y: Long,
-    /**
-     * The keys being held while clicking.
-     */
+    /** The keys being held while clicking. */
     val keys: List<String>? = null,
     /** The fields to send as null, such as `BetaClickParam::keys`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaClickParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaClickParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaComputerAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Specifies the event type. For a click action, this property is always `click`.
- */
+/** Specifies the event type. For a click action, this property is always `click`. */
 enum class BetaClickParamTypeEnum(@JsonValue val value: String) {
     CLICK("click");
 
@@ -62,16 +50,17 @@ enum class BetaClickParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaClickButtonType private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaClickButtonType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaClickButtonType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,7 +72,8 @@ class BetaClickButtonType private constructor(
         @JvmField val FORWARD = BetaClickButtonType("forward")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaClickButtonType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaClickButtonType(value)
     }
 }
 
@@ -91,7 +81,7 @@ class BetaClickButtonType private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaComputerAction.Unknown::class
+    defaultImpl = BetaComputerAction.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaClickParam::class, name = "click"),
@@ -102,59 +92,54 @@ class BetaClickButtonType private constructor(
     JsonSubTypes.Type(value = BetaScreenshotParam::class, name = "screenshot"),
     JsonSubTypes.Type(value = BetaScrollParam::class, name = "scroll"),
     JsonSubTypes.Type(value = BetaTypeParam::class, name = "type"),
-    JsonSubTypes.Type(value = BetaWaitParam::class, name = "wait")
+    JsonSubTypes.Type(value = BetaWaitParam::class, name = "wait"),
 )
 sealed interface BetaComputerAction {
     /** A [BetaComputerAction] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaComputerAction {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaComputerAction {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 typealias BetaComputerActionList = List<BetaComputerAction>
 
-/**
- * A pending safety check for the computer call.
- */
+/** A pending safety check for the computer call. */
 data class BetaComputerCallSafetyCheckParam(
-    /**
-     * The ID of the pending safety check.
-     */
+    /** The ID of the pending safety check. */
     val id: String,
     val code: String? = null,
     val message: String? = null,
-    /** The fields to send as null, such as `BetaComputerCallSafetyCheckParam::code`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaComputerCallSafetyCheckParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaComputerCallSafetyCheckParam::code`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaComputerCallSafetyCheckParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A computer screenshot image used with the computer use tool.
- */
+/** A computer screenshot image used with the computer use tool. */
 data class BetaComputerScreenshotImage(
     /**
-     * Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.
+     * Specifies the event type. For a computer screenshot, this property is always set to
+     * `computer_screenshot`.
      */
     val type: BetaComputerScreenshotImageTypeEnum,
-    /**
-     * The URL of the screenshot image.
-     */
+    /** The URL of the screenshot image. */
     @JsonProperty("image_url") val imageUrl: String? = null,
-    /**
-     * The identifier of an uploaded file that contains the screenshot.
-     */
-    @JsonProperty("file_id") val fileId: String? = null
+    /** The identifier of an uploaded file that contains the screenshot. */
+    @JsonProperty("file_id") val fileId: String? = null,
 ) : SdkResource()
 
 /**
- * Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.
+ * Specifies the event type. For a computer screenshot, this property is always set to
+ * `computer_screenshot`.
  */
 enum class BetaComputerScreenshotImageTypeEnum(@JsonValue val value: String) {
     COMPUTER_SCREENSHOT("computer_screenshot");
@@ -164,50 +149,35 @@ enum class BetaComputerScreenshotImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The output of a computer tool call.
- */
+/** The output of a computer tool call. */
 data class BetaComputerToolCallOutput(
-    /**
-     * The type of the computer tool call output. Always `computer_call_output`.
-     */
+    /** The type of the computer tool call output. Always `computer_call_output`. */
     val type: BetaComputerToolCallOutputTypeEnum,
-    /**
-     * The ID of the computer tool call that produced the output.
-     */
+    /** The ID of the computer tool call that produced the output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * A computer screenshot image used with the computer use tool.
-     */
+    /** A computer screenshot image used with the computer use tool. */
     val output: BetaComputerScreenshotImage,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The ID of the computer tool call output.
-     */
+    /** The ID of the computer tool call output. */
     val id: String? = null,
-    /**
-     * The safety checks reported by the API that have been acknowledged by the developer.
-     */
+    /** The safety checks reported by the API that have been acknowledged by the developer. */
     @JsonProperty("acknowledged_safety_checks")
     val acknowledgedSafetyChecks: List<BetaComputerCallSafetyCheckParam>? = null,
     /**
-     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated when input items
-     * are returned via API.
+     * The status of the message input. One of `in_progress`, `completed`, or `incomplete`.
+     * Populated when input items are returned via API.
      */
-    val status: BetaComputerToolCallOutputStatusEnum? = null
+    val status: BetaComputerToolCallOutputStatusEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the computer tool call output. Always `computer_call_output`.
- */
+/** The type of the computer tool call output. Always `computer_call_output`. */
 enum class BetaComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
     COMPUTER_CALL_OUTPUT("computer_call_output");
 
@@ -216,20 +186,22 @@ enum class BetaComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated when input items are
- * returned via API.
+ * The status of the message input. One of `in_progress`, `completed`, or `incomplete`. Populated
+ * when input items are returned via API.
  */
-class BetaComputerToolCallOutputStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaComputerToolCallOutputStatusEnum && value == other.value
+class BetaComputerToolCallOutputStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaComputerToolCallOutputStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -239,35 +211,31 @@ class BetaComputerToolCallOutputStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaComputerToolCallOutputStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaComputerToolCallOutputStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaComputerToolCallOutputStatusEnum(value)
     }
 }
 
-/**
- * A double click action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A double click action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDoubleClickAction(
     /**
-     * Specifies the event type. For a double click action, this property is always set to `double_click`.
+     * Specifies the event type. For a double click action, this property is always set to
+     * `double_click`.
      */
     val type: BetaDoubleClickActionTypeEnum,
-    /**
-     * The x-coordinate where the double click occurred.
-     */
+    /** The x-coordinate where the double click occurred. */
     val x: Long,
-    /**
-     * The y-coordinate where the double click occurred.
-     */
+    /** The y-coordinate where the double click occurred. */
     val y: Long,
-    /**
-     * The keys being held while double-clicking.
-     */
-    @get:JsonInclude val keys: List<String>?
+    /** The keys being held while double-clicking. */
+    @get:JsonInclude val keys: List<String>?,
 ) : SdkResource(), BetaComputerAction
 
 /**
- * Specifies the event type. For a double click action, this property is always set to `double_click`.
+ * Specifies the event type. For a double click action, this property is always set to
+ * `double_click`.
  */
 enum class BetaDoubleClickActionTypeEnum(@JsonValue val value: String) {
     DOUBLE_CLICK("double_click");
@@ -277,40 +245,32 @@ enum class BetaDoubleClickActionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A drag action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A drag action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDragParam(
-    /**
-     * Specifies the event type. For a drag action, this property is always set to `drag`.
-     */
+    /** Specifies the event type. For a drag action, this property is always set to `drag`. */
     val type: BetaDragParamTypeEnum,
     /**
-     * An array of coordinates representing the path of the drag action. Coordinates will appear as an array of objects,
-     * eg ``` [ { x: 100, y: 200 }, { x: 200, y: 300 } ] ```
+     * An array of coordinates representing the path of the drag action. Coordinates will appear as
+     * an array of objects, eg ``` [ { x: 100, y: 200 }, { x: 200, y: 300 } ] ```
      */
     val path: List<BetaCoordParam>,
-    /**
-     * The keys being held while dragging the mouse.
-     */
+    /** The keys being held while dragging the mouse. */
     val keys: List<String>? = null,
     /** The fields to send as null, such as `BetaDragParam::keys`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDragParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDragParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaComputerAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Specifies the event type. For a drag action, this property is always set to `drag`.
- */
+/** Specifies the event type. For a drag action, this property is always set to `drag`. */
 enum class BetaDragParamTypeEnum(@JsonValue val value: String) {
     DRAG("drag");
 
@@ -319,30 +279,28 @@ enum class BetaDragParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A collection of keypresses the model would like to perform.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A collection of keypresses the model would like to perform. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaKeyPressAction(
     /**
      * Specifies the event type. For a keypress action, this property is always set to `keypress`.
      */
     val type: BetaKeyPressActionTypeEnum,
     /**
-     * The combination of keys the model is requesting to be pressed. This is an array of strings, each representing a
-     * key.
+     * The combination of keys the model is requesting to be pressed. This is an array of strings,
+     * each representing a key.
      */
-    val keys: List<String>
+    val keys: List<String>,
 ) : SdkResource(), BetaComputerAction
 
-/**
- * Specifies the event type. For a keypress action, this property is always set to `keypress`.
- */
+/** Specifies the event type. For a keypress action, this property is always set to `keypress`. */
 enum class BetaKeyPressActionTypeEnum(@JsonValue val value: String) {
     KEYPRESS("keypress");
 
@@ -351,43 +309,31 @@ enum class BetaKeyPressActionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A mouse move action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A mouse move action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMoveParam(
-    /**
-     * Specifies the event type. For a move action, this property is always set to `move`.
-     */
+    /** Specifies the event type. For a move action, this property is always set to `move`. */
     val type: BetaMoveParamTypeEnum,
-    /**
-     * The x-coordinate to move to.
-     */
+    /** The x-coordinate to move to. */
     val x: Long,
-    /**
-     * The y-coordinate to move to.
-     */
+    /** The y-coordinate to move to. */
     val y: Long,
-    /**
-     * The keys being held while moving the mouse.
-     */
+    /** The keys being held while moving the mouse. */
     val keys: List<String>? = null,
     /** The fields to send as null, such as `BetaMoveParam::keys`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMoveParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMoveParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaComputerAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Specifies the event type. For a move action, this property is always set to `move`.
- */
+/** Specifies the event type. For a move action, this property is always set to `move`. */
 enum class BetaMoveParamTypeEnum(@JsonValue val value: String) {
     MOVE("move");
 
@@ -396,18 +342,19 @@ enum class BetaMoveParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A screenshot action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A screenshot action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaScreenshotParam(
     /**
-     * Specifies the event type. For a screenshot action, this property is always set to `screenshot`.
+     * Specifies the event type. For a screenshot action, this property is always set to
+     * `screenshot`.
      */
     val type: BetaScreenshotParamTypeEnum
 ) : SdkResource(), BetaComputerAction
@@ -423,51 +370,35 @@ enum class BetaScreenshotParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A scroll action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A scroll action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaScrollParam(
-    /**
-     * Specifies the event type. For a scroll action, this property is always set to `scroll`.
-     */
+    /** Specifies the event type. For a scroll action, this property is always set to `scroll`. */
     val type: BetaScrollParamTypeEnum,
-    /**
-     * The x-coordinate where the scroll occurred.
-     */
+    /** The x-coordinate where the scroll occurred. */
     val x: Long,
-    /**
-     * The y-coordinate where the scroll occurred.
-     */
+    /** The y-coordinate where the scroll occurred. */
     val y: Long,
-    /**
-     * The horizontal scroll distance.
-     */
+    /** The horizontal scroll distance. */
     @JsonProperty("scroll_x") val scrollX: Long,
-    /**
-     * The vertical scroll distance.
-     */
+    /** The vertical scroll distance. */
     @JsonProperty("scroll_y") val scrollY: Long,
-    /**
-     * The keys being held while scrolling.
-     */
+    /** The keys being held while scrolling. */
     val keys: List<String>? = null,
     /** The fields to send as null, such as `BetaScrollParam::keys`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaScrollParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaScrollParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaComputerAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Specifies the event type. For a scroll action, this property is always set to `scroll`.
- */
+/** Specifies the event type. For a scroll action, this property is always set to `scroll`. */
 enum class BetaScrollParamTypeEnum(@JsonValue val value: String) {
     SCROLL("scroll");
 
@@ -476,29 +407,23 @@ enum class BetaScrollParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An action to type in text.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An action to type in text. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTypeParam(
-    /**
-     * Specifies the event type. For a type action, this property is always set to `type`.
-     */
+    /** Specifies the event type. For a type action, this property is always set to `type`. */
     val type: BetaTypeParamTypeEnum,
-    /**
-     * The text to type.
-     */
-    val text: String
+    /** The text to type. */
+    val text: String,
 ) : SdkResource(), BetaComputerAction
 
-/**
- * Specifies the event type. For a type action, this property is always set to `type`.
- */
+/** Specifies the event type. For a type action, this property is always set to `type`. */
 enum class BetaTypeParamTypeEnum(@JsonValue val value: String) {
     TYPE("type");
 
@@ -507,25 +432,21 @@ enum class BetaTypeParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A wait action.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A wait action. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWaitParam(
-    /**
-     * Specifies the event type. For a wait action, this property is always set to `wait`.
-     */
+    /** Specifies the event type. For a wait action, this property is always set to `wait`. */
     val type: BetaWaitParamTypeEnum
 ) : SdkResource(), BetaComputerAction
 
-/**
- * Specifies the event type. For a wait action, this property is always set to `wait`.
- */
+/** Specifies the event type. For a wait action, this property is always set to `wait`. */
 enum class BetaWaitParamTypeEnum(@JsonValue val value: String) {
     WAIT("wait");
 
@@ -534,7 +455,8 @@ enum class BetaWaitParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

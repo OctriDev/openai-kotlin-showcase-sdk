@@ -25,11 +25,10 @@ object GroupOrganizationRoleAssignments {
     /**
      * Lists the organization roles assigned to a group within the organization.
      *
-     * @param groupId The ID of the group whose organization role assignments you
-     *   want to list.
+     * @param groupId The ID of the group whose organization role assignments you want to list.
      * @param limit A limit on the number of organization role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing organization roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing organization roles.
      * @param order Sort order for the returned organization roles.
      */
     suspend fun listGroupRoleAssignments(
@@ -38,13 +37,22 @@ object GroupOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleListResource {
-        return listGroupRoleAssignmentsWithRawResponse(clientConfig, groupId, limit, after, order, options).data
+        return listGroupRoleAssignmentsWithRawResponse(
+                clientConfig,
+                groupId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listGroupRoleAssignments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listGroupRoleAssignments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listGroupRoleAssignmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -52,7 +60,7 @@ object GroupOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -64,19 +72,21 @@ object GroupOrganizationRoleAssignments {
                 "/organization/groups/${SdkClient.encodePathSegment(groupId, name = "group_id")}" +
                     "/roles",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listGroupRoleAssignments",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -84,11 +94,10 @@ object GroupOrganizationRoleAssignments {
     /**
      * Lists the organization roles assigned to a group within the organization.
      *
-     * @param groupId The ID of the group whose organization role assignments you
-     *   want to list.
+     * @param groupId The ID of the group whose organization role assignments you want to list.
      * @param limit A limit on the number of organization role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing organization roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing organization roles.
      * @param order Sort order for the returned organization roles.
      */
     fun listGroupRoleAssignmentsPaginated(
@@ -97,7 +106,7 @@ object GroupOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssignedRoleDetails> =
         sdkItems(listGroupRoleAssignmentsPages(clientConfig, groupId, limit, after, order, options))
 
@@ -108,14 +117,16 @@ object GroupOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> = sdkPages(after) { position ->
-        val answer = listGroupRoleAssignments(clientConfig, groupId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> =
+        sdkPages(after) { position ->
+            val answer =
+                listGroupRoleAssignments(clientConfig, groupId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Assigns an organization role to a group within the organization.
@@ -127,17 +138,20 @@ object GroupOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupRoleAssignment {
         return assignGroupRoleWithRawResponse(clientConfig, groupId, roleId, options).data
     }
 
-    /** [assignGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [assignGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun assignGroupRoleWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupRoleAssignment> {
         return SdkClient.request<GroupRoleAssignment>(
             SdkClient.RequestSpec(
@@ -148,12 +162,13 @@ object GroupOrganizationRoleAssignments {
                 body = SdkClient.bodyMap("role_id" to roleId),
                 operationId = "assignGroupRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -168,17 +183,20 @@ object GroupOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedRoleDetails {
         return retrieveGroupRoleWithRawResponse(clientConfig, groupId, roleId, options).data
     }
 
-    /** [retrieveGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveGroupRoleWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssignedRoleDetails> {
         return SdkClient.request<AssignedRoleDetails>(
             SdkClient.RequestSpec(
@@ -188,12 +206,13 @@ object GroupOrganizationRoleAssignments {
                 config = clientConfig,
                 operationId = "retrieveGroupRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -208,17 +227,20 @@ object GroupOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedRoleAssignmentResource {
         return unassignGroupRoleWithRawResponse(clientConfig, groupId, roleId, options).data
     }
 
-    /** [unassignGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unassignGroupRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun unassignGroupRoleWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedRoleAssignmentResource> {
         return SdkClient.request<DeletedRoleAssignmentResource>(
             SdkClient.RequestSpec(
@@ -228,14 +250,14 @@ object GroupOrganizationRoleAssignments {
                 config = clientConfig,
                 operationId = "unassignGroupRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

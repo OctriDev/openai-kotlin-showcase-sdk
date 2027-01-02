@@ -31,32 +31,35 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrganizationGetprojecttextwatermarkingsettingsOperation {
     /**
-     * Retrieves the effective text watermarking settings for a project, including its selected model IDs and whether it
-     * inherits the organization default or uses a project override. Use `project_id` to identify the project; access is
-     * available only to organizations enabled for text watermarking.
+     * Retrieves the effective text watermarking settings for a project, including its selected
+     * model IDs and whether it inherits the organization default or uses a project override. Use
+     * `project_id` to identify the project; access is available only to organizations enabled for
+     * text watermarking.
      *
-     * Get a project's effective text watermarking model selection. If the project cannot see all selected fine-tuned
-     * models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore
-     * access to read the full list. The saved selection stays intact. Available only to organizations enabled for text
-     * watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API
-     * key.
+     * Get a project's effective text watermarking model selection. If the project cannot see all
+     * selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to
+     * `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved
+     * selection stays intact. Available only to organizations enabled for text watermarking.
+     * Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin
+     * API key.
      */
     suspend fun getprojecttextwatermarkingsettings(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectTextWatermarkingResource {
-        return getprojecttextwatermarkingsettingsWithRawResponse(clientConfig, projectId, options).data
+        return getprojecttextwatermarkingsettingsWithRawResponse(clientConfig, projectId, options)
+            .data
     }
 
     /**
-     * [getprojecttextwatermarkingsettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getprojecttextwatermarkingsettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getprojecttextwatermarkingsettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectTextWatermarkingResource> {
         return SdkClient.request<ProjectTextWatermarkingResource>(
             SdkClient.RequestSpec(
@@ -66,7 +69,7 @@ internal object OrganizationGetprojecttextwatermarkingsettingsOperation {
                     "/text_watermarking",
                 config = clientConfig,
                 operationId = "getprojecttextwatermarkingsettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -74,48 +77,51 @@ internal object OrganizationGetprojecttextwatermarkingsettingsOperation {
 
 internal object OrganizationUpdateprojecttextwatermarkingsettingsOperation {
     /**
-     * Updates a project's text watermarking settings by replacing its selected model IDs or restoring the organization
-     * default. Use `source` to choose inheritance or a project override; an empty object reads the current settings
-     * without changing them. Use the `(ultrafast)` suffix only in watermarking settings, not in generation requests.
+     * Updates a project's text watermarking settings by replacing its selected model IDs or
+     * restoring the organization default. Use `source` to choose inheritance or a project override;
+     * an empty object reads the current settings without changing them. Use the `(ultrafast)`
+     * suffix only in watermarking settings, not in generation requests.
      *
-     * Replace a project's text watermarking selection or restore the organization default. The bare model ID covers
-     * every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the
-     * resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send
-     * `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking
-     * settings. Keep the bare model ID in generation…
+     * Replace a project's text watermarking selection or restore the organization default. The bare
+     * model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`,
+     * and `priority`. For `auto`, the resolved tier determines the selection. To enable both
+     * regular and ultrafast requests where supported, send `{"enabled_model_ids":
+     * ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings.
+     * Keep the bare model ID in generation…
      *
-     * @param enabledModelIds Replace the selected model IDs. An empty list disables
-     *   watermarking. Accepts at most 100 distinct model IDs; duplicates are ignored.
-     * @param source Use organization_default to restore inheritance without
-     *   enabled_model_ids. Use project_override with enabled_model_ids to create an
-     *   override. A model list without source also creates an override.
+     * @param enabledModelIds Replace the selected model IDs. An empty list disables watermarking.
+     *   Accepts at most 100 distinct model IDs; duplicates are ignored.
+     * @param source Use organization_default to restore inheritance without enabled_model_ids. Use
+     *   project_override with enabled_model_ids to create an override. A model list without source
+     *   also creates an override.
      */
     suspend fun updateprojecttextwatermarkingsettings(
         clientConfig: ClientConfig,
         projectId: String,
         enabledModelIds: List<String>? = null,
         source: ProjectTextWatermarkingSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectTextWatermarkingResource {
         return updateprojecttextwatermarkingsettingsWithRawResponse(
-            clientConfig,
-            projectId,
-            enabledModelIds,
-            source,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                enabledModelIds,
+                source,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateprojecttextwatermarkingsettings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateprojecttextwatermarkingsettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateprojecttextwatermarkingsettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         enabledModelIds: List<String>? = null,
         source: ProjectTextWatermarkingSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectTextWatermarkingResource> {
         return SdkClient.request<ProjectTextWatermarkingResource>(
             SdkClient.RequestSpec(
@@ -124,12 +130,13 @@ internal object OrganizationUpdateprojecttextwatermarkingsettingsOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/text_watermarking",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled_model_ids" to SdkClient.omitIfNull(enabledModelIds),
-                    "source" to SdkClient.omitIfNull(source)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled_model_ids" to SdkClient.omitIfNull(enabledModelIds),
+                        "source" to SdkClient.omitIfNull(source),
+                    ),
                 operationId = "updateprojecttextwatermarkingsettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -137,28 +144,29 @@ internal object OrganizationUpdateprojecttextwatermarkingsettingsOperation {
 
 internal object OrganizationGetProjectApiKeyExpiryPolicyOperation {
     /**
-     * Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one
-     * limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If
-     * `effective_max_expiry_seconds` is null, expiration is optional.
+     * Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit
+     * applies. If only one limit is set, it applies. When the limits are equal,
+     * `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is
+     * null, expiration is optional.
      *
      * @param projectId The ID of the project
      */
     suspend fun getProjectApiKeyExpiryPolicy(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyExpiryPolicyResource {
         return getProjectApiKeyExpiryPolicyWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [getProjectApiKeyExpiryPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getProjectApiKeyExpiryPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getProjectApiKeyExpiryPolicyWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectApiKeyExpiryPolicyResource> {
         return SdkClient.request<ProjectApiKeyExpiryPolicyResource>(
             SdkClient.RequestSpec(
@@ -168,7 +176,7 @@ internal object OrganizationGetProjectApiKeyExpiryPolicyOperation {
                     "/api_key_expiry_policy",
                 config = clientConfig,
                 operationId = "getProjectApiKeyExpiryPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -183,19 +191,20 @@ internal object OrganizationRetrieveprojectservicetiersettingsOperation {
     suspend fun retrieveprojectservicetiersettings(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceTierSettingsResource {
-        return retrieveprojectservicetiersettingsWithRawResponse(clientConfig, projectId, options).data
+        return retrieveprojectservicetiersettingsWithRawResponse(clientConfig, projectId, options)
+            .data
     }
 
     /**
-     * [retrieveprojectservicetiersettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveprojectservicetiersettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveprojectservicetiersettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceTierSettingsResource> {
         return SdkClient.request<ProjectServiceTierSettingsResource>(
             SdkClient.RequestSpec(
@@ -205,7 +214,7 @@ internal object OrganizationRetrieveprojectservicetiersettingsOperation {
                     "/service_tier_settings",
                 config = clientConfig,
                 operationId = "retrieveprojectservicetiersettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -213,41 +222,42 @@ internal object OrganizationRetrieveprojectservicetiersettingsOperation {
 
 internal object OrganizationUpdateprojectservicetiersettingsOperation {
     /**
-     * Update the default or enabled service tiers atomically. Supply at least one field. Omitted fields keep their
-     * current values.
+     * Update the default or enabled service tiers atomically. Supply at least one field. Omitted
+     * fields keep their current values.
      *
      * @param projectId The ID of the project
      * @param default Default tier for requests that omit service_tier or use auto.
-     * @param enabledTiers Additional service tiers enabled for this project. "all"
-     *   includes future tiers. An empty array allows only Standard. Organization
-     *   policy and eligibility still apply.
+     * @param enabledTiers Additional service tiers enabled for this project. "all" includes future
+     *   tiers. An empty array allows only Standard. Organization policy and eligibility still
+     *   apply.
      */
     suspend fun updateprojectservicetiersettings(
         clientConfig: ClientConfig,
         projectId: String,
         default: ProjectDefaultServiceTier? = null,
         enabledTiers: List<ProjectOptionalServiceTier>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceTierSettingsResource {
         return updateprojectservicetiersettingsWithRawResponse(
-            clientConfig,
-            projectId,
-            default,
-            enabledTiers,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                default,
+                enabledTiers,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateprojectservicetiersettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateprojectservicetiersettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateprojectservicetiersettingsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         default: ProjectDefaultServiceTier? = null,
         enabledTiers: List<ProjectOptionalServiceTier>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceTierSettingsResource> {
         return SdkClient.request<ProjectServiceTierSettingsResource>(
             SdkClient.RequestSpec(
@@ -256,12 +266,13 @@ internal object OrganizationUpdateprojectservicetiersettingsOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/service_tier_settings",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "default" to SdkClient.omitIfNull(default),
-                    "enabled_tiers" to SdkClient.omitIfNull(enabledTiers)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "default" to SdkClient.omitIfNull(default),
+                        "enabled_tiers" to SdkClient.omitIfNull(enabledTiers),
+                    ),
                 operationId = "updateprojectservicetiersettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -269,8 +280,9 @@ internal object OrganizationUpdateprojectservicetiersettingsOperation {
 
 internal object OrganizationRetrieveaprojecthealthalertOperation {
     /**
-     * Retrieves a retained health alert notification owned by a project. Use the notification ID from the webhook's
-     * `data.id` and the owning `project_id` to retrieve its recorded measurements and evaluation window.
+     * Retrieves a retained health alert notification owned by a project. Use the notification ID
+     * from the webhook's `data.id` and the owning `project_id` to retrieve its recorded
+     * measurements and evaluation window.
      *
      * Retrieve a retained notification owned by this project using an organization Admin API key.
      *
@@ -280,22 +292,27 @@ internal object OrganizationRetrieveaprojecthealthalertOperation {
         clientConfig: ClientConfig,
         alertId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertResource {
-        return retrieveaprojecthealthalertWithRawResponse(clientConfig, alertId, projectId, options).data
+        return retrieveaprojecthealthalertWithRawResponse(clientConfig, alertId, projectId, options)
+            .data
     }
 
     /**
-     * [retrieveaprojecthealthalert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveaprojecthealthalert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveaprojecthealthalertWithRawResponse(
         clientConfig: ClientConfig,
         alertId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertResource> {
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         return SdkClient.request<HealthAlertResource>(
             SdkClient.RequestSpec(
@@ -305,7 +322,7 @@ internal object OrganizationRetrieveaprojecthealthalertOperation {
                     "/${SdkClient.encodePathSegment(alertId, name = "alert_id")}",
                 config = clientConfig,
                 operationId = "retrieveaprojecthealthalert",
-                options = options
+                options = options,
             )
         )
     }
@@ -313,8 +330,8 @@ internal object OrganizationRetrieveaprojecthealthalertOperation {
 
 internal object OrganizationCreateaprojecthealthalertruleOperation {
     /**
-     * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the rule's project filters are
-     * bound to the project identified in the URL.
+     * Creates a health alert rule owned by a project. Provide a `name` and `condition`; the rule's
+     * project filters are bound to the project identified in the URL.
      *
      * Create a project-owned health alert rule. Project filters are bound to the URL project.
      */
@@ -326,23 +343,24 @@ internal object OrganizationCreateaprojecthealthalertruleOperation {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return createaprojecthealthalertruleWithRawResponse(
-            clientConfig,
-            projectId,
-            name,
-            condition,
-            enabled,
-            filters,
-            notifications,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                name,
+                condition,
+                enabled,
+                filters,
+                notifications,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createaprojecthealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
@@ -352,9 +370,13 @@ internal object OrganizationCreateaprojecthealthalertruleOperation {
         enabled: Boolean? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: AlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -365,15 +387,16 @@ internal object OrganizationCreateaprojecthealthalertruleOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/health" +
                     "/alert_rules",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "condition" to condition,
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "filters" to SdkClient.omitIfNull(filters),
-                    "notifications" to SdkClient.omitIfNull(notifications)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "condition" to condition,
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "filters" to SdkClient.omitIfNull(filters),
+                        "notifications" to SdkClient.omitIfNull(notifications),
+                    ),
                 operationId = "createaprojecthealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -381,8 +404,8 @@ internal object OrganizationCreateaprojecthealthalertruleOperation {
 
 internal object OrganizationListprojecthealthalertrulesOperation {
     /**
-     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-     * `next` cursor to continue through pages even when a page contains no data.
+     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`,
+     * and follow the `next` cursor to continue through pages even when a page contains no data.
      *
      * List health alert rules owned by this project. Follow next even when a page has no data.
      */
@@ -393,22 +416,23 @@ internal object OrganizationListprojecthealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRulePageResource {
         return listprojecthealthalertrulesWithRawResponse(
-            clientConfig,
-            projectId,
-            type,
-            enabled,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                type,
+                enabled,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listprojecthealthalertrules], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listprojecthealthalertrules], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listprojecthealthalertrulesWithRawResponse(
         clientConfig: ClientConfig,
@@ -417,9 +441,13 @@ internal object OrganizationListprojecthealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRulePageResource> {
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -436,21 +464,22 @@ internal object OrganizationListprojecthealthalertrulesOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/health" +
                     "/alert_rules",
                 config = clientConfig,
-                query = mapOf(
-                    "type" to SdkClient.queryValue(type),
-                    "enabled" to SdkClient.queryValue(enabled),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "type" to SdkClient.queryValue(type),
+                        "enabled" to SdkClient.queryValue(enabled),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listprojecthealthalertrules",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`, and follow the
-     * `next` cursor to continue through pages even when a page contains no data.
+     * Lists health alert rules owned by a project. Filter the results by rule `type` or `enabled`,
+     * and follow the `next` cursor to continue through pages even when a page contains no data.
      *
      * List health alert rules owned by this project. Follow next even when a page has no data.
      */
@@ -461,9 +490,19 @@ internal object OrganizationListprojecthealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HealthAlertRuleResource> =
-        sdkItems(listprojecthealthalertrulesPages(clientConfig, projectId, type, enabled, limit, page, options))
+        sdkItems(
+            listprojecthealthalertrulesPages(
+                clientConfig,
+                projectId,
+                type,
+                enabled,
+                limit,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [listprojecthealthalertrulesPaginated], each with the answer it came in. */
     fun listprojecthealthalertrulesPages(
@@ -473,20 +512,31 @@ internal object OrganizationListprojecthealthalertrulesOperation {
         enabled: Boolean? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> = sdkPages(page) { position ->
-        val answer = listprojecthealthalertrules(clientConfig, projectId, type, enabled, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<HealthAlertRulePageResource, HealthAlertRuleResource>> =
+        sdkPages(page) { position ->
+            val answer =
+                listprojecthealthalertrules(
+                    clientConfig,
+                    projectId,
+                    type,
+                    enabled,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationRetrieveaprojecthealthalertruleOperation {
     /**
-     * Retrieves the current configuration of a health alert rule owned by a project. Use the project and alert rule
-     * identifiers to inspect the rule's condition, filters, notification settings, enabled state, and version.
+     * Retrieves the current configuration of a health alert rule owned by a project. Use the
+     * project and alert rule identifiers to inspect the rule's condition, filters, notification
+     * settings, enabled state, and version.
      *
      * Retrieve the current configuration of a health alert rule owned by this project.
      */
@@ -494,24 +544,34 @@ internal object OrganizationRetrieveaprojecthealthalertruleOperation {
         clientConfig: ClientConfig,
         alertRuleId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
-        return retrieveaprojecthealthalertruleWithRawResponse(clientConfig, alertRuleId, projectId, options).data
+        return retrieveaprojecthealthalertruleWithRawResponse(
+                clientConfig,
+                alertRuleId,
+                projectId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveaprojecthealthalertrule], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveaprojecthealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         alertRuleId: String,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         return SdkClient.request<HealthAlertRuleResource>(
             SdkClient.RequestSpec(
@@ -521,7 +581,7 @@ internal object OrganizationRetrieveaprojecthealthalertruleOperation {
                     "/alert_rules/${SdkClient.encodePathSegment(alertRuleId, name = "alert_rule_id")}",
                 config = clientConfig,
                 operationId = "retrieveaprojecthealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -529,16 +589,17 @@ internal object OrganizationRetrieveaprojecthealthalertruleOperation {
 
 internal object OrganizationUpdateaprojecthealthalertruleOperation {
     /**
-     * Updates a project-owned health alert rule while preserving omitted fields. Supply the current `expected_version`
-     * in the body, and create a new rule if you need to change the condition type.
+     * Updates a project-owned health alert rule while preserving omitted fields. Supply the current
+     * `expected_version` in the body, and create a new rule if you need to change the condition
+     * type.
      *
-     * Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+     * Update a project-owned health alert rule using its current version. Omitted fields are
+     * preserved.
      *
-     * @param condition Update settings for the current condition type. To change the
-     *   type, create a new alert rule.
-     * @param notifications Partially update notification settings. Omitted channels
-     *   and fields retain their current values. An empty object resets both channels
-     *   to disabled.
+     * @param condition Update settings for the current condition type. To change the type, create a
+     *   new alert rule.
+     * @param notifications Partially update notification settings. Omitted channels and fields
+     *   retain their current values. An empty object resets both channels to disabled.
      */
     suspend fun updateaprojecthealthalertrule(
         clientConfig: ClientConfig,
@@ -550,25 +611,26 @@ internal object OrganizationUpdateaprojecthealthalertruleOperation {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HealthAlertRuleResource {
         return updateaprojecthealthalertruleWithRawResponse(
-            clientConfig,
-            alertRuleId,
-            projectId,
-            expectedVersion,
-            name,
-            enabled,
-            condition,
-            filters,
-            notifications,
-            options
-        ).data
+                clientConfig,
+                alertRuleId,
+                projectId,
+                expectedVersion,
+                name,
+                enabled,
+                condition,
+                filters,
+                notifications,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateaprojecthealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
@@ -580,13 +642,21 @@ internal object OrganizationUpdateaprojecthealthalertruleOperation {
         condition: UpdateHealthAlertRuleBodyCondition? = null,
         filters: AlertRuleFiltersParams? = null,
         notifications: UpdateAlertRuleNotificationsParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
-        Validation.validateRange("expected_version", expectedVersion, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "expected_version",
+            expectedVersion,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
@@ -599,16 +669,17 @@ internal object OrganizationUpdateaprojecthealthalertruleOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/health" +
                     "/alert_rules/${SdkClient.encodePathSegment(alertRuleId, name = "alert_rule_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "expected_version" to expectedVersion,
-                    "name" to SdkClient.omitIfNull(name),
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "condition" to SdkClient.omitIfNull(condition),
-                    "filters" to SdkClient.omitIfNull(filters),
-                    "notifications" to SdkClient.omitIfNull(notifications)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "expected_version" to expectedVersion,
+                        "name" to SdkClient.omitIfNull(name),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "condition" to SdkClient.omitIfNull(condition),
+                        "filters" to SdkClient.omitIfNull(filters),
+                        "notifications" to SdkClient.omitIfNull(notifications),
+                    ),
                 operationId = "updateaprojecthealthalertrule",
-                options = options
+                options = options,
             )
         )
     }
@@ -616,8 +687,8 @@ internal object OrganizationUpdateaprojecthealthalertruleOperation {
 
 internal object OrganizationDeleteaprojecthealthalertruleOperation {
     /**
-     * Deletes a health alert rule owned by a project. Provide the rule's current `expected_version` so the deletion
-     * applies to the version you intend to remove.
+     * Deletes a health alert rule owned by a project. Provide the rule's current `expected_version`
+     * so the deletion applies to the version you intend to remove.
      *
      * Delete a project-owned health alert rule using its current version.
      */
@@ -626,33 +697,42 @@ internal object OrganizationDeleteaprojecthealthalertruleOperation {
         alertRuleId: String,
         projectId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHealthAlertRuleResource {
         return deleteaprojecthealthalertruleWithRawResponse(
-            clientConfig,
-            alertRuleId,
-            projectId,
-            expectedVersion,
-            options
-        ).data
+                clientConfig,
+                alertRuleId,
+                projectId,
+                expectedVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteaprojecthealthalertrule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteaprojecthealthalertruleWithRawResponse(
         clientConfig: ClientConfig,
         alertRuleId: String,
         projectId: String,
         expectedVersion: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedHealthAlertRuleResource> {
         Validation.validatePattern("alert_rule_id", alertRuleId, "^alertrule_[0-9a-f]{32}$")
 
-        Validation.validateLength("project_id", projectId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "project_id",
+            projectId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
-        Validation.validateRange("expected_version", expectedVersion, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "expected_version",
+            expectedVersion,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         return SdkClient.request<DeletedHealthAlertRuleResource>(
             SdkClient.RequestSpec(
@@ -663,7 +743,7 @@ internal object OrganizationDeleteaprojecthealthalertruleOperation {
                 config = clientConfig,
                 query = mapOf("expected_version" to SdkClient.queryValue(expectedVersion)),
                 operationId = "deleteaprojecthealthalertrule",
-                options = options
+                options = options,
             )
         )
     }

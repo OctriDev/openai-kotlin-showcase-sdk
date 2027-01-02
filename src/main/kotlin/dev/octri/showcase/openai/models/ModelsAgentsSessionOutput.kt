@@ -16,34 +16,33 @@ import dev.octri.showcase.openai.SdkResource
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = SessionOutputTextParam.Unknown::class
+    defaultImpl = SessionOutputTextParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = SessionOutputTextParamOutputText::class, name = "output_text")
 )
 sealed interface SessionOutputTextParam {
     /** A [SessionOutputTextParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionOutputTextParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionOutputTextParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionOutputTextParamOutputText(
-    /**
-     * The type of the object. Always `output_text`.
-     */
+    /** The type of the object. Always `output_text`. */
     val type: SessionOutputTextParamOutputTextTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), SessionOutputTextParam
 
-/**
- * The type of the object. Always `output_text`.
- */
+/** The type of the object. Always `output_text`. */
 enum class SessionOutputTextParamOutputTextTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
 
@@ -52,7 +51,8 @@ enum class SessionOutputTextParamOutputTextTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

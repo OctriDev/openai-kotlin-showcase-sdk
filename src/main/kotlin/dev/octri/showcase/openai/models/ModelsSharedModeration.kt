@@ -11,18 +11,14 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The moderation policy for the response input.
- */
-data class ModerationConfigParam(
-    val mode: ModerationMode
-) : SdkResource()
+/** The moderation policy for the response input. */
+data class ModerationConfigParam(val mode: ModerationMode) : SdkResource()
 
-class ModerationMode private constructor(
-    @get:JsonValue val value: String,
-) {
+class ModerationMode private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ModerationMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -31,37 +27,33 @@ class ModerationMode private constructor(
         @JvmField val BLOCK = ModerationMode("block")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ModerationMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = ModerationMode(value)
     }
 }
 
-/**
- * Configuration for running moderation on the input and output of this response.
- */
+/** Configuration for running moderation on the input and output of this response. */
 data class ModerationParam(
-    /**
-     * The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'.
-     */
+    /** The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'. */
     val model: String,
     val policy: ModerationPolicyParam? = null,
-    /** The fields to send as null, such as `ModerationParam::policy`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ModerationParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ModerationParam::policy`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ModerationParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The policy to apply to moderated response input and output.
- */
+/** The policy to apply to moderated response input and output. */
 data class ModerationPolicyParam(
     val input: ModerationConfigParam? = null,
     val output: ModerationConfigParam? = null,
-    /** The fields to send as null, such as `ModerationPolicyParam::input`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ModerationPolicyParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ModerationPolicyParam::input`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ModerationPolicyParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

@@ -9,34 +9,24 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Uploads a skill either as a directory (multipart `files[]`) or as a single zip file.
- */
+/** Uploads a skill either as a directory (multipart `files[]`) or as a single zip file. */
 data class CreateSkillBody(
-    /**
-     * Skill files to upload (directory upload) or a single zip file.
-     */
+    /** Skill files to upload (directory upload) or a single zip file. */
     val files: List<ByteArray>
 ) : SdkResource()
 
-/**
- * Uploads a new immutable version of a skill.
- */
+/** Uploads a new immutable version of a skill. */
 data class CreateSkillVersionBody(
-    /**
-     * Skill files to upload (directory upload) or a single zip file.
-     */
+    /** Skill files to upload (directory upload) or a single zip file. */
     val files: List<ByteArray>,
-    /**
-     * Whether to set this version as the default.
-     */
-    val default: Boolean? = null
+    /** Whether to set this version as the default. */
+    val default: Boolean? = null,
 ) : SdkResource()
 
 data class DeletedSkillResource(
     @JsonProperty("object") val `object`: DeletedSkillResourceObjectEnum,
     val deleted: Boolean,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
 enum class DeletedSkillResourceObjectEnum(@JsonValue val value: String) {
@@ -47,8 +37,9 @@ enum class DeletedSkillResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -56,10 +47,8 @@ data class DeletedSkillVersionResource(
     @JsonProperty("object") val `object`: DeletedSkillVersionResourceObjectEnum,
     val deleted: Boolean,
     val id: String,
-    /**
-     * The deleted skill version.
-     */
-    val version: String
+    /** The deleted skill version. */
+    val version: String,
 ) : SdkResource()
 
 enum class DeletedSkillVersionResourceObjectEnum(@JsonValue val value: String) {
@@ -70,41 +59,30 @@ enum class DeletedSkillVersionResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Updates the default version pointer for a skill.
- */
+/** Updates the default version pointer for a skill. */
 data class SetDefaultSkillVersionBody(
-    /**
-     * The skill version number to set as default.
-     */
+    /** The skill version number to set as default. */
     @JsonProperty("default_version") val defaultVersion: String
 ) : SdkResource()
 
 data class SkillListResource(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: SkillListResourceObjectEnum,
-    /**
-     * A list of items
-     */
+    /** A list of items */
     val data: List<SkillResource>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more items available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more items available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class SkillListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -113,45 +91,30 @@ enum class SkillListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SkillResource(
-    /**
-     * Unique identifier for the skill.
-     */
+    /** Unique identifier for the skill. */
     val id: String,
-    /**
-     * The object type, which is `skill`.
-     */
+    /** The object type, which is `skill`. */
     @JsonProperty("object") val `object`: SkillResourceObjectEnum,
-    /**
-     * Name of the skill.
-     */
+    /** Name of the skill. */
     val name: String,
-    /**
-     * Description of the skill.
-     */
+    /** Description of the skill. */
     val description: String,
-    /**
-     * Unix timestamp (seconds) for when the skill was created.
-     */
+    /** Unix timestamp (seconds) for when the skill was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Default version for the skill.
-     */
+    /** Default version for the skill. */
     @JsonProperty("default_version") val defaultVersion: String,
-    /**
-     * Latest version for the skill.
-     */
-    @JsonProperty("latest_version") val latestVersion: String
+    /** Latest version for the skill. */
+    @JsonProperty("latest_version") val latestVersion: String,
 ) : SdkResource()
 
-/**
- * The object type, which is `skill`.
- */
+/** The object type, which is `skill`. */
 enum class SkillResourceObjectEnum(@JsonValue val value: String) {
     SKILL("skill");
 
@@ -160,31 +123,24 @@ enum class SkillResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SkillVersionListResource(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: SkillVersionListResourceObjectEnum,
-    /**
-     * A list of items
-     */
+    /** A list of items */
     val data: List<SkillVersionResource>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more items available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more items available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class SkillVersionListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -193,45 +149,30 @@ enum class SkillVersionListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SkillVersionResource(
-    /**
-     * The object type, which is `skill.version`.
-     */
+    /** The object type, which is `skill.version`. */
     @JsonProperty("object") val `object`: SkillVersionResourceObjectEnum,
-    /**
-     * Unique identifier for the skill version.
-     */
+    /** Unique identifier for the skill version. */
     val id: String,
-    /**
-     * Identifier of the skill for this version.
-     */
+    /** Identifier of the skill for this version. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Version number for this skill.
-     */
+    /** Version number for this skill. */
     val version: String,
-    /**
-     * Unix timestamp (seconds) for when the version was created.
-     */
+    /** Unix timestamp (seconds) for when the version was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Name of the skill version.
-     */
+    /** Name of the skill version. */
     val name: String,
-    /**
-     * Description of the skill version.
-     */
-    val description: String
+    /** Description of the skill version. */
+    val description: String,
 ) : SdkResource()
 
-/**
- * The object type, which is `skill.version`.
- */
+/** The object type, which is `skill.version`. */
 enum class SkillVersionResourceObjectEnum(@JsonValue val value: String) {
     SKILL_VERSION("skill.version");
 
@@ -240,7 +181,8 @@ enum class SkillVersionResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

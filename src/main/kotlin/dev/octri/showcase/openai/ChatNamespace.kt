@@ -17,7 +17,8 @@ import kotlinx.coroutines.flow.Flow
 
 class ChatNamespace(private val clientConfig: ClientConfig) {
     /**
-     * List chat completions stored with `store: true` or by default through your project's API call logging setting.
+     * List chat completions stored with `store: true` or by default through your project's API call
+     * logging setting.
      */
     suspend fun listCompletions(
         model: String? = null,
@@ -25,7 +26,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionList {
         return dev.octri.showcase.openai.methods.Chat.listChatCompletions(
             clientConfig,
@@ -34,12 +35,13 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * List chat completions stored with `store: true` or by default through your project's API call logging setting.
+     * List chat completions stored with `store: true` or by default through your project's API call
+     * logging setting.
      */
     fun listCompletionsPaginated(
         model: String? = null,
@@ -47,7 +49,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CreateChatCompletionResponse> {
         return dev.octri.showcase.openai.methods.Chat.listChatCompletionsPaginated(
             clientConfig,
@@ -56,12 +58,13 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * List chat completions stored with `store: true` or by default through your project's API call logging setting.
+     * List chat completions stored with `store: true` or by default through your project's API call
+     * logging setting.
      */
     fun listCompletionsPages(
         model: String? = null,
@@ -69,7 +72,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListChatCompletionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ChatCompletionList, CreateChatCompletionResponse>> {
         return dev.octri.showcase.openai.methods.Chat.listChatCompletionsPages(
             clientConfig,
@@ -78,87 +81,115 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a model response from a chat conversation. Provide `model` and at least one message in `messages`; use
-     * `stream` to receive server-sent events instead of a single response object. The response contains a chat
-     * completion object or, when streaming, chat completion chunks.
+     * Creates a model response from a chat conversation. Provide `model` and at least one message
+     * in `messages`; use `stream` to receive server-sent events instead of a single response
+     * object. The response contains a chat completion object or, when streaming, chat completion
+     * chunks.
      *
-     * **Starting a new project?** We recommend trying Responses to take advantage of the latest OpenAI platform
-     * features. Compare Chat Completions with Responses. --- Creates a model response for the given chat conversation.
-     * Learn more in the text generation, vision, and audio guides. Parameter support can differ depending on the model
-     * used to generate the response, particularly for newer reasoning models. Parameters that are only supported for
+     * **Starting a new project?** We recommend trying Responses to take advantage of the latest
+     * OpenAI platform features. Compare Chat Completions with Responses. --- Creates a model
+     * response for the given chat conversation. Learn more in the text generation, vision, and
+     * audio guides. Parameter support can differ depending on the model used to generate the
+     * response, particularly for newer reasoning models. Parameters that are only supported for
      * reasoning models are noted below.…
      */
     suspend fun createCompletion(
         body: CreateChatCompletionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateChatCompletionResponse {
-        return dev.octri.showcase.openai.methods.Chat.createChatCompletion(clientConfig, body, options)
+        return dev.octri.showcase.openai.methods.Chat.createChatCompletion(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Creates a model response from a chat conversation. Provide `model` and at least one message in `messages`; use
-     * `stream` to receive server-sent events instead of a single response object. The response contains a chat
-     * completion object or, when streaming, chat completion chunks.
+     * Creates a model response from a chat conversation. Provide `model` and at least one message
+     * in `messages`; use `stream` to receive server-sent events instead of a single response
+     * object. The response contains a chat completion object or, when streaming, chat completion
+     * chunks.
      *
-     * **Starting a new project?** We recommend trying Responses to take advantage of the latest OpenAI platform
-     * features. Compare Chat Completions with Responses. --- Creates a model response for the given chat conversation.
-     * Learn more in the text generation, vision, and audio guides. Parameter support can differ depending on the model
-     * used to generate the response, particularly for newer reasoning models. Parameters that are only supported for
+     * **Starting a new project?** We recommend trying Responses to take advantage of the latest
+     * OpenAI platform features. Compare Chat Completions with Responses. --- Creates a model
+     * response for the given chat conversation. Learn more in the text generation, vision, and
+     * audio guides. Parameter support can differ depending on the model used to generate the
+     * response, particularly for newer reasoning models. Parameters that are only supported for
      * reasoning models are noted below.…
      */
     fun createCompletionStream(
         body: CreateChatCompletionRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<CreateChatCompletionStreamResponse> {
-        return dev.octri.showcase.openai.methods.Chat.createChatCompletionStream(clientConfig, body, options)
+        return dev.octri.showcase.openai.methods.Chat.createChatCompletionStream(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Get a chat completion stored with `store: true` or by default through your project's API call logging setting.
+     * Get a chat completion stored with `store: true` or by default through your project's API call
+     * logging setting.
      */
-    suspend fun getCompletion(completionId: String, options: RequestOptions? = null): CreateChatCompletionResponse {
-        return dev.octri.showcase.openai.methods.Chat.getChatCompletion(clientConfig, completionId, options)
+    suspend fun getCompletion(
+        completionId: String,
+        options: RequestOptions? = null,
+    ): CreateChatCompletionResponse {
+        return dev.octri.showcase.openai.methods.Chat.getChatCompletion(
+            clientConfig,
+            completionId,
+            options,
+        )
     }
 
     /**
-     * Updates the metadata on a stored chat completion; metadata is the only field you can modify. Provide `metadata`
-     * in the request body, using key-value strings or `null` to clear it. The response contains the chat completion
-     * object with its updated metadata.
+     * Updates the metadata on a stored chat completion; metadata is the only field you can modify.
+     * Provide `metadata` in the request body, using key-value strings or `null` to clear it. The
+     * response contains the chat completion object with its updated metadata.
      *
-     * Update the `metadata` field of a stored chat completion. This is the only field you can modify.
+     * Update the `metadata` field of a stored chat completion. This is the only field you can
+     * modify.
      */
     suspend fun updateCompletion(
         completionId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateChatCompletionResponse {
         return dev.octri.showcase.openai.methods.Chat.updateChatCompletion(
             clientConfig,
             completionId,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a stored chat completion. Use `completion_id` to identify the completion to remove. The response confirms
-     * whether it was deleted and includes its identifier.
+     * Deletes a stored chat completion. Use `completion_id` to identify the completion to remove.
+     * The response confirms whether it was deleted and includes its identifier.
      *
      * Delete a stored chat completion.
      */
-    suspend fun deleteCompletion(completionId: String, options: RequestOptions? = null): ChatCompletionDeleted {
-        return dev.octri.showcase.openai.methods.Chat.deleteChatCompletion(clientConfig, completionId, options)
+    suspend fun deleteCompletion(
+        completionId: String,
+        options: RequestOptions? = null,
+    ): ChatCompletionDeleted {
+        return dev.octri.showcase.openai.methods.Chat.deleteChatCompletion(
+            clientConfig,
+            completionId,
+            options,
+        )
     }
 
     /**
-     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-     * control the number of messages returned; select `order` to choose timestamp sorting. The response includes the
-     * messages and pagination identifiers.
+     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID
+     * and `limit` to control the number of messages returned; select `order` to choose timestamp
+     * sorting. The response includes the messages and pagination identifiers.
      *
      * Get the messages in a stored chat completion.
      */
@@ -167,7 +198,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatCompletionMessageList {
         return dev.octri.showcase.openai.methods.Chat.getChatCompletionMessages(
             clientConfig,
@@ -175,14 +206,14 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-     * control the number of messages returned; select `order` to choose timestamp sorting. The response includes the
-     * messages and pagination identifiers.
+     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID
+     * and `limit` to control the number of messages returned; select `order` to choose timestamp
+     * sorting. The response includes the messages and pagination identifiers.
      *
      * Get the messages in a stored chat completion.
      */
@@ -191,7 +222,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ChatCompletionMessageListDataItem> {
         return dev.octri.showcase.openai.methods.Chat.getChatCompletionMessagesPaginated(
             clientConfig,
@@ -199,14 +230,14 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-     * control the number of messages returned; select `order` to choose timestamp sorting. The response includes the
-     * messages and pagination identifiers.
+     * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID
+     * and `limit` to control the number of messages returned; select `order` to choose timestamp
+     * sorting. The response includes the messages and pagination identifiers.
      *
      * Get the messages in a stored chat completion.
      */
@@ -215,7 +246,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: GetChatCompletionMessagesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ChatCompletionMessageList, ChatCompletionMessageListDataItem>> {
         return dev.octri.showcase.openai.methods.Chat.getChatCompletionMessagesPages(
             clientConfig,
@@ -223,18 +254,23 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ChatNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ChatNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * List chat completions stored with `store: true` or by default through your project's API call logging
-         * setting.
+         * List chat completions stored with `store: true` or by default through your project's API
+         * call logging setting.
          */
         suspend fun listCompletions(
             model: String? = null,
@@ -242,7 +278,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             limit: Long? = null,
             order: ListChatCompletionsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ChatCompletionList> {
             return dev.octri.showcase.openai.methods.Chat.listChatCompletionsWithRawResponse(
                 clientConfig,
@@ -251,88 +287,91 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
                 after,
                 limit,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a model response from a chat conversation. Provide `model` and at least one message in `messages`;
-         * use `stream` to receive server-sent events instead of a single response object. The response contains a chat
-         * completion object or, when streaming, chat completion chunks.
+         * Creates a model response from a chat conversation. Provide `model` and at least one
+         * message in `messages`; use `stream` to receive server-sent events instead of a single
+         * response object. The response contains a chat completion object or, when streaming, chat
+         * completion chunks.
          *
-         * **Starting a new project?** We recommend trying Responses to take advantage of the latest OpenAI platform
-         * features. Compare Chat Completions with Responses. --- Creates a model response for the given chat
-         * conversation. Learn more in the text generation, vision, and audio guides. Parameter support can differ
-         * depending on the model used to generate the response, particularly for newer reasoning models. Parameters
-         * that are only supported for reasoning models are noted below.…
+         * **Starting a new project?** We recommend trying Responses to take advantage of the latest
+         * OpenAI platform features. Compare Chat Completions with Responses. --- Creates a model
+         * response for the given chat conversation. Learn more in the text generation, vision, and
+         * audio guides. Parameter support can differ depending on the model used to generate the
+         * response, particularly for newer reasoning models. Parameters that are only supported for
+         * reasoning models are noted below.…
          */
         suspend fun createCompletion(
             body: CreateChatCompletionRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateChatCompletionResponse> {
             return dev.octri.showcase.openai.methods.Chat.createChatCompletionWithRawResponse(
                 clientConfig,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Get a chat completion stored with `store: true` or by default through your project's API call logging
-         * setting.
+         * Get a chat completion stored with `store: true` or by default through your project's API
+         * call logging setting.
          */
         suspend fun getCompletion(
             completionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateChatCompletionResponse> {
             return dev.octri.showcase.openai.methods.Chat.getChatCompletionWithRawResponse(
                 clientConfig,
                 completionId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the metadata on a stored chat completion; metadata is the only field you can modify. Provide
-         * `metadata` in the request body, using key-value strings or `null` to clear it. The response contains the chat
-         * completion object with its updated metadata.
+         * Updates the metadata on a stored chat completion; metadata is the only field you can
+         * modify. Provide `metadata` in the request body, using key-value strings or `null` to
+         * clear it. The response contains the chat completion object with its updated metadata.
          *
-         * Update the `metadata` field of a stored chat completion. This is the only field you can modify.
+         * Update the `metadata` field of a stored chat completion. This is the only field you can
+         * modify.
          */
         suspend fun updateCompletion(
             completionId: String,
             metadata: Metadata?,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateChatCompletionResponse> {
             return dev.octri.showcase.openai.methods.Chat.updateChatCompletionWithRawResponse(
                 clientConfig,
                 completionId,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a stored chat completion. Use `completion_id` to identify the completion to remove. The response
-         * confirms whether it was deleted and includes its identifier.
+         * Deletes a stored chat completion. Use `completion_id` to identify the completion to
+         * remove. The response confirms whether it was deleted and includes its identifier.
          *
          * Delete a stored chat completion.
          */
         suspend fun deleteCompletion(
             completionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ChatCompletionDeleted> {
             return dev.octri.showcase.openai.methods.Chat.deleteChatCompletionWithRawResponse(
                 clientConfig,
                 completionId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves messages from a stored chat completion. Use `after` to continue from a message ID and `limit` to
-         * control the number of messages returned; select `order` to choose timestamp sorting. The response includes
-         * the messages and pagination identifiers.
+         * Retrieves messages from a stored chat completion. Use `after` to continue from a message
+         * ID and `limit` to control the number of messages returned; select `order` to choose
+         * timestamp sorting. The response includes the messages and pagination identifiers.
          *
          * Get the messages in a stored chat completion.
          */
@@ -341,7 +380,7 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             limit: Long? = null,
             order: GetChatCompletionMessagesOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ChatCompletionMessageList> {
             return dev.octri.showcase.openai.methods.Chat.getChatCompletionMessagesWithRawResponse(
                 clientConfig,
@@ -349,9 +388,8 @@ class ChatNamespace(private val clientConfig: ClientConfig) {
                 after,
                 limit,
                 order,
-                options
+                options,
             )
         }
-
     }
 }

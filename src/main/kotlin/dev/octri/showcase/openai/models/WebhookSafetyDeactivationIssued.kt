@@ -9,38 +9,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class WebhookSafetyDeactivationIssuedData(
-    /**
-     * The safety case ID to pass to `GET /v1/safety/cases/{id}`.
-     */
+    /** The safety case ID to pass to `GET /v1/safety/cases/{id}`. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when a deactivation is issued for a safety identifier in your organization.
- */
+/** Sent when a deactivation is issued for a safety identifier in your organization. */
 data class WebhookSafetyDeactivationIssued(
-    /**
-     * The unique ID of the webhook event.
-     */
+    /** The unique ID of the webhook event. */
     val id: String,
-    /**
-     * Always `event`.
-     */
+    /** Always `event`. */
     @JsonProperty("object") val `object`: WebhookSafetyDeactivationIssuedObjectEnum,
-    /**
-     * The Unix timestamp in seconds when the event was created.
-     */
+    /** The Unix timestamp in seconds when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Always `safety.deactivation_issued`.
-     */
+    /** Always `safety.deactivation_issued`. */
     val type: WebhookSafetyDeactivationIssuedTypeEnum,
-    val data: WebhookSafetyDeactivationIssuedData
+    val data: WebhookSafetyDeactivationIssuedData,
 ) : SdkResource()
 
-/**
- * Always `event`.
- */
+/** Always `event`. */
 enum class WebhookSafetyDeactivationIssuedObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -49,14 +35,13 @@ enum class WebhookSafetyDeactivationIssuedObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Always `safety.deactivation_issued`.
- */
+/** Always `safety.deactivation_issued`. */
 enum class WebhookSafetyDeactivationIssuedTypeEnum(@JsonValue val value: String) {
     SAFETY_DEACTIVATION_ISSUED("safety.deactivation_issued");
 
@@ -65,7 +50,8 @@ enum class WebhookSafetyDeactivationIssuedTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

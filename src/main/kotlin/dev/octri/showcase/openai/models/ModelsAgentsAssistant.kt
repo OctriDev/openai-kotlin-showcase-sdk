@@ -24,7 +24,8 @@ sealed interface AssistantTextParam {
         ): AssistantTextParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out AssistantTextParam>> = listOf(SessionTextParam::class.java)
+            val objectTypes: List<Class<out AssistantTextParam>> =
+                listOf(SessionTextParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -33,17 +34,27 @@ sealed interface AssistantTextParam {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<SessionOutputTextParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, AssistantTextParam::class.java, "no AssistantTextParam branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<SessionOutputTextParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        AssistantTextParam::class.java,
+                        "no AssistantTextParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<SessionOutputTextParam>) : AssistantTextParam
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<SessionOutputTextParam>) :
+        AssistantTextParam
 
     companion object {
         fun of(value: List<SessionOutputTextParam>): AssistantTextParam = ListValue(value)
@@ -61,24 +72,36 @@ sealed interface SessionTextParam : AssistantTextParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<SessionInputTextParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, SessionTextParam::class.java, "no SessionTextParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<SessionInputTextParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SessionTextParam::class.java,
+                        "no SessionTextParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SessionTextParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<SessionInputTextParam>) : SessionTextParam
 
     companion object {
         fun of(value: String): SessionTextParam = StringValue(value)
+
         fun of(value: List<SessionInputTextParam>): SessionTextParam = ListValue(value)
     }
 }

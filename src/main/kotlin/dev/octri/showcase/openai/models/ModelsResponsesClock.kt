@@ -11,11 +11,12 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ClockCallItemParam(
     val type: ClockCallItemParamTypeEnum,
     val id: String,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), Item, ItemRequest
 
 enum class ClockCallItemParamTypeEnum(@JsonValue val value: String) {
@@ -26,20 +27,20 @@ enum class ClockCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ClockCallOutputItemParam(
     val type: ClockCallOutputItemParamTypeEnum,
     val id: String,
     @JsonProperty("call_id") val callId: String,
-    /**
-     * RFC 3339 timestamp in UTC.
-     */
-    val output: String
+    /** RFC 3339 timestamp in UTC. */
+    val output: String,
 ) : SdkResource(), Item, ItemRequest
 
 enum class ClockCallOutputItemParamTypeEnum(@JsonValue val value: String) {
@@ -50,7 +51,8 @@ enum class ClockCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

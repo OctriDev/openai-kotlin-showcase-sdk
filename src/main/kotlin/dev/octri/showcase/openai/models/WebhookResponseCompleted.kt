@@ -8,45 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookResponseCompletedData(
-    /**
-     * The unique ID of the model response.
-     */
+    /** The unique ID of the model response. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when a background response has been completed.
- */
+/** Sent when a background response has been completed. */
 data class WebhookResponseCompleted(
-    /**
-     * The Unix timestamp (in seconds) of when the model response was completed.
-     */
+    /** The Unix timestamp (in seconds) of when the model response was completed. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookResponseCompletedData,
-    /**
-     * The type of the event. Always `response.completed`.
-     */
+    /** The type of the event. Always `response.completed`. */
     val type: WebhookResponseCompletedTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookResponseCompletedObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookResponseCompletedObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `response.completed`.
- */
+/** The type of the event. Always `response.completed`. */
 enum class WebhookResponseCompletedTypeEnum(@JsonValue val value: String) {
     RESPONSE_COMPLETED("response.completed");
 
@@ -55,14 +37,13 @@ enum class WebhookResponseCompletedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookResponseCompletedObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -71,7 +52,8 @@ enum class WebhookResponseCompletedObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -15,8 +15,8 @@ import dev.octri.showcase.openai.models.ProjectModelPermissionsUpdateRequestMode
 
 internal object ProjectsRetrieveProjectModelPermissionsOperation {
     /**
-     * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to inspect whether the
-     * policy allows or denies the listed models.
+     * Retrieves a project’s model permission policy. Use the returned `mode` and `model_ids` to
+     * inspect whether the policy allows or denies the listed models.
      *
      * Returns model permissions for a project.
      *
@@ -25,19 +25,19 @@ internal object ProjectsRetrieveProjectModelPermissionsOperation {
     suspend fun retrieveProjectModelPermissions(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectModelPermissions {
         return retrieveProjectModelPermissionsWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [retrieveProjectModelPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveProjectModelPermissions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveProjectModelPermissionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectModelPermissions> {
         return SdkClient.request<ProjectModelPermissions>(
             SdkClient.RequestSpec(
@@ -48,12 +48,13 @@ internal object ProjectsRetrieveProjectModelPermissionsOperation {
                 config = clientConfig,
                 operationId = "retrieveProjectModelPermissions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -61,8 +62,8 @@ internal object ProjectsRetrieveProjectModelPermissionsOperation {
 
 internal object ProjectsUpdateProjectModelPermissionsOperation {
     /**
-     * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define whether the listed models
-     * are allowed or denied. The response returns the updated policy.
+     * Updates a project’s model permission policy. Supply `mode` and `model_ids` to define whether
+     * the listed models are allowed or denied. The response returns the updated policy.
      *
      * Updates model permissions for a project.
      *
@@ -75,21 +76,28 @@ internal object ProjectsUpdateProjectModelPermissionsOperation {
         projectId: String,
         mode: ProjectModelPermissionsUpdateRequestModeEnum,
         modelIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectModelPermissions {
-        return updateProjectModelPermissionsWithRawResponse(clientConfig, projectId, mode, modelIds, options).data
+        return updateProjectModelPermissionsWithRawResponse(
+                clientConfig,
+                projectId,
+                mode,
+                modelIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectModelPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateProjectModelPermissions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectModelPermissionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         mode: ProjectModelPermissionsUpdateRequestModeEnum,
         modelIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectModelPermissions> {
         return SdkClient.request<ProjectModelPermissions>(
             SdkClient.RequestSpec(
@@ -101,12 +109,13 @@ internal object ProjectsUpdateProjectModelPermissionsOperation {
                 body = SdkClient.bodyMap("mode" to mode, "model_ids" to modelIds),
                 operationId = "updateProjectModelPermissions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -114,8 +123,9 @@ internal object ProjectsUpdateProjectModelPermissionsOperation {
 
 internal object ProjectsDeleteProjectModelPermissionsOperation {
     /**
-     * Deletes the model permission settings for a project. Use this operation to remove the project’s model allowlist
-     * or denylist policy. The response confirms whether the settings were deleted.
+     * Deletes the model permission settings for a project. Use this operation to remove the
+     * project’s model allowlist or denylist policy. The response confirms whether the settings were
+     * deleted.
      *
      * Deletes model permissions for a project.
      *
@@ -124,19 +134,19 @@ internal object ProjectsDeleteProjectModelPermissionsOperation {
     suspend fun deleteProjectModelPermissions(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectModelPermissionsDeleteResponse {
         return deleteProjectModelPermissionsWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [deleteProjectModelPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteProjectModelPermissions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteProjectModelPermissionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectModelPermissionsDeleteResponse> {
         return SdkClient.request<ProjectModelPermissionsDeleteResponse>(
             SdkClient.RequestSpec(
@@ -147,12 +157,13 @@ internal object ProjectsDeleteProjectModelPermissionsOperation {
                 config = clientConfig,
                 operationId = "deleteProjectModelPermissions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

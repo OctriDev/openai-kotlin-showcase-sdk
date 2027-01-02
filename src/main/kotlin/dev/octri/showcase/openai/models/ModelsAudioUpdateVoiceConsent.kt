@@ -6,8 +6,6 @@ package dev.octri.showcase.openai.models
 import dev.octri.showcase.openai.SdkResource
 
 data class UpdateVoiceConsentRequest(
-    /**
-     * The updated label for this consent recording.
-     */
+    /** The updated label for this consent recording. */
     val name: String
 ) : SdkResource()

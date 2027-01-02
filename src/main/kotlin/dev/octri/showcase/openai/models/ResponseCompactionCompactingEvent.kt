@@ -9,27 +9,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class ResponseCompactionCompactingEvent(
-    /**
-     * The type of the event, always `response.compaction.compacting`.
-     */
+    /** The type of the event, always `response.compaction.compacting`. */
     val type: ResponseCompactionCompactingStreamingEventTypeEnum,
-    /**
-     * The sequence number of the event that was emitted.
-     */
+    /** The sequence number of the event that was emitted. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the compaction output item.
-     */
+    /** The index of the compaction output item. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The ID of the compaction output item.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The ID of the compaction output item. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource()
 
-/**
- * The type of the event, always `response.compaction.compacting`.
- */
+/** The type of the event, always `response.compaction.compacting`. */
 enum class ResponseCompactionCompactingStreamingEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_COMPACTION_COMPACTING("response.compaction.compacting");
 
@@ -38,7 +28,8 @@ enum class ResponseCompactionCompactingStreamingEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

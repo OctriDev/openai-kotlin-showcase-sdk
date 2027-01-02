@@ -13,25 +13,24 @@ import kotlin.reflect.KProperty1
 data class BetaSvgParam(
     val model: String? = null,
     val reasoning: BetaSvgReasoningParam? = null,
-    /** The fields to send as null, such as `BetaSvgParam::reasoning`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaSvgParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaSvgParam::reasoning`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaSvgParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Reasoning effort for SVG authoring. When omitted, uses the author model's default in both Images and Responses.
+ * Reasoning effort for SVG authoring. When omitted, uses the author model's default in both Images
+ * and Responses.
  */
-data class BetaSvgReasoningParam(
-    val effort: BetaReasoningEffortEnum? = null
-) : SdkResource()
+data class BetaSvgReasoningParam(val effort: BetaReasoningEffortEnum? = null) : SdkResource()
 
 data class BetaSvgUsage(
     val model: String,
     @JsonProperty("input_tokens") val inputTokens: Long,
     @JsonProperty("output_tokens") val outputTokens: Long,
     @JsonProperty("total_tokens") val totalTokens: Long,
-    @JsonProperty("reasoning_tokens") val reasoningTokens: Long
+    @JsonProperty("reasoning_tokens") val reasoningTokens: Long,
 ) : SdkResource()

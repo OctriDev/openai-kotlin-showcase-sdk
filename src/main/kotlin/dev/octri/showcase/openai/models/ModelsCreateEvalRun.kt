@@ -19,76 +19,67 @@ import kotlin.reflect.KProperty1
 
 data class CreateEvalCompletionsRunDataSourceSamplingParams(
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
-    /**
-     * A higher temperature increases randomness in the outputs.
-     */
+    /** A higher temperature increases randomness in the outputs. */
     val temperature: Double? = null,
-    /**
-     * The maximum number of tokens in the generated output.
-     */
+    /** The maximum number of tokens in the generated output. */
     @JsonProperty("max_completion_tokens") val maxCompletionTokens: Long? = null,
-    /**
-     * An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
-     */
+    /** An alternative to temperature for nucleus sampling; 1.0 includes all tokens. */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * A seed value to initialize the randomness, during sampling.
-     */
+    /** A seed value to initialize the randomness, during sampling. */
     val seed: Long? = null,
     /**
-     * An object specifying the format that the model must output. Setting to `{ "type": "json_schema", "json_schema":
-     * {...} }` enables Structured Outputs which ensures the model will match your supplied JSON schema. Learn more in
-     * the \[Structured Outputs guide\](developers.openai.com). Setting to `{ "type": "json_object" }` enables the older
-     * JSON mode, which ensures the message the model generates is valid JSON. Using `json_schema` is preferred for
-     * models that support it.
+     * An object specifying the format that the model must output. Setting to `{ "type":
+     * "json_schema", "json_schema": {...} }` enables Structured Outputs which ensures the model
+     * will match your supplied JSON schema. Learn more in the \[Structured Outputs
+     * guide\](developers.openai.com). Setting to `{ "type": "json_object" }` enables the older JSON
+     * mode, which ensures the message the model generates is valid JSON. Using `json_schema` is
+     * preferred for models that support it.
      */
     @JsonProperty("response_format")
     val responseFormat: CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat? = null,
     /**
-     * A list of tools the model may call. Currently, only functions are supported as a tool. Use this to provide a list
-     * of functions the model may generate JSON inputs for. A max of 128 functions are supported.
+     * A list of tools the model may call. Currently, only functions are supported as a tool. Use
+     * this to provide a list of functions the model may generate JSON inputs for. A max of 128
+     * functions are supported.
      */
     val tools: List<ChatCompletionTool>? = null,
     /**
-     * The fields to send as null, such as `CreateEvalCompletionsRunDataSourceSamplingParams::reasoningEffort`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `CreateEvalCompletionsRunDataSourceSamplingParams::reasoningEffort`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateEvalCompletionsRunDataSourceSamplingParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateEvalCompletionsRunDataSourceSamplingParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A CompletionsRunDataSource object describing a model sampling configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A CompletionsRunDataSource object describing a model sampling configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalCompletionsRunDataSource(
-    /**
-     * The type of run data source. Always `completions`.
-     */
+    /** The type of run data source. Always `completions`. */
     val type: CreateEvalCompletionsRunDataSourceTypeEnum,
-    /**
-     * Determines what populates the `item` namespace in this run's data source.
-     */
+    /** Determines what populates the `item` namespace in this run's data source. */
     val source: CreateEvalCompletionsRunDataSourceSource,
     /**
-     * Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
-     * reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
-     * `item` namespace.
+     * Used when sampling from a model. Dictates the structure of the messages passed into the
+     * model. Can either be a reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a
+     * template with variable references to the `item` namespace.
      */
-    @JsonProperty("input_messages") val inputMessages: CreateEvalCompletionsRunDataSourceInputMessages? = null,
-    @JsonProperty("sampling_params") val samplingParams: CreateEvalCompletionsRunDataSourceSamplingParams? = null,
-    /**
-     * The model to use to sample outputs with the Chat Completions API.
-     */
-    val model: String? = null
-) : SdkResource(), CreateEvalRunRequestDataSource, EvalRunDataSource, CreateEvalRunRequestDataSourceRequest
+    @JsonProperty("input_messages")
+    val inputMessages: CreateEvalCompletionsRunDataSourceInputMessages? = null,
+    @JsonProperty("sampling_params")
+    val samplingParams: CreateEvalCompletionsRunDataSourceSamplingParams? = null,
+    /** The model to use to sample outputs with the Chat Completions API. */
+    val model: String? = null,
+) :
+    SdkResource(),
+    CreateEvalRunRequestDataSource,
+    EvalRunDataSource,
+    CreateEvalRunRequestDataSourceRequest
 
-/**
- * The type of run data source. Always `completions`.
- */
+/** The type of run data source. Always `completions`. */
 enum class CreateEvalCompletionsRunDataSourceTypeEnum(@JsonValue val value: String) {
     COMPLETIONS("completions");
 
@@ -97,29 +88,27 @@ enum class CreateEvalCompletionsRunDataSourceTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A JsonlRunDataSource object with that specifies a JSONL file that matches the eval
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A JsonlRunDataSource object with that specifies a JSONL file that matches the eval */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalJsonlRunDataSource(
-    /**
-     * The type of data source. Always `jsonl`.
-     */
+    /** The type of data source. Always `jsonl`. */
     val type: CreateEvalJsonlRunDataSourceTypeEnum,
-    /**
-     * Determines what populates the `item` namespace in the data source.
-     */
-    val source: CreateEvalJsonlRunDataSourceSource
-) : SdkResource(), CreateEvalRunRequestDataSource, EvalRunDataSource, CreateEvalRunRequestDataSourceRequest
+    /** Determines what populates the `item` namespace in the data source. */
+    val source: CreateEvalJsonlRunDataSourceSource,
+) :
+    SdkResource(),
+    CreateEvalRunRequestDataSource,
+    EvalRunDataSource,
+    CreateEvalRunRequestDataSourceRequest
 
-/**
- * The type of data source. Always `jsonl`.
- */
+/** The type of data source. Always `jsonl`. */
 enum class CreateEvalJsonlRunDataSourceTypeEnum(@JsonValue val value: String) {
     JSONL("jsonl");
 
@@ -128,21 +117,23 @@ enum class CreateEvalJsonlRunDataSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
- * Text inputs and outputs - Structured Outputs
+ * Configuration options for a text response from the model. Can be plain text or structured JSON
+ * data. Learn more: - Text inputs and outputs - Structured Outputs
  */
 data class CreateEvalResponsesRunDataSourceSamplingParamsText(
     /**
-     * An object specifying the format that the model must output. Configuring `{ "type": "json_schema" }` enables
-     * Structured Outputs, which ensures the model will match your supplied JSON schema. Learn more in the Structured
-     * Outputs guide. The default format is `{ "type": "text" }` with no additional options. Setting to `{ "type":
-     * "json_object" }` enables the older JSON mode, which ensures the message the model generates is valid JSON. Using
+     * An object specifying the format that the model must output. Configuring `{ "type":
+     * "json_schema" }` enables Structured Outputs, which ensures the model will match your supplied
+     * JSON schema. Learn more in the Structured Outputs guide. The default format is `{ "type":
+     * "text" }` with no additional options. Setting to `{ "type": "json_object" }` enables the
+     * older JSON mode, which ensures the message the model generates is valid JSON. Using
      * `json_schema` is preferred for models…
      */
     val format: TextResponseFormatConfiguration? = null
@@ -150,66 +141,52 @@ data class CreateEvalResponsesRunDataSourceSamplingParamsText(
 
 data class CreateEvalResponsesRunDataSourceSamplingParams(
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
-    /**
-     * A higher temperature increases randomness in the outputs.
-     */
+    /** A higher temperature increases randomness in the outputs. */
     val temperature: Double? = null,
-    /**
-     * The maximum number of tokens in the generated output.
-     */
+    /** The maximum number of tokens in the generated output. */
     @JsonProperty("max_completion_tokens") val maxCompletionTokens: Long? = null,
-    /**
-     * An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
-     */
+    /** An alternative to temperature for nucleus sampling; 1.0 includes all tokens. */
     @JsonProperty("top_p") val topP: Double? = null,
-    /**
-     * A seed value to initialize the randomness, during sampling.
-     */
+    /** A seed value to initialize the randomness, during sampling. */
     val seed: Long? = null,
     /**
-     * An array of tools the model may call while generating a response. You can specify which tool to use by setting
-     * the `tool_choice` parameter. The two categories of tools you can provide the model are: - **Built-in tools**:
-     * Tools that are provided by OpenAI that extend the model's capabilities, like web search or file search. Learn
-     * more about built-in tools. - **Function calls (custom tools)**: Functions that are defined by you, enabling the
-     * model to call your own code. Learn…
+     * An array of tools the model may call while generating a response. You can specify which tool
+     * to use by setting the `tool_choice` parameter. The two categories of tools you can provide
+     * the model are: - **Built-in tools**: Tools that are provided by OpenAI that extend the
+     * model's capabilities, like web search or file search. Learn more about built-in tools. -
+     * **Function calls (custom tools)**: Functions that are defined by you, enabling the model to
+     * call your own code. Learn…
      */
     val tools: List<Tool>? = null,
     /**
-     * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
-     * Text inputs and outputs - Structured Outputs
+     * Configuration options for a text response from the model. Can be plain text or structured
+     * JSON data. Learn more: - Text inputs and outputs - Structured Outputs
      */
-    val text: CreateEvalResponsesRunDataSourceSamplingParamsText? = null
+    val text: CreateEvalResponsesRunDataSourceSamplingParamsText? = null,
 ) : SdkResource()
 
-/**
- * A ResponsesRunDataSource object describing a model sampling configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A ResponsesRunDataSource object describing a model sampling configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalResponsesRunDataSource(
-    /**
-     * The type of run data source. Always `responses`.
-     */
+    /** The type of run data source. Always `responses`. */
     val type: CreateEvalResponsesRunDataSourceTypeEnum,
-    /**
-     * Determines what populates the `item` namespace in this run's data source.
-     */
+    /** Determines what populates the `item` namespace in this run's data source. */
     val source: CreateEvalResponsesRunDataSourceSource,
     /**
-     * Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
-     * reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
-     * `item` namespace.
+     * Used when sampling from a model. Dictates the structure of the messages passed into the
+     * model. Can either be a reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a
+     * template with variable references to the `item` namespace.
      */
-    @JsonProperty("input_messages") val inputMessages: CreateEvalResponsesRunDataSourceInputMessages? = null,
-    @JsonProperty("sampling_params") val samplingParams: CreateEvalResponsesRunDataSourceSamplingParams? = null,
-    /**
-     * The model to use to sample outputs with the Responses API.
-     */
-    val model: String? = null
+    @JsonProperty("input_messages")
+    val inputMessages: CreateEvalResponsesRunDataSourceInputMessages? = null,
+    @JsonProperty("sampling_params")
+    val samplingParams: CreateEvalResponsesRunDataSourceSamplingParams? = null,
+    /** The model to use to sample outputs with the Responses API. */
+    val model: String? = null,
 ) : SdkResource(), CreateEvalRunRequestDataSource, EvalRunDataSource
 
-/**
- * The type of run data source. Always `responses`.
- */
+/** The type of run data source. Always `responses`. */
 enum class CreateEvalResponsesRunDataSourceTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -218,49 +195,49 @@ enum class CreateEvalResponsesRunDataSourceTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateEvalRunRequest(
-    /**
-     * Details about the run's data source.
-     */
+    /** Details about the run's data source. */
     @JsonProperty("data_source") val dataSource: CreateEvalRunRequestDataSource,
-    /**
-     * The name of the run.
-     */
+    /** The name of the run. */
     val name: String? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
-    val metadata: Metadata? = null
+    val metadata: Metadata? = null,
 ) : SdkResource()
 
-/**
- * Details about the run's data source.
- */
+/** Details about the run's data source. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalRunRequestDataSource.Unknown::class
+    defaultImpl = CreateEvalRunRequestDataSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateEvalJsonlRunDataSource::class, name = "jsonl"),
     JsonSubTypes.Type(value = CreateEvalCompletionsRunDataSource::class, name = "completions"),
-    JsonSubTypes.Type(value = CreateEvalResponsesRunDataSource::class, name = "responses")
+    JsonSubTypes.Type(value = CreateEvalResponsesRunDataSource::class, name = "responses"),
 )
 sealed interface CreateEvalRunRequestDataSource {
-    /** A [CreateEvalRunRequestDataSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalRunRequestDataSource {
+    /**
+     * A [CreateEvalRunRequestDataSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalRunRequestDataSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -8,17 +8,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class AccessProgramsBody(
-    /**
-     * The effective Cyber access program used for this response.
-     */
+    /** The effective Cyber access program used for this response. */
     val cyber: CyberAccessProgramEnum
 ) : SdkResource()
 
-class CyberAccessProgramEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CyberAccessProgramEnum && value == other.value
+class CyberAccessProgramEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CyberAccessProgramEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,19 +27,19 @@ class CyberAccessProgramEnum private constructor(
         @JvmField val DAYBREAK_RED = CyberAccessProgramEnum("daybreak_red")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CyberAccessProgramEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CyberAccessProgramEnum(value)
     }
 }
 
-/**
- * Domain-specific access programs to use for this request.
- */
+/** Domain-specific access programs to use for this request. */
 data class AccessProgramsParam(
     /**
-     * The Cyber access program to use for this request. Supported values are `standard`, `daybreak_blue`, and
-     * `daybreak_red`. If omitted, the API resolves the program from the model's Cyber tier and your organization and
-     * project access, subject to model-specific eligibility restrictions. By default, models without a Cyber tier use
-     * Standard. Blue-tier models use Daybreak Blue when authorized; otherwise they fall back to Standard unless the
+     * The Cyber access program to use for this request. Supported values are `standard`,
+     * `daybreak_blue`, and `daybreak_red`. If omitted, the API resolves the program from the
+     * model's Cyber tier and your organization and project access, subject to model-specific
+     * eligibility restrictions. By default, models without a Cyber tier use Standard. Blue-tier
+     * models use Daybreak Blue when authorized; otherwise they fall back to Standard unless the
      * model requires Daybreak access. Red-tier…
      */
     val cyber: CyberAccessProgramEnum? = null

@@ -18,36 +18,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class OutcomeEvaluationListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: OutcomeEvaluationListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<OutcomeEvaluationResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class OutcomeEvaluationListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -56,8 +44,9 @@ enum class OutcomeEvaluationListResourceObjectEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -68,20 +57,19 @@ data class OutcomeEvaluationResource(
     @JsonProperty("turn_id") val turnId: String,
     val iteration: Long,
     val status: EvaluationStatusResource,
-    /**
-     * Tokens used by this evaluation alone, or null when unavailable.
-     */
+    /** Tokens used by this evaluation alone, or null when unavailable. */
     @get:JsonInclude val usage: TokenUsageResource?,
     @get:JsonInclude val verdict: VerdictResource?,
     @get:JsonInclude val feedback: String?,
-    @get:JsonInclude val error: EvaluationErrorResource?
+    @get:JsonInclude val error: EvaluationErrorResource?,
 ) : SdkResource()
 
-class EvaluationStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EvaluationStatusResource && value == other.value
+class EvaluationStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EvaluationStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,15 +81,16 @@ class EvaluationStatusResource private constructor(
         @JvmField val FAILED = EvaluationStatusResource("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EvaluationStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = EvaluationStatusResource(value)
     }
 }
 
-class VerdictResource private constructor(
-    @get:JsonValue val value: String,
-) {
+class VerdictResource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VerdictResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,13 +99,12 @@ class VerdictResource private constructor(
         @JvmField val NEEDS_REVISION = VerdictResource("needs_revision")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerdictResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerdictResource(value)
     }
 }
 
-/**
- * The evaluation criteria, optionally accompanied by reference images.
- */
+/** The evaluation criteria, optionally accompanied by reference images. */
 @JsonDeserialize(using = OutcomeInput.Deserializer::class)
 sealed interface OutcomeInput {
     /** Chooses the branch this payload is shaped like. */
@@ -128,31 +116,41 @@ sealed interface OutcomeInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<InputContentParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, OutcomeInput::class.java, "no OutcomeInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<InputContentParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        OutcomeInput::class.java,
+                        "no OutcomeInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : OutcomeInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<InputContentParam>) : OutcomeInput
 
     companion object {
         fun of(value: String): OutcomeInput = StringValue(value)
+
         fun of(value: List<InputContentParam>): OutcomeInput = ListValue(value)
     }
 }
 
-/**
- * The evaluation criteria, optionally accompanied by reference images.
- */
+/** The evaluation criteria, optionally accompanied by reference images. */
 @JsonDeserialize(using = OutcomeInputResource.Deserializer::class)
 sealed interface OutcomeInputResource {
     /** Chooses the branch this payload is shaped like. */
@@ -164,39 +162,46 @@ sealed interface OutcomeInputResource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<InputContentResource>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, OutcomeInputResource::class.java, "no OutcomeInputResource branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<InputContentResource>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        OutcomeInputResource::class.java,
+                        "no OutcomeInputResource branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : OutcomeInputResource
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<InputContentResource>) : OutcomeInputResource
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<InputContentResource>) :
+        OutcomeInputResource
 
     companion object {
         fun of(value: String): OutcomeInputResource = StringValue(value)
+
         fun of(value: List<InputContentResource>): OutcomeInputResource = ListValue(value)
     }
 }
 
-/**
- * An outcome is evaluated after successful root turns until its iteration limit is reached.
- */
+/** An outcome is evaluated after successful root turns until its iteration limit is reached. */
 data class OutcomeParams(
     val model: String,
-    /**
-     * The evaluation criteria, optionally accompanied by reference images.
-     */
+    /** The evaluation criteria, optionally accompanied by reference images. */
     val input: OutcomeInput,
-    /**
-     * Maximum number of evaluations, from 1 to 10.
-     */
-    @JsonProperty("max_iterations") val maxIterations: Long
+    /** Maximum number of evaluations, from 1 to 10. */
+    @JsonProperty("max_iterations") val maxIterations: Long,
 ) : SdkResource()

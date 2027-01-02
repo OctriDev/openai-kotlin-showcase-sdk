@@ -12,32 +12,21 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Emitted when an MCP tool call has completed successfully.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an MCP tool call has completed successfully. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPCallCompletedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_call.completed'.
-     */
+    /** The type of the event. Always 'response.mcp_call.completed'. */
     val type: ResponseMCPCallCompletedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that completed.
-     */
+    /** The ID of the MCP tool call item that completed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that completed.
-     */
+    /** The index of the output item that completed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_call.completed'.
- */
+/** The type of the event. Always 'response.mcp_call.completed'. */
 enum class ResponseMCPCallCompletedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_CALL_COMPLETED("response.mcp_call.completed");
 
@@ -46,37 +35,27 @@ enum class ResponseMCPCallCompletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an MCP tool call has failed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an MCP tool call has failed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPCallFailedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_call.failed'.
-     */
+    /** The type of the event. Always 'response.mcp_call.failed'. */
     val type: ResponseMCPCallFailedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that failed.
-     */
+    /** The ID of the MCP tool call item that failed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that failed.
-     */
+    /** The index of the output item that failed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_call.failed'.
- */
+/** The type of the event. Always 'response.mcp_call.failed'. */
 enum class ResponseMCPCallFailedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_CALL_FAILED("response.mcp_call.failed");
 
@@ -85,37 +64,27 @@ enum class ResponseMCPCallFailedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an MCP tool call is in progress.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an MCP tool call is in progress. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPCallInProgressEvent(
-    /**
-     * The type of the event. Always 'response.mcp_call.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_call.in_progress'. */
     val type: ResponseMCPCallInProgressEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The unique identifier of the MCP tool call item being processed.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The unique identifier of the MCP tool call item being processed. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_call.in_progress'.
- */
+/** The type of the event. Always 'response.mcp_call.in_progress'. */
 enum class ResponseMCPCallInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_CALL_IN_PROGRESS("response.mcp_call.in_progress");
 
@@ -124,37 +93,27 @@ enum class ResponseMCPCallInProgressEventTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the list of available MCP tools has been successfully retrieved.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the list of available MCP tools has been successfully retrieved. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPListToolsCompletedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.completed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.completed'. */
     val type: ResponseMCPListToolsCompletedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that produced this output.
-     */
+    /** The ID of the MCP tool call item that produced this output. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that was processed.
-     */
+    /** The index of the output item that was processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.completed'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.completed'. */
 enum class ResponseMCPListToolsCompletedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_COMPLETED("response.mcp_list_tools.completed");
 
@@ -163,37 +122,27 @@ enum class ResponseMCPListToolsCompletedEventTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the attempt to list available MCP tools has failed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the attempt to list available MCP tools has failed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPListToolsFailedEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.failed'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.failed'. */
     val type: ResponseMCPListToolsFailedEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that failed.
-     */
+    /** The ID of the MCP tool call item that failed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that failed.
-     */
+    /** The index of the output item that failed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.failed'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.failed'. */
 enum class ResponseMCPListToolsFailedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_FAILED("response.mcp_list_tools.failed");
 
@@ -202,37 +151,27 @@ enum class ResponseMCPListToolsFailedEventTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when the system is in the process of retrieving the list of available MCP tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when the system is in the process of retrieving the list of available MCP tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseMCPListToolsInProgressEvent(
-    /**
-     * The type of the event. Always 'response.mcp_list_tools.in_progress'.
-     */
+    /** The type of the event. Always 'response.mcp_list_tools.in_progress'. */
     val type: ResponseMCPListToolsInProgressEventTypeEnum,
-    /**
-     * The ID of the MCP tool call item that is being processed.
-     */
+    /** The ID of the MCP tool call item that is being processed. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that is being processed.
-     */
+    /** The index of the output item that is being processed. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.mcp_list_tools.in_progress'.
- */
+/** The type of the event. Always 'response.mcp_list_tools.in_progress'. */
 enum class ResponseMCPListToolsInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_LIST_TOOLS_IN_PROGRESS("response.mcp_list_tools.in_progress");
 
@@ -241,39 +180,31 @@ enum class ResponseMCPListToolsInProgressEventTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a new output item is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a new output item is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseOutputItemAddedEvent(
-    /**
-     * The type of the event. Always `response.output_item.added`.
-     */
+    /** The type of the event. Always `response.output_item.added`. */
     val type: ResponseOutputItemAddedEventTypeEnum,
-    /**
-     * The index of the output item that was added.
-     */
+    /** The index of the output item that was added. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
     /**
-     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete while the item is in
-     * progress. Use the reasoning item from the corresponding `response.output_item.done` event when passing it as
-     * input to a subsequent request.
+     * The output item that was added. For reasoning items, `encrypted_content` may be incomplete
+     * while the item is in progress. Use the reasoning item from the corresponding
+     * `response.output_item.done` event when passing it as input to a subsequent request.
      */
-    val item: OutputItem
+    val item: OutputItem,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.output_item.added`.
- */
+/** The type of the event. Always `response.output_item.added`. */
 enum class ResponseOutputItemAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_ADDED("response.output_item.added");
 
@@ -282,37 +213,27 @@ enum class ResponseOutputItemAddedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an output item is marked done.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an output item is marked done. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseOutputItemDoneEvent(
-    /**
-     * The type of the event. Always `response.output_item.done`.
-     */
+    /** The type of the event. Always `response.output_item.done`. */
     val type: ResponseOutputItemDoneEventTypeEnum,
-    /**
-     * The index of the output item that was marked done.
-     */
+    /** The index of the output item that was marked done. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The output item that was marked done.
-     */
-    val item: OutputItem
+    /** The output item that was marked done. */
+    val item: OutputItem,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.output_item.done`.
- */
+/** The type of the event. Always `response.output_item.done`. */
 enum class ResponseOutputItemDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_DONE("response.output_item.done");
 
@@ -321,49 +242,33 @@ enum class ResponseOutputItemDoneEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an annotation is added to output text content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an annotation is added to output text content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseOutputTextAnnotationAddedEvent(
-    /**
-     * The type of the event. Always 'response.output_text.annotation.added'.
-     */
+    /** The type of the event. Always 'response.output_text.annotation.added'. */
     val type: ResponseOutputTextAnnotationAddedEventTypeEnum,
-    /**
-     * The unique identifier of the item to which the annotation is being added.
-     */
+    /** The unique identifier of the item to which the annotation is being added. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response's output array.
-     */
+    /** The index of the output item in the response's output array. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part within the output item.
-     */
+    /** The index of the content part within the output item. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The index of the annotation within the content part.
-     */
+    /** The index of the annotation within the content part. */
     @JsonProperty("annotation_index") val annotationIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The annotation object being added. (See annotation schema for details.)
-     */
-    @get:JsonInclude val annotation: AnnotationModel?
+    /** The annotation object being added. (See annotation schema for details.) */
+    @get:JsonInclude val annotation: AnnotationModel?,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.output_text.annotation.added'.
- */
+/** The type of the event. Always 'response.output_text.annotation.added'. */
 enum class ResponseOutputTextAnnotationAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_ANNOTATION_ADDED("response.output_text.annotation.added");
 
@@ -372,33 +277,25 @@ enum class ResponseOutputTextAnnotationAddedEventTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a response is queued and waiting to be processed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a response is queued and waiting to be processed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseQueuedEvent(
-    /**
-     * The type of the event. Always 'response.queued'.
-     */
+    /** The type of the event. Always 'response.queued'. */
     val type: ResponseQueuedEventTypeEnum,
-    /**
-     * The full response object that is queued.
-     */
+    /** The full response object that is queued. */
     val response: Response,
-    /**
-     * The sequence number for this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number for this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always 'response.queued'.
- */
+/** The type of the event. Always 'response.queued'. */
 enum class ResponseQueuedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_QUEUED("response.queued");
 
@@ -407,28 +304,21 @@ enum class ResponseQueuedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The summary part that was added.
- */
+/** The summary part that was added. */
 data class ResponseReasoningSummaryPartAddedEventPart(
-    /**
-     * The type of the summary part. Always `summary_text`.
-     */
+    /** The type of the summary part. Always `summary_text`. */
     val type: ResponseReasoningSummaryPartAddedEventPartTypeEnum,
-    /**
-     * The text of the summary part.
-     */
-    val text: String
+    /** The text of the summary part. */
+    val text: String,
 ) : SdkResource()
 
-/**
- * The type of the summary part. Always `summary_text`.
- */
+/** The type of the summary part. Always `summary_text`. */
 enum class ResponseReasoningSummaryPartAddedEventPartTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -437,45 +327,31 @@ enum class ResponseReasoningSummaryPartAddedEventPartTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a new reasoning summary part is added.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a new reasoning summary part is added. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseReasoningSummaryPartAddedEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.added`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.added`. */
     val type: ResponseReasoningSummaryPartAddedEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The summary part that was added.
-     */
-    val part: ResponseReasoningSummaryPartAddedEventPart
+    /** The summary part that was added. */
+    val part: ResponseReasoningSummaryPartAddedEventPart,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.reasoning_summary_part.added`.
- */
+/** The type of the event. Always `response.reasoning_summary_part.added`. */
 enum class ResponseReasoningSummaryPartAddedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_REASONING_SUMMARY_PART_ADDED("response.reasoning_summary_part.added");
 
@@ -484,28 +360,21 @@ enum class ResponseReasoningSummaryPartAddedEventTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The completed summary part.
- */
+/** The completed summary part. */
 data class ResponseReasoningSummaryPartDoneEventPart(
-    /**
-     * The type of the summary part. Always `summary_text`.
-     */
+    /** The type of the summary part. Always `summary_text`. */
     val type: ResponseReasoningSummaryPartDoneEventPartTypeEnum,
-    /**
-     * The text of the summary part.
-     */
-    val text: String
+    /** The text of the summary part. */
+    val text: String,
 ) : SdkResource()
 
-/**
- * The type of the summary part. Always `summary_text`.
- */
+/** The type of the summary part. Always `summary_text`. */
 enum class ResponseReasoningSummaryPartDoneEventPartTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -514,50 +383,36 @@ enum class ResponseReasoningSummaryPartDoneEventPartTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a reasoning summary part is completed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary part is completed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseReasoningSummaryPartDoneEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_part.done`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_part.done`. */
     val type: ResponseReasoningSummaryPartDoneEventTypeEnum,
-    /**
-     * The ID of the item this summary part is associated with.
-     */
+    /** The ID of the item this summary part is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary part is associated with.
-     */
+    /** The index of the output item this summary part is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The completed summary part.
-     */
+    /** The completed summary part. */
     val part: ResponseReasoningSummaryPartDoneEventPart,
     /**
-     * The completion status of the summary part. Omitted when the part completed normally and set to `incomplete` when
-     * generation was interrupted.
+     * The completion status of the summary part. Omitted when the part completed normally and set
+     * to `incomplete` when generation was interrupted.
      */
-    val status: ResponseReasoningSummaryPartDoneEventStatusEnum? = null
+    val status: ResponseReasoningSummaryPartDoneEventStatusEnum? = null,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.reasoning_summary_part.done`.
- */
+/** The type of the event. Always `response.reasoning_summary_part.done`. */
 enum class ResponseReasoningSummaryPartDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_REASONING_SUMMARY_PART_DONE("response.reasoning_summary_part.done");
 
@@ -566,21 +421,23 @@ enum class ResponseReasoningSummaryPartDoneEventTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The completion status of the summary part. Omitted when the part completed normally and set to `incomplete` when
- * generation was interrupted.
+ * The completion status of the summary part. Omitted when the part completed normally and set to
+ * `incomplete` when generation was interrupted.
  */
-class ResponseReasoningSummaryPartDoneEventStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ResponseReasoningSummaryPartDoneEventStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ResponseReasoningSummaryPartDoneEventStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -588,37 +445,25 @@ class ResponseReasoningSummaryPartDoneEventStatusEnum private constructor(
         @JvmField val INCOMPLETE = ResponseReasoningSummaryPartDoneEventStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResponseReasoningSummaryPartDoneEventStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ResponseReasoningSummaryPartDoneEventStatusEnum(value)
     }
 }
 
-/**
- * Emitted when a delta is added to a reasoning summary text.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a delta is added to a reasoning summary text. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseReasoningSummaryTextDeltaEvent(
-    /**
-     * The type of the event. Always `response.reasoning_summary_text.delta`.
-     */
+    /** The type of the event. Always `response.reasoning_summary_text.delta`. */
     val type: ResponseReasoningSummaryTextDeltaEventTypeEnum,
-    /**
-     * The ID of the item this summary text delta is associated with.
-     */
+    /** The ID of the item this summary text delta is associated with. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item this summary text delta is associated with.
-     */
+    /** The index of the output item this summary text delta is associated with. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part within the reasoning summary.
-     */
+    /** The index of the summary part within the reasoning summary. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The text delta that was added to the summary.
-     */
+    /** The text delta that was added to the summary. */
     val delta: String,
-    /**
-     * The sequence number of this event.
-     */
-    @JsonProperty("sequence_number") val sequenceNumber: Long
+    /** The sequence number of this event. */
+    @JsonProperty("sequence_number") val sequenceNumber: Long,
 ) : SdkResource(), ResponseStreamEvent, ResponsesWebSocketStreamEventValue

@@ -9,9 +9,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session update, omitting this field
- * preserves the current setting for models that support VAD. Switching to `gpt-live-transcribe` disables VAD even when
- * you omit this field. Server VAD detects when speech starts and stops based on audio volume.
+ * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session update,
+ * omitting this field preserves the current setting for models that support VAD. Switching to
+ * `gpt-live-transcribe` disables VAD even when you omit this field. Server VAD detects when speech
+ * starts and stops based on audio volume.
  */
 data class RealtimeTranscriptionSessionCreateRequestTurnDetection(
     /**
@@ -19,208 +20,232 @@ data class RealtimeTranscriptionSessionCreateRequestTurnDetection(
      */
     val type: RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum? = null,
     /**
-     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio to
-     * activate the model, and thus might perform better in noisy environments.
+     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+     * require louder audio to activate the model, and thus might perform better in noisy
+     * environments.
      */
     val threshold: Double? = null,
     /**
-     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+     * 300ms.
      */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-     * will respond more quickly, but may jump in on short pauses from the user.
+     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter
+     * values the model will respond more quickly, but may jump in on short pauses from the user.
      */
-    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
 ) : SdkResource()
 
-/**
- * Type of turn detection. Only `server_vad` is currently supported for transcription sessions.
- */
-class RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of turn detection. Only `server_vad` is currently supported for transcription sessions. */
+class RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum && value == other.value
+        other is RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val SERVER_VAD = RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum("server_vad")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum(value)
-    }
-}
-
-/**
- * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise reduction filters audio
- * added to the input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD and turn
- * detection accuracy (reducing false positives) and model performance by improving perception of the input audio.
- */
-data class RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction(
-    /**
-     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
-     * far-field microphones such as laptop or conference room microphones.
-     */
-    val type: NoiseReductionType? = null
-) : SdkResource()
-
-/**
- * Realtime transcription session object configuration.
- */
-data class RealtimeTranscriptionSessionCreateRequest(
-    /**
-     * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session update, omitting this
-     * field preserves the current setting for models that support VAD. Switching to `gpt-live-transcribe` disables VAD
-     * even when you omit this field. Server VAD detects when speech starts and stops based on audio volume.
-     */
-    @JsonProperty("turn_detection") val turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = null,
-    /**
-     * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise reduction filters
-     * audio added to the input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD
-     * and turn detection accuracy (reducing false positives) and model performance by improving perception of the input
-     * audio.
-     */
-    @JsonProperty("input_audio_noise_reduction")
-    val inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? = null,
-    /**
-     * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. For `pcm16`, input audio must be
-     * 16-bit PCM at a 24kHz sample rate, single channel (mono), and little-endian byte order.
-     */
-    @JsonProperty("input_audio_format")
-    val inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
-    /**
-     * Configuration for input audio transcription. The client can optionally set the language and prompt for
-     * transcription, these offer additional guidance to the transcription service.
-     */
-    @JsonProperty("input_audio_transcription") val inputAudioTranscription: AudioTranscription? = null,
-    /**
-     * The set of items to include in the transcription. Current available items are:
-     * `item.input_audio_transcription.logprobs`
-     */
-    val include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null
-) : SdkResource()
-
-/**
- * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. For `pcm16`, input audio must be 16-bit
- * PCM at a 24kHz sample rate, single channel (mono), and little-endian byte order.
- */
-class RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PCM16 = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("pcm16")
-        @JvmField val G711_ULAW = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("g711_ulaw")
-        @JvmField val G711_ALAW = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("g711_alaw")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum(value)
-    }
-}
-
-class RealtimeTranscriptionSessionCreateRequestIncludeItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is RealtimeTranscriptionSessionCreateRequestIncludeItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ITEM_INPUT_AUDIO_TRANSCRIPTION_LOGPROBS = RealtimeTranscriptionSessionCreateRequestIncludeItemEnum(
-            "item.input_audio_transcription.logprobs"
-        )
+        val SERVER_VAD =
+            RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum("server_vad")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionSessionCreateRequestIncludeItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum(value)
     }
 }
 
 /**
- * Ephemeral key returned by the API. Only present when the session is created on the server via REST API.
+ * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise
+ * reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
+ * Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and
+ * model performance by improving perception of the input audio.
+ */
+data class RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction(
+    /**
+     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones,
+     * `far_field` is for far-field microphones such as laptop or conference room microphones.
+     */
+    val type: NoiseReductionType? = null
+) : SdkResource()
+
+/** Realtime transcription session object configuration. */
+data class RealtimeTranscriptionSessionCreateRequest(
+    /**
+     * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session
+     * update, omitting this field preserves the current setting for models that support VAD.
+     * Switching to `gpt-live-transcribe` disables VAD even when you omit this field. Server VAD
+     * detects when speech starts and stops based on audio volume.
+     */
+    @JsonProperty("turn_detection")
+    val turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = null,
+    /**
+     * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise
+     * reduction filters audio added to the input audio buffer before it is sent to VAD and the
+     * model. Filtering the audio can improve VAD and turn detection accuracy (reducing false
+     * positives) and model performance by improving perception of the input audio.
+     */
+    @JsonProperty("input_audio_noise_reduction")
+    val inputAudioNoiseReduction:
+        RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
+        null,
+    /**
+     * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. For `pcm16`,
+     * input audio must be 16-bit PCM at a 24kHz sample rate, single channel (mono), and
+     * little-endian byte order.
+     */
+    @JsonProperty("input_audio_format")
+    val inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
+    /**
+     * Configuration for input audio transcription. The client can optionally set the language and
+     * prompt for transcription, these offer additional guidance to the transcription service.
+     */
+    @JsonProperty("input_audio_transcription")
+    val inputAudioTranscription: AudioTranscription? = null,
+    /**
+     * The set of items to include in the transcription. Current available items are:
+     * `item.input_audio_transcription.logprobs`
+     */
+    val include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null,
+) : SdkResource()
+
+/**
+ * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. For `pcm16`, input
+ * audio must be 16-bit PCM at a 24kHz sample rate, single channel (mono), and little-endian byte
+ * order.
+ */
+class RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField val PCM16 = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("pcm16")
+        @JvmField
+        val G711_ULAW = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("g711_ulaw")
+        @JvmField
+        val G711_ALAW = RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum("g711_alaw")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum(value)
+    }
+}
+
+class RealtimeTranscriptionSessionCreateRequestIncludeItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeTranscriptionSessionCreateRequestIncludeItemEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ITEM_INPUT_AUDIO_TRANSCRIPTION_LOGPROBS =
+            RealtimeTranscriptionSessionCreateRequestIncludeItemEnum(
+                "item.input_audio_transcription.logprobs"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeTranscriptionSessionCreateRequestIncludeItemEnum(value)
+    }
+}
+
+/**
+ * Ephemeral key returned by the API. Only present when the session is created on the server via
+ * REST API.
  */
 data class RealtimeTranscriptionSessionCreateResponseClientSecret(
     /**
-     * Ephemeral key usable in client environments to authenticate connections to the Realtime API. Use this in
-     * client-side environments rather than a standard API token, which should only be used server-side.
+     * Ephemeral key usable in client environments to authenticate connections to the Realtime API.
+     * Use this in client-side environments rather than a standard API token, which should only be
+     * used server-side.
      */
     val value: String,
-    /**
-     * Timestamp for when the token expires. Currently, all tokens expire after one minute.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long
+    /** Timestamp for when the token expires. Currently, all tokens expire after one minute. */
+    @JsonProperty("expires_at") val expiresAt: Long,
 ) : SdkResource()
 
 /**
- * This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when speech starts and stops
- * based on audio volume.
+ * This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when
+ * speech starts and stops based on audio volume.
  */
 data class RealtimeTranscriptionSessionCreateResponseTurnDetection(
-    /**
-     * Type of turn detection, only `server_vad` is currently supported.
-     */
+    /** Type of turn detection, only `server_vad` is currently supported. */
     val type: String? = null,
     /**
-     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio to
-     * activate the model, and thus might perform better in noisy environments.
+     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+     * require louder audio to activate the model, and thus might perform better in noisy
+     * environments.
      */
     val threshold: Double? = null,
     /**
-     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+     * 300ms.
      */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-     * will respond more quickly, but may jump in on short pauses from the user.
+     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter
+     * values the model will respond more quickly, but may jump in on short pauses from the user.
      */
-    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
 ) : SdkResource()
 
 /**
- * A new Realtime transcription session configuration. When a session is created on the server via REST API, the session
- * object also contains an ephemeral key. Default TTL for keys is 10 minutes. This property is not present when a
- * session is updated via the WebSocket API.
+ * A new Realtime transcription session configuration. When a session is created on the server via
+ * REST API, the session object also contains an ephemeral key. Default TTL for keys is 10 minutes.
+ * This property is not present when a session is updated via the WebSocket API.
  */
 data class RealtimeTranscriptionSessionCreateResponse(
     /**
-     * Ephemeral key returned by the API. Only present when the session is created on the server via REST API.
+     * Ephemeral key returned by the API. Only present when the session is created on the server via
+     * REST API.
      */
-    @JsonProperty("client_secret") val clientSecret: RealtimeTranscriptionSessionCreateResponseClientSecret,
+    @JsonProperty("client_secret")
+    val clientSecret: RealtimeTranscriptionSessionCreateResponseClientSecret,
     /**
      * The set of modalities the model can respond with. To disable audio, set this to \["text"\].
      */
     val modalities: List<RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum>? = null,
-    /**
-     * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
-     */
+    /** The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. */
     @JsonProperty("input_audio_format") val inputAudioFormat: String? = null,
+    /** Configuration of the transcription model. */
+    @JsonProperty("input_audio_transcription")
+    val inputAudioTranscription: AudioTranscriptionResponse? = null,
     /**
-     * Configuration of the transcription model.
+     * This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when
+     * speech starts and stops based on audio volume.
      */
-    @JsonProperty("input_audio_transcription") val inputAudioTranscription: AudioTranscriptionResponse? = null,
-    /**
-     * This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when speech starts and
-     * stops based on audio volume.
-     */
-    @JsonProperty("turn_detection") val turnDetection: RealtimeTranscriptionSessionCreateResponseTurnDetection? = null
+    @JsonProperty("turn_detection")
+    val turnDetection: RealtimeTranscriptionSessionCreateResponseTurnDetection? = null,
 ) : SdkResource()
 
-class RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum && value == other.value
+        other is RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,6 +254,8 @@ class RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum private const
         @JvmField val AUDIO = RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum("audio")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeTranscriptionSessionCreateResponseModalitiesItemEnum(value)
     }
 }

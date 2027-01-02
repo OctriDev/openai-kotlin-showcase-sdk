@@ -17,88 +17,90 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Updates to an MCP credential's existing OAuth refresh configuration.
- */
+/** Updates to an MCP credential's existing OAuth refresh configuration. */
 data class RotateMcpOauthRefreshParam(
     /**
-     * The replacement refresh token. Omit or pass `null` to keep the stored token. This secret is never returned in
-     * resources.
+     * The replacement refresh token. Omit or pass `null` to keep the stored token. This secret is
+     * never returned in resources.
      */
     @JsonProperty("refresh_token") val refreshToken: String? = null,
     /**
-     * Replacement space-separated OAuth scopes for refresh requests. Omit to keep the scopes, or pass `null` to stop
-     * sending a scope parameter.
+     * Replacement space-separated OAuth scopes for refresh requests. Omit to keep the scopes, or
+     * pass `null` to stop sending a scope parameter.
      */
     val scope: String? = null,
+    /** Client-secret updates for the existing token endpoint authentication method. */
+    @JsonProperty("token_endpoint_auth")
+    val tokenEndpointAuth: RotateMcpOauthTokenEndpointAuthParam? = null,
     /**
-     * Client-secret updates for the existing token endpoint authentication method.
+     * The fields to send as null, such as `RotateMcpOauthRefreshParam::refreshToken`. Any other
+     * null is left out.
      */
-    @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: RotateMcpOauthTokenEndpointAuthParam? = null,
-    /** The fields to send as null, such as `RotateMcpOauthRefreshParam::refreshToken`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RotateMcpOauthRefreshParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<RotateMcpOauthRefreshParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Client-secret updates that preserve the credential's OAuth authentication method.
- */
+/** Client-secret updates that preserve the credential's OAuth authentication method. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RotateMcpOauthTokenEndpointAuthParam.Unknown::class
+    defaultImpl = RotateMcpOauthTokenEndpointAuthParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = RotateMcpOauthTokenEndpointAuthParamClientSecretBasic::class,
-        name = "client_secret_basic"
+        name = "client_secret_basic",
     ),
-    JsonSubTypes.Type(value = RotateMcpOauthTokenEndpointAuthParamClientSecretPost::class, name = "client_secret_post")
+    JsonSubTypes.Type(
+        value = RotateMcpOauthTokenEndpointAuthParamClientSecretPost::class,
+        name = "client_secret_post",
+    ),
 )
 sealed interface RotateMcpOauthTokenEndpointAuthParam {
-    /** A [RotateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RotateMcpOauthTokenEndpointAuthParam {
+    /**
+     * A [RotateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RotateMcpOauthTokenEndpointAuthParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Updates credentials sent using HTTP Basic authentication.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Updates credentials sent using HTTP Basic authentication. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    /**
-     * The type of the object. Always `client_secret_basic`.
-     */
+    /** The type of the object. Always `client_secret_basic`. */
     val type: RotateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum,
     /**
-     * The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This secret is never returned
-     * in resources.
+     * The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This
+     * secret is never returned in resources.
      */
     @JsonProperty("client_secret") val clientSecret: String? = null,
     /**
-     * The fields to send as null, such as `RotateMcpOauthTokenEndpointAuthParamClientSecretBasic::clientSecret`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `RotateMcpOauthTokenEndpointAuthParamClientSecretBasic::clientSecret`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<RotateMcpOauthTokenEndpointAuthParamClientSecretBasic, Any?>> = emptySet()
+    val clear: Set<KProperty1<RotateMcpOauthTokenEndpointAuthParamClientSecretBasic, Any?>> =
+        emptySet(),
 ) : SdkResource(), RotateMcpOauthTokenEndpointAuthParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `client_secret_basic`.
- */
-enum class RotateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `client_secret_basic`. */
+enum class RotateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(
+    @JsonValue val value: String
+) {
     CLIENT_SECRET_BASIC("client_secret_basic");
 
     override fun toString() = value
@@ -106,40 +108,39 @@ enum class RotateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Updates credentials sent in the token request body.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Updates credentials sent in the token request body. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RotateMcpOauthTokenEndpointAuthParamClientSecretPost(
-    /**
-     * The type of the object. Always `client_secret_post`.
-     */
+    /** The type of the object. Always `client_secret_post`. */
     val type: RotateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum,
     /**
-     * The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This secret is never returned
-     * in resources.
+     * The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This
+     * secret is never returned in resources.
      */
     @JsonProperty("client_secret") val clientSecret: String? = null,
     /**
-     * The fields to send as null, such as `RotateMcpOauthTokenEndpointAuthParamClientSecretPost::clientSecret`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `RotateMcpOauthTokenEndpointAuthParamClientSecretPost::clientSecret`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<RotateMcpOauthTokenEndpointAuthParamClientSecretPost, Any?>> = emptySet()
+    val clear: Set<KProperty1<RotateMcpOauthTokenEndpointAuthParamClientSecretPost, Any?>> =
+        emptySet(),
 ) : SdkResource(), RotateMcpOauthTokenEndpointAuthParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `client_secret_post`.
- */
-enum class RotateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `client_secret_post`. */
+enum class RotateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(
+    @JsonValue val value: String
+) {
     CLIENT_SECRET_POST("client_secret_post");
 
     override fun toString() = value
@@ -147,56 +148,67 @@ enum class RotateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Updates to a vault credential without changing its authentication method or destination configuration.
+ * Updates to a vault credential without changing its authentication method or destination
+ * configuration.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RotateVaultCredentialAuthParam.Unknown::class
+    defaultImpl = RotateVaultCredentialAuthParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RotateVaultCredentialAuthParamMcpOauth::class, name = "mcp_oauth"),
-    JsonSubTypes.Type(value = RotateVaultCredentialAuthParamStaticBearer::class, name = "static_bearer"),
-    JsonSubTypes.Type(value = RotateVaultCredentialAuthParamEnvironmentVariable::class, name = "environment_variable")
+    JsonSubTypes.Type(
+        value = RotateVaultCredentialAuthParamStaticBearer::class,
+        name = "static_bearer",
+    ),
+    JsonSubTypes.Type(
+        value = RotateVaultCredentialAuthParamEnvironmentVariable::class,
+        name = "environment_variable",
+    ),
 )
 sealed interface RotateVaultCredentialAuthParam {
-    /** A [RotateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RotateVaultCredentialAuthParam {
+    /**
+     * A [RotateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RotateVaultCredentialAuthParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Replace the secret for an OpenAI-hosted environment credential. The environment variable name and networking
- * configuration remain unchanged.
+ * Replace the secret for an OpenAI-hosted environment credential. The environment variable name and
+ * networking configuration remain unchanged.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RotateVaultCredentialAuthParamEnvironmentVariable(
-    /**
-     * The type of the object. Always `environment_variable`.
-     */
+    /** The type of the object. Always `environment_variable`. */
     val type: RotateVaultCredentialAuthParamEnvironmentVariableTypeEnum,
     /**
-     * The write-only replacement secret. Never returned in credential resources or supplied directly to sandbox code.
-     * Must be nonempty and must not contain carriage returns, newlines, or NUL bytes.
+     * The write-only replacement secret. Never returned in credential resources or supplied
+     * directly to sandbox code. Must be nonempty and must not contain carriage returns, newlines,
+     * or NUL bytes.
      */
-    @JsonProperty("secret_value") val secretValue: String
+    @JsonProperty("secret_value") val secretValue: String,
 ) : SdkResource(), RotateVaultCredentialAuthParam
 
-/**
- * The type of the object. Always `environment_variable`.
- */
+/** The type of the object. Always `environment_variable`. */
 enum class RotateVaultCredentialAuthParamEnvironmentVariableTypeEnum(@JsonValue val value: String) {
     ENVIRONMENT_VARIABLE("environment_variable");
 
@@ -205,47 +217,39 @@ enum class RotateVaultCredentialAuthParamEnvironmentVariableTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Rotate an OAuth credential for an HTTPS MCP destination.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Rotate an OAuth credential for an HTTPS MCP destination. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RotateVaultCredentialAuthParamMcpOauth(
-    /**
-     * The type of the object. Always `mcp_oauth`.
-     */
+    /** The type of the object. Always `mcp_oauth`. */
     val type: RotateVaultCredentialAuthParamMcpOauthTypeEnum,
-    /**
-     * A write-only replacement OAuth access token.
-     */
+    /** A write-only replacement OAuth access token. */
     @JsonProperty("access_token") val accessToken: String? = null,
     /**
-     * The replacement expiry as an RFC 3339 timestamp, or `null` to clear it. Omitting this field preserves the expiry
-     * unless a new access token is supplied, in which case the expiry is cleared.
+     * The replacement expiry as an RFC 3339 timestamp, or `null` to clear it. Omitting this field
+     * preserves the expiry unless a new access token is supplied, in which case the expiry is
+     * cleared.
      */
     @JsonProperty("expires_at") val expiresAt: String? = null,
-    /**
-     * Optional write-only refresh-token and client-secret updates.
-     */
+    /** Optional write-only refresh-token and client-secret updates. */
     val refresh: RotateMcpOauthRefreshParam? = null,
     /**
-     * The fields to send as null, such as `RotateVaultCredentialAuthParamMcpOauth::accessToken`. Any other null is left
-     * out.
+     * The fields to send as null, such as `RotateVaultCredentialAuthParamMcpOauth::accessToken`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<RotateVaultCredentialAuthParamMcpOauth, Any?>> = emptySet()
+    val clear: Set<KProperty1<RotateVaultCredentialAuthParamMcpOauth, Any?>> = emptySet(),
 ) : SdkResource(), RotateVaultCredentialAuthParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `mcp_oauth`.
- */
+/** The type of the object. Always `mcp_oauth`. */
 enum class RotateVaultCredentialAuthParamMcpOauthTypeEnum(@JsonValue val value: String) {
     MCP_OAUTH("mcp_oauth");
 
@@ -254,29 +258,23 @@ enum class RotateVaultCredentialAuthParamMcpOauthTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Replace the bearer token for the credential's MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Replace the bearer token for the credential's MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RotateVaultCredentialAuthParamStaticBearer(
-    /**
-     * The type of the object. Always `static_bearer`.
-     */
+    /** The type of the object. Always `static_bearer`. */
     val type: RotateVaultCredentialAuthParamStaticBearerTypeEnum,
-    /**
-     * The replacement bearer token. This secret is never returned in credential resources.
-     */
-    val token: String
+    /** The replacement bearer token. This secret is never returned in credential resources. */
+    val token: String,
 ) : SdkResource(), RotateVaultCredentialAuthParam
 
-/**
- * The type of the object. Always `static_bearer`.
- */
+/** The type of the object. Always `static_bearer`. */
 enum class RotateVaultCredentialAuthParamStaticBearerTypeEnum(@JsonValue val value: String) {
     STATIC_BEARER("static_bearer");
 
@@ -285,23 +283,22 @@ enum class RotateVaultCredentialAuthParamStaticBearerTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Metadata, secret, expiry, and OAuth refresh scope updates for an existing vault credential. Supply at least one of
- * `auth` or `metadata`.
+ * Metadata, secret, expiry, and OAuth refresh scope updates for an existing vault credential.
+ * Supply at least one of `auth` or `metadata`.
  */
 data class RotateVaultCredentialParams(
-    /**
-     * Replacement values for the credential's existing authentication method.
-     */
+    /** Replacement values for the credential's existing authentication method. */
     val auth: RotateVaultCredentialAuthParam? = null,
     /**
-     * Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up
-     * to 64 and values up to 512 characters.
+     * Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value
+     * pairs, with keys up to 64 and values up to 512 characters.
      */
-    val metadata: Map<String, String>? = null
+    val metadata: Map<String, String>? = null,
 ) : SdkResource()

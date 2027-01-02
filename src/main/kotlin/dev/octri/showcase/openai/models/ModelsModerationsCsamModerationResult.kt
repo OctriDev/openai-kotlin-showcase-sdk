@@ -7,20 +7,13 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
 data class CSAMModerationResult(
-    /**
-     * Whether either CSAM category was flagged.
-     */
+    /** Whether either CSAM category was flagged. */
     val flagged: Boolean,
-    /**
-     * Whether the image was flagged in each category.
-     */
+    /** Whether the image was flagged in each category. */
     val categories: CSAMCategoryFlags,
-    /**
-     * The classifier score for each category.
-     */
+    /** The classifier score for each category. */
     @JsonProperty("category_scores") val categoryScores: CSAMCategoryScores,
-    /**
-     * The input types evaluated for each category.
-     */
-    @JsonProperty("category_applied_input_types") val categoryAppliedInputTypes: CSAMCategoryAppliedInputTypes
+    /** The input types evaluated for each category. */
+    @JsonProperty("category_applied_input_types")
+    val categoryAppliedInputTypes: CSAMCategoryAppliedInputTypes,
 ) : SdkResource()

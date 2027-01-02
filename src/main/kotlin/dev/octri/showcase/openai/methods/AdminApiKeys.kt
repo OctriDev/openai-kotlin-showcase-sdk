@@ -27,13 +27,13 @@ object AdminApiKeys {
     data class DeleteAdminApiKeysResponse(
         val id: String,
         @JsonProperty("object") val `object`: DeleteAdminApiKeysResponseObjectEnum,
-        val deleted: Boolean
+        val deleted: Boolean,
     ) : SdkResource()
 
     /**
-     * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to continue
-     * from a key ID and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists organization API keys, including their identifiers, owners, and redacted values. Use
+     * `after` to continue from a key ID and `order` to sort by creation time; the response includes
+     * pagination cursors and a `has_more` indicator.
      *
      * List organization API keys
      */
@@ -42,40 +42,48 @@ object AdminApiKeys {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiKeyList {
         return listAdminApiKeysWithRawResponse(clientConfig, after, order, limit, options).data
     }
 
-    /** [listAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listAdminApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiKeyList> {
         return SdkClient.request<ApiKeyList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/admin_api_keys",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order),
-                    "limit" to SdkClient.queryValue(limit)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listAdminApiKeys",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "403" to PermissionErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists organization API keys, including their identifiers, owners, and redacted values. Use `after` to continue
-     * from a key ID and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists organization API keys, including their identifiers, owners, and redacted values. Use
+     * `after` to continue from a key ID and `order` to sort by creation time; the response includes
+     * pagination cursors and a `has_more` indicator.
      *
      * List organization API keys
      */
@@ -84,7 +92,7 @@ object AdminApiKeys {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AdminApiKey> =
         sdkItems(listAdminApiKeysPages(clientConfig, after, order, limit, options))
 
@@ -94,45 +102,50 @@ object AdminApiKeys {
         after: String? = null,
         order: ListAdminApiKeysOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiKeyList, AdminApiKey>> = sdkPages(after) { position ->
-        val answer = listAdminApiKeys(clientConfig, position, order, limit, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiKeyList, AdminApiKey>> =
+        sdkPages(after) { position ->
+            val answer = listAdminApiKeys(clientConfig, position, order, limit, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates an admin API key for an organization. Supply a `name` and optionally set `expires_in_seconds` to control
-     * when the key expires; the response includes the key value, which is returned only at creation.
+     * Creates an admin API key for an organization. Supply a `name` and optionally set
+     * `expires_in_seconds` to control when the key expires; the response includes the key value,
+     * which is returned only at creation.
      *
      * Create an organization admin API key
      *
-     * @param expiresInSeconds The number of seconds until the API key expires. Omit
-     *   this field for a key that does not expire.
+     * @param expiresInSeconds The number of seconds until the API key expires. Omit this field for
+     *   a key that does not expire.
      */
     suspend fun createAdminApiKeys(
         clientConfig: ClientConfig,
         name: String,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminApiKeyCreateResponse {
         return createAdminApiKeysWithRawResponse(clientConfig, name, expiresInSeconds, options).data
     }
 
-    /** [createAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createAdminApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AdminApiKeyCreateResponse> {
         if (expiresInSeconds != null) {
             Validation.validateRange(
                 "expires_in_seconds",
                 expiresInSeconds,
-                Validation.RangeOpts(min = 1.0, max = 31536000.0)
+                Validation.RangeOpts(min = 1.0, max = 31536000.0),
             )
         }
 
@@ -141,38 +154,45 @@ object AdminApiKeys {
                 "POST",
                 "/organization/admin_api_keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "expires_in_seconds" to
-                        SdkClient.omitIfNull(expiresInSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                    ),
                 operationId = "createAdminApiKeys",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves details for a single organization API key, including its owner, creation time, expiration, and redacted
-     * value. Supply `key_id` to select the key.
+     * Retrieves details for a single organization API key, including its owner, creation time,
+     * expiration, and redacted value. Supply `key_id` to select the key.
      *
      * Retrieve a single organization API key
      */
     suspend fun retrieveAdminApiKeys(
         clientConfig: ClientConfig,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminApiKey {
         return retrieveAdminApiKeysWithRawResponse(clientConfig, keyId, options).data
     }
 
-    /** [retrieveAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveAdminApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AdminApiKey> {
         return SdkClient.request<AdminApiKey>(
             SdkClient.RequestSpec(
@@ -182,30 +202,37 @@ object AdminApiKeys {
                 config = clientConfig,
                 operationId = "retrieveAdminApiKeys",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the authenticated user must
-     * have permission to perform this operation.
+     * Deletes an organization admin API key. Use `key_id` to identify the key to remove; the
+     * authenticated user must have permission to perform this operation.
      *
      * Delete an organization admin API key
      */
     suspend fun deleteAdminApiKeys(
         clientConfig: ClientConfig,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteAdminApiKeysResponse {
         return deleteAdminApiKeysWithRawResponse(clientConfig, keyId, options).data
     }
 
-    /** [deleteAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAdminApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteAdminApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteAdminApiKeysResponse> {
         return SdkClient.request<DeleteAdminApiKeysResponse>(
             SdkClient.RequestSpec(
@@ -215,9 +242,12 @@ object AdminApiKeys {
                 config = clientConfig,
                 operationId = "deleteAdminApiKeys",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

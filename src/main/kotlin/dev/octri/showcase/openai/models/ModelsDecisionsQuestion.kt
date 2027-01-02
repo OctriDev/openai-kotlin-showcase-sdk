@@ -17,46 +17,44 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A question about the request's input, with an optional correlation name.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = QuestionParam.Unknown::class)
+/** A question about the request's input, with an optional correlation name. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = QuestionParam.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = QuestionParamPredicate::class, name = "predicate"),
     JsonSubTypes.Type(value = QuestionParamChoice::class, name = "choice"),
-    JsonSubTypes.Type(value = QuestionParamScore::class, name = "score")
+    JsonSubTypes.Type(value = QuestionParamScore::class, name = "score"),
 )
 sealed interface QuestionParam {
     /** A [QuestionParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : QuestionParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : QuestionParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Choose from the supplied options based on the input.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Choose from the supplied options based on the input. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class QuestionParamChoice(
-    /**
-     * The type of the object. Always `choice`.
-     */
+    /** The type of the object. Always `choice`. */
     val type: QuestionParamChoiceTypeEnum,
     val instructions: QuestionParamChoiceInstructions,
-    /**
-     * Provide between 2 and 255 choices. Each choice must be unique.
-     */
+    /** Provide between 2 and 255 choices. Each choice must be unique. */
     val choices: List<ChoiceOptionParam>,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), QuestionParam
 
-/**
- * The type of the object. Always `choice`.
- */
+/** The type of the object. Always `choice`. */
 enum class QuestionParamChoiceTypeEnum(@JsonValue val value: String) {
     CHOICE("choice");
 
@@ -65,8 +63,9 @@ enum class QuestionParamChoiceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -81,46 +80,53 @@ sealed interface QuestionParamChoiceInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<DecisionQuestionInputPart>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    QuestionParamChoiceInstructions::class.java,
-                    "no QuestionParamChoiceInstructions branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<DecisionQuestionInputPart>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        QuestionParamChoiceInstructions::class.java,
+                        "no QuestionParamChoiceInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : QuestionParamChoiceInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) : QuestionParamChoiceInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) :
+        QuestionParamChoiceInstructions
 
     companion object {
         fun of(value: String): QuestionParamChoiceInstructions = StringValue(value)
-        fun of(value: List<DecisionQuestionInputPart>): QuestionParamChoiceInstructions = ListValue(value)
+
+        fun of(value: List<DecisionQuestionInputPart>): QuestionParamChoiceInstructions =
+            ListValue(value)
     }
 }
 
-/**
- * Estimate how likely it is that a statement about the input is true.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Estimate how likely it is that a statement about the input is true. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class QuestionParamPredicate(
-    /**
-     * The type of the object. Always `predicate`.
-     */
+    /** The type of the object. Always `predicate`. */
     val type: QuestionParamPredicateTypeEnum,
     val instructions: QuestionParamPredicateInstructions,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), QuestionParam
 
-/**
- * The type of the object. Always `predicate`.
- */
+/** The type of the object. Always `predicate`. */
 enum class QuestionParamPredicateTypeEnum(@JsonValue val value: String) {
     PREDICATE("predicate");
 
@@ -129,8 +135,9 @@ enum class QuestionParamPredicateTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -145,47 +152,54 @@ sealed interface QuestionParamPredicateInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<DecisionQuestionInputPart>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    QuestionParamPredicateInstructions::class.java,
-                    "no QuestionParamPredicateInstructions branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<DecisionQuestionInputPart>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        QuestionParamPredicateInstructions::class.java,
+                        "no QuestionParamPredicateInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : QuestionParamPredicateInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) : QuestionParamPredicateInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) :
+        QuestionParamPredicateInstructions
 
     companion object {
         fun of(value: String): QuestionParamPredicateInstructions = StringValue(value)
-        fun of(value: List<DecisionQuestionInputPart>): QuestionParamPredicateInstructions = ListValue(value)
+
+        fun of(value: List<DecisionQuestionInputPart>): QuestionParamPredicateInstructions =
+            ListValue(value)
     }
 }
 
-/**
- * Rate the input against the supplied ordered levels.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Rate the input against the supplied ordered levels. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class QuestionParamScore(
-    /**
-     * The type of the object. Always `score`.
-     */
+    /** The type of the object. Always `score`. */
     val type: QuestionParamScoreTypeEnum,
     val instructions: QuestionParamScoreInstructions,
     val levels: List<ScoreLevelParam>,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), QuestionParam
 
-/**
- * The type of the object. Always `score`.
- */
+/** The type of the object. Always `score`. */
 enum class QuestionParamScoreTypeEnum(@JsonValue val value: String) {
     SCORE("score");
 
@@ -194,8 +208,9 @@ enum class QuestionParamScoreTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -210,26 +225,38 @@ sealed interface QuestionParamScoreInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<DecisionQuestionInputPart>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    QuestionParamScoreInstructions::class.java,
-                    "no QuestionParamScoreInstructions branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<DecisionQuestionInputPart>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        QuestionParamScoreInstructions::class.java,
+                        "no QuestionParamScoreInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : QuestionParamScoreInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) : QuestionParamScoreInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<DecisionQuestionInputPart>) :
+        QuestionParamScoreInstructions
 
     companion object {
         fun of(value: String): QuestionParamScoreInstructions = StringValue(value)
-        fun of(value: List<DecisionQuestionInputPart>): QuestionParamScoreInstructions = ListValue(value)
+
+        fun of(value: List<DecisionQuestionInputPart>): QuestionParamScoreInstructions =
+            ListValue(value)
     }
 }

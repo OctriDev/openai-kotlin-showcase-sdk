@@ -8,23 +8,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Represents the organization's data retention control setting.
- */
+/** Represents the organization's data retention control setting. */
 data class OrganizationDataRetention(
-    /**
-     * The object type, which is always `organization.data_retention`.
-     */
+    /** The object type, which is always `organization.data_retention`. */
     @JsonProperty("object") val `object`: OrganizationDataRetentionObjectEnum,
-    /**
-     * The configured organization data retention type.
-     */
-    val type: OrganizationDataRetentionTypeEnum
+    /** The configured organization data retention type. */
+    val type: OrganizationDataRetentionTypeEnum,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.data_retention`.
- */
+/** The object type, which is always `organization.data_retention`. */
 enum class OrganizationDataRetentionObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_DATA_RETENTION("organization.data_retention");
 
@@ -33,51 +25,49 @@ enum class OrganizationDataRetentionObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The configured organization data retention type.
- */
-class OrganizationDataRetentionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationDataRetentionTypeEnum && value == other.value
+/** The configured organization data retention type. */
+class OrganizationDataRetentionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationDataRetentionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ZERO_DATA_RETENTION = OrganizationDataRetentionTypeEnum("zero_data_retention")
-        @JvmField val MODIFIED_ABUSE_MONITORING = OrganizationDataRetentionTypeEnum("modified_abuse_monitoring")
-        @JvmField val ENHANCED_ZERO_DATA_RETENTION = OrganizationDataRetentionTypeEnum("enhanced_zero_data_retention")
         @JvmField
-        val ENHANCED_MODIFIED_ABUSE_MONITORING = OrganizationDataRetentionTypeEnum("enhanced_modified_abuse_monitoring")
+        val MODIFIED_ABUSE_MONITORING =
+            OrganizationDataRetentionTypeEnum("modified_abuse_monitoring")
+        @JvmField
+        val ENHANCED_ZERO_DATA_RETENTION =
+            OrganizationDataRetentionTypeEnum("enhanced_zero_data_retention")
+        @JvmField
+        val ENHANCED_MODIFIED_ABUSE_MONITORING =
+            OrganizationDataRetentionTypeEnum("enhanced_modified_abuse_monitoring")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationDataRetentionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationDataRetentionTypeEnum(value)
     }
 }
 
-/**
- * Represents a project's data retention control setting.
- */
+/** Represents a project's data retention control setting. */
 data class ProjectDataRetention(
-    /**
-     * The object type, which is always `project.data_retention`.
-     */
+    /** The object type, which is always `project.data_retention`. */
     @JsonProperty("object") val `object`: ProjectDataRetentionObjectEnum,
-    /**
-     * The configured project data retention type.
-     */
-    val type: ProjectDataRetentionTypeEnum
+    /** The configured project data retention type. */
+    val type: ProjectDataRetentionTypeEnum,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.data_retention`.
- */
+/** The object type, which is always `project.data_retention`. */
 enum class ProjectDataRetentionObjectEnum(@JsonValue val value: String) {
     PROJECT_DATA_RETENTION("project.data_retention");
 
@@ -86,19 +76,19 @@ enum class ProjectDataRetentionObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The configured project data retention type.
- */
-class ProjectDataRetentionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectDataRetentionTypeEnum && value == other.value
+/** The configured project data retention type. */
+class ProjectDataRetentionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectDataRetentionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,82 +96,90 @@ class ProjectDataRetentionTypeEnum private constructor(
         @JvmField val ORGANIZATION_DEFAULT = ProjectDataRetentionTypeEnum("organization_default")
         @JvmField val NONE = ProjectDataRetentionTypeEnum("none")
         @JvmField val ZERO_DATA_RETENTION = ProjectDataRetentionTypeEnum("zero_data_retention")
-        @JvmField val MODIFIED_ABUSE_MONITORING = ProjectDataRetentionTypeEnum("modified_abuse_monitoring")
-        @JvmField val ENHANCED_ZERO_DATA_RETENTION = ProjectDataRetentionTypeEnum("enhanced_zero_data_retention")
         @JvmField
-        val ENHANCED_MODIFIED_ABUSE_MONITORING = ProjectDataRetentionTypeEnum("enhanced_modified_abuse_monitoring")
+        val MODIFIED_ABUSE_MONITORING = ProjectDataRetentionTypeEnum("modified_abuse_monitoring")
+        @JvmField
+        val ENHANCED_ZERO_DATA_RETENTION =
+            ProjectDataRetentionTypeEnum("enhanced_zero_data_retention")
+        @JvmField
+        val ENHANCED_MODIFIED_ABUSE_MONITORING =
+            ProjectDataRetentionTypeEnum("enhanced_modified_abuse_monitoring")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectDataRetentionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectDataRetentionTypeEnum(value)
     }
 }
 
-/**
- * Parameters for updating organization data retention controls.
- */
+/** Parameters for updating organization data retention controls. */
 data class UpdateOrganizationDataRetentionBody(
-    /**
-     * The desired organization data retention type.
-     */
-    @JsonProperty("retention_type") val retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum
+    /** The desired organization data retention type. */
+    @JsonProperty("retention_type")
+    val retentionType: UpdateOrganizationDataRetentionBodyRetentionTypeEnum
 ) : SdkResource()
 
-/**
- * The desired organization data retention type.
- */
-class UpdateOrganizationDataRetentionBodyRetentionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The desired organization data retention type. */
+class UpdateOrganizationDataRetentionBodyRetentionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateOrganizationDataRetentionBodyRetentionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ZERO_DATA_RETENTION = UpdateOrganizationDataRetentionBodyRetentionTypeEnum("zero_data_retention")
         @JvmField
-        val MODIFIED_ABUSE_MONITORING = UpdateOrganizationDataRetentionBodyRetentionTypeEnum("modified_abuse_monitoring")
+        val ZERO_DATA_RETENTION =
+            UpdateOrganizationDataRetentionBodyRetentionTypeEnum("zero_data_retention")
+        @JvmField
+        val MODIFIED_ABUSE_MONITORING =
+            UpdateOrganizationDataRetentionBodyRetentionTypeEnum("modified_abuse_monitoring")
         @JvmField
         val ENHANCED_ZERO_DATA_RETENTION =
             UpdateOrganizationDataRetentionBodyRetentionTypeEnum("enhanced_zero_data_retention")
         @JvmField
         val ENHANCED_MODIFIED_ABUSE_MONITORING =
-            UpdateOrganizationDataRetentionBodyRetentionTypeEnum("enhanced_modified_abuse_monitoring")
+            UpdateOrganizationDataRetentionBodyRetentionTypeEnum(
+                "enhanced_modified_abuse_monitoring"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateOrganizationDataRetentionBodyRetentionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateOrganizationDataRetentionBodyRetentionTypeEnum(value)
     }
 }
 
-/**
- * Parameters for updating project data retention controls.
- */
+/** Parameters for updating project data retention controls. */
 data class UpdateProjectDataRetentionBody(
-    /**
-     * The desired project data retention type.
-     */
-    @JsonProperty("retention_type") val retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum
+    /** The desired project data retention type. */
+    @JsonProperty("retention_type")
+    val retentionType: UpdateProjectDataRetentionBodyRetentionTypeEnum
 ) : SdkResource()
 
-/**
- * The desired project data retention type.
- */
-class UpdateProjectDataRetentionBodyRetentionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The desired project data retention type. */
+class UpdateProjectDataRetentionBodyRetentionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateProjectDataRetentionBodyRetentionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION_DEFAULT = UpdateProjectDataRetentionBodyRetentionTypeEnum("organization_default")
-        @JvmField val NONE = UpdateProjectDataRetentionBodyRetentionTypeEnum("none")
-        @JvmField val ZERO_DATA_RETENTION = UpdateProjectDataRetentionBodyRetentionTypeEnum("zero_data_retention")
         @JvmField
-        val MODIFIED_ABUSE_MONITORING = UpdateProjectDataRetentionBodyRetentionTypeEnum("modified_abuse_monitoring")
+        val ORGANIZATION_DEFAULT =
+            UpdateProjectDataRetentionBodyRetentionTypeEnum("organization_default")
+        @JvmField val NONE = UpdateProjectDataRetentionBodyRetentionTypeEnum("none")
+        @JvmField
+        val ZERO_DATA_RETENTION =
+            UpdateProjectDataRetentionBodyRetentionTypeEnum("zero_data_retention")
+        @JvmField
+        val MODIFIED_ABUSE_MONITORING =
+            UpdateProjectDataRetentionBodyRetentionTypeEnum("modified_abuse_monitoring")
         @JvmField
         val ENHANCED_ZERO_DATA_RETENTION =
             UpdateProjectDataRetentionBodyRetentionTypeEnum("enhanced_zero_data_retention")
@@ -190,6 +188,7 @@ class UpdateProjectDataRetentionBodyRetentionTypeEnum private constructor(
             UpdateProjectDataRetentionBodyRetentionTypeEnum("enhanced_modified_abuse_monitoring")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectDataRetentionBodyRetentionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectDataRetentionBodyRetentionTypeEnum(value)
     }
 }

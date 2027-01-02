@@ -28,7 +28,8 @@ sealed interface StorageRouting {
         ): StorageRouting {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out StorageRouting>> = listOf(StorageRoutingParam::class.java)
+            val objectTypes: List<Class<out StorageRouting>> =
+                listOf(StorageRoutingParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -37,23 +38,27 @@ sealed interface StorageRouting {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, StorageRouting::class.java, "no StorageRouting branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        StorageRouting::class.java,
+                        "no StorageRouting branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * Routing for customer-hosted PSP storage.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Routing for customer-hosted PSP storage. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StorageRoutingParam(
     @JsonProperty("routing_key") val routingKey: String? = null,
-    /** The fields to send as null, such as `StorageRoutingParam::routingKey`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<StorageRoutingParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `StorageRoutingParam::routingKey`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<StorageRoutingParam, Any?>> = emptySet(),
 ) : SdkResource(), StorageRouting {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

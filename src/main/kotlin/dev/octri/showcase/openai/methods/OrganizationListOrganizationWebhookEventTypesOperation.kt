@@ -10,23 +10,21 @@ import dev.octri.showcase.openai.SdkResponse
 import dev.octri.showcase.openai.models.OrganizationWebhookEventTypeListResource
 
 internal object OrganizationListOrganizationWebhookEventTypesOperation {
-    /**
-     * Returns webhook event types visible to the authenticated organization.
-     */
+    /** Returns webhook event types visible to the authenticated organization. */
     suspend fun listOrganizationWebhookEventTypes(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWebhookEventTypeListResource {
         return listOrganizationWebhookEventTypesWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [listOrganizationWebhookEventTypes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationWebhookEventTypes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listOrganizationWebhookEventTypesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationWebhookEventTypeListResource> {
         return SdkClient.request<OrganizationWebhookEventTypeListResource>(
             SdkClient.RequestSpec(
@@ -34,7 +32,7 @@ internal object OrganizationListOrganizationWebhookEventTypesOperation {
                 "/organization/webhook_event_types",
                 config = clientConfig,
                 operationId = "listOrganizationWebhookEventTypes",
-                options = options
+                options = options,
             )
         )
     }

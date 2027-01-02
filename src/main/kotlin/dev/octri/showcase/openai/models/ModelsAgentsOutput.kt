@@ -6,12 +6,8 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A breakdown of output token usage for a session or turn.
- */
+/** A breakdown of output token usage for a session or turn. */
 data class OutputTokensDetailsResource2(
-    /**
-     * The number of output tokens used for reasoning.
-     */
+    /** The number of output tokens used for reasoning. */
     @JsonProperty("reasoning_tokens") val reasoningTokens: Long
 ) : SdkResource()

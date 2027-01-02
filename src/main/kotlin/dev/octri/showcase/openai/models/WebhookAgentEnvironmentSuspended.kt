@@ -8,35 +8,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Sent when an agent environment is suspended and can resume from a snapshot.
- */
+/** Sent when an agent environment is suspended and can resume from a snapshot. */
 data class WebhookAgentEnvironmentSuspended(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.environment.suspended`.
-     */
+    /** The event type. Always `agent.environment.suspended`. */
     val type: WebhookAgentEnvironmentSuspendedTypeEnum,
-    /**
-     * Identifies the environment whose lifecycle changed.
-     */
-    val data: AgentEnvironmentEvent
+    /** Identifies the environment whose lifecycle changed. */
+    val data: AgentEnvironmentEvent,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.environment.suspended`.
- */
+/** The event type. Always `agent.environment.suspended`. */
 enum class WebhookAgentEnvironmentSuspendedTypeEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT_SUSPENDED("agent.environment.suspended");
 
@@ -45,7 +31,8 @@ enum class WebhookAgentEnvironmentSuspendedTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -8,23 +8,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Confirmation payload returned after deleting project model permissions.
- */
+/** Confirmation payload returned after deleting project model permissions. */
 data class ProjectModelPermissionsDeleteResponse(
-    /**
-     * The object type, which is always `project.model_permissions.deleted`.
-     */
+    /** The object type, which is always `project.model_permissions.deleted`. */
     @JsonProperty("object") val `object`: ProjectModelPermissionsDeleteResponseObjectEnum,
-    /**
-     * Whether the project model permissions were deleted.
-     */
-    val deleted: Boolean
+    /** Whether the project model permissions were deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.model_permissions.deleted`.
- */
+/** The object type, which is always `project.model_permissions.deleted`. */
 enum class ProjectModelPermissionsDeleteResponseObjectEnum(@JsonValue val value: String) {
     PROJECT_MODEL_PERMISSIONS_DELETED("project.model_permissions.deleted");
 
@@ -33,7 +25,8 @@ enum class ProjectModelPermissionsDeleteResponseObjectEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

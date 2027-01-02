@@ -9,72 +9,49 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class AgentSessionActionRequiredPayloadResource(
-    /**
-     * The ID of the session.
-     */
+    /** The ID of the session. */
     val id: String,
-    /**
-     * The action type. Retrieve the session for action details.
-     */
-    @JsonProperty("required_action") val requiredAction: AgentSessionRequiredActionPayloadResource
+    /** The action type. Retrieve the session for action details. */
+    @JsonProperty("required_action") val requiredAction: AgentSessionRequiredActionPayloadResource,
 ) : SdkResource()
 
 data class AgentSessionAsyncActionRequestedPayloadResource(
-    /**
-     * The ID of the session.
-     */
+    /** The ID of the session. */
     val id: String,
-    @JsonProperty("requested_action") val requestedAction: AgentSessionRequestedActionPayloadResource
+    @JsonProperty("requested_action")
+    val requestedAction: AgentSessionRequestedActionPayloadResource,
 ) : SdkResource()
 
 data class AgentSessionConnectPayloadResource(
-    /**
-     * The URL used to connect the self-hosted environment.
-     */
+    /** The URL used to connect the self-hosted environment. */
     @JsonProperty("remote_url") val remoteUrl: String
 ) : SdkResource()
 
 data class AgentSessionCreatedPayloadResource(
-    /**
-     * The ID of the session.
-     */
+    /** The ID of the session. */
     val id: String,
-    /**
-     * The environment type: `none`, `openai_hosted`, or `self_hosted`.
-     */
+    /** The environment type: `none`, `openai_hosted`, or `self_hosted`. */
     @JsonProperty("environment_type") val environmentType: String,
-    /**
-     * The ID of the environment, when one exists.
-     */
+    /** The ID of the environment, when one exists. */
     @JsonProperty("environment_id") val environmentId: String? = null,
-    val connect: AgentSessionConnectPayloadResource? = null
+    val connect: AgentSessionConnectPayloadResource? = null,
 ) : SdkResource()
 
 data class AgentSessionEnvironmentPayloadResource(
-    /**
-     * The ID of the session.
-     */
+    /** The ID of the session. */
     val id: String,
-    /**
-     * The environment type: `none`, `openai_hosted`, or `self_hosted`.
-     */
+    /** The environment type: `none`, `openai_hosted`, or `self_hosted`. */
     @JsonProperty("environment_type") val environmentType: String,
-    /**
-     * The ID of the environment, when one exists.
-     */
-    @JsonProperty("environment_id") val environmentId: String? = null
+    /** The ID of the environment, when one exists. */
+    @JsonProperty("environment_id") val environmentId: String? = null,
 ) : SdkResource()
 
 data class AgentSessionRequestedActionPayloadResource(
     val type: AgentSessionRequestedActionPayloadResourceTypeEnum,
-    /**
-     * The ID of the turn that issued the async function call.
-     */
+    /** The ID of the turn that issued the async function call. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The ID of the async function call. Match it against the function calls in the turn items.
-     */
-    @JsonProperty("call_id") val callId: String
+    /** The ID of the async function call. Match it against the function calls in the turn items. */
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource()
 
 enum class AgentSessionRequestedActionPayloadResourceTypeEnum(@JsonValue val value: String) {
@@ -85,8 +62,9 @@ enum class AgentSessionRequestedActionPayloadResourceTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -94,22 +72,28 @@ data class AgentSessionRequiredActionPayloadResource(
     val type: AgentSessionRequiredActionTypeResource
 ) : SdkResource()
 
-class AgentSessionRequiredActionTypeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentSessionRequiredActionTypeResource && value == other.value
+class AgentSessionRequiredActionTypeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentSessionRequiredActionTypeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COMPUTER_USE_APPROVAL_REQUEST = AgentSessionRequiredActionTypeResource("computer_use_approval_request")
-        @JvmField val MCP_APPROVAL_REQUEST = AgentSessionRequiredActionTypeResource("mcp_approval_request")
+        val COMPUTER_USE_APPROVAL_REQUEST =
+            AgentSessionRequiredActionTypeResource("computer_use_approval_request")
+        @JvmField
+        val MCP_APPROVAL_REQUEST = AgentSessionRequiredActionTypeResource("mcp_approval_request")
         @JvmField val FUNCTION_CALL = AgentSessionRequiredActionTypeResource("function_call")
-        @JvmField val ENVIRONMENT_CONNECTION = AgentSessionRequiredActionTypeResource("environment_connection")
+        @JvmField
+        val ENVIRONMENT_CONNECTION =
+            AgentSessionRequiredActionTypeResource("environment_connection")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentSessionRequiredActionTypeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentSessionRequiredActionTypeResource(value)
     }
 }

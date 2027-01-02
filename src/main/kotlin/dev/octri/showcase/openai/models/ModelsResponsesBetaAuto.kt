@@ -13,51 +13,49 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaAutoCodeInterpreterToolParamNetworkPolicy.Unknown::class
+    defaultImpl = BetaAutoCodeInterpreterToolParamNetworkPolicy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaContainerNetworkPolicyDisabledParam::class, name = "disabled"),
-    JsonSubTypes.Type(value = BetaContainerNetworkPolicyAllowlistParam::class, name = "allowlist")
+    JsonSubTypes.Type(value = BetaContainerNetworkPolicyAllowlistParam::class, name = "allowlist"),
 )
 sealed interface BetaAutoCodeInterpreterToolParamNetworkPolicy {
     /**
-     * A [BetaAutoCodeInterpreterToolParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaAutoCodeInterpreterToolParamNetworkPolicy] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaAutoCodeInterpreterToolParamNetworkPolicy {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaAutoCodeInterpreterToolParamNetworkPolicy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContainerNetworkPolicyAllowlistParam(
-    /**
-     * Allow outbound network access only to specified domains. Always `allowlist`.
-     */
+    /** Allow outbound network access only to specified domains. Always `allowlist`. */
     val type: BetaContainerNetworkPolicyAllowlistParamTypeEnum,
-    /**
-     * A list of allowed domains when type is `allowlist`.
-     */
+    /** A list of allowed domains when type is `allowlist`. */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>,
-    /**
-     * Optional domain-scoped secrets for allowlisted domains.
-     */
-    @JsonProperty("domain_secrets") val domainSecrets: List<BetaContainerNetworkPolicyDomainSecretParam>? = null
-) : SdkResource(), BetaAutoCodeInterpreterToolParamNetworkPolicy, BetaContainerAutoParamNetworkPolicy
+    /** Optional domain-scoped secrets for allowlisted domains. */
+    @JsonProperty("domain_secrets")
+    val domainSecrets: List<BetaContainerNetworkPolicyDomainSecretParam>? = null,
+) :
+    SdkResource(),
+    BetaAutoCodeInterpreterToolParamNetworkPolicy,
+    BetaContainerAutoParamNetworkPolicy
 
-/**
- * Allow outbound network access only to specified domains. Always `allowlist`.
- */
+/** Allow outbound network access only to specified domains. Always `allowlist`. */
 enum class BetaContainerNetworkPolicyAllowlistParamTypeEnum(@JsonValue val value: String) {
     ALLOWLIST("allowlist");
 
@@ -66,22 +64,23 @@ enum class BetaContainerNetworkPolicyAllowlistParamTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContainerNetworkPolicyDisabledParam(
-    /**
-     * Disable outbound network access. Always `disabled`.
-     */
+    /** Disable outbound network access. Always `disabled`. */
     val type: BetaContainerNetworkPolicyDisabledParamTypeEnum
-) : SdkResource(), BetaAutoCodeInterpreterToolParamNetworkPolicy, BetaContainerAutoParamNetworkPolicy
+) :
+    SdkResource(),
+    BetaAutoCodeInterpreterToolParamNetworkPolicy,
+    BetaContainerAutoParamNetworkPolicy
 
-/**
- * Disable outbound network access. Always `disabled`.
- */
+/** Disable outbound network access. Always `disabled`. */
 enum class BetaContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -90,7 +89,8 @@ enum class BetaContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

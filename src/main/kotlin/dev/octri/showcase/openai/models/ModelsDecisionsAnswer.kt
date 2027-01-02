@@ -13,50 +13,45 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A completed question always includes its name, including null when unnamed.
- */
+/** A completed question always includes its name, including null when unnamed. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AnswerResource.Unknown::class
+    defaultImpl = AnswerResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AnswerResourcePredicate::class, name = "predicate"),
     JsonSubTypes.Type(value = AnswerResourceChoice::class, name = "choice"),
     JsonSubTypes.Type(value = AnswerResourceScore::class, name = "score"),
-    JsonSubTypes.Type(value = AnswerResourceRefusal::class, name = "refusal")
+    JsonSubTypes.Type(value = AnswerResourceRefusal::class, name = "refusal"),
 )
 sealed interface AnswerResource {
     /** A [AnswerResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AnswerResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AnswerResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AnswerResourceChoice(
-    /**
-     * The type of the object. Always `choice`.
-     */
+    /** The type of the object. Always `choice`. */
     val type: AnswerResourceChoiceTypeEnum,
     @get:JsonInclude val name: String?,
-    /**
-     * Choice values are typed: a string and a boolean with the same text are distinct.
-     */
+    /** Choice values are typed: a string and a boolean with the same text are distinct. */
     val choice: ChoiceValueResource,
     val probabilities: List<ChoiceProbabilityResource>,
-    val confidence: Double
+    val confidence: Double,
 ) : SdkResource(), AnswerResource
 
-/**
- * The type of the object. Always `choice`.
- */
+/** The type of the object. Always `choice`. */
 enum class AnswerResourceChoiceTypeEnum(@JsonValue val value: String) {
     CHOICE("choice");
 
@@ -65,24 +60,22 @@ enum class AnswerResourceChoiceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AnswerResourcePredicate(
-    /**
-     * The type of the object. Always `predicate`.
-     */
+    /** The type of the object. Always `predicate`. */
     val type: AnswerResourcePredicateTypeEnum,
     @get:JsonInclude val name: String?,
-    val probability: Double
+    val probability: Double,
 ) : SdkResource(), AnswerResource
 
-/**
- * The type of the object. Always `predicate`.
- */
+/** The type of the object. Always `predicate`. */
 enum class AnswerResourcePredicateTypeEnum(@JsonValue val value: String) {
     PREDICATE("predicate");
 
@@ -91,26 +84,25 @@ enum class AnswerResourcePredicateTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The model declined to answer this question. Other questions in the same request can still receive answers.
+ * The model declined to answer this question. Other questions in the same request can still receive
+ * answers.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AnswerResourceRefusal(
-    /**
-     * The type of the object. Always `refusal`.
-     */
+    /** The type of the object. Always `refusal`. */
     val type: AnswerResourceRefusalTypeEnum,
-    @get:JsonInclude val name: String?
+    @get:JsonInclude val name: String?,
 ) : SdkResource(), AnswerResource
 
-/**
- * The type of the object. Always `refusal`.
- */
+/** The type of the object. Always `refusal`. */
 enum class AnswerResourceRefusalTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 
@@ -119,26 +111,24 @@ enum class AnswerResourceRefusalTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AnswerResourceScore(
-    /**
-     * The type of the object. Always `score`.
-     */
+    /** The type of the object. Always `score`. */
     val type: AnswerResourceScoreTypeEnum,
     @get:JsonInclude val name: String?,
     val score: Double,
     val probabilities: List<ScoreProbabilityResource>,
-    val confidence: Double
+    val confidence: Double,
 ) : SdkResource(), AnswerResource
 
-/**
- * The type of the object. Always `score`.
- */
+/** The type of the object. Always `score`. */
 enum class AnswerResourceScoreTypeEnum(@JsonValue val value: String) {
     SCORE("score");
 
@@ -147,7 +137,8 @@ enum class AnswerResourceScoreTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

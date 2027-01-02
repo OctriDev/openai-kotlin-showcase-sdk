@@ -7,42 +7,28 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The function definition.
- */
+/** The function definition. */
 data class RunToolCallObjectFunction(
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String,
-    /**
-     * The arguments that the model expects you to pass to the function.
-     */
-    val arguments: String
+    /** The arguments that the model expects you to pass to the function. */
+    val arguments: String,
 ) : SdkResource()
 
-/**
- * Tool call objects
- */
+/** Tool call objects */
 data class RunToolCallObject(
     /**
-     * The ID of the tool call. This ID must be referenced when you submit the tool outputs in using the Submit tool
-     * outputs to run endpoint.
+     * The ID of the tool call. This ID must be referenced when you submit the tool outputs in using
+     * the Submit tool outputs to run endpoint.
      */
     val id: String,
-    /**
-     * The type of tool call the output is required for. For now, this is always `function`.
-     */
+    /** The type of tool call the output is required for. For now, this is always `function`. */
     val type: RunToolCallObjectTypeEnum,
-    /**
-     * The function definition.
-     */
-    val function: RunToolCallObjectFunction
+    /** The function definition. */
+    val function: RunToolCallObjectFunction,
 ) : SdkResource()
 
-/**
- * The type of tool call the output is required for. For now, this is always `function`.
- */
+/** The type of tool call the output is required for. For now, this is always `function`. */
 enum class RunToolCallObjectTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -51,7 +37,8 @@ enum class RunToolCallObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

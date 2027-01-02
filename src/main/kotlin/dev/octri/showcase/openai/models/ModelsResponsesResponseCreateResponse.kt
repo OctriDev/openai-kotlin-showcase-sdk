@@ -13,51 +13,54 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
- * implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each
- * request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in the
- * conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint.
- * The `ttl`…
+ * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+ * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to content
+ * blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints. For cache
+ * matching, OpenAI considers up to the latest 80 breakpoints in the conversation, without a
+ * content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint. The
+ * `ttl`…
  */
 data class ResponsePromptCacheOptionsParam(
     /**
-     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Supported
-     * values are `30m` (the default) and `12h`. The backend may retain cache entries for longer.
+     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+     * request. Supported values are `30m` (the default) and `12h`. The backend may retain cache
+     * entries for longer.
      */
     val ttl: ResponsePromptCacheOptionsParamTtlEnum? = null,
     /**
-     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
-     * `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
-     * request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
-     * breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
+     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to
+     * `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the
+     * latest three explicit breakpoints in the request. With `explicit`, OpenAI does not create an
+     * implicit breakpoint and writes up to the latest four explicit breakpoints. If there are no
+     * explicit breakpoints, the request does not use prompt caching.
      */
     val mode: PromptCacheModeEnum? = null,
     /**
-     * Prepares the prompt cache without generating output. Defaults to `false`. When set to `true`, overrides the
-     * `generate` field to `false`.
+     * Prepares the prompt cache without generating output. Defaults to `false`. When set to `true`,
+     * overrides the `generate` field to `false`.
      */
     val prewarm: Boolean? = null,
     @JsonProperty("comparison_response_id") val comparisonResponseId: String? = null,
     /**
-     * The fields to send as null, such as `ResponsePromptCacheOptionsParam::comparisonResponseId`. Any other null is
-     * left out.
+     * The fields to send as null, such as `ResponsePromptCacheOptionsParam::comparisonResponseId`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ResponsePromptCacheOptionsParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<ResponsePromptCacheOptionsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Supported values
- * are `30m` (the default) and `12h`. The backend may retain cache entries for longer.
+ * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+ * request. Supported values are `30m` (the default) and `12h`. The backend may retain cache entries
+ * for longer.
  */
-class ResponsePromptCacheOptionsParamTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ResponsePromptCacheOptionsParamTtlEnum && value == other.value
+class ResponsePromptCacheOptionsParamTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ResponsePromptCacheOptionsParamTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,6 +69,7 @@ class ResponsePromptCacheOptionsParamTtlEnum private constructor(
         @JvmField val V12H = ResponsePromptCacheOptionsParamTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResponsePromptCacheOptionsParamTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ResponsePromptCacheOptionsParamTtlEnum(value)
     }
 }

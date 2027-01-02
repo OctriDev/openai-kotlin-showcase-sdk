@@ -11,21 +11,22 @@ import dev.octri.showcase.openai.SdkResource
 
 data class EffectiveApiKeyExpiryLimit(
     /**
-     * A key must expire within this many seconds of creation or its latest expiration update. Changing the limit leaves
-     * existing expiration dates unchanged.
+     * A key must expire within this many seconds of creation or its latest expiration update.
+     * Changing the limit leaves existing expiration dates unchanged.
      */
     val value: Long,
     /**
      * The scope that sets the effective limit. If the limits are equal, the source is `project`.
      */
-    val source: ApiKeyExpiryPolicySource
+    val source: ApiKeyExpiryPolicySource,
 ) : SdkResource()
 
-class ApiKeyExpiryPolicySource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiKeyExpiryPolicySource && value == other.value
+class ApiKeyExpiryPolicySource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiKeyExpiryPolicySource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,13 +35,14 @@ class ApiKeyExpiryPolicySource private constructor(
         @JvmField val PROJECT = ApiKeyExpiryPolicySource("project")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiKeyExpiryPolicySource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiKeyExpiryPolicySource(value)
     }
 }
 
 data class OrganizationApiKeyExpiryPolicyResource(
     @JsonProperty("object") val `object`: OrganizationApiKeyExpiryPolicyResourceObjectEnum,
-    @get:JsonInclude @JsonProperty("max_expiry_seconds") val maxExpirySeconds: Long?
+    @get:JsonInclude @JsonProperty("max_expiry_seconds") val maxExpirySeconds: Long?,
 ) : SdkResource()
 
 enum class OrganizationApiKeyExpiryPolicyResourceObjectEnum(@JsonValue val value: String) {
@@ -51,8 +53,9 @@ enum class OrganizationApiKeyExpiryPolicyResourceObjectEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -60,7 +63,8 @@ data class ProjectApiKeyExpiryPolicyResource(
     @JsonProperty("object") val `object`: ProjectApiKeyExpiryPolicyResourceObjectEnum,
     @get:JsonInclude @JsonProperty("max_expiry_seconds") val maxExpirySeconds: Long?,
     @get:JsonInclude
-    @JsonProperty("effective_max_expiry_seconds") val effectiveMaxExpirySeconds: EffectiveApiKeyExpiryLimit?
+    @JsonProperty("effective_max_expiry_seconds")
+    val effectiveMaxExpirySeconds: EffectiveApiKeyExpiryLimit?,
 ) : SdkResource()
 
 enum class ProjectApiKeyExpiryPolicyResourceObjectEnum(@JsonValue val value: String) {
@@ -71,7 +75,8 @@ enum class ProjectApiKeyExpiryPolicyResourceObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

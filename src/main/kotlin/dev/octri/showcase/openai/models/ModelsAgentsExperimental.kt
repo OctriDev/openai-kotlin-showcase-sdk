@@ -6,9 +6,7 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Experimental settings to update. Omitted settings keep their current values.
- */
+/** Experimental settings to update. Omitted settings keep their current values. */
 data class ExperimentalConfigOverridesParam(
     /**
      * Whether to give the model periodic current-time reminders. Omit to keep the current setting.
@@ -16,22 +14,14 @@ data class ExperimentalConfigOverridesParam(
     @JsonProperty("time_awareness") val timeAwareness: Boolean? = null
 ) : SdkResource()
 
-/**
- * Experimental agent settings. These features may change.
- */
+/** Experimental agent settings. These features may change. */
 data class ExperimentalConfigParam(
-    /**
-     * Whether to give the model periodic current-time reminders. Defaults to false.
-     */
+    /** Whether to give the model periodic current-time reminders. Defaults to false. */
     @JsonProperty("time_awareness") val timeAwareness: Boolean? = null
 ) : SdkResource()
 
-/**
- * The effective experimental settings for an agent.
- */
+/** The effective experimental settings for an agent. */
 data class ExperimentalConfigResource(
-    /**
-     * Whether the model receives periodic current-time reminders.
-     */
+    /** Whether the model receives periodic current-time reminders. */
     @JsonProperty("time_awareness") val timeAwareness: Boolean
 ) : SdkResource()

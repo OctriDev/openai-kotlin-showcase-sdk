@@ -24,20 +24,21 @@ import kotlin.reflect.KProperty1
 
 data class CreateTranscriptionRequest(
     /**
-     * The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
-     * ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an
-     * extension-bearing filename and an appropriate content type.
+     * The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4,
+     * mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the
+     * file to be identified. We recommend an extension-bearing filename and an appropriate content
+     * type.
      */
     val file: ByteArray,
     /**
-     * Use `gpt-transcribe` for file transcription. For speaker labels, `gpt-4o-transcribe-diarize` requires
-     * `diarized_json`. For word or segment timestamps, `whisper-1` requires `verbose_json`. Both legacy models are
-     * scheduled to shut down on February 26, 2027.
+     * Use `gpt-transcribe` for file transcription. For speaker labels, `gpt-4o-transcribe-diarize`
+     * requires `diarized_json`. For word or segment timestamps, `whisper-1` requires
+     * `verbose_json`. Both legacy models are scheduled to shut down on February 26, 2027.
      */
     val model: String,
     /**
-     * The language of the input audio in ISO-639-1 format for models that accept a single language hint. For
-     * `gpt-transcribe`, use `languages` instead. Do not send both fields.
+     * The language of the input audio in ISO-639-1 format for models that accept a single language
+     * hint. For `gpt-transcribe`, use `languages` instead. Do not send both fields.
      */
     val language: String? = null,
     /**
@@ -49,75 +50,85 @@ data class CreateTranscriptionRequest(
      */
     val keywords: List<String>? = null,
     /**
-     * An optional text to guide the model's style or continue a previous audio segment. The prompt should match the
-     * audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.
+     * An optional text to guide the model's style or continue a previous audio segment. The prompt
+     * should match the audio language. This field is not supported when using
+     * `gpt-4o-transcribe-diarize`.
      */
     val prompt: String? = null,
     /**
-     * Use `json` with `gpt-transcribe`. This model does not support `verbose_json` or `diarized_json`. Legacy
-     * `whisper-1` also supports `text`, `srt`, `verbose_json` and `vtt`. The legacy `gpt-4o-transcribe` and
-     * `gpt-4o-mini-transcribe` models support `json`. For `gpt-4o-transcribe-diarize`, use `json`, `text`, or
-     * `diarized_json`. Only `diarized_json` returns speaker annotations.
+     * Use `json` with `gpt-transcribe`. This model does not support `verbose_json` or
+     * `diarized_json`. Legacy `whisper-1` also supports `text`, `srt`, `verbose_json` and `vtt`.
+     * The legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models support `json`. For
+     * `gpt-4o-transcribe-diarize`, use `json`, `text`, or `diarized_json`. Only `diarized_json`
+     * returns speaker annotations.
      */
     @JsonProperty("response_format") val responseFormat: AudioResponseFormat? = null,
     /**
-     * The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower
-     * values like 0.2 will make it more focused and deterministic. If set to 0, the model will use log probability to
-     * automatically increase the temperature until certain thresholds are hit.
+     * The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more
+     * random, while lower values like 0.2 will make it more focused and deterministic. If set to 0,
+     * the model will use log probability to automatically increase the temperature until certain
+     * thresholds are hit.
      */
     val temperature: Double? = null,
     /**
-     * Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe`
-     * and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including
-     * `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option.
+     * Include `logprobs` to return token log probabilities with `response_format=json`. Supported
+     * by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models,
+     * including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option.
      */
     val include: List<TranscriptionInclude>? = null,
     /**
-     * The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to
-     * use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is
-     * no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This
-     * option is not available for `gpt-4o-transcribe-diarize`.
+     * The timestamp granularities to populate for this transcription. `response_format` must be set
+     * `verbose_json` to use timestamp granularities. Either or both of these options are supported:
+     * `word`, or `segment`. Note: There is no additional latency for segment timestamps, but
+     * generating word timestamps incurs additional latency. This option is not available for
+     * `gpt-4o-transcribe-diarize`.
      */
     @JsonProperty("timestamp_granularities")
-    val timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? = null,
+    val timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? =
+        null,
     val stream: Boolean? = null,
     /**
-     * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then
-     * uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD
-     * detection parameters manually. If unset, the audio is transcribed as a single block. Required when using
-     * `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds.
+     * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes
+     * loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad`
+     * object can be provided to tweak VAD detection parameters manually. If unset, the audio is
+     * transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs
+     * longer than 30 seconds.
      */
-    @JsonProperty("chunking_strategy") val chunkingStrategy: CreateTranscriptionRequestChunkingStrategy? = null,
+    @JsonProperty("chunking_strategy")
+    val chunkingStrategy: CreateTranscriptionRequestChunkingStrategy? = null,
     /**
-     * Optional list of speaker names that correspond to the audio samples provided in `known_speaker_references[]`.
-     * Each entry should be a short identifier (for example `customer` or `agent`). Up to 4 speakers are supported.
+     * Optional list of speaker names that correspond to the audio samples provided in
+     * `known_speaker_references[]`. Each entry should be a short identifier (for example `customer`
+     * or `agent`). Up to 4 speakers are supported.
      */
     @JsonProperty("known_speaker_names") val knownSpeakerNames: List<String>? = null,
     /**
      * Optional list of audio samples (as data URLs) that contain known speaker references matching
-     * `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the same input audio
-     * formats supported by `file`.
+     * `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the
+     * same input audio formats supported by `file`.
      */
     @JsonProperty("known_speaker_references") val knownSpeakerReferences: List<String>? = null,
-    /** The fields to send as null, such as `CreateTranscriptionRequest::stream`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateTranscriptionRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateTranscriptionRequest::stream`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateTranscriptionRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Use `json` with `gpt-transcribe`. This model does not support `verbose_json` or `diarized_json`. Legacy `whisper-1`
- * also supports `text`, `srt`, `verbose_json` and `vtt`. The legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe`
- * models support `json`. For `gpt-4o-transcribe-diarize`, use `json`, `text`, or `diarized_json`. Only `diarized_json`
- * returns speaker annotations.
+ * Use `json` with `gpt-transcribe`. This model does not support `verbose_json` or `diarized_json`.
+ * Legacy `whisper-1` also supports `text`, `srt`, `verbose_json` and `vtt`. The legacy
+ * `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models support `json`. For
+ * `gpt-4o-transcribe-diarize`, use `json`, `text`, or `diarized_json`. Only `diarized_json` returns
+ * speaker annotations.
  */
-class AudioResponseFormat private constructor(
-    @get:JsonValue val value: String,
-) {
+class AudioResponseFormat private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AudioResponseFormat && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,15 +141,17 @@ class AudioResponseFormat private constructor(
         @JvmField val DIARIZED_JSON = AudioResponseFormat("diarized_json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AudioResponseFormat(value)
+        @JvmStatic
+        fun fromValue(value: String) = AudioResponseFormat(value)
     }
 }
 
-class TranscriptionInclude private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TranscriptionInclude && value == other.value
+class TranscriptionInclude private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TranscriptionInclude && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -146,16 +159,18 @@ class TranscriptionInclude private constructor(
         @JvmField val LOGPROBS = TranscriptionInclude("logprobs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TranscriptionInclude(value)
+        @JvmStatic
+        fun fromValue(value: String) = TranscriptionInclude(value)
     }
 }
 
-class CreateTranscriptionRequestTimestampGranularitiesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateTranscriptionRequestTimestampGranularitiesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateTranscriptionRequestTimestampGranularitiesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,15 +179,18 @@ class CreateTranscriptionRequestTimestampGranularitiesItemEnum private construct
         @JvmField val SEGMENT = CreateTranscriptionRequestTimestampGranularitiesItemEnum("segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTranscriptionRequestTimestampGranularitiesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateTranscriptionRequestTimestampGranularitiesItemEnum(value)
     }
 }
 
 /**
- * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses
- * voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection
- * parameters manually. If unset, the audio is transcribed as a single block. Required when using
- * `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds.
+ * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes
+ * loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object
+ * can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as
+ * a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30
+ * seconds.
  */
 @JsonDeserialize(using = CreateTranscriptionRequestChunkingStrategy.Deserializer::class)
 sealed interface CreateTranscriptionRequestChunkingStrategy {
@@ -184,7 +202,8 @@ sealed interface CreateTranscriptionRequestChunkingStrategy {
         ): CreateTranscriptionRequestChunkingStrategy {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateTranscriptionRequestChunkingStrategy>> = listOf(VadConfig::class.java)
+            val objectTypes: List<Class<out CreateTranscriptionRequestChunkingStrategy>> =
+                listOf(VadConfig::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -193,17 +212,22 @@ sealed interface CreateTranscriptionRequestChunkingStrategy {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateTranscriptionRequestChunkingStrategy::class.java,
-                    "no CreateTranscriptionRequestChunkingStrategy branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateTranscriptionRequestChunkingStrategy::class.java,
+                        "no CreateTranscriptionRequestChunkingStrategy branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateTranscriptionRequestChunkingStrategy
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateTranscriptionRequestChunkingStrategy
 
     companion object {
         fun of(value: String): CreateTranscriptionRequestChunkingStrategy = StringValue(value)
@@ -220,30 +244,41 @@ sealed interface CreateTranscriptionResponse {
         ): CreateTranscriptionResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateTranscriptionResponseOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateTranscriptionResponse>> = listOf(
-                CreateTranscriptionResponseJson::class.java,
-                CreateTranscriptionResponseDiarizedJson::class.java,
-                CreateTranscriptionResponseVerboseJson::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateTranscriptionResponseOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateTranscriptionResponse>> =
+                listOf(
+                    CreateTranscriptionResponseJson::class.java,
+                    CreateTranscriptionResponseDiarizedJson::class.java,
+                    CreateTranscriptionResponseVerboseJson::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateTranscriptionResponse::class.java,
-                    "no CreateTranscriptionResponse branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateTranscriptionResponse::class.java,
+                        "no CreateTranscriptionResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateTranscriptionResponse
 
     companion object {
@@ -251,44 +286,34 @@ sealed interface CreateTranscriptionResponse {
     }
 }
 
-internal val CreateTranscriptionResponseOwnedTypes: List<Pair<List<String>, Class<out CreateTranscriptionResponse>>> =
+internal val CreateTranscriptionResponseOwnedTypes:
+    List<Pair<List<String>, Class<out CreateTranscriptionResponse>>> =
     listOf(
-    listOf("languages", "logprobs") to CreateTranscriptionResponseJson::class.java,
-    listOf("task") to CreateTranscriptionResponseDiarizedJson::class.java,
-    listOf("language", "words") to CreateTranscriptionResponseVerboseJson::class.java,
-)
+        listOf("languages", "logprobs") to CreateTranscriptionResponseJson::class.java,
+        listOf("task") to CreateTranscriptionResponseDiarizedJson::class.java,
+        listOf("language", "words") to CreateTranscriptionResponseVerboseJson::class.java,
+    )
 
 /**
- * Represents a diarized transcription response returned by the model, including the combined transcript and
- * speaker-segment annotations.
+ * Represents a diarized transcription response returned by the model, including the combined
+ * transcript and speaker-segment annotations.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTranscriptionResponseDiarizedJson(
-    /**
-     * The type of task that was run. Always `transcribe`.
-     */
+    /** The type of task that was run. Always `transcribe`. */
     val task: CreateTranscriptionResponseDiarizedJsonTaskEnum,
-    /**
-     * Duration of the input audio in seconds.
-     */
+    /** Duration of the input audio in seconds. */
     val duration: Double,
-    /**
-     * The concatenated transcript text for the entire audio input.
-     */
+    /** The concatenated transcript text for the entire audio input. */
     val text: String,
-    /**
-     * Segments of the transcript annotated with timestamps and speaker labels.
-     */
+    /** Segments of the transcript annotated with timestamps and speaker labels. */
     val segments: List<TranscriptionDiarizedSegment>,
-    /**
-     * Token or duration usage statistics for the request.
-     */
-    val usage: CreateTranscriptionResponseDiarizedJsonUsage? = null
+    /** Token or duration usage statistics for the request. */
+    val usage: CreateTranscriptionResponseDiarizedJsonUsage? = null,
 ) : SdkResource(), CreateTranscriptionResponse
 
-/**
- * The type of task that was run. Always `transcribe`.
- */
+/** The type of task that was run. Always `transcribe`. */
 enum class CreateTranscriptionResponseDiarizedJsonTaskEnum(@JsonValue val value: String) {
     TRANSCRIBE("transcribe");
 
@@ -297,98 +322,92 @@ enum class CreateTranscriptionResponseDiarizedJsonTaskEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Token or duration usage statistics for the request.
- */
+/** Token or duration usage statistics for the request. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateTranscriptionResponseDiarizedJsonUsage.Unknown::class
+    defaultImpl = CreateTranscriptionResponseDiarizedJsonUsage.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TranscriptTextUsageTokens::class, name = "tokens"),
-    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration")
+    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration"),
 )
 sealed interface CreateTranscriptionResponseDiarizedJsonUsage {
     /**
-     * A [CreateTranscriptionResponseDiarizedJsonUsage] whose `type` names no branch this SDK knows, kept as received.
+     * A [CreateTranscriptionResponseDiarizedJsonUsage] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateTranscriptionResponseDiarizedJsonUsage {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateTranscriptionResponseDiarizedJsonUsage {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class CreateTranscriptionResponseJsonLogprobsItem(
-    /**
-     * The token in the transcription.
-     */
+    /** The token in the transcription. */
     val token: String? = null,
-    /**
-     * The log probability of the token.
-     */
+    /** The log probability of the token. */
     val logprob: Double? = null,
-    /**
-     * The bytes of the token.
-     */
-    val bytes: List<Double>? = null
+    /** The bytes of the token. */
+    val bytes: List<Double>? = null,
 ) : SdkResource()
 
-/**
- * Represents a transcription response returned by model, based on the provided input.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Represents a transcription response returned by model, based on the provided input. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTranscriptionResponseJson(
-    /**
-     * The transcribed text.
-     */
+    /** The transcribed text. */
     val text: String,
     /**
-     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language
-     * could be reliably detected.
+     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates
+     * that no language could be reliably detected.
      */
     val languages: List<TranscriptionLanguage>? = null,
     /**
-     * Token log probabilities for the transcription. Returned when `include` contains `logprobs` with
-     * `response_format=json` on `gpt-transcribe` or a supported legacy transcription model.
+     * Token log probabilities for the transcription. Returned when `include` contains `logprobs`
+     * with `response_format=json` on `gpt-transcribe` or a supported legacy transcription model.
      */
     val logprobs: List<CreateTranscriptionResponseJsonLogprobsItem>? = null,
-    /**
-     * Token usage statistics for the request.
-     */
-    val usage: CreateTranscriptionResponseJsonUsage? = null
+    /** Token usage statistics for the request. */
+    val usage: CreateTranscriptionResponseJsonUsage? = null,
 ) : SdkResource(), CreateTranscriptionResponse
 
-/**
- * Token usage statistics for the request.
- */
+/** Token usage statistics for the request. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateTranscriptionResponseJsonUsage.Unknown::class
+    defaultImpl = CreateTranscriptionResponseJsonUsage.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TranscriptTextUsageTokens::class, name = "tokens"),
-    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration")
+    JsonSubTypes.Type(value = TranscriptTextUsageDuration::class, name = "duration"),
 )
 sealed interface CreateTranscriptionResponseJsonUsage {
-    /** A [CreateTranscriptionResponseJsonUsage] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateTranscriptionResponseJsonUsage {
+    /**
+     * A [CreateTranscriptionResponseJsonUsage] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateTranscriptionResponseJsonUsage {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -396,89 +415,70 @@ sealed interface CreateTranscriptionResponseJsonUsage {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateTranscriptionResponseStreamEvent.Unknown::class
+    defaultImpl = CreateTranscriptionResponseStreamEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TranscriptTextSegmentEvent::class, name = "transcript.text.segment"),
     JsonSubTypes.Type(value = TranscriptTextDeltaEvent::class, name = "transcript.text.delta"),
-    JsonSubTypes.Type(value = TranscriptTextDoneEvent::class, name = "transcript.text.done")
+    JsonSubTypes.Type(value = TranscriptTextDoneEvent::class, name = "transcript.text.done"),
 )
 sealed interface CreateTranscriptionResponseStreamEvent {
-    /** A [CreateTranscriptionResponseStreamEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateTranscriptionResponseStreamEvent {
+    /**
+     * A [CreateTranscriptionResponseStreamEvent] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateTranscriptionResponseStreamEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
  * Represents a verbose json transcription response returned by model, based on the provided input.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTranscriptionResponseVerboseJson(
-    /**
-     * The language of the input audio.
-     */
+    /** The language of the input audio. */
     val language: String,
-    /**
-     * The duration of the input audio.
-     */
+    /** The duration of the input audio. */
     val duration: Double,
-    /**
-     * The transcribed text.
-     */
+    /** The transcribed text. */
     val text: String,
-    /**
-     * Extracted words and their corresponding timestamps.
-     */
+    /** Extracted words and their corresponding timestamps. */
     val words: List<TranscriptionWord>? = null,
-    /**
-     * Segments of the transcribed text and their corresponding details.
-     */
+    /** Segments of the transcribed text and their corresponding details. */
     val segments: List<TranscriptionSegment>? = null,
-    /**
-     * Usage statistics for models billed by audio input duration.
-     */
-    val usage: TranscriptTextUsageDuration? = null
+    /** Usage statistics for models billed by audio input duration. */
+    val usage: TranscriptTextUsageDuration? = null,
 ) : SdkResource(), CreateTranscriptionResponse
 
-/**
- * A segment of diarized transcript text with speaker metadata.
- */
+/** A segment of diarized transcript text with speaker metadata. */
 data class TranscriptionDiarizedSegment(
-    /**
-     * The type of the segment. Always `transcript.text.segment`.
-     */
+    /** The type of the segment. Always `transcript.text.segment`. */
     val type: TranscriptionDiarizedSegmentTypeEnum,
-    /**
-     * Unique identifier for the segment.
-     */
+    /** Unique identifier for the segment. */
     val id: String,
-    /**
-     * Start timestamp of the segment in seconds.
-     */
+    /** Start timestamp of the segment in seconds. */
     val start: Double,
-    /**
-     * End timestamp of the segment in seconds.
-     */
+    /** End timestamp of the segment in seconds. */
     val end: Double,
-    /**
-     * Transcript text for this segment.
-     */
+    /** Transcript text for this segment. */
     val text: String,
     /**
-     * Speaker label for this segment. When known speakers are provided, the label matches `known_speaker_names[]`.
-     * Otherwise speakers are labeled sequentially using capital letters (`A`, `B`, ...).
+     * Speaker label for this segment. When known speakers are provided, the label matches
+     * `known_speaker_names[]`. Otherwise speakers are labeled sequentially using capital letters
+     * (`A`, `B`, ...).
      */
-    val speaker: String
+    val speaker: String,
 ) : SdkResource()
 
-/**
- * The type of the segment. Always `transcript.text.segment`.
- */
+/** The type of the segment. Always `transcript.text.segment`. */
 enum class TranscriptionDiarizedSegmentTypeEnum(@JsonValue val value: String) {
     TRANSCRIPT_TEXT_SEGMENT("transcript.text.segment");
 
@@ -487,80 +487,61 @@ enum class TranscriptionDiarizedSegmentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A language detected in transcribed audio.
- */
+/** A language detected in transcribed audio. */
 data class TranscriptionLanguage(
-    /**
-     * The code of a language detected in the audio.
-     */
+    /** The code of a language detected in the audio. */
     val code: String
 ) : SdkResource()
 
 data class TranscriptionWord(
-    /**
-     * The text content of the word.
-     */
+    /** The text content of the word. */
     val word: String,
-    /**
-     * Start time of the word in seconds.
-     */
+    /** Start time of the word in seconds. */
     val start: Double,
-    /**
-     * End time of the word in seconds.
-     */
-    val end: Double
+    /** End time of the word in seconds. */
+    val end: Double,
 ) : SdkResource()
 
 data class TranscriptTextDeltaEventLogprobsItem(
-    /**
-     * The token that was used to generate the log probability.
-     */
+    /** The token that was used to generate the log probability. */
     val token: String? = null,
-    /**
-     * The log probability of the token.
-     */
+    /** The log probability of the token. */
     val logprob: Double? = null,
-    /**
-     * The bytes that were used to generate the log probability.
-     */
-    val bytes: List<Long>? = null
+    /** The bytes that were used to generate the log probability. */
+    val bytes: List<Long>? = null,
 ) : SdkResource()
 
 /**
- * Emitted when there is an additional text delta. This is also the first event emitted when the transcription starts.
- * Only emitted when you create a transcription with the `Stream` parameter set to `true`.
+ * Emitted when there is an additional text delta. This is also the first event emitted when the
+ * transcription starts. Only emitted when you create a transcription with the `Stream` parameter
+ * set to `true`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TranscriptTextDeltaEvent(
-    /**
-     * The type of the event. Always `transcript.text.delta`.
-     */
+    /** The type of the event. Always `transcript.text.delta`. */
     val type: TranscriptTextDeltaEventTypeEnum,
-    /**
-     * The text delta that was additionally transcribed.
-     */
+    /** The text delta that was additionally transcribed. */
     val delta: String,
     /**
-     * The log probabilities of the delta. Only included if you create a transcription with the `include[]` parameter
-     * set to `logprobs`.
+     * The log probabilities of the delta. Only included if you create a transcription with the
+     * `include[]` parameter set to `logprobs`.
      */
     val logprobs: List<TranscriptTextDeltaEventLogprobsItem>? = null,
     /**
      * Identifier of the diarized segment that this delta belongs to. Only present when using
      * `gpt-4o-transcribe-diarize`.
      */
-    @JsonProperty("segment_id") val segmentId: String? = null
+    @JsonProperty("segment_id") val segmentId: String? = null,
 ) : SdkResource(), CreateTranscriptionResponseStreamEvent
 
-/**
- * The type of the event. Always `transcript.text.delta`.
- */
+/** The type of the event. Always `transcript.text.delta`. */
 enum class TranscriptTextDeltaEventTypeEnum(@JsonValue val value: String) {
     TRANSCRIPT_TEXT_DELTA("transcript.text.delta");
 
@@ -569,59 +550,47 @@ enum class TranscriptTextDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class TranscriptTextDoneEventLogprobsItem(
-    /**
-     * The token that was used to generate the log probability.
-     */
+    /** The token that was used to generate the log probability. */
     val token: String? = null,
-    /**
-     * The log probability of the token.
-     */
+    /** The log probability of the token. */
     val logprob: Double? = null,
-    /**
-     * The bytes that were used to generate the log probability.
-     */
-    val bytes: List<Long>? = null
+    /** The bytes that were used to generate the log probability. */
+    val bytes: List<Long>? = null,
 ) : SdkResource()
 
 /**
- * Emitted when the transcription is complete. Contains the complete transcription text. Only emitted when you create a
- * transcription with the `Stream` parameter set to `true`.
+ * Emitted when the transcription is complete. Contains the complete transcription text. Only
+ * emitted when you create a transcription with the `Stream` parameter set to `true`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TranscriptTextDoneEvent(
-    /**
-     * The type of the event. Always `transcript.text.done`.
-     */
+    /** The type of the event. Always `transcript.text.done`. */
     val type: TranscriptTextDoneEventTypeEnum,
-    /**
-     * The text that was transcribed.
-     */
+    /** The text that was transcribed. */
     val text: String,
     /**
-     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language
-     * could be reliably detected.
+     * The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates
+     * that no language could be reliably detected.
      */
     val languages: List<TranscriptionLanguage>? = null,
     /**
-     * The log probabilities of the individual tokens in the transcription. Only included if you create a transcription
-     * with the `include[]` parameter set to `logprobs`.
+     * The log probabilities of the individual tokens in the transcription. Only included if you
+     * create a transcription with the `include[]` parameter set to `logprobs`.
      */
     val logprobs: List<TranscriptTextDoneEventLogprobsItem>? = null,
-    /**
-     * Usage statistics for models billed by token usage.
-     */
-    val usage: TranscriptTextUsageTokens? = null
+    /** Usage statistics for models billed by token usage. */
+    val usage: TranscriptTextUsageTokens? = null,
 ) : SdkResource(), CreateTranscriptionResponseStreamEvent
 
-/**
- * The type of the event. Always `transcript.text.done`.
- */
+/** The type of the event. Always `transcript.text.done`. */
 enum class TranscriptTextDoneEventTypeEnum(@JsonValue val value: String) {
     TRANSCRIPT_TEXT_DONE("transcript.text.done");
 
@@ -630,46 +599,35 @@ enum class TranscriptTextDoneEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Emitted when a diarized transcription returns a completed segment with speaker information. Only emitted when you
- * create a transcription with `stream` set to `true` and `response_format` set to `diarized_json`.
+ * Emitted when a diarized transcription returns a completed segment with speaker information. Only
+ * emitted when you create a transcription with `stream` set to `true` and `response_format` set to
+ * `diarized_json`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TranscriptTextSegmentEvent(
-    /**
-     * The type of the event. Always `transcript.text.segment`.
-     */
+    /** The type of the event. Always `transcript.text.segment`. */
     val type: TranscriptTextSegmentEventTypeEnum,
-    /**
-     * Unique identifier for the segment.
-     */
+    /** Unique identifier for the segment. */
     val id: String,
-    /**
-     * Start timestamp of the segment in seconds.
-     */
+    /** Start timestamp of the segment in seconds. */
     val start: Double,
-    /**
-     * End timestamp of the segment in seconds.
-     */
+    /** End timestamp of the segment in seconds. */
     val end: Double,
-    /**
-     * Transcript text for this segment.
-     */
+    /** Transcript text for this segment. */
     val text: String,
-    /**
-     * Speaker label for this segment.
-     */
-    val speaker: String
+    /** Speaker label for this segment. */
+    val speaker: String,
 ) : SdkResource(), CreateTranscriptionResponseStreamEvent
 
-/**
- * The type of the event. Always `transcript.text.segment`.
- */
+/** The type of the event. Always `transcript.text.segment`. */
 enum class TranscriptTextSegmentEventTypeEnum(@JsonValue val value: String) {
     TRANSCRIPT_TEXT_SEGMENT("transcript.text.segment");
 
@@ -678,7 +636,8 @@ enum class TranscriptTextSegmentEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

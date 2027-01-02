@@ -13,12 +13,13 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionChoiceQuestionParam(
     val type: LiveDecisionChoiceQuestionParamTypeEnum,
     val instructions: LiveDecisionChoiceQuestionParamInstructions,
     val choices: List<LiveDecisionChoiceParam>,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), LiveDecisionQuestion
 
 enum class LiveDecisionChoiceQuestionParamTypeEnum(@JsonValue val value: String) {
@@ -29,17 +30,16 @@ enum class LiveDecisionChoiceQuestionParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class LiveDecisionCompleted(
     val type: LiveDecisionCompletedTypeEnum,
-    /**
-     * The native Decision API response, including its model, ordered answers, and token usage.
-     */
-    val decision: DecisionResponse
+    /** The native Decision API response, including its model, ordered answers, and token usage. */
+    val decision: DecisionResponse,
 ) : SdkResource()
 
 enum class LiveDecisionCompletedTypeEnum(@JsonValue val value: String) {
@@ -50,16 +50,18 @@ enum class LiveDecisionCompletedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionPredicateQuestionParam(
     val type: LiveDecisionPredicateQuestionParamTypeEnum,
     val instructions: LiveDecisionPredicateQuestionParamInstructions,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), LiveDecisionQuestion
 
 enum class LiveDecisionPredicateQuestionParamTypeEnum(@JsonValue val value: String) {
@@ -70,8 +72,9 @@ enum class LiveDecisionPredicateQuestionParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -79,40 +82,39 @@ enum class LiveDecisionPredicateQuestionParamTypeEnum(@JsonValue val value: Stri
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionQuestion.Unknown::class
+    defaultImpl = LiveDecisionQuestion.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionChoiceQuestionParam::class, name = "choice"),
     JsonSubTypes.Type(value = LiveDecisionPredicateQuestionParam::class, name = "predicate"),
-    JsonSubTypes.Type(value = LiveDecisionScoreQuestionParam::class, name = "score")
+    JsonSubTypes.Type(value = LiveDecisionScoreQuestionParam::class, name = "score"),
 )
 sealed interface LiveDecisionQuestion {
     /** A [LiveDecisionQuestion] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionQuestion {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveDecisionQuestion {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Questions evaluated using the current transcript and the session's shared Decision items.
- */
+/** Questions evaluated using the current transcript and the session's shared Decision items. */
 data class LiveDecisionQuestionsInputParam(
-    /**
-     * Native Decision API questions evaluated together, in order.
-     */
+    /** Native Decision API questions evaluated together, in order. */
     val questions: List<LiveDecisionQuestion>
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionScoreQuestionParam(
     val type: LiveDecisionScoreQuestionParamTypeEnum,
     val instructions: LiveDecisionScoreQuestionParamInstructions,
     val levels: List<LiveDecisionScoreLevelParam>,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), LiveDecisionQuestion
 
 enum class LiveDecisionScoreQuestionParamTypeEnum(@JsonValue val value: String) {
@@ -123,18 +125,17 @@ enum class LiveDecisionScoreQuestionParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class LiveDecisionTriggerInputParam(
     val type: LiveDecisionTriggerInputParamTypeEnum,
     @JsonProperty("event_type") val eventType: LiveDecisionTriggerInputParamEventTypeEnum,
-    /**
-     * Questions evaluated using the current transcript and the session's shared Decision items.
-     */
-    val decisions: LiveDecisionQuestionsInputParam
+    /** Questions evaluated using the current transcript and the session's shared Decision items. */
+    val decisions: LiveDecisionQuestionsInputParam,
 ) : SdkResource()
 
 enum class LiveDecisionTriggerInputParamTypeEnum(@JsonValue val value: String) {
@@ -145,17 +146,19 @@ enum class LiveDecisionTriggerInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveDecisionTriggerInputParamEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveDecisionTriggerInputParamEventTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is LiveDecisionTriggerInputParamEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -168,6 +171,7 @@ class LiveDecisionTriggerInputParamEventTypeEnum private constructor(
             LiveDecisionTriggerInputParamEventTypeEnum("session.output_transcript.delta")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveDecisionTriggerInputParamEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveDecisionTriggerInputParamEventTypeEnum(value)
     }
 }

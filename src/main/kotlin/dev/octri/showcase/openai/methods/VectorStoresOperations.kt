@@ -37,23 +37,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object VectorStoresListVectorStoresOperation {
     /**
-     * Lists vector stores, which are collections of processed files available to the `file_search` tool. Use `after` or
-     * `before` to navigate the list and `limit` and `order` to control the page size and sort direction.
+     * Lists vector stores, which are collections of processed files available to the `file_search`
+     * tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the
+     * page size and sort direction.
      *
      * Returns a list of vector stores.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     suspend fun listVectorStores(
         clientConfig: ClientConfig,
@@ -61,56 +62,63 @@ internal object VectorStoresListVectorStoresOperation {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoresResponse {
-        return listVectorStoresWithRawResponse(clientConfig, limit, order, after, before, options).data
+        return listVectorStoresWithRawResponse(clientConfig, limit, order, after, before, options)
+            .data
     }
 
-    /** [listVectorStores], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVectorStores], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listVectorStoresWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoresResponse> {
         return SdkClient.request<ListVectorStoresResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/vector_stores",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listVectorStores",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java, "503" to ErrorResponse::class.java)
+                errors =
+                    mapOf("429" to ErrorResponse::class.java, "503" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists vector stores, which are collections of processed files available to the `file_search` tool. Use `after` or
-     * `before` to navigate the list and `limit` and `order` to control the page size and sort direction.
+     * Lists vector stores, which are collections of processed files available to the `file_search`
+     * tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the
+     * page size and sort direction.
      *
      * Returns a list of vector stores.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      */
     fun listVectorStoresPaginated(
         clientConfig: ClientConfig,
@@ -118,7 +126,7 @@ internal object VectorStoresListVectorStoresOperation {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreObject> =
         sdkItems(listVectorStoresPages(clientConfig, limit, order, after, before, options))
 
@@ -129,37 +137,38 @@ internal object VectorStoresListVectorStoresOperation {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListVectorStoresResponse, VectorStoreObject>> = sdkPages(after) { position ->
-        val answer = listVectorStores(clientConfig, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListVectorStoresResponse, VectorStoreObject>> =
+        sdkPages(after) { position ->
+            val answer = listVectorStores(clientConfig, limit, order, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object VectorStoresCreateVectorStoreOperation {
     /**
-     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply `file_ids` to add
-     * files during creation, and use `name`, `description`, `metadata`, or `expires_after` to configure the store. The
-     * response includes the new vector store and its processing status.
+     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply
+     * `file_ids` to add files during creation, and use `name`, `description`, `metadata`, or
+     * `expires_after` to configure the store. The response includes the new vector store and its
+     * processing status.
      *
      * Create a vector store.
      *
-     * @param fileIds A list of File IDs that the vector store should use. Useful for
-     *   tools like `file_search` that can access files.
+     * @param fileIds A list of File IDs that the vector store should use. Useful for tools like
+     *   `file_search` that can access files.
      * @param name The name of the vector store.
-     * @param description A description for the vector store. Can be used to describe
-     *   the vector store's purpose.
+     * @param description A description for the vector store. Can be used to describe the vector
+     *   store's purpose.
      * @param expiresAfter The expiration policy for a vector store.
-     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If
-     *   not set, will use the `auto` strategy. Only applicable if `file_ids` is
-     *   non-empty.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
+     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If not set, will use
+     *   the `auto` strategy. Only applicable if `file_ids` is non-empty.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
      */
     suspend fun createVectorStore(
         clientConfig: ClientConfig,
@@ -169,21 +178,25 @@ internal object VectorStoresCreateVectorStoreOperation {
         expiresAfter: VectorStoreExpirationAfter? = null,
         chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject {
         return createVectorStoreWithRawResponse(
-            clientConfig,
-            fileIds,
-            name,
-            description,
-            expiresAfter,
-            chunkingStrategy,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                fileIds,
+                name,
+                description,
+                expiresAfter,
+                chunkingStrategy,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         fileIds: List<String>? = null,
@@ -192,7 +205,7 @@ internal object VectorStoresCreateVectorStoreOperation {
         expiresAfter: VectorStoreExpirationAfter? = null,
         chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> {
         if (fileIds != null) {
             Validation.validateItems("file_ids", fileIds, Validation.LengthOpts(max = 500))
@@ -203,20 +216,23 @@ internal object VectorStoresCreateVectorStoreOperation {
                 "POST",
                 "/vector_stores",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file_ids" to SdkClient.omitIfNull(fileIds),
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "expires_after" to SdkClient.omitIfNull(expiresAfter),
-                    "chunking_strategy" to
-                            SdkClient.omitIfNull(chunkingStrategy), "metadata" to SdkClient.omitIfNull(metadata)),
+                body =
+                    SdkClient.bodyMap(
+                        "file_ids" to SdkClient.omitIfNull(fileIds),
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                        "chunking_strategy" to SdkClient.omitIfNull(chunkingStrategy),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createVectorStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -224,8 +240,8 @@ internal object VectorStoresCreateVectorStoreOperation {
 
 internal object VectorStoresGetVectorStoreOperation {
     /**
-     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the store whose status,
-     * file counts, and other details you need.
+     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the
+     * store whose status, file counts, and other details you need.
      *
      * Retrieves a vector store.
      *
@@ -234,16 +250,19 @@ internal object VectorStoresGetVectorStoreOperation {
     suspend fun getVectorStore(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject {
         return getVectorStoreWithRawResponse(clientConfig, vectorStoreId, options).data
     }
 
-    /** [getVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> {
         return SdkClient.request<VectorStoreObject>(
             SdkClient.RequestSpec(
@@ -253,7 +272,8 @@ internal object VectorStoresGetVectorStoreOperation {
                 config = clientConfig,
                 operationId = "getVectorStore",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
@@ -261,17 +281,18 @@ internal object VectorStoresGetVectorStoreOperation {
 
 internal object VectorStoresModifyVectorStoreOperation {
     /**
-     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you want to change, and
-     * use `vector_store_id` to select the store. The response contains the updated vector store object.
+     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you
+     * want to change, and use `vector_store_id` to select the store. The response contains the
+     * updated vector store object.
      *
      * Modifies a vector store.
      *
      * @param vectorStoreId The ID of the vector store to modify.
      * @param name The name of the vector store.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
      */
     suspend fun modifyVectorStore(
         clientConfig: ClientConfig,
@@ -279,19 +300,30 @@ internal object VectorStoresModifyVectorStoreOperation {
         name: String? = null,
         expiresAfter: VectorStoreExpirationAfter? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject {
-        return modifyVectorStoreWithRawResponse(clientConfig, vectorStoreId, name, expiresAfter, metadata, options).data
+        return modifyVectorStoreWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                name,
+                expiresAfter,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [modifyVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun modifyVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         name: String? = null,
         expiresAfter: VectorStoreExpirationAfter? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> {
         return SdkClient.request<VectorStoreObject>(
             SdkClient.RequestSpec(
@@ -299,19 +331,21 @@ internal object VectorStoresModifyVectorStoreOperation {
                 "/vector_stores" +
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "expires_after" to SdkClient.omitIfNull(expiresAfter),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "modifyVectorStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -319,8 +353,8 @@ internal object VectorStoresModifyVectorStoreOperation {
 
 internal object VectorStoresDeleteVectorStoreOperation {
     /**
-     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to remove. The response
-     * confirms whether the store was deleted.
+     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to
+     * remove. The response confirms whether the store was deleted.
      *
      * Delete a vector store.
      *
@@ -329,16 +363,19 @@ internal object VectorStoresDeleteVectorStoreOperation {
     suspend fun deleteVectorStore(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteVectorStoreResponse {
         return deleteVectorStoreWithRawResponse(clientConfig, vectorStoreId, options).data
     }
 
-    /** [deleteVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteVectorStoreResponse> {
         return SdkClient.request<DeleteVectorStoreResponse>(
             SdkClient.RequestSpec(
@@ -348,11 +385,12 @@ internal object VectorStoresDeleteVectorStoreOperation {
                 config = clientConfig,
                 operationId = "deleteVectorStore",
                 options = options,
-                errors = mapOf(
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -360,34 +398,31 @@ internal object VectorStoresDeleteVectorStoreOperation {
 
 internal object VectorStoresCreateVectorStoreFileBatchOperation {
     /**
-     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a shared batch
-     * configuration or `files` to set attributes or chunking options for individual files. The response includes the
-     * batch status and file counts so you can track processing.
+     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a
+     * shared batch configuration or `files` to set attributes or chunking options for individual
+     * files. The response includes the batch status and file counts so you can track processing.
      *
      * Create a vector store file batch.
      *
-     * @param vectorStoreId The ID of the vector store for which to create a File
-     *   Batch.
-     * @param fileIds A list of File IDs that the vector store should use. Useful for
-     *   tools like `file_search` that can access files. If `attributes` or
-     *   `chunking_strategy` are provided, they will be applied to all files in the
-     *   batch. The maximum batch size is 2000 files. This endpoint is recommended for
-     *   multi-file ingestion and helps reduce per-vector-store write request pressure.
-     *   Mutually exclusive with `files`.
-     * @param files A list of objects that each include a `file_id` plus optional
-     *   `attributes` or `chunking_strategy`. Use this when you need to override
-     *   metadata for specific files. The global `attributes` or `chunking_strategy`
-     *   will be ignored and must be specified for each file. The maximum batch size is
-     *   2000 files. This endpoint is recommended for multi-file ingestion and helps
-     *   reduce per-vector-store write request pressure. Mutually exclusive with
+     * @param vectorStoreId The ID of the vector store for which to create a File Batch.
+     * @param fileIds A list of File IDs that the vector store should use. Useful for tools like
+     *   `file_search` that can access files. If `attributes` or `chunking_strategy` are provided,
+     *   they will be applied to all files in the batch. The maximum batch size is 2000 files. This
+     *   endpoint is recommended for multi-file ingestion and helps reduce per-vector-store write
+     *   request pressure. Mutually exclusive with `files`.
+     * @param files A list of objects that each include a `file_id` plus optional `attributes` or
+     *   `chunking_strategy`. Use this when you need to override metadata for specific files. The
+     *   global `attributes` or `chunking_strategy` will be ignored and must be specified for each
+     *   file. The maximum batch size is 2000 files. This endpoint is recommended for multi-file
+     *   ingestion and helps reduce per-vector-store write request pressure. Mutually exclusive with
      *   `file_ids`.
-     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If
-     *   not set, will use the `auto` strategy.
-     * @param attributes Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format, and querying for objects via API or the dashboard. Keys are
-     *   strings with a maximum length of 64 characters. Values are strings with a
-     *   maximum length of 512 characters, booleans, or numbers.
+     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If not set, will use
+     *   the `auto` strategy.
+     * @param attributes Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format, and
+     *   querying for objects via API or the dashboard. Keys are strings with a maximum length of 64
+     *   characters. Values are strings with a maximum length of 512 characters, booleans, or
+     *   numbers.
      */
     suspend fun createVectorStoreFileBatch(
         clientConfig: ClientConfig,
@@ -396,21 +431,23 @@ internal object VectorStoresCreateVectorStoreFileBatchOperation {
         files: List<CreateVectorStoreFileRequest>? = null,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject {
         return createVectorStoreFileBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileIds,
-            files,
-            chunkingStrategy,
-            attributes,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                fileIds,
+                files,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
@@ -419,10 +456,14 @@ internal object VectorStoresCreateVectorStoreFileBatchOperation {
         files: List<CreateVectorStoreFileRequest>? = null,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> {
         if (fileIds != null) {
-            Validation.validateItems("file_ids", fileIds, Validation.LengthOpts(min = 1, max = 2000))
+            Validation.validateItems(
+                "file_ids",
+                fileIds,
+                Validation.LengthOpts(min = 1, max = 2000),
+            )
         }
 
         if (files != null) {
@@ -436,20 +477,23 @@ internal object VectorStoresCreateVectorStoreFileBatchOperation {
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}" +
                     "/file_batches",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file_ids" to SdkClient.omitIfNull(fileIds),
-                    "files" to SdkClient.omitIfNull(files),
-                    "chunking_strategy" to
-                            SdkClient.omitIfNull(chunkingStrategy), "attributes" to SdkClient.omitIfNull(attributes)),
+                body =
+                    SdkClient.bodyMap(
+                        "file_ids" to SdkClient.omitIfNull(fileIds),
+                        "files" to SdkClient.omitIfNull(files),
+                        "chunking_strategy" to SdkClient.omitIfNull(chunkingStrategy),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                    ),
                 operationId = "createVectorStoreFileBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -457,32 +501,34 @@ internal object VectorStoresCreateVectorStoreFileBatchOperation {
 
 internal object VectorStoresGetVectorStoreFileBatchOperation {
     /**
-     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and `batch_id` to identify the
-     * batch and its parent store. The response includes the batch status and counts for files in each processing state.
+     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and
+     * `batch_id` to identify the batch and its parent store. The response includes the batch status
+     * and counts for files in each processing state.
      *
      * Retrieves a vector store file batch.
      *
-     * @param vectorStoreId The ID of the vector store that the file batch belongs
-     *   to.
+     * @param vectorStoreId The ID of the vector store that the file batch belongs to.
      * @param batchId The ID of the file batch being retrieved.
      */
     suspend fun getVectorStoreFileBatch(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject {
-        return getVectorStoreFileBatchWithRawResponse(clientConfig, vectorStoreId, batchId, options).data
+        return getVectorStoreFileBatchWithRawResponse(clientConfig, vectorStoreId, batchId, options)
+            .data
     }
 
     /**
-     * [getVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> {
         return SdkClient.request<VectorStoreFileBatchObject>(
             SdkClient.RequestSpec(
@@ -493,11 +539,12 @@ internal object VectorStoresGetVectorStoreFileBatchOperation {
                 config = clientConfig,
                 operationId = "getVectorStoreFileBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -505,34 +552,41 @@ internal object VectorStoresGetVectorStoreFileBatchOperation {
 
 internal object VectorStoresCancelVectorStoreFileBatchOperation {
     /**
-     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch with
-     * `vector_store_id` and `batch_id`. The response returns the batch's current status and file counts; cancellation
-     * is an attempt to stop processing, not a guarantee that processing has not already finished.
+     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch
+     * with `vector_store_id` and `batch_id`. The response returns the batch's current status and
+     * file counts; cancellation is an attempt to stop processing, not a guarantee that processing
+     * has not already finished.
      *
-     * Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as
-     * possible.
+     * Cancel a vector store file batch. This attempts to cancel the processing of files in this
+     * batch as soon as possible.
      *
-     * @param vectorStoreId The ID of the vector store that the file batch belongs
-     *   to.
+     * @param vectorStoreId The ID of the vector store that the file batch belongs to.
      * @param batchId The ID of the file batch to cancel.
      */
     suspend fun cancelVectorStoreFileBatch(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject {
-        return cancelVectorStoreFileBatchWithRawResponse(clientConfig, vectorStoreId, batchId, options).data
+        return cancelVectorStoreFileBatchWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [cancelVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [cancelVectorStoreFileBatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun cancelVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> {
         return SdkClient.request<VectorStoreFileBatchObject>(
             SdkClient.RequestSpec(
@@ -543,12 +597,13 @@ internal object VectorStoresCancelVectorStoreFileBatchOperation {
                 config = clientConfig,
                 operationId = "cancelVectorStoreFileBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -556,27 +611,28 @@ internal object VectorStoresCancelVectorStoreFileBatchOperation {
 
 internal object VectorStoresListFilesInVectorStoreBatchOperation {
     /**
-     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by file status and
-     * `after` or `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by
+     * file status and `after` or `before` to navigate the list; results are ordered by creation
+     * time.
      *
      * Returns a list of vector store files in a batch.
      *
      * @param vectorStoreId The ID of the vector store that the files belong to.
      * @param batchId The ID of the file batch that the files belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @param filter Filter by file status. One of `in_progress`, `completed`,
-     *   `failed`, `cancelled`.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @param filter Filter by file status. One of `in_progress`, `completed`, `failed`,
+     *   `cancelled`.
      */
     suspend fun listFilesInVectorStoreBatch(
         clientConfig: ClientConfig,
@@ -587,24 +643,25 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoreFilesResponse {
         return listFilesInVectorStoreBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listFilesInVectorStoreBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listFilesInVectorStoreBatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listFilesInVectorStoreBatchWithRawResponse(
         clientConfig: ClientConfig,
@@ -615,7 +672,7 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoreFilesResponse> {
         return SdkClient.request<ListVectorStoreFilesResponse>(
             SdkClient.RequestSpec(
@@ -624,46 +681,49 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}" +
                     "/file_batches/${SdkClient.encodePathSegment(batchId, name = "batch_id")}/files",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before),
-                    "filter" to SdkClient.queryValue(filter)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                        "filter" to SdkClient.queryValue(filter),
+                    ),
                 operationId = "listFilesInVectorStoreBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by file status and
-     * `after` or `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by
+     * file status and `after` or `before` to navigate the list; results are ordered by creation
+     * time.
      *
      * Returns a list of vector store files in a batch.
      *
      * @param vectorStoreId The ID of the vector store that the files belong to.
      * @param batchId The ID of the file batch that the files belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @param filter Filter by file status. One of `in_progress`, `completed`,
-     *   `failed`, `cancelled`.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @param filter Filter by file status. One of `in_progress`, `completed`, `failed`,
+     *   `cancelled`.
      */
     fun listFilesInVectorStoreBatchPaginated(
         clientConfig: ClientConfig,
@@ -674,7 +734,7 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreFileObject> =
         sdkItems(
             listFilesInVectorStoreBatchPages(
@@ -686,7 +746,7 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
                 after,
                 before,
                 filter,
-                options
+                options,
             )
         )
 
@@ -700,48 +760,50 @@ internal object VectorStoresListFilesInVectorStoreBatchOperation {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> = sdkPages(after) { position ->
-        val answer = listFilesInVectorStoreBatch(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            position,
-            before,
-            filter,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> =
+        sdkPages(after) { position ->
+            val answer =
+                listFilesInVectorStoreBatch(
+                    clientConfig,
+                    vectorStoreId,
+                    batchId,
+                    limit,
+                    order,
+                    position,
+                    before,
+                    filter,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object VectorStoresListVectorStoreFilesOperation {
     /**
-     * Lists files attached to a specific vector store. Use `filter` to narrow results by file status and `after` or
-     * `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store. Use `filter` to narrow results by file
+     * status and `after` or `before` to navigate the list; results are ordered by creation time.
      *
      * Returns a list of vector store files.
      *
      * @param vectorStoreId The ID of the vector store that the files belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @param filter Filter by file status. One of `in_progress`, `completed`,
-     *   `failed`, `cancelled`.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @param filter Filter by file status. One of `in_progress`, `completed`, `failed`,
+     *   `cancelled`.
      */
     suspend fun listVectorStoreFiles(
         clientConfig: ClientConfig,
@@ -751,21 +813,25 @@ internal object VectorStoresListVectorStoreFilesOperation {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoreFilesResponse {
         return listVectorStoreFilesWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
+            .data
     }
 
-    /** [listVectorStoreFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVectorStoreFiles], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listVectorStoreFilesWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
@@ -774,7 +840,7 @@ internal object VectorStoresListVectorStoreFilesOperation {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoreFilesResponse> {
         return SdkClient.request<ListVectorStoreFilesResponse>(
             SdkClient.RequestSpec(
@@ -782,45 +848,47 @@ internal object VectorStoresListVectorStoreFilesOperation {
                 "/vector_stores" +
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}/files",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before),
-                    "filter" to SdkClient.queryValue(filter)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                        "filter" to SdkClient.queryValue(filter),
+                    ),
                 operationId = "listVectorStoreFiles",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists files attached to a specific vector store. Use `filter` to narrow results by file status and `after` or
-     * `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store. Use `filter` to narrow results by file
+     * status and `after` or `before` to navigate the list; results are ordered by creation time.
      *
      * Returns a list of vector store files.
      *
      * @param vectorStoreId The ID of the vector store that the files belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @param filter Filter by file status. One of `in_progress`, `completed`,
-     *   `failed`, `cancelled`.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @param filter Filter by file status. One of `in_progress`, `completed`, `failed`,
+     *   `cancelled`.
      */
     fun listVectorStoreFilesPaginated(
         clientConfig: ClientConfig,
@@ -830,9 +898,20 @@ internal object VectorStoresListVectorStoreFilesOperation {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreFileObject> =
-        sdkItems(listVectorStoreFilesPages(clientConfig, vectorStoreId, limit, order, after, before, filter, options))
+        sdkItems(
+            listVectorStoreFilesPages(
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
+        )
 
     /** The pages of [listVectorStoreFilesPaginated], each with the answer it came in. */
     fun listVectorStoreFilesPages(
@@ -843,35 +922,46 @@ internal object VectorStoresListVectorStoreFilesOperation {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> = sdkPages(after) { position ->
-        val answer = listVectorStoreFiles(clientConfig, vectorStoreId, limit, order, position, before, filter, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> =
+        sdkPages(after) { position ->
+            val answer =
+                listVectorStoreFiles(
+                    clientConfig,
+                    vectorStoreId,
+                    limit,
+                    order,
+                    position,
+                    before,
+                    filter,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object VectorStoresCreateVectorStoreFileOperation {
     /**
-     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id` and optionally
-     * configure `attributes` or a `chunking_strategy`. The response includes the file's processing status; a
-     * `completed` status indicates that the file is ready for use.
+     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id`
+     * and optionally configure `attributes` or a `chunking_strategy`. The response includes the
+     * file's processing status; a `completed` status indicates that the file is ready for use.
      *
      * Create a vector store file by attaching a File to a vector store.
      *
      * @param vectorStoreId The ID of the vector store for which to create a File.
-     * @param fileId A File ID that the vector store should use. Useful for tools
-     *   like `file_search` that can access files. For multi-file ingestion, we
-     *   recommend `file_batches` to minimize per-vector-store write requests.
-     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If
-     *   not set, will use the `auto` strategy.
-     * @param attributes Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format, and querying for objects via API or the dashboard. Keys are
-     *   strings with a maximum length of 64 characters. Values are strings with a
-     *   maximum length of 512 characters, booleans, or numbers.
+     * @param fileId A File ID that the vector store should use. Useful for tools like `file_search`
+     *   that can access files. For multi-file ingestion, we recommend `file_batches` to minimize
+     *   per-vector-store write requests.
+     * @param chunkingStrategy The chunking strategy used to chunk the file(s). If not set, will use
+     *   the `auto` strategy.
+     * @param attributes Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format, and
+     *   querying for objects via API or the dashboard. Keys are strings with a maximum length of 64
+     *   characters. Values are strings with a maximum length of 512 characters, booleans, or
+     *   numbers.
      */
     suspend fun createVectorStoreFile(
         clientConfig: ClientConfig,
@@ -879,26 +969,30 @@ internal object VectorStoresCreateVectorStoreFileOperation {
         fileId: String,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject {
         return createVectorStoreFileWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            chunkingStrategy,
-            attributes,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
+            .data
     }
 
-    /** [createVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> {
         return SdkClient.request<VectorStoreFileObject>(
             SdkClient.RequestSpec(
@@ -906,17 +1000,22 @@ internal object VectorStoresCreateVectorStoreFileOperation {
                 "/vector_stores" +
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}/files",
                 config = clientConfig,
-                body = SdkClient.bodyMap("file_id" to fileId, "chunking_strategy" to
-                        SdkClient.omitIfNull(chunkingStrategy), "attributes" to SdkClient.omitIfNull(attributes)),
+                body =
+                    SdkClient.bodyMap(
+                        "file_id" to fileId,
+                        "chunking_strategy" to SdkClient.omitIfNull(chunkingStrategy),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                    ),
                 operationId = "createVectorStoreFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -924,8 +1023,8 @@ internal object VectorStoresCreateVectorStoreFileOperation {
 
 internal object VectorStoresGetVectorStoreFileOperation {
     /**
-     * Retrieves a file association from a vector store. Use the returned status to check whether file processing is
-     * complete; a `completed` status means the file is ready for use.
+     * Retrieves a file association from a vector store. Use the returned status to check whether
+     * file processing is complete; a `completed` status means the file is ready for use.
      *
      * Retrieves a vector store file.
      *
@@ -936,17 +1035,20 @@ internal object VectorStoresGetVectorStoreFileOperation {
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject {
         return getVectorStoreFileWithRawResponse(clientConfig, vectorStoreId, fileId, options).data
     }
 
-    /** [getVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> {
         return SdkClient.request<VectorStoreFileObject>(
             SdkClient.RequestSpec(
@@ -957,11 +1059,12 @@ internal object VectorStoresGetVectorStoreFileOperation {
                 config = clientConfig,
                 operationId = "getVectorStoreFile",
                 options = options,
-                errors = mapOf(
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -969,12 +1072,12 @@ internal object VectorStoresGetVectorStoreFileOperation {
 
 internal object VectorStoresDeleteVectorStoreFileOperation {
     /**
-     * Removes a file association from a vector store without deleting the underlying File. Use this operation to detach
-     * a file while keeping it available through the Files API. To delete the File itself, use the file deletion
-     * operation.
+     * Removes a file association from a vector store without deleting the underlying File. Use this
+     * operation to detach a file while keeping it available through the Files API. To delete the
+     * File itself, use the file deletion operation.
      *
-     * Delete a vector store file. This will remove the file from the vector store but the file itself will not be
-     * deleted. To delete the file, use the delete file endpoint.
+     * Delete a vector store file. This will remove the file from the vector store but the file
+     * itself will not be deleted. To delete the file, use the delete file endpoint.
      *
      * @param vectorStoreId The ID of the vector store that the file belongs to.
      * @param fileId The ID of the file to delete.
@@ -983,17 +1086,21 @@ internal object VectorStoresDeleteVectorStoreFileOperation {
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteVectorStoreFileResponse {
-        return deleteVectorStoreFileWithRawResponse(clientConfig, vectorStoreId, fileId, options).data
+        return deleteVectorStoreFileWithRawResponse(clientConfig, vectorStoreId, fileId, options)
+            .data
     }
 
-    /** [deleteVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteVectorStoreFile], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteVectorStoreFileResponse> {
         return SdkClient.request<DeleteVectorStoreFileResponse>(
             SdkClient.RequestSpec(
@@ -1004,13 +1111,14 @@ internal object VectorStoresDeleteVectorStoreFileOperation {
                 config = clientConfig,
                 operationId = "deleteVectorStoreFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -1018,45 +1126,47 @@ internal object VectorStoresDeleteVectorStoreFileOperation {
 
 internal object VectorStoresUpdateVectorStoreFileAttributesOperation {
     /**
-     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value object or null to
-     * specify the new attribute value. The response returns the updated vector store file object.
+     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value
+     * object or null to specify the new attribute value. The response returns the updated vector
+     * store file object.
      *
      * Update attributes on a vector store file.
      *
      * @param vectorStoreId The ID of the vector store the file belongs to.
      * @param fileId The ID of the file to update attributes.
-     * @param attributes Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format, and querying for objects via API or the dashboard. Keys are
-     *   strings with a maximum length of 64 characters. Values are strings with a
-     *   maximum length of 512 characters, booleans, or numbers.
+     * @param attributes Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format, and
+     *   querying for objects via API or the dashboard. Keys are strings with a maximum length of 64
+     *   characters. Values are strings with a maximum length of 512 characters, booleans, or
+     *   numbers.
      */
     suspend fun updateVectorStoreFileAttributes(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
         attributes: VectorStoreFileAttributes?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject {
         return updateVectorStoreFileAttributesWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            attributes,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                attributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateVectorStoreFileAttributes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateVectorStoreFileAttributes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateVectorStoreFileAttributesWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
         attributes: VectorStoreFileAttributes?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> {
         return SdkClient.request<VectorStoreFileObject>(
             SdkClient.RequestSpec(
@@ -1068,13 +1178,14 @@ internal object VectorStoresUpdateVectorStoreFileAttributesOperation {
                 body = SdkClient.bodyMap("attributes" to attributes),
                 operationId = "updateVectorStoreFileAttributes",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -1082,8 +1193,9 @@ internal object VectorStoresUpdateVectorStoreFileAttributesOperation {
 
 internal object VectorStoresRetrieveVectorStoreFileContentOperation {
     /**
-     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value to request
-     * subsequent content pages when `has_more` is true. The file content must be ready before you retrieve it.
+     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value
+     * to request subsequent content pages when `has_more` is true. The file content must be ready
+     * before you retrieve it.
      *
      * Retrieve the parsed contents of a vector store file.
      *
@@ -1094,20 +1206,26 @@ internal object VectorStoresRetrieveVectorStoreFileContentOperation {
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileContentResponse {
-        return retrieveVectorStoreFileContentWithRawResponse(clientConfig, vectorStoreId, fileId, options).data
+        return retrieveVectorStoreFileContentWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveVectorStoreFileContent], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveVectorStoreFileContent], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveVectorStoreFileContentWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileContentResponse> {
         return SdkClient.request<VectorStoreFileContentResponse>(
             SdkClient.RequestSpec(
@@ -1118,12 +1236,13 @@ internal object VectorStoresRetrieveVectorStoreFileContentOperation {
                 config = clientConfig,
                 operationId = "retrieveVectorStoreFileContent",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -1131,18 +1250,17 @@ internal object VectorStoresRetrieveVectorStoreFileContentOperation {
 
 internal object VectorStoresSearchVectorStoreOperation {
     /**
-     * Searches a vector store for relevant file-content chunks using a text query and optional file-attribute filters.
-     * Supply `query` as a string or a non-empty array of strings, and use `max_num_results` or `ranking_options` to
-     * adjust the results.
+     * Searches a vector store for relevant file-content chunks using a text query and optional
+     * file-attribute filters. Supply `query` as a string or a non-empty array of strings, and use
+     * `max_num_results` or `ranking_options` to adjust the results.
      *
      * Search a vector store for relevant chunks based on a query and file attributes filter.
      *
      * @param vectorStoreId The ID of the vector store to search.
      * @param query A query string for a search
-     * @param rewriteQuery Whether to rewrite the natural language query for vector
-     *   search.
-     * @param maxNumResults The maximum number of results to return. This number
-     *   should be between 1 and 50 inclusive.
+     * @param rewriteQuery Whether to rewrite the natural language query for vector search.
+     * @param maxNumResults The maximum number of results to return. This number should be between 1
+     *   and 50 inclusive.
      * @param filters A filter to apply based on file attributes.
      * @param rankingOptions Ranking options for search.
      */
@@ -1154,21 +1272,25 @@ internal object VectorStoresSearchVectorStoreOperation {
         maxNumResults: Long? = null,
         filters: VectorStoreSearchRequestFilters? = null,
         rankingOptions: VectorStores.VectorStoreSearchRequestRankingOptions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreSearchResultsPage {
         return searchVectorStoreWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            query,
-            rewriteQuery,
-            maxNumResults,
-            filters,
-            rankingOptions,
-            options
-        ).data
+                clientConfig,
+                vectorStoreId,
+                query,
+                rewriteQuery,
+                maxNumResults,
+                filters,
+                rankingOptions,
+                options,
+            )
+            .data
     }
 
-    /** [searchVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchVectorStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun searchVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
@@ -1177,10 +1299,14 @@ internal object VectorStoresSearchVectorStoreOperation {
         maxNumResults: Long? = null,
         filters: VectorStoreSearchRequestFilters? = null,
         rankingOptions: VectorStores.VectorStoreSearchRequestRankingOptions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreSearchResultsPage> {
         if (maxNumResults != null) {
-            Validation.validateRange("max_num_results", maxNumResults, Validation.RangeOpts(min = 1.0, max = 50.0))
+            Validation.validateRange(
+                "max_num_results",
+                maxNumResults,
+                Validation.RangeOpts(min = 1.0, max = 50.0),
+            )
         }
 
         return SdkClient.request<VectorStoreSearchResultsPage>(
@@ -1189,20 +1315,22 @@ internal object VectorStoresSearchVectorStoreOperation {
                 "/vector_stores" +
                     "/${SdkClient.encodePathSegment(vectorStoreId, name = "vector_store_id")}/search",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "query" to query,
-                    "rewrite_query" to SdkClient.omitIfNull(rewriteQuery),
-                    "max_num_results" to SdkClient.omitIfNull(maxNumResults),
-                    "filters" to SdkClient.omitIfNull(filters),
-                    "ranking_options" to SdkClient.omitIfNull(rankingOptions)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "query" to query,
+                        "rewrite_query" to SdkClient.omitIfNull(rewriteQuery),
+                        "max_num_results" to SdkClient.omitIfNull(maxNumResults),
+                        "filters" to SdkClient.omitIfNull(filters),
+                        "ranking_options" to SdkClient.omitIfNull(rankingOptions),
+                    ),
                 operationId = "searchVectorStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

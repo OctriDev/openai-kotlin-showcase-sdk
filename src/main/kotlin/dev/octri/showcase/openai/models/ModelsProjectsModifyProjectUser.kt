@@ -10,14 +10,13 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class ProjectUserUpdateRequest(
-    /**
-     * `owner` or `member`
-     */
+    /** `owner` or `member` */
     val role: String? = null,
-    /** The fields to send as null, such as `ProjectUserUpdateRequest::role`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ProjectUserUpdateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ProjectUserUpdateRequest::role`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ProjectUserUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

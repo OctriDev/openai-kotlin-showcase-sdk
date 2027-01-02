@@ -17,9 +17,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The contents of the tool message.
- */
+/** The contents of the tool message. */
 @JsonDeserialize(using = ChatCompletionRequestToolMessageContent.Deserializer::class)
 sealed interface ChatCompletionRequestToolMessageContent {
     /** Chooses the branch this payload is shaped like. */
@@ -31,31 +29,42 @@ sealed interface ChatCompletionRequestToolMessageContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<ChatCompletionRequestToolMessageContentPart>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<ChatCompletionRequestToolMessageContentPart>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ChatCompletionRequestToolMessageContent::class.java,
-                    "no ChatCompletionRequestToolMessageContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChatCompletionRequestToolMessageContent::class.java,
+                        "no ChatCompletionRequestToolMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ChatCompletionRequestToolMessageContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ChatCompletionRequestToolMessageContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<ChatCompletionRequestToolMessageContentPart>
     ) : ChatCompletionRequestToolMessageContent
 
     companion object {
         fun of(value: String): ChatCompletionRequestToolMessageContent = StringValue(value)
+
         fun of(
             value: List<ChatCompletionRequestToolMessageContentPart>
         ): ChatCompletionRequestToolMessageContent = ListValue(value)
@@ -63,34 +72,25 @@ sealed interface ChatCompletionRequestToolMessageContent {
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
-@JsonSubTypes(
-    JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartText::class)
-)
+@JsonSubTypes(JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartText::class))
 sealed interface ChatCompletionRequestToolMessageContentPart
 
-/**
- * Messages sent by an end user, containing prompts or additional context information.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Messages sent by an end user, containing prompts or additional context information. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionRequestUserMessage(
-    /**
-     * The contents of the user message.
-     */
+    /** The contents of the user message. */
     val content: ChatCompletionRequestUserMessageContent,
-    /**
-     * The role of the messages author, in this case `user`.
-     */
+    /** The role of the messages author, in this case `user`. */
     val role: ChatCompletionRequestUserMessageRoleEnum,
     /**
-     * An optional name for the participant. Provides the model information to differentiate between participants of the
-     * same role.
+     * An optional name for the participant. Provides the model information to differentiate between
+     * participants of the same role.
      */
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource(), ChatCompletionRequestMessage
 
-/**
- * The role of the messages author, in this case `user`.
- */
+/** The role of the messages author, in this case `user`. */
 enum class ChatCompletionRequestUserMessageRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -99,14 +99,13 @@ enum class ChatCompletionRequestUserMessageRoleEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The contents of the user message.
- */
+/** The contents of the user message. */
 @JsonDeserialize(using = ChatCompletionRequestUserMessageContent.Deserializer::class)
 sealed interface ChatCompletionRequestUserMessageContent {
     /** Chooses the branch this payload is shaped like. */
@@ -118,31 +117,42 @@ sealed interface ChatCompletionRequestUserMessageContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<ChatCompletionRequestUserMessageContentPart>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<ChatCompletionRequestUserMessageContentPart>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ChatCompletionRequestUserMessageContent::class.java,
-                    "no ChatCompletionRequestUserMessageContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChatCompletionRequestUserMessageContent::class.java,
+                        "no ChatCompletionRequestUserMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ChatCompletionRequestUserMessageContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ChatCompletionRequestUserMessageContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<ChatCompletionRequestUserMessageContentPart>
     ) : ChatCompletionRequestUserMessageContent
 
     companion object {
         fun of(value: String): ChatCompletionRequestUserMessageContent = StringValue(value)
+
         fun of(
             value: List<ChatCompletionRequestUserMessageContentPart>
         ): ChatCompletionRequestUserMessageContent = ListValue(value)
@@ -153,23 +163,32 @@ sealed interface ChatCompletionRequestUserMessageContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ChatCompletionRequestUserMessageContentPart.Unknown::class
+    defaultImpl = ChatCompletionRequestUserMessageContentPart.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartText::class, name = "text"),
-    JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartImage::class, name = "image_url"),
-    JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartAudio::class, name = "input_audio"),
-    JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartFile::class, name = "file")
+    JsonSubTypes.Type(
+        value = ChatCompletionRequestMessageContentPartImage::class,
+        name = "image_url",
+    ),
+    JsonSubTypes.Type(
+        value = ChatCompletionRequestMessageContentPartAudio::class,
+        name = "input_audio",
+    ),
+    JsonSubTypes.Type(value = ChatCompletionRequestMessageContentPartFile::class, name = "file"),
 )
 sealed interface ChatCompletionRequestUserMessageContentPart {
     /**
-     * A [ChatCompletionRequestUserMessageContentPart] whose `type` names no branch this SDK knows, kept as received.
+     * A [ChatCompletionRequestUserMessageContentPart] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ChatCompletionRequestUserMessageContentPart {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ChatCompletionRequestUserMessageContentPart {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

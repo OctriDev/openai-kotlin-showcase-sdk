@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
 data class BetaReturnedInputAudioFormat(
-    /**
-     * The source encoding, such as audio/pcm or audio/wav.
-     */
+    /** The source encoding, such as audio/pcm or audio/wav. */
     val type: String,
-    /**
-     * The source sample rate in Hz for raw audio.
-     */
-    @JsonProperty("sample_rate") val sampleRate: Long? = null
+    /** The source sample rate in Hz for raw audio. */
+    @JsonProperty("sample_rate") val sampleRate: Long? = null,
 ) : SdkResource()

@@ -22,37 +22,40 @@ import kotlinx.coroutines.flow.Flow
 object Models {
 
     /**
-     * Lists the models available to your organization. Use `limit` to control the number of results and `order` to sort
-     * by creation time; continue a listing with the previous page's `last_id` in `after` when `has_more` is true.
+     * Lists the models available to your organization. Use `limit` to control the number of results
+     * and `order` to sort by creation time; continue a listing with the previous page's `last_id`
+     * in `after` when `has_more` is true.
      *
      * Lists the models available to your organization.
      *
      * @param limit Maximum number of models to return. Defaults to 10,000.
-     * @param order Sort by creation time. Use `desc` for newest first (the default)
-     *   or `asc` for oldest first. Exact ties are ordered by model ID in the same
-     *   direction. Keep the same order when continuing.
-     * @param after Pass the previous page's last_id to continue when has_more is
-     *   true. Each request uses the current catalog and permissions. If the model is
-     *   no longer visible, the request returns a 400 error. Omit after to restart from
-     *   the beginning.
+     * @param order Sort by creation time. Use `desc` for newest first (the default) or `asc` for
+     *   oldest first. Exact ties are ordered by model ID in the same direction. Keep the same order
+     *   when continuing.
+     * @param after Pass the previous page's last_id to continue when has_more is true. Each request
+     *   uses the current catalog and permissions. If the model is no longer visible, the request
+     *   returns a 400 error. Omit after to restart from the beginning.
      */
     suspend fun listModels(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListModelsOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListModelsResponse {
         return listModelsWithRawResponse(clientConfig, limit, order, after, options).data
     }
 
-    /** [listModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listModels], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listModelsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListModelsOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListModelsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 10000.0))
@@ -67,41 +70,45 @@ object Models {
                 "GET",
                 "/models",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listModels",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "403" to PermissionErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the models available to your organization. Use `limit` to control the number of results and `order` to sort
-     * by creation time; continue a listing with the previous page's `last_id` in `after` when `has_more` is true.
+     * Lists the models available to your organization. Use `limit` to control the number of results
+     * and `order` to sort by creation time; continue a listing with the previous page's `last_id`
+     * in `after` when `has_more` is true.
      *
      * Lists the models available to your organization.
      *
      * @param limit Maximum number of models to return. Defaults to 10,000.
-     * @param order Sort by creation time. Use `desc` for newest first (the default)
-     *   or `asc` for oldest first. Exact ties are ordered by model ID in the same
-     *   direction. Keep the same order when continuing.
-     * @param after Pass the previous page's last_id to continue when has_more is
-     *   true. Each request uses the current catalog and permissions. If the model is
-     *   no longer visible, the request returns a 400 error. Omit after to restart from
-     *   the beginning.
+     * @param order Sort by creation time. Use `desc` for newest first (the default) or `asc` for
+     *   oldest first. Exact ties are ordered by model ID in the same direction. Keep the same order
+     *   when continuing.
+     * @param after Pass the previous page's last_id to continue when has_more is true. Each request
+     *   uses the current catalog and permissions. If the model is no longer visible, the request
+     *   returns a 400 error. Omit after to restart from the beginning.
      */
     fun listModelsPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListModelsOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<Model> =
-        sdkItems(listModelsPages(clientConfig, limit, order, after, options))
+        options: RequestOptions? = null,
+    ): Flow<Model> = sdkItems(listModelsPages(clientConfig, limit, order, after, options))
 
     /** The pages of [listModelsPaginated], each with the answer it came in. */
     fun listModelsPages(
@@ -109,32 +116,41 @@ object Models {
         limit: Long? = null,
         order: ListModelsOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListModelsResponse, Model>> = sdkPages(after) { position ->
-        val answer = listModels(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListModelsResponse, Model>> =
+        sdkPages(after) { position ->
+            val answer = listModels(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves information about a model, including its owner and permissioning. Use the `model` identifier to select
-     * the model whose details you need.
+     * Retrieves information about a model, including its owner and permissioning. Use the `model`
+     * identifier to select the model whose details you need.
      *
-     * Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
+     * Retrieves a model instance, providing basic information about the model such as the owner and
+     * permissioning.
      *
      * @param model The ID of the model to use for this request
      */
-    suspend fun retrieveModel(clientConfig: ClientConfig, model: String, options: RequestOptions? = null): Model {
+    suspend fun retrieveModel(
+        clientConfig: ClientConfig,
+        model: String,
+        options: RequestOptions? = null,
+    ): Model {
         return retrieveModelWithRawResponse(clientConfig, model, options).data
     }
 
-    /** [retrieveModel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveModel], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveModelWithRawResponse(
         clientConfig: ClientConfig,
         model: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Model> {
         return SdkClient.request<Model>(
             SdkClient.RequestSpec(
@@ -143,32 +159,40 @@ object Models {
                 config = clientConfig,
                 operationId = "retrieveModel",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a fine-tuned model. Use the `model` identifier for the model to remove; deletion requires the Owner role
-     * in your organization and a credential that permits deletion.
+     * Deletes a fine-tuned model. Use the `model` identifier for the model to remove; deletion
+     * requires the Owner role in your organization and a credential that permits deletion.
      *
-     * Delete a fine-tuned model. You must have the Owner role in your organization to delete a model.
+     * Delete a fine-tuned model. You must have the Owner role in your organization to delete a
+     * model.
      *
      * @param model The model to delete
      */
     suspend fun deleteModel(
         clientConfig: ClientConfig,
         model: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteModelResponse {
         return deleteModelWithRawResponse(clientConfig, model, options).data
     }
 
-    /** [deleteModel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteModel], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteModelWithRawResponse(
         clientConfig: ClientConfig,
         model: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteModelResponse> {
         return SdkClient.request<DeleteModelResponse>(
             SdkClient.RequestSpec(
@@ -177,9 +201,12 @@ object Models {
                 config = clientConfig,
                 operationId = "deleteModel",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

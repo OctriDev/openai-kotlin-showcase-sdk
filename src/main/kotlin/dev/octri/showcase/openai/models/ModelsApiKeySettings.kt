@@ -10,32 +10,30 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class ApiKeyCreationAllowance(
-    /**
-     * Whether new keys of this type can be created.
-     */
+    /** Whether new keys of this type can be created. */
     val allowed: Boolean
 ) : SdkResource()
 
 data class ApiKeyCreationAllowanceInputParam(
-    /**
-     * Whether new keys of this type can be created.
-     */
+    /** Whether new keys of this type can be created. */
     val allowed: Boolean
 ) : SdkResource()
 
 data class ApiKeyCreationSettings(
     @JsonProperty("user_owned_project_keys") val userOwnedProjectKeys: ApiKeyCreationAllowance,
-    @JsonProperty("service_account_keys") val serviceAccountKeys: ApiKeyCreationAllowance
+    @JsonProperty("service_account_keys") val serviceAccountKeys: ApiKeyCreationAllowance,
 ) : SdkResource()
 
 data class ApiKeyCreationSettingsInputParam(
-    @JsonProperty("user_owned_project_keys") val userOwnedProjectKeys: ApiKeyCreationAllowanceInputParam? = null,
-    @JsonProperty("service_account_keys") val serviceAccountKeys: ApiKeyCreationAllowanceInputParam? = null
+    @JsonProperty("user_owned_project_keys")
+    val userOwnedProjectKeys: ApiKeyCreationAllowanceInputParam? = null,
+    @JsonProperty("service_account_keys")
+    val serviceAccountKeys: ApiKeyCreationAllowanceInputParam? = null,
 ) : SdkResource()
 
 data class OrganizationApiKeySettingsResource(
     @JsonProperty("object") val `object`: OrganizationApiKeySettingsResourceObjectEnum,
-    @get:JsonInclude val creation: ApiKeyCreationSettings?
+    @get:JsonInclude val creation: ApiKeyCreationSettings?,
 ) : SdkResource()
 
 enum class OrganizationApiKeySettingsResourceObjectEnum(@JsonValue val value: String) {
@@ -46,11 +44,11 @@ enum class OrganizationApiKeySettingsResourceObjectEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-data class UpdateOrganizationApiKeySettingsBody(
-    val creation: ApiKeyCreationSettingsInputParam
-) : SdkResource()
+data class UpdateOrganizationApiKeySettingsBody(val creation: ApiKeyCreationSettingsInputParam) :
+    SdkResource()

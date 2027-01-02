@@ -11,14 +11,13 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CurrentTimeReminderItemParam(
     val type: CurrentTimeReminderItemParamTypeEnum,
     val id: String,
-    /**
-     * RFC 3339 timestamp in UTC.
-     */
-    @JsonProperty("current_time") val currentTime: String
+    /** RFC 3339 timestamp in UTC. */
+    @JsonProperty("current_time") val currentTime: String,
 ) : SdkResource(), Item, ItemRequest
 
 enum class CurrentTimeReminderItemParamTypeEnum(@JsonValue val value: String) {
@@ -29,7 +28,8 @@ enum class CurrentTimeReminderItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

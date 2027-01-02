@@ -10,89 +10,74 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class CertificateCertificateDetails(
-    /**
-     * The Unix timestamp (in seconds) of when the certificate becomes valid.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate becomes valid. */
     @JsonProperty("valid_at") val validAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate expires.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate expires. */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
-    /**
-     * The content of the certificate in PEM format.
-     */
-    val content: String? = null
+    /** The content of the certificate in PEM format. */
+    val content: String? = null,
 ) : SdkResource()
 
-/**
- * Represents an individual `certificate` uploaded to the organization.
- */
+/** Represents an individual `certificate` uploaded to the organization. */
 data class Certificate(
     /**
-     * The object type. - If creating, updating, or getting a specific certificate, the object type is `certificate`. -
-     * If listing, activating, or deactivating certificates for the organization, the object type is
-     * `organization.certificate`. - If listing, activating, or deactivating certificates for a project, the object type
-     * is `organization.project.certificate`.
+     * The object type. - If creating, updating, or getting a specific certificate, the object type
+     * is `certificate`. - If listing, activating, or deactivating certificates for the
+     * organization, the object type is `organization.certificate`. - If listing, activating, or
+     * deactivating certificates for a project, the object type is
+     * `organization.project.certificate`.
      */
     @JsonProperty("object") val `object`: CertificateObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the certificate.
-     */
+    /** The name of the certificate. */
     @get:JsonInclude val name: String?,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate was uploaded.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate was uploaded. */
     @JsonProperty("created_at") val createdAt: Long,
     @JsonProperty("certificate_details") val certificateDetails: CertificateCertificateDetails,
     /**
-     * Whether the certificate is currently active at the specified scope. Not returned when getting details for a
-     * specific certificate.
+     * Whether the certificate is currently active at the specified scope. Not returned when getting
+     * details for a specific certificate.
      */
-    val active: Boolean? = null
+    val active: Boolean? = null,
 ) : SdkResource()
 
 /**
- * The object type. - If creating, updating, or getting a specific certificate, the object type is `certificate`. - If
- * listing, activating, or deactivating certificates for the organization, the object type is
- * `organization.certificate`. - If listing, activating, or deactivating certificates for a project, the object type is
- * `organization.project.certificate`.
+ * The object type. - If creating, updating, or getting a specific certificate, the object type is
+ * `certificate`. - If listing, activating, or deactivating certificates for the organization, the
+ * object type is `organization.certificate`. - If listing, activating, or deactivating certificates
+ * for a project, the object type is `organization.project.certificate`.
  */
-class CertificateObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CertificateObjectEnum && value == other.value
+class CertificateObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CertificateObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CERTIFICATE = CertificateObjectEnum("certificate")
         @JvmField val ORGANIZATION_CERTIFICATE = CertificateObjectEnum("organization.certificate")
-        @JvmField val ORGANIZATION_PROJECT_CERTIFICATE = CertificateObjectEnum("organization.project.certificate")
+        @JvmField
+        val ORGANIZATION_PROJECT_CERTIFICATE =
+            CertificateObjectEnum("organization.project.certificate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CertificateObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CertificateObjectEnum(value)
     }
 }
 
 data class DeleteCertificateResponse(
-    /**
-     * The object type, must be `certificate.deleted`.
-     */
+    /** The object type, must be `certificate.deleted`. */
     @JsonProperty("object") val `object`: DeleteCertificateResponseObjectEnum,
-    /**
-     * The ID of the certificate that was deleted.
-     */
-    val id: String
+    /** The ID of the certificate that was deleted. */
+    val id: String,
 ) : SdkResource()
 
-/**
- * The object type, must be `certificate.deleted`.
- */
+/** The object type, must be `certificate.deleted`. */
 enum class DeleteCertificateResponseObjectEnum(@JsonValue val value: String) {
     CERTIFICATE_DELETED("certificate.deleted");
 
@@ -101,8 +86,9 @@ enum class DeleteCertificateResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -111,7 +97,7 @@ data class ListCertificatesResponse(
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @JsonProperty("object") val `object`: ListCertificatesResponseObjectEnum
+    @JsonProperty("object") val `object`: ListCertificatesResponseObjectEnum,
 ) : SdkResource()
 
 enum class ListCertificatesResponseObjectEnum(@JsonValue val value: String) {
@@ -122,8 +108,9 @@ enum class ListCertificatesResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -132,7 +119,7 @@ data class ListProjectCertificatesResponse(
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @JsonProperty("object") val `object`: ListProjectCertificatesResponseObjectEnum
+    @JsonProperty("object") val `object`: ListProjectCertificatesResponseObjectEnum,
 ) : SdkResource()
 
 enum class ListProjectCertificatesResponseObjectEnum(@JsonValue val value: String) {
@@ -143,59 +130,41 @@ enum class ListProjectCertificatesResponseObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ModifyCertificateRequest(
-    /**
-     * The updated name for the certificate
-     */
+    /** The updated name for the certificate */
     val name: String? = null
 ) : SdkResource()
 
 data class OrganizationCertificateCertificateDetails(
-    /**
-     * The Unix timestamp (in seconds) of when the certificate becomes valid.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate becomes valid. */
     @JsonProperty("valid_at") val validAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate expires.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** The Unix timestamp (in seconds) of when the certificate expires. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * Represents an individual certificate configured at the organization level.
- */
+/** Represents an individual certificate configured at the organization level. */
 data class OrganizationCertificate(
-    /**
-     * The object type, which is always `organization.certificate`.
-     */
+    /** The object type, which is always `organization.certificate`. */
     @JsonProperty("object") val `object`: OrganizationCertificateObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the certificate.
-     */
+    /** The name of the certificate. */
     @get:JsonInclude val name: String?,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate was uploaded.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate was uploaded. */
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("certificate_details") val certificateDetails: OrganizationCertificateCertificateDetails,
-    /**
-     * Whether the certificate is currently active at the organization level.
-     */
-    val active: Boolean
+    @JsonProperty("certificate_details")
+    val certificateDetails: OrganizationCertificateCertificateDetails,
+    /** Whether the certificate is currently active at the organization level. */
+    val active: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.certificate`.
- */
+/** The object type, which is always `organization.certificate`. */
 enum class OrganizationCertificateObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_CERTIFICATE("organization.certificate");
 
@@ -204,22 +173,19 @@ enum class OrganizationCertificateObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationCertificateActivationResponse(
-    /**
-     * The organization certificate activation result type.
-     */
+    /** The organization certificate activation result type. */
     @JsonProperty("object") val `object`: OrganizationCertificateActivationResponseObjectEnum,
-    val data: List<OrganizationCertificate>
+    val data: List<OrganizationCertificate>,
 ) : SdkResource()
 
-/**
- * The organization certificate activation result type.
- */
+/** The organization certificate activation result type. */
 enum class OrganizationCertificateActivationResponseObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_CERTIFICATE_ACTIVATION("organization.certificate.activation");
 
@@ -228,22 +194,19 @@ enum class OrganizationCertificateActivationResponseObjectEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationCertificateDeactivationResponse(
-    /**
-     * The organization certificate deactivation result type.
-     */
+    /** The organization certificate deactivation result type. */
     @JsonProperty("object") val `object`: OrganizationCertificateDeactivationResponseObjectEnum,
-    val data: List<OrganizationCertificate>
+    val data: List<OrganizationCertificate>,
 ) : SdkResource()
 
-/**
- * The organization certificate deactivation result type.
- */
+/** The organization certificate deactivation result type. */
 enum class OrganizationCertificateDeactivationResponseObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_CERTIFICATE_DEACTIVATION("organization.certificate.deactivation");
 
@@ -252,52 +215,36 @@ enum class OrganizationCertificateDeactivationResponseObjectEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationProjectCertificateCertificateDetails(
-    /**
-     * The Unix timestamp (in seconds) of when the certificate becomes valid.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate becomes valid. */
     @JsonProperty("valid_at") val validAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate expires.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** The Unix timestamp (in seconds) of when the certificate expires. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * Represents an individual certificate configured at the project level.
- */
+/** Represents an individual certificate configured at the project level. */
 data class OrganizationProjectCertificate(
-    /**
-     * The object type, which is always `organization.project.certificate`.
-     */
+    /** The object type, which is always `organization.project.certificate`. */
     @JsonProperty("object") val `object`: OrganizationProjectCertificateObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the certificate.
-     */
+    /** The name of the certificate. */
     @get:JsonInclude val name: String?,
-    /**
-     * The Unix timestamp (in seconds) of when the certificate was uploaded.
-     */
+    /** The Unix timestamp (in seconds) of when the certificate was uploaded. */
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("certificate_details") val certificateDetails: OrganizationProjectCertificateCertificateDetails,
-    /**
-     * Whether the certificate is currently active at the project level.
-     */
-    val active: Boolean
+    @JsonProperty("certificate_details")
+    val certificateDetails: OrganizationProjectCertificateCertificateDetails,
+    /** Whether the certificate is currently active at the project level. */
+    val active: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.certificate`.
- */
+/** The object type, which is always `organization.project.certificate`. */
 enum class OrganizationProjectCertificateObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_CERTIFICATE("organization.project.certificate");
 
@@ -306,23 +253,23 @@ enum class OrganizationProjectCertificateObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationProjectCertificateActivationResponse(
-    /**
-     * The project certificate activation result type.
-     */
-    @JsonProperty("object") val `object`: OrganizationProjectCertificateActivationResponseObjectEnum,
-    val data: List<OrganizationProjectCertificate>
+    /** The project certificate activation result type. */
+    @JsonProperty("object")
+    val `object`: OrganizationProjectCertificateActivationResponseObjectEnum,
+    val data: List<OrganizationProjectCertificate>,
 ) : SdkResource()
 
-/**
- * The project certificate activation result type.
- */
-enum class OrganizationProjectCertificateActivationResponseObjectEnum(@JsonValue val value: String) {
+/** The project certificate activation result type. */
+enum class OrganizationProjectCertificateActivationResponseObjectEnum(
+    @JsonValue val value: String
+) {
     ORGANIZATION_PROJECT_CERTIFICATE_ACTIVATION("organization.project.certificate.activation");
 
     override fun toString() = value
@@ -330,23 +277,23 @@ enum class OrganizationProjectCertificateActivationResponseObjectEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationProjectCertificateDeactivationResponse(
-    /**
-     * The project certificate deactivation result type.
-     */
-    @JsonProperty("object") val `object`: OrganizationProjectCertificateDeactivationResponseObjectEnum,
-    val data: List<OrganizationProjectCertificate>
+    /** The project certificate deactivation result type. */
+    @JsonProperty("object")
+    val `object`: OrganizationProjectCertificateDeactivationResponseObjectEnum,
+    val data: List<OrganizationProjectCertificate>,
 ) : SdkResource()
 
-/**
- * The project certificate deactivation result type.
- */
-enum class OrganizationProjectCertificateDeactivationResponseObjectEnum(@JsonValue val value: String) {
+/** The project certificate deactivation result type. */
+enum class OrganizationProjectCertificateDeactivationResponseObjectEnum(
+    @JsonValue val value: String
+) {
     ORGANIZATION_PROJECT_CERTIFICATE_DEACTIVATION("organization.project.certificate.deactivation");
 
     override fun toString() = value
@@ -354,8 +301,9 @@ enum class OrganizationProjectCertificateDeactivationResponseObjectEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -364,12 +312,8 @@ data class ToggleCertificatesRequest(
 ) : SdkResource()
 
 data class UploadCertificateRequest(
-    /**
-     * The certificate content in PEM format
-     */
+    /** The certificate content in PEM format */
     val certificate: String,
-    /**
-     * An optional name for the certificate
-     */
-    val name: String? = null
+    /** An optional name for the certificate */
+    val name: String? = null,
 ) : SdkResource()

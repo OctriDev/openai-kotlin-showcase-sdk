@@ -11,5 +11,5 @@ data class ProjectUserListResponse(
     val data: List<ProjectUser>,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()

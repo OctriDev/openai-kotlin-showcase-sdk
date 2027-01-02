@@ -18,34 +18,25 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Action type "find_in_page": Searches for a pattern within a loaded page.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "find_in_page": Searches for a pattern within a loaded page. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchActionFind(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: WebSearchActionFindTypeEnum,
-    /**
-     * The pattern or text to search for within the page.
-     */
+    /** The pattern or text to search for within the page. */
     val pattern: String,
-    /**
-     * The URL of the page searched for the pattern, when available.
-     */
+    /** The URL of the page searched for the pattern, when available. */
     val url: String? = null,
-    /** The fields to send as null, such as `WebSearchActionFind::url`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchActionFind, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `WebSearchActionFind::url`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchActionFind, Any?>> = emptySet(),
 ) : SdkResource(), WebSearchToolCallAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class WebSearchActionFindTypeEnum(@JsonValue val value: String) {
     FIND_IN_PAGE("find_in_page");
 
@@ -54,35 +45,30 @@ enum class WebSearchActionFindTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Action type "open_page" - Opens a specific URL from search results.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "open_page" - Opens a specific URL from search results. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchActionOpenPage(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: WebSearchActionOpenPageTypeEnum,
-    /**
-     * The URL opened by the model.
-     */
+    /** The URL opened by the model. */
     val url: String? = null,
-    /** The fields to send as null, such as `WebSearchActionOpenPage::url`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchActionOpenPage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `WebSearchActionOpenPage::url`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchActionOpenPage, Any?>> = emptySet(),
 ) : SdkResource(), WebSearchToolCallAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class WebSearchActionOpenPageTypeEnum(@JsonValue val value: String) {
     OPEN_PAGE("open_page");
 
@@ -91,28 +77,21 @@ enum class WebSearchActionOpenPageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A source used in the search.
- */
+/** A source used in the search. */
 data class WebSearchActionSearchSourcesItem(
-    /**
-     * The type of source. Always `url`.
-     */
+    /** The type of source. Always `url`. */
     val type: WebSearchActionSearchSourcesItemTypeEnum,
-    /**
-     * The URL of the source.
-     */
-    val url: String
+    /** The URL of the source. */
+    val url: String,
 ) : SdkResource()
 
-/**
- * The type of source. Always `url`.
- */
+/** The type of source. Always `url`. */
 enum class WebSearchActionSearchSourcesItemTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -121,37 +100,27 @@ enum class WebSearchActionSearchSourcesItemTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Action type "search" - Performs a web search query.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "search" - Performs a web search query. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchActionSearch(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: WebSearchActionSearchTypeEnum,
-    /**
-     * The search query.
-     */
+    /** The search query. */
     val query: String? = null,
-    /**
-     * The search queries.
-     */
+    /** The search queries. */
     val queries: List<String>? = null,
-    /**
-     * The sources used in the search.
-     */
-    val sources: List<WebSearchActionSearchSourcesItem>? = null
+    /** The sources used in the search. */
+    val sources: List<WebSearchActionSearchSourcesItem>? = null,
 ) : SdkResource(), WebSearchToolCallAction
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class WebSearchActionSearchTypeEnum(@JsonValue val value: String) {
     SEARCH("search");
 
@@ -160,34 +129,30 @@ enum class WebSearchActionSearchTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The approximate location of the user.
- */
+/** The approximate location of the user. */
 data class WebSearchApproximateLocation(
-    /**
-     * The type of location approximation. Always `approximate`.
-     */
+    /** The type of location approximation. Always `approximate`. */
     val type: WebSearchApproximateLocationTypeEnum? = null,
     val country: String? = null,
     val region: String? = null,
     val city: String? = null,
     val timezone: String? = null,
-    /** The fields to send as null, such as `WebSearchApproximateLocation::country`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchApproximateLocation, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `WebSearchApproximateLocation::country`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchApproximateLocation, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of location approximation. Always `approximate`.
- */
+/** The type of location approximation. Always `approximate`. */
 enum class WebSearchApproximateLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 
@@ -196,25 +161,21 @@ enum class WebSearchApproximateLocationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchImageResult(
-    /**
-     * The result type. Always `image_result`.
-     */
+    /** The result type. Always `image_result`. */
     val type: WebSearchImageResultTypeEnum,
-    /**
-     * The canonical image URL for the result.
-     */
+    /** The canonical image URL for the result. */
     @JsonProperty("image_url") val imageUrl: String,
     @get:JsonInclude @JsonProperty("thumbnail_url") val thumbnailUrl: String?,
-    /**
-     * The source website that published the image.
-     */
+    /** The source website that published the image. */
     @JsonProperty("source_website_url") val sourceWebsiteUrl: String,
     @get:JsonInclude val caption: String?,
     /**
@@ -225,19 +186,13 @@ data class WebSearchImageResult(
      * Indexed original image height in pixels, when available. May differ from the current asset.
      */
     @JsonProperty("image_height") val imageHeight: Long? = null,
-    /**
-     * Indexed thumbnail width in pixels, when available. May differ from the current asset.
-     */
+    /** Indexed thumbnail width in pixels, when available. May differ from the current asset. */
     @JsonProperty("thumbnail_width") val thumbnailWidth: Long? = null,
-    /**
-     * Indexed thumbnail height in pixels, when available. May differ from the current asset.
-     */
-    @JsonProperty("thumbnail_height") val thumbnailHeight: Long? = null
+    /** Indexed thumbnail height in pixels, when available. May differ from the current asset. */
+    @JsonProperty("thumbnail_height") val thumbnailHeight: Long? = null,
 ) : SdkResource(), WebSearchResult
 
-/**
- * The result type. Always `image_result`.
- */
+/** The result type. Always `image_result`. */
 enum class WebSearchImageResultTypeEnum(@JsonValue val value: String) {
     IMAGE_RESULT("image_result");
 
@@ -246,40 +201,35 @@ enum class WebSearchImageResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Image settings applied to web search.
- */
+/** Image settings applied to web search. */
 data class WebSearchImageSettingsParam(
     @JsonProperty("max_results") val maxResults: Long? = null,
     val caption: Boolean? = null,
-    /** The fields to send as null, such as `WebSearchImageSettingsParam::maxResults`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchImageSettingsParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `WebSearchImageSettingsParam::maxResults`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchImageSettingsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchResultTextResult(
     val type: WebSearchResultTextResultTypeEnum,
-    /**
-     * The URL of the webpage result.
-     */
+    /** The URL of the webpage result. */
     val url: String? = null,
-    /**
-     * The title of the webpage result.
-     */
+    /** The title of the webpage result. */
     val title: String? = null,
-    /**
-     * The snippet of the webpage result.
-     */
-    val snippet: String? = null
+    /** The snippet of the webpage result. */
+    val snippet: String? = null,
 ) : SdkResource(), WebSearchResult
 
 enum class WebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
@@ -290,8 +240,9 @@ enum class WebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -299,45 +250,51 @@ enum class WebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = WebSearchResult.Unknown::class
+    defaultImpl = WebSearchResult.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = WebSearchResultTextResult::class, name = "text_result"),
-    JsonSubTypes.Type(value = WebSearchImageResult::class, name = "image_result")
+    JsonSubTypes.Type(value = WebSearchImageResult::class, name = "image_result"),
 )
 sealed interface WebSearchResult {
     /** A [WebSearchResult] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : WebSearchResult {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : WebSearchResult {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * An object describing the specific action taken in this web search call. Includes details on how the model used the
- * web (search, open_page, find_in_page).
+ * An object describing the specific action taken in this web search call. Includes details on how
+ * the model used the web (search, open_page, find_in_page).
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = WebSearchToolCallAction.Unknown::class
+    defaultImpl = WebSearchToolCallAction.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = WebSearchActionSearch::class, name = "search"),
     JsonSubTypes.Type(value = WebSearchActionOpenPage::class, name = "open_page"),
-    JsonSubTypes.Type(value = WebSearchActionFind::class, name = "find_in_page")
+    JsonSubTypes.Type(value = WebSearchActionFind::class, name = "find_in_page"),
 )
 sealed interface WebSearchToolCallAction {
-    /** A [WebSearchToolCallAction] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : WebSearchToolCallAction {
+    /**
+     * A [WebSearchToolCallAction] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : WebSearchToolCallAction {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

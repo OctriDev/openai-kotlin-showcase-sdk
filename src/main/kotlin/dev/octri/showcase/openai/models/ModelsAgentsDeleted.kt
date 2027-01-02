@@ -8,27 +8,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A deleted reusable agent.
- */
+/** A deleted reusable agent. */
 data class DeletedAgentResource(
-    /**
-     * The ID of the deleted agent.
-     */
+    /** The ID of the deleted agent. */
     val id: String,
-    /**
-     * The object type. Always `agent.deleted`.
-     */
+    /** The object type. Always `agent.deleted`. */
     @JsonProperty("object") val `object`: DeletedAgentResourceObjectEnum,
-    /**
-     * Whether the agent was deleted. Always `true`.
-     */
-    val deleted: Boolean
+    /** Whether the agent was deleted. Always `true`. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.deleted`.
- */
+/** The object type. Always `agent.deleted`. */
 enum class DeletedAgentResourceObjectEnum(@JsonValue val value: String) {
     AGENT_DELETED("agent.deleted");
 
@@ -37,29 +27,22 @@ enum class DeletedAgentResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeletedAutomationResource(
-    /**
-     * The deleted automation ID.
-     */
+    /** The deleted automation ID. */
     val id: String,
-    /**
-     * Always `agent.automation.deleted`.
-     */
+    /** Always `agent.automation.deleted`. */
     @JsonProperty("object") val `object`: DeletedAutomationResourceObjectEnum,
-    /**
-     * Always true.
-     */
-    val deleted: Boolean
+    /** Always true. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `agent.automation.deleted`.
- */
+/** Always `agent.automation.deleted`. */
 enum class DeletedAutomationResourceObjectEnum(@JsonValue val value: String) {
     AGENT_AUTOMATION_DELETED("agent.automation.deleted");
 
@@ -68,32 +51,23 @@ enum class DeletedAutomationResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A deleted reusable environment template.
- */
+/** A deleted reusable environment template. */
 data class DeletedEnvironmentTemplateResource(
-    /**
-     * The ID of the deleted environment template.
-     */
+    /** The ID of the deleted environment template. */
     val id: String,
-    /**
-     * The object type. Always `agent.environment.template.deleted`.
-     */
+    /** The object type. Always `agent.environment.template.deleted`. */
     @JsonProperty("object") val `object`: DeletedEnvironmentTemplateResourceObjectEnum,
-    /**
-     * Whether the environment template was deleted. Always `true`.
-     */
-    val deleted: Boolean
+    /** Whether the environment template was deleted. Always `true`. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.environment.template.deleted`.
- */
+/** The object type. Always `agent.environment.template.deleted`. */
 enum class DeletedEnvironmentTemplateResourceObjectEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT_TEMPLATE_DELETED("agent.environment.template.deleted");
 
@@ -102,42 +76,33 @@ enum class DeletedEnvironmentTemplateResourceObjectEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeletedHistoryStoreResource(
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 data class DeletedMemoryResource(
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Confirmation that an immutable session artifact was deleted.
- */
+/** Confirmation that an immutable session artifact was deleted. */
 data class DeletedSessionArtifactResource(
-    /**
-     * The ID of the deleted session artifact.
-     */
+    /** The ID of the deleted session artifact. */
     val id: String,
-    /**
-     * The object type. Always `agent.session.artifact.deleted`.
-     */
+    /** The object type. Always `agent.session.artifact.deleted`. */
     @JsonProperty("object") val `object`: DeletedSessionArtifactResourceObjectEnum,
-    /**
-     * Whether the session artifact was deleted. Always `true`.
-     */
-    val deleted: Boolean
+    /** Whether the session artifact was deleted. Always `true`. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.session.artifact.deleted`.
- */
+/** The object type. Always `agent.session.artifact.deleted`. */
 enum class DeletedSessionArtifactResourceObjectEnum(@JsonValue val value: String) {
     AGENT_SESSION_ARTIFACT_DELETED("agent.session.artifact.deleted");
 
@@ -146,33 +111,29 @@ enum class DeletedSessionArtifactResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A Managed Agents session removed from the public API. Physical cleanup may continue asynchronously.
+ * A Managed Agents session removed from the public API. Physical cleanup may continue
+ * asynchronously.
  */
 data class DeletedSessionResource(
-    /**
-     * The ID of the deleted session.
-     */
+    /** The ID of the deleted session. */
     val id: String,
-    /**
-     * The object type. Always `agent.session.deleted`.
-     */
+    /** The object type. Always `agent.session.deleted`. */
     @JsonProperty("object") val `object`: DeletedSessionResourceObjectEnum,
     /**
-     * Whether the session has been removed from the public API. Always `true`. Physical cleanup may still be in
-     * progress.
+     * Whether the session has been removed from the public API. Always `true`. Physical cleanup may
+     * still be in progress.
      */
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.session.deleted`.
- */
+/** The object type. Always `agent.session.deleted`. */
 enum class DeletedSessionResourceObjectEnum(@JsonValue val value: String) {
     AGENT_SESSION_DELETED("agent.session.deleted");
 
@@ -181,7 +142,8 @@ enum class DeletedSessionResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

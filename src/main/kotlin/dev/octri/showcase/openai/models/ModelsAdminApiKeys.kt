@@ -10,64 +10,38 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class AdminApiKeyOwner(
-    /**
-     * Always `user`
-     */
+    /** Always `user` */
     val type: String? = null,
-    /**
-     * The object type, which is always organization.user
-     */
+    /** The object type, which is always organization.user */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String? = null,
-    /**
-     * The name of the user
-     */
+    /** The name of the user */
     val name: String? = null,
-    /**
-     * The Unix timestamp (in seconds) of when the user was created
-     */
+    /** The Unix timestamp (in seconds) of when the user was created */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Always `owner`
-     */
-    val role: String? = null
+    /** Always `owner` */
+    val role: String? = null,
 ) : SdkResource()
 
-/**
- * Represents an individual Admin API key in an org.
- */
+/** Represents an individual Admin API key in an org. */
 data class AdminApiKey(
-    /**
-     * The object type, which is always `organization.admin_api_key`
-     */
+    /** The object type, which is always `organization.admin_api_key` */
     @JsonProperty("object") val `object`: AdminApiKeyObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The redacted value of the API key
-     */
+    /** The redacted value of the API key */
     @JsonProperty("redacted_value") val redactedValue: String,
-    /**
-     * The Unix timestamp (in seconds) of when the API key was created
-     */
+    /** The Unix timestamp (in seconds) of when the API key was created */
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
     val owner: AdminApiKeyOwner,
-    /**
-     * The name of the API key
-     */
+    /** The name of the API key */
     val name: String? = null,
-    @JsonProperty("last_used_at") val lastUsedAt: Long? = null
+    @JsonProperty("last_used_at") val lastUsedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.admin_api_key`
- */
+/** The object type, which is always `organization.admin_api_key` */
 enum class AdminApiKeyObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_ADMIN_API_KEY("organization.admin_api_key");
 
@@ -76,39 +50,28 @@ enum class AdminApiKeyObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class AdminApiKeyCreateResponse(
-    /**
-     * The object type, which is always `organization.admin_api_key`
-     */
+    /** The object type, which is always `organization.admin_api_key` */
     @JsonProperty("object") val `object`: AdminApiKeyObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The redacted value of the API key
-     */
+    /** The redacted value of the API key */
     @JsonProperty("redacted_value") val redactedValue: String,
-    /**
-     * The Unix timestamp (in seconds) of when the API key was created
-     */
+    /** The Unix timestamp (in seconds) of when the API key was created */
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
     val owner: AdminApiKeyOwner,
-    /**
-     * The value of the API key. Only shown on create.
-     */
+    /** The value of the API key. Only shown on create. */
     val value: String,
-    /**
-     * The name of the API key
-     */
+    /** The name of the API key */
     val name: String? = null,
-    @JsonProperty("last_used_at") val lastUsedAt: Long? = null
+    @JsonProperty("last_used_at") val lastUsedAt: Long? = null,
 ) : SdkResource()
 
 data class ApiKeyList(
@@ -116,7 +79,7 @@ data class ApiKeyList(
     val data: List<AdminApiKey>,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class ApiKeyListObjectEnum(@JsonValue val value: String) {
@@ -127,7 +90,8 @@ enum class ApiKeyListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

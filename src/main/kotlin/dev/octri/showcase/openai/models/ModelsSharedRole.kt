@@ -9,43 +9,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Details about a role that can be assigned through the public Roles API.
- */
+/** Details about a role that can be assigned through the public Roles API. */
 data class Role(
-    /**
-     * Always `role`.
-     */
+    /** Always `role`. */
     @JsonProperty("object") val `object`: RoleObjectEnum,
-    /**
-     * Identifier for the role.
-     */
+    /** Identifier for the role. */
     val id: String,
-    /**
-     * Unique name for the role.
-     */
+    /** Unique name for the role. */
     val name: String,
-    /**
-     * Optional description of the role.
-     */
+    /** Optional description of the role. */
     @get:JsonInclude val description: String?,
-    /**
-     * Permissions granted by the role.
-     */
+    /** Permissions granted by the role. */
     val permissions: List<String>,
-    /**
-     * Resource type the role is bound to (for example `api.organization` or `api.project`).
-     */
+    /** Resource type the role is bound to (for example `api.organization` or `api.project`). */
     @JsonProperty("resource_type") val resourceType: String,
-    /**
-     * Whether the role is predefined and managed by OpenAI.
-     */
-    @JsonProperty("predefined_role") val predefinedRole: Boolean
+    /** Whether the role is predefined and managed by OpenAI. */
+    @JsonProperty("predefined_role") val predefinedRole: Boolean,
 ) : SdkResource()
 
-/**
- * Always `role`.
- */
+/** Always `role`. */
 enum class RoleObjectEnum(@JsonValue val value: String) {
     ROLE("role");
 
@@ -54,36 +36,25 @@ enum class RoleObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of roles assigned to a principal.
- */
+/** Paginated list of roles assigned to a principal. */
 data class RoleListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: RoleListResourceObjectEnum,
-    /**
-     * Role assignments returned in the current page.
-     */
+    /** Role assignments returned in the current page. */
     val data: List<AssignedRoleDetails>,
-    /**
-     * Whether additional assignments are available when paginating.
-     */
+    /** Whether additional assignments are available when paginating. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Cursor to fetch the next page of results, or `null` when there are no more assignments.
-     */
-    @get:JsonInclude val next: String?
+    /** Cursor to fetch the next page of results, or `null` when there are no more assignments. */
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class RoleListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -92,7 +63,8 @@ enum class RoleListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

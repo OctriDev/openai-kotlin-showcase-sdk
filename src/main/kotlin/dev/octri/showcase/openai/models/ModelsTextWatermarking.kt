@@ -10,7 +10,7 @@ import dev.octri.showcase.openai.SdkResource
 
 data class OrganizationTextWatermarkingResource(
     @JsonProperty("object") val `object`: OrganizationTextWatermarkingResourceObjectEnum,
-    @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>
+    @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>,
 ) : SdkResource()
 
 enum class OrganizationTextWatermarkingResourceObjectEnum(@JsonValue val value: String) {
@@ -21,15 +21,16 @@ enum class OrganizationTextWatermarkingResourceObjectEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ProjectTextWatermarkingResource(
     @JsonProperty("object") val `object`: ProjectTextWatermarkingResourceObjectEnum,
     val source: ProjectTextWatermarkingSource,
-    @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>
+    @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>,
 ) : SdkResource()
 
 enum class ProjectTextWatermarkingResourceObjectEnum(@JsonValue val value: String) {
@@ -40,16 +41,18 @@ enum class ProjectTextWatermarkingResourceObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ProjectTextWatermarkingSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectTextWatermarkingSource && value == other.value
+class ProjectTextWatermarkingSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectTextWatermarkingSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,27 +61,29 @@ class ProjectTextWatermarkingSource private constructor(
         @JvmField val PROJECT_OVERRIDE = ProjectTextWatermarkingSource("project_override")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectTextWatermarkingSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectTextWatermarkingSource(value)
     }
 }
 
 data class UpdateOrganizationTextWatermarkingBody(
     /**
-     * Replace the selected model IDs. An empty list disables watermarking. Accepts at most 100 distinct model IDs;
-     * duplicates are ignored.
+     * Replace the selected model IDs. An empty list disables watermarking. Accepts at most 100
+     * distinct model IDs; duplicates are ignored.
      */
     @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>? = null
 ) : SdkResource()
 
 data class UpdateProjectTextWatermarkingBody(
     /**
-     * Replace the selected model IDs. An empty list disables watermarking. Accepts at most 100 distinct model IDs;
-     * duplicates are ignored.
+     * Replace the selected model IDs. An empty list disables watermarking. Accepts at most 100
+     * distinct model IDs; duplicates are ignored.
      */
     @JsonProperty("enabled_model_ids") val enabledModelIds: List<String>? = null,
     /**
-     * Use organization_default to restore inheritance without enabled_model_ids. Use project_override with
-     * enabled_model_ids to create an override. A model list without source also creates an override.
+     * Use organization_default to restore inheritance without enabled_model_ids. Use
+     * project_override with enabled_model_ids to create an override. A model list without source
+     * also creates an override.
      */
-    val source: ProjectTextWatermarkingSource? = null
+    val source: ProjectTextWatermarkingSource? = null,
 ) : SdkResource()

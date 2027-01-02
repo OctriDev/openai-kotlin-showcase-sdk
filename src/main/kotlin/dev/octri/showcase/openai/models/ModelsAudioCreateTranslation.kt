@@ -19,42 +19,48 @@ import dev.octri.showcase.openai.SdkResource
 
 data class CreateTranslationRequest(
     /**
-     * The audio file to translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The
-     * request must include enough format metadata for the file to be identified. We recommend an extension-bearing
-     * filename and an appropriate content type.
+     * The audio file to translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg,
+     * wav, or webm. The request must include enough format metadata for the file to be identified.
+     * We recommend an extension-bearing filename and an appropriate content type.
      */
     val file: ByteArray,
     /**
-     * This legacy endpoint accepts only `whisper-1` and is scheduled to shut down on February 26, 2027. For streaming
-     * translation, use `gpt-realtime-translate` on `/v1/realtime/translations`.
+     * This legacy endpoint accepts only `whisper-1` and is scheduled to shut down on February
+     * 26, 2027. For streaming translation, use `gpt-realtime-translate` on
+     * `/v1/realtime/translations`.
      */
     val model: String,
     /**
-     * An optional text to guide the model's style or continue a previous audio segment. The prompt should be in
-     * English.
+     * An optional text to guide the model's style or continue a previous audio segment. The prompt
+     * should be in English.
      */
     val prompt: String? = null,
     /**
-     * The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.
+     * The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or
+     * `vtt`.
      */
-    @JsonProperty("response_format") val responseFormat: CreateTranslationRequestResponseFormatEnum? = null,
+    @JsonProperty("response_format")
+    val responseFormat: CreateTranslationRequestResponseFormatEnum? = null,
     /**
-     * The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower
-     * values like 0.2 will make it more focused and deterministic. If set to 0, the model will use log probability to
-     * automatically increase the temperature until certain thresholds are hit.
+     * The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more
+     * random, while lower values like 0.2 will make it more focused and deterministic. If set to 0,
+     * the model will use log probability to automatically increase the temperature until certain
+     * thresholds are hit.
      */
-    val temperature: Double? = null
+    val temperature: Double? = null,
 ) : SdkResource()
 
 /**
- * The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.
+ * The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or
+ * `vtt`.
  */
-class CreateTranslationRequestResponseFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateTranslationRequestResponseFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateTranslationRequestResponseFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,7 +72,8 @@ class CreateTranslationRequestResponseFormatEnum private constructor(
         @JvmField val VTT = CreateTranslationRequestResponseFormatEnum("vtt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTranslationRequestResponseFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTranslationRequestResponseFormatEnum(value)
     }
 }
 
@@ -80,27 +87,38 @@ sealed interface CreateTranslationResponse {
         ): CreateTranslationResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateTranslationResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CreateTranslationResponse>> = listOf(
-                CreateTranslationResponseJson::class.java,
-                CreateTranslationResponseVerboseJson::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateTranslationResponseOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out CreateTranslationResponse>> =
+                listOf(
+                    CreateTranslationResponseJson::class.java,
+                    CreateTranslationResponseVerboseJson::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateTranslationResponse::class.java,
-                    "no CreateTranslationResponse branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateTranslationResponse::class.java,
+                        "no CreateTranslationResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateTranslationResponse
 
     companion object {
@@ -108,32 +126,27 @@ sealed interface CreateTranslationResponse {
     }
 }
 
-internal val CreateTranslationResponseOwnedTypes: List<Pair<List<String>, Class<out CreateTranslationResponse>>> =
+internal val CreateTranslationResponseOwnedTypes:
+    List<Pair<List<String>, Class<out CreateTranslationResponse>>> =
     listOf(
-    listOf("language", "duration", "segments") to CreateTranslationResponseVerboseJson::class.java,
-)
+        listOf("language", "duration", "segments") to
+            CreateTranslationResponseVerboseJson::class.java
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CreateTranslationResponseJson(
-    val text: String
-) : SdkResource(), CreateTranslationResponse
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CreateTranslationResponseJson(val text: String) :
+    SdkResource(), CreateTranslationResponse
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTranslationResponseVerboseJson(
-    /**
-     * The language of the output translation (always `english`).
-     */
+    /** The language of the output translation (always `english`). */
     val language: String,
-    /**
-     * The duration of the input audio.
-     */
+    /** The duration of the input audio. */
     val duration: Double,
-    /**
-     * The translated text.
-     */
+    /** The translated text. */
     val text: String,
-    /**
-     * Segments of the translated text and their corresponding details.
-     */
-    val segments: List<TranscriptionSegment>? = null
+    /** Segments of the translated text and their corresponding details. */
+    val segments: List<TranscriptionSegment>? = null,
 ) : SdkResource(), CreateTranslationResponse

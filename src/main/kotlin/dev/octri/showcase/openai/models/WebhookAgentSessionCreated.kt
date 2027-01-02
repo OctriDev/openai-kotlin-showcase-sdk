@@ -8,32 +8,20 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Sent when an agent session is created.
- */
+/** Sent when an agent session is created. */
 data class WebhookAgentSessionCreated(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.session.created`.
-     */
+    /** The event type. Always `agent.session.created`. */
     val type: WebhookAgentSessionCreatedTypeEnum,
-    val data: AgentSessionCreatedPayloadResource
+    val data: AgentSessionCreatedPayloadResource,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.session.created`.
- */
+/** The event type. Always `agent.session.created`. */
 enum class WebhookAgentSessionCreatedTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_CREATED("agent.session.created");
 
@@ -42,7 +30,8 @@ enum class WebhookAgentSessionCreatedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

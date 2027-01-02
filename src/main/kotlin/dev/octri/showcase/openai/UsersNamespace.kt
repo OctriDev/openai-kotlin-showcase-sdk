@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.Flow
 
 class UsersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor, or
-     * provide `emails` to filter the results. The response includes pagination identifiers and indicates whether more
-     * users are available.
+     * Lists users in the organization. Set `limit` to control the page size, use `after` to
+     * continue from a cursor, or provide `emails` to filter the results. The response includes
+     * pagination identifiers and indicates whether more users are available.
      *
      * Lists all of the users in the organization.
      */
@@ -20,15 +20,21 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserListResponse {
-        return dev.octri.showcase.openai.methods.Users.listUsers(clientConfig, limit, after, emails, options)
+        return dev.octri.showcase.openai.methods.Users.listUsers(
+            clientConfig,
+            limit,
+            after,
+            emails,
+            options,
+        )
     }
 
     /**
-     * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor, or
-     * provide `emails` to filter the results. The response includes pagination identifiers and indicates whether more
-     * users are available.
+     * Lists users in the organization. Set `limit` to control the page size, use `after` to
+     * continue from a cursor, or provide `emails` to filter the results. The response includes
+     * pagination identifiers and indicates whether more users are available.
      *
      * Lists all of the users in the organization.
      */
@@ -36,15 +42,21 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<User> {
-        return dev.octri.showcase.openai.methods.Users.listUsersPaginated(clientConfig, limit, after, emails, options)
+        return dev.octri.showcase.openai.methods.Users.listUsersPaginated(
+            clientConfig,
+            limit,
+            after,
+            emails,
+            options,
+        )
     }
 
     /**
-     * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor, or
-     * provide `emails` to filter the results. The response includes pagination identifiers and indicates whether more
-     * users are available.
+     * Lists users in the organization. Set `limit` to control the page size, use `after` to
+     * continue from a cursor, or provide `emails` to filter the results. The response includes
+     * pagination identifiers and indicates whether more users are available.
      *
      * Lists all of the users in the organization.
      */
@@ -52,14 +64,21 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UserListResponse, User>> {
-        return dev.octri.showcase.openai.methods.Users.listUsersPages(clientConfig, limit, after, emails, options)
+        return dev.octri.showcase.openai.methods.Users.listUsersPages(
+            clientConfig,
+            limit,
+            after,
+            emails,
+            options,
+        )
     }
 
     /**
-     * Retrieves a user in the organization by their identifier. Supply the `user_id` of the user whose details you
-     * need. The response includes the user's organization metadata and associated projects when included.
+     * Retrieves a user in the organization by their identifier. Supply the `user_id` of the user
+     * whose details you need. The response includes the user's organization metadata and associated
+     * projects when included.
      *
      * Retrieves a user by their identifier.
      */
@@ -68,8 +87,9 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Updates a user's role and related metadata in the organization. Supply the `user_id` of the user to update and
-     * the applicable role or metadata fields in the request body. The response contains the updated user object.
+     * Updates a user's role and related metadata in the organization. Supply the `user_id` of the
+     * user to update and the applicable role or metadata fields in the request body. The response
+     * contains the updated user object.
      *
      * Modifies a user's role in the organization.
      */
@@ -79,7 +99,7 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
         roleId: String? = null,
         technicalLevel: String? = null,
         developerPersona: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User {
         return dev.octri.showcase.openai.methods.Users.modifyUser(
             clientConfig,
@@ -88,13 +108,14 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
             roleId,
             technicalLevel,
             developerPersona,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a user from the organization. Supply the `user_id` of the user to remove. The user must be removable in
-     * their current state, and the authenticated user must have permission to delete them.
+     * Deletes a user from the organization. Supply the `user_id` of the user to remove. The user
+     * must be removable in their current state, and the authenticated user must have permission to
+     * delete them.
      *
      * Deletes a user from the organization.
      */
@@ -102,15 +123,20 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.openai.methods.Users.deleteUser(clientConfig, userId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [UsersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [UsersNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor,
-         * or provide `emails` to filter the results. The response includes pagination identifiers and indicates whether
-         * more users are available.
+         * Lists users in the organization. Set `limit` to control the page size, use `after` to
+         * continue from a cursor, or provide `emails` to filter the results. The response includes
+         * pagination identifiers and indicates whether more users are available.
          *
          * Lists all of the users in the organization.
          */
@@ -118,31 +144,36 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             emails: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UserListResponse> {
             return dev.octri.showcase.openai.methods.Users.listUsersWithRawResponse(
                 clientConfig,
                 limit,
                 after,
                 emails,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a user in the organization by their identifier. Supply the `user_id` of the user whose details you
-         * need. The response includes the user's organization metadata and associated projects when included.
+         * Retrieves a user in the organization by their identifier. Supply the `user_id` of the
+         * user whose details you need. The response includes the user's organization metadata and
+         * associated projects when included.
          *
          * Retrieves a user by their identifier.
          */
         suspend fun retrieve(userId: String, options: RequestOptions? = null): SdkResponse<User> {
-            return dev.octri.showcase.openai.methods.Users.retrieveUserWithRawResponse(clientConfig, userId, options)
+            return dev.octri.showcase.openai.methods.Users.retrieveUserWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
         }
 
         /**
-         * Updates a user's role and related metadata in the organization. Supply the `user_id` of the user to update
-         * and the applicable role or metadata fields in the request body. The response contains the updated user
-         * object.
+         * Updates a user's role and related metadata in the organization. Supply the `user_id` of
+         * the user to update and the applicable role or metadata fields in the request body. The
+         * response contains the updated user object.
          *
          * Modifies a user's role in the organization.
          */
@@ -152,7 +183,7 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
             roleId: String? = null,
             technicalLevel: String? = null,
             developerPersona: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<User> {
             return dev.octri.showcase.openai.methods.Users.modifyUserWithRawResponse(
                 clientConfig,
@@ -161,19 +192,26 @@ class UsersNamespace(private val clientConfig: ClientConfig) {
                 roleId,
                 technicalLevel,
                 developerPersona,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a user from the organization. Supply the `user_id` of the user to remove. The user must be removable
-         * in their current state, and the authenticated user must have permission to delete them.
+         * Deletes a user from the organization. Supply the `user_id` of the user to remove. The
+         * user must be removable in their current state, and the authenticated user must have
+         * permission to delete them.
          *
          * Deletes a user from the organization.
          */
-        suspend fun delete(userId: String, options: RequestOptions? = null): SdkResponse<UserDeleteResponse> {
-            return dev.octri.showcase.openai.methods.Users.deleteUserWithRawResponse(clientConfig, userId, options)
+        suspend fun delete(
+            userId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<UserDeleteResponse> {
+            return dev.octri.showcase.openai.methods.Users.deleteUserWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
         }
-
     }
 }

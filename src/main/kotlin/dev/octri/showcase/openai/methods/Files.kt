@@ -22,20 +22,20 @@ import kotlinx.coroutines.flow.Flow
 object Files {
 
     /**
-     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-     * `order` to control the results; the response includes cursor metadata.
+     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID,
+     * and `limit` and `order` to control the results; the response includes cursor metadata.
      *
      * Returns a list of files.
      *
      * @param purpose Only return files with the given purpose.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 10,000, and the default is 10,000.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   10,000, and the default is 10,000.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     suspend fun listFiles(
         clientConfig: ClientConfig,
@@ -43,57 +43,62 @@ object Files {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFilesResponse {
         return listFilesWithRawResponse(clientConfig, purpose, limit, order, after, options).data
     }
 
-    /** [listFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFiles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listFilesWithRawResponse(
         clientConfig: ClientConfig,
         purpose: String? = null,
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFilesResponse> {
         return SdkClient.request<ListFilesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/files",
                 config = clientConfig,
-                query = mapOf(
-                    "purpose" to SdkClient.queryValue(purpose),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "purpose" to SdkClient.queryValue(purpose),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listFiles",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID, and `limit` and
-     * `order` to control the results; the response includes cursor metadata.
+     * Lists uploaded files, optionally filtered by purpose. Use `after` to continue from a file ID,
+     * and `limit` and `order` to control the results; the response includes cursor metadata.
      *
      * Returns a list of files.
      *
      * @param purpose Only return files with the given purpose.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 10,000, and the default is 10,000.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   10,000, and the default is 10,000.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     fun listFilesPaginated(
         clientConfig: ClientConfig,
@@ -101,7 +106,7 @@ object Files {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OpenAIFile> =
         sdkItems(listFilesPages(clientConfig, purpose, limit, order, after, options))
 
@@ -112,72 +117,87 @@ object Files {
         limit: Long? = null,
         order: ListFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListFilesResponse, OpenAIFile>> = sdkPages(after) { position ->
-        val answer = listFiles(clientConfig, purpose, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListFilesResponse, OpenAIFile>> =
+        sdkPages(after) { position ->
+            val answer = listFiles(clientConfig, purpose, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Uploads a file for use across supported endpoints. Send the file and its `purpose` as multipart form data;
-     * individual files can be up to 512 MB, and each project can store up to 2.5 TB. Use the returned file ID to
-     * reference the upload in other requests.
+     * Uploads a file for use across supported endpoints. Send the file and its `purpose` as
+     * multipart form data; individual files can be up to 512 MB, and each project can store up to
+     * 2.5 TB. Use the returned file ID to reference the upload in other requests.
      *
-     * Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each project
-     * can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to this endpoint
-     * are rate-limited to 1,000 requests per minute per authenticated user. - To use a PDF as file input in the
-     * Responses API, set `purpose` to `user_data`. Pass the returned `id` as the `file_id` of an `input_file` content
-     * item. By default, `user_data` files…
+     * Upload a file that can be used across various endpoints. Individual files can be up to 512
+     * MB, and each project can store up to 2.5 TB of files in total. There is no organization-wide
+     * storage limit. Uploads to this endpoint are rate-limited to 1,000 requests per minute per
+     * authenticated user. - To use a PDF as file input in the Responses API, set `purpose` to
+     * `user_data`. Pass the returned `id` as the `file_id` of an `input_file` content item. By
+     * default, `user_data` files…
      *
      * @param file The File object (not file name) to be uploaded.
-     * @param purpose The intended purpose of the uploaded file. Use `user_data` for
-     *   file inputs and `batch` for Batch API input files.
-     * @param expiresAfter The expiration policy for a file. By default, files with
-     *   `purpose=batch` expire after 30 days and all other files are persisted until
-     *   they are manually deleted.
+     * @param purpose The intended purpose of the uploaded file. Use `user_data` for file inputs and
+     *   `batch` for Batch API input files.
+     * @param expiresAfter The expiration policy for a file. By default, files with `purpose=batch`
+     *   expire after 30 days and all other files are persisted until they are manually deleted.
      */
     suspend fun createFile(
         clientConfig: ClientConfig,
         file: SdkClient.UploadFile,
         purpose: CreateFileRequestPurposeEnum,
         expiresAfter: FileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OpenAIFile {
         return createFileWithRawResponse(clientConfig, file, purpose, expiresAfter, options).data
     }
 
-    /** [createFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createFileWithRawResponse(
         clientConfig: ClientConfig,
         file: SdkClient.UploadFile,
         purpose: CreateFileRequestPurposeEnum,
         expiresAfter: FileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OpenAIFile> {
         return SdkClient.request<OpenAIFile>(
             SdkClient.RequestSpec(
                 "POST",
                 "/files",
                 config = clientConfig,
-                body = SdkClient.bodyMap("file" to file, "purpose" to purpose, "expires_after" to
-                        SdkClient.omitIfNull(expiresAfter?.let { SdkClient.multipartJson(it, "application/json") })),
+                body =
+                    SdkClient.bodyMap(
+                        "file" to file,
+                        "purpose" to purpose,
+                        "expires_after" to
+                            SdkClient.omitIfNull(
+                                expiresAfter?.let {
+                                    SdkClient.multipartJson(it, "application/json")
+                                }
+                            ),
+                    ),
                 contentType = "multipart/form-data",
                 operationId = "createFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a file and removes it from all vector stores. Use the file ID to identify the upload you want to remove.
+     * Deletes a file and removes it from all vector stores. Use the file ID to identify the upload
+     * you want to remove.
      *
      * Delete a file and remove it from all vector stores.
      *
@@ -186,16 +206,19 @@ object Files {
     suspend fun deleteFile(
         clientConfig: ClientConfig,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteFileResponse {
         return deleteFileWithRawResponse(clientConfig, fileId, options).data
     }
 
-    /** [deleteFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteFileWithRawResponse(
         clientConfig: ClientConfig,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteFileResponse> {
         return SdkClient.request<DeleteFileResponse>(
             SdkClient.RequestSpec(
@@ -204,28 +227,36 @@ object Files {
                 config = clientConfig,
                 operationId = "deleteFile",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Retrieves information about a specific uploaded file. Use the file ID to look up its metadata, including its
-     * filename, purpose, and creation time.
+     * Retrieves information about a specific uploaded file. Use the file ID to look up its
+     * metadata, including its filename, purpose, and creation time.
      *
      * Returns information about a specific file.
      *
      * @param fileId The ID of the file to use for this request.
      */
-    suspend fun retrieveFile(clientConfig: ClientConfig, fileId: String, options: RequestOptions? = null): OpenAIFile {
+    suspend fun retrieveFile(
+        clientConfig: ClientConfig,
+        fileId: String,
+        options: RequestOptions? = null,
+    ): OpenAIFile {
         return retrieveFileWithRawResponse(clientConfig, fileId, options).data
     }
 
-    /** [retrieveFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveFileWithRawResponse(
         clientConfig: ClientConfig,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OpenAIFile> {
         return SdkClient.request<OpenAIFile>(
             SdkClient.RequestSpec(
@@ -234,28 +265,36 @@ object Files {
                 config = clientConfig,
                 operationId = "retrieveFile",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you need to download a
-     * file whose purpose and account permissions allow access to its contents.
+     * Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you
+     * need to download a file whose purpose and account permissions allow access to its contents.
      *
      * Returns a response containing the contents of the specified file.
      *
      * @param fileId The ID of the file to use for this request.
      */
-    suspend fun downloadFile(clientConfig: ClientConfig, fileId: String, options: RequestOptions? = null): ByteArray {
+    suspend fun downloadFile(
+        clientConfig: ClientConfig,
+        fileId: String,
+        options: RequestOptions? = null,
+    ): ByteArray {
         return downloadFileWithRawResponse(clientConfig, fileId, options).data
     }
 
-    /** [downloadFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [downloadFile], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun downloadFileWithRawResponse(
         clientConfig: ClientConfig,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -265,14 +304,14 @@ object Files {
                 operationId = "downloadFile",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

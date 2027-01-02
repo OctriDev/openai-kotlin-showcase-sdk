@@ -23,17 +23,16 @@ import kotlinx.coroutines.flow.Flow
 object ProjectGroups {
 
     /**
-     * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-     * number of group memberships returned; set `order` to choose the sort direction. Each result includes the group
-     * and project identifiers and membership details.
+     * Lists the groups that have access to a project. Use `after` to fetch the next page and
+     * `limit` to control the number of group memberships returned; set `order` to choose the sort
+     * direction. Each result includes the group and project identifiers and membership details.
      *
      * Lists the groups that have access to a project.
      *
      * @param projectId The ID of the project to inspect.
-     * @param limit A limit on the number of project groups to return. Defaults to
-     *   20.
-     * @param after Cursor for pagination. Provide the ID of the last group from the
-     *   previous response to fetch the next page.
+     * @param limit A limit on the number of project groups to return. Defaults to 20.
+     * @param after Cursor for pagination. Provide the ID of the last group from the previous
+     *   response to fetch the next page.
      * @param order Sort order for the returned groups.
      */
     suspend fun listProjectGroups(
@@ -42,19 +41,30 @@ object ProjectGroups {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroupListResource {
-        return listProjectGroupsWithRawResponse(clientConfig, projectId, limit, after, order, options).data
+        return listProjectGroupsWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectGroups], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectGroups], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listProjectGroupsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectGroupListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -66,35 +76,36 @@ object ProjectGroups {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/groups",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listProjectGroups",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-     * number of group memberships returned; set `order` to choose the sort direction. Each result includes the group
-     * and project identifiers and membership details.
+     * Lists the groups that have access to a project. Use `after` to fetch the next page and
+     * `limit` to control the number of group memberships returned; set `order` to choose the sort
+     * direction. Each result includes the group and project identifiers and membership details.
      *
      * Lists the groups that have access to a project.
      *
      * @param projectId The ID of the project to inspect.
-     * @param limit A limit on the number of project groups to return. Defaults to
-     *   20.
-     * @param after Cursor for pagination. Provide the ID of the last group from the
-     *   previous response to fetch the next page.
+     * @param limit A limit on the number of project groups to return. Defaults to 20.
+     * @param after Cursor for pagination. Provide the ID of the last group from the previous
+     *   response to fetch the next page.
      * @param order Sort order for the returned groups.
      */
     fun listProjectGroupsPaginated(
@@ -103,7 +114,7 @@ object ProjectGroups {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectGroup> =
         sdkItems(listProjectGroupsPages(clientConfig, projectId, limit, after, order, options))
 
@@ -114,18 +125,20 @@ object ProjectGroups {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectGroupListResource, ProjectGroup>> = sdkPages(after) { position ->
-        val answer = listProjectGroups(clientConfig, projectId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectGroupListResource, ProjectGroup>> =
+        sdkPages(after) { position ->
+            val answer = listProjectGroups(clientConfig, projectId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Grants a group access to a project with a specified project role. Supply `group_id` and `role` to identify the
-     * group and the role to grant. The response includes the group’s project membership details.
+     * Grants a group access to a project with a specified project role. Supply `group_id` and
+     * `role` to identify the group and the role to grant. The response includes the group’s project
+     * membership details.
      *
      * Grants a group access to a project.
      *
@@ -138,18 +151,21 @@ object ProjectGroups {
         projectId: String,
         groupId: String,
         role: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroup {
         return addProjectGroupWithRawResponse(clientConfig, projectId, groupId, role, options).data
     }
 
-    /** [addProjectGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addProjectGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addProjectGroupWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         groupId: String,
         role: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectGroup> {
         return SdkClient.request<ProjectGroup>(
             SdkClient.RequestSpec(
@@ -160,20 +176,21 @@ object ProjectGroups {
                 body = SdkClient.bodyMap("group_id" to groupId, "role" to role),
                 operationId = "addProjectGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a group’s membership details for a project. Use `group_type` to specify whether to retrieve a standard
-     * group or a tenant group; it defaults to `group` when omitted.
+     * Retrieves a group’s membership details for a project. Use `group_type` to specify whether to
+     * retrieve a standard group or a tenant group; it defaults to `group` when omitted.
      *
      * Retrieves a project's group.
      *
@@ -186,18 +203,28 @@ object ProjectGroups {
         projectId: String,
         groupId: String,
         groupType: RetrieveProjectGroupGroupType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroup {
-        return retrieveProjectGroupWithRawResponse(clientConfig, projectId, groupId, groupType, options).data
+        return retrieveProjectGroupWithRawResponse(
+                clientConfig,
+                projectId,
+                groupId,
+                groupType,
+                options,
+            )
+            .data
     }
 
-    /** [retrieveProjectGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveProjectGroup], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveProjectGroupWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         groupId: String,
         groupType: RetrieveProjectGroupGroupType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectGroup> {
         return SdkClient.request<ProjectGroup>(
             SdkClient.RequestSpec(
@@ -209,19 +236,20 @@ object ProjectGroups {
                 query = mapOf("group_type" to SdkClient.queryValue(groupType)),
                 operationId = "retrieveProjectGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the project membership to
-     * remove. The response confirms whether the membership was deleted.
+     * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the
+     * project membership to remove. The response confirms whether the membership was deleted.
      *
      * Revokes a group's access to a project.
      *
@@ -232,17 +260,20 @@ object ProjectGroups {
         clientConfig: ClientConfig,
         projectId: String,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroupDeletedResource {
         return removeProjectGroupWithRawResponse(clientConfig, projectId, groupId, options).data
     }
 
-    /** [removeProjectGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeProjectGroup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeProjectGroupWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectGroupDeletedResource> {
         return SdkClient.request<ProjectGroupDeletedResource>(
             SdkClient.RequestSpec(
@@ -253,14 +284,14 @@ object ProjectGroups {
                 config = clientConfig,
                 operationId = "removeProjectGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

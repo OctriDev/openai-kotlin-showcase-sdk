@@ -29,7 +29,8 @@ sealed interface Context {
         ): Context {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out Context>> = listOf(ReasoningContextEffectiveEnum::class.java)
+            val objectTypes: List<Class<out Context>> =
+                listOf(ReasoningContextEffectiveEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -38,19 +39,25 @@ sealed interface Context {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Context::class.java, "no Context branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Context::class.java,
+                        "no Context branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class ReasoningContextEffectiveEnum private constructor(
-    @get:JsonValue val value: String,
-) : Context {
-    override fun equals(other: Any?): Boolean = other is ReasoningContextEffectiveEnum && value == other.value
+class ReasoningContextEffectiveEnum private constructor(@get:JsonValue val value: String) :
+    Context {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningContextEffectiveEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,20 +66,20 @@ class ReasoningContextEffectiveEnum private constructor(
         @JvmField val ALL_TURNS = ReasoningContextEffectiveEnum("all_turns")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningContextEffectiveEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningContextEffectiveEnum(value)
     }
 }
 
 data class ContextManagementParam(
-    /**
-     * The context management entry type. Currently only 'compaction' is supported.
-     */
+    /** The context management entry type. Currently only 'compaction' is supported. */
     val type: String,
     @JsonProperty("compact_threshold") val compactThreshold: Long? = null,
-    /** The fields to send as null, such as `ContextManagementParam::compactThreshold`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ContextManagementParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ContextManagementParam::compactThreshold`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ContextManagementParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

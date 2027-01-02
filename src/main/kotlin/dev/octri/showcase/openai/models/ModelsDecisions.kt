@@ -11,7 +11,7 @@ import dev.octri.showcase.openai.SdkResource
 
 data class InputTokensDetailsResource(
     @JsonProperty("cached_tokens") val cachedTokens: Long,
-    @JsonProperty("cache_write_tokens") val cacheWriteTokens: Long
+    @JsonProperty("cache_write_tokens") val cacheWriteTokens: Long,
 ) : SdkResource()
 
 data class OutputTokensDetailsResource(
@@ -22,7 +22,7 @@ data class PublicDecisionsUsageResponseResource(
     @JsonProperty("object") val `object`: PublicDecisionsUsageResponseResourceObjectEnum,
     @JsonProperty("has_more") val hasMore: Boolean,
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
-    val data: List<DecisionsUsageBucket>
+    val data: List<DecisionsUsageBucket>,
 ) : SdkResource()
 
 enum class PublicDecisionsUsageResponseResourceObjectEnum(@JsonValue val value: String) {
@@ -33,8 +33,9 @@ enum class PublicDecisionsUsageResponseResourceObjectEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -43,5 +44,5 @@ data class ResponseUsageResource(
     @JsonProperty("input_tokens_details") val inputTokensDetails: InputTokensDetailsResource,
     @JsonProperty("output_tokens") val outputTokens: Long,
     @JsonProperty("output_tokens_details") val outputTokensDetails: OutputTokensDetailsResource,
-    @JsonProperty("total_tokens") val totalTokens: Long
+    @JsonProperty("total_tokens") val totalTokens: Long,
 ) : SdkResource()

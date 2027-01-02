@@ -20,16 +20,19 @@ internal object ProjectsArchiveProjectOperation {
     suspend fun archiveProject(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Project {
         return archiveProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [archiveProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun archiveProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Project> {
         return SdkClient.request<Project>(
             SdkClient.RequestSpec(
@@ -39,12 +42,13 @@ internal object ProjectsArchiveProjectOperation {
                 config = clientConfig,
                 operationId = "archiveProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

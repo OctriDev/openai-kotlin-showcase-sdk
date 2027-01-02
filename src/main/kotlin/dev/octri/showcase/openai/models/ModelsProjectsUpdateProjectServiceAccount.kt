@@ -7,28 +7,22 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Parameters for updating a project service account.
- */
+/** Parameters for updating a project service account. */
 data class UpdateProjectServiceAccountBody(
-    /**
-     * The updated service account name.
-     */
+    /** The updated service account name. */
     val name: String? = null,
-    /**
-     * The updated service account role.
-     */
-    val role: UpdateProjectServiceAccountBodyRoleEnum? = null
+    /** The updated service account role. */
+    val role: UpdateProjectServiceAccountBodyRoleEnum? = null,
 ) : SdkResource()
 
-/**
- * The updated service account role.
- */
-class UpdateProjectServiceAccountBodyRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectServiceAccountBodyRoleEnum && value == other.value
+/** The updated service account role. */
+class UpdateProjectServiceAccountBodyRoleEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectServiceAccountBodyRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,6 +31,7 @@ class UpdateProjectServiceAccountBodyRoleEnum private constructor(
         @JvmField val OWNER = UpdateProjectServiceAccountBodyRoleEnum("owner")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectServiceAccountBodyRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectServiceAccountBodyRoleEnum(value)
     }
 }

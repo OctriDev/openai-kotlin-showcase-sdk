@@ -12,5 +12,5 @@ data class CreateConversationBody(
     /**
      * Initial items to include in the conversation context. You may add up to 20 items at a time.
      */
-    val items: List<ConversationInputItem>? = null
+    val items: List<ConversationInputItem>? = null,
 ) : SdkResource()

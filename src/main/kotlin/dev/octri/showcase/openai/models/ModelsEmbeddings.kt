@@ -19,42 +19,42 @@ import dev.octri.showcase.openai.SdkResource
 
 data class CreateEmbeddingRequest(
     /**
-     * To embed one input, send a nonempty string or a nonempty array of token IDs. For a batch, send 1 to 2,048 inputs.
-     * Send strings and token arrays in separate batches. If you split a batch, keep a list of the original input
-     * positions for each request. Use the result's `index` to look up the original position in that request's list.
-     * Limit each input to 8,192 tokens and the sum across all inputs to 300,000 tokens per request. See how to count
-     * tokens in Python.
+     * To embed one input, send a nonempty string or a nonempty array of token IDs. For a batch,
+     * send 1 to 2,048 inputs. Send strings and token arrays in separate batches. If you split a
+     * batch, keep a list of the original input positions for each request. Use the result's `index`
+     * to look up the original position in that request's list. Limit each input to 8,192 tokens and
+     * the sum across all inputs to 300,000 tokens per request. See how to count tokens in Python.
      */
     val input: CreateEmbeddingRequestInput,
     /**
-     * Use `text-embedding-3-small` for general use or `text-embedding-3-large` for higher-quality retrieval. When
-     * changing embedding models, re-embed the corpus and queries with the same model. See the embeddings guide.
+     * Use `text-embedding-3-small` for general use or `text-embedding-3-large` for higher-quality
+     * retrieval. When changing embedding models, re-embed the corpus and queries with the same
+     * model. See the embeddings guide.
      */
     val model: String,
+    /** The format to return the embeddings in. Can be either `float` or `base64`. */
+    @JsonProperty("encoding_format")
+    val encodingFormat: CreateEmbeddingRequestEncodingFormatEnum? = null,
     /**
-     * The format to return the embeddings in. Can be either `float` or `base64`.
-     */
-    @JsonProperty("encoding_format") val encodingFormat: CreateEmbeddingRequestEncodingFormatEnum? = null,
-    /**
-     * The number of dimensions the resulting output embeddings should have. Only supported in `text-embedding-3` and
-     * later models.
+     * The number of dimensions the resulting output embeddings should have. Only supported in
+     * `text-embedding-3` and later models.
      */
     val dimensions: Long? = null,
     /**
-     * A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. Learn more.
+     * A unique identifier representing your end-user, which can help OpenAI to monitor and detect
+     * abuse. Learn more.
      */
-    val user: String? = null
+    val user: String? = null,
 ) : SdkResource()
 
-/**
- * The format to return the embeddings in. Can be either `float` or `base64`.
- */
-class CreateEmbeddingRequestEncodingFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The format to return the embeddings in. Can be either `float` or `base64`. */
+class CreateEmbeddingRequestEncodingFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateEmbeddingRequestEncodingFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,15 +63,17 @@ class CreateEmbeddingRequestEncodingFormatEnum private constructor(
         @JvmField val BASE64 = CreateEmbeddingRequestEncodingFormatEnum("base64")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateEmbeddingRequestEncodingFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateEmbeddingRequestEncodingFormatEnum(value)
     }
 }
 
 /**
- * To embed one input, send a nonempty string or a nonempty array of token IDs. For a batch, send 1 to 2,048 inputs.
- * Send strings and token arrays in separate batches. If you split a batch, keep a list of the original input positions
- * for each request. Use the result's `index` to look up the original position in that request's list. Limit each input
- * to 8,192 tokens and the sum across all inputs to 300,000 tokens per request. See how to count tokens in Python.
+ * To embed one input, send a nonempty string or a nonempty array of token IDs. For a batch, send 1
+ * to 2,048 inputs. Send strings and token arrays in separate batches. If you split a batch, keep a
+ * list of the original input positions for each request. Use the result's `index` to look up the
+ * original position in that request's list. Limit each input to 8,192 tokens and the sum across all
+ * inputs to 300,000 tokens per request. See how to count tokens in Python.
  */
 @JsonDeserialize(using = CreateEmbeddingRequestInput.Deserializer::class)
 sealed interface CreateEmbeddingRequestInput {
@@ -85,89 +87,90 @@ sealed interface CreateEmbeddingRequestInput {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             if (node.isArray) {
                 try {
-                    return LongModelListValue(mapper.convertValue(node, object : TypeReference<List<Long>>() {}))
+                    return LongModelListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Long>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListLongListValue(
-                    mapper.convertValue(node, object : TypeReference<List<List<Long>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateEmbeddingRequestInput::class.java,
-                    "no CreateEmbeddingRequestInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListLongListValue(
+                        mapper.convertValue(node, object : TypeReference<List<List<Long>>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateEmbeddingRequestInput::class.java,
+                        "no CreateEmbeddingRequestInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateEmbeddingRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : CreateEmbeddingRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongModelListValue(@get:JsonValue val value: List<Long>) : CreateEmbeddingRequestInput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongModelListValue(@get:JsonValue val value: List<Long>) :
+        CreateEmbeddingRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListLongListValue(@get:JsonValue val value: List<List<Long>>) : CreateEmbeddingRequestInput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListLongListValue(@get:JsonValue val value: List<List<Long>>) :
+        CreateEmbeddingRequestInput
 
     companion object {
         fun of(value: String): CreateEmbeddingRequestInput = StringValue(value)
+
         fun of(value: List<String>): CreateEmbeddingRequestInput = ListValue(value)
+
         @JvmName("ofLongModelListValue")
         fun of(value: List<Long>): CreateEmbeddingRequestInput = LongModelListValue(value)
+
         @JvmName("ofListLongListValue")
         fun of(value: List<List<Long>>): CreateEmbeddingRequestInput = ListLongListValue(value)
     }
 }
 
-/**
- * The usage information for the request.
- */
+/** The usage information for the request. */
 data class CreateEmbeddingResponseUsage(
-    /**
-     * The number of tokens used by the prompt.
-     */
+    /** The number of tokens used by the prompt. */
     @JsonProperty("prompt_tokens") val promptTokens: Long,
-    /**
-     * The total number of tokens used by the request.
-     */
-    @JsonProperty("total_tokens") val totalTokens: Long
+    /** The total number of tokens used by the request. */
+    @JsonProperty("total_tokens") val totalTokens: Long,
 ) : SdkResource()
 
 data class CreateEmbeddingResponse(
-    /**
-     * The list of embeddings generated by the model.
-     */
+    /** The list of embeddings generated by the model. */
     val data: List<Embedding>,
-    /**
-     * The name of the model used to generate the embedding.
-     */
+    /** The name of the model used to generate the embedding. */
     val model: String,
-    /**
-     * The object type, which is always "list".
-     */
+    /** The object type, which is always "list". */
     @JsonProperty("object") val `object`: CreateEmbeddingResponseObjectEnum,
-    /**
-     * The usage information for the request.
-     */
-    val usage: CreateEmbeddingResponseUsage
+    /** The usage information for the request. */
+    val usage: CreateEmbeddingResponseUsage,
 ) : SdkResource()
 
-/**
- * The object type, which is always "list".
- */
+/** The object type, which is always "list". */
 enum class CreateEmbeddingResponseObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -176,34 +179,27 @@ enum class CreateEmbeddingResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents an embedding vector returned by embedding endpoint.
- */
+/** Represents an embedding vector returned by embedding endpoint. */
 data class Embedding(
-    /**
-     * The index of the embedding in the list of embeddings.
-     */
+    /** The index of the embedding in the list of embeddings. */
     val index: Long,
     /**
-     * The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default), or as a
-     * base64-encoded string when `encoding_format` is `base64`. The length of the vector depends on the model as listed
-     * in the embedding guide.
+     * The embedding vector, returned as a list of floats when `encoding_format` is `float` (the
+     * default), or as a base64-encoded string when `encoding_format` is `base64`. The length of the
+     * vector depends on the model as listed in the embedding guide.
      */
     val embedding: EmbeddingEmbedding,
-    /**
-     * The object type, which is always "embedding".
-     */
-    @JsonProperty("object") val `object`: EmbeddingObjectEnum
+    /** The object type, which is always "embedding". */
+    @JsonProperty("object") val `object`: EmbeddingObjectEnum,
 ) : SdkResource()
 
-/**
- * The object type, which is always "embedding".
- */
+/** The object type, which is always "embedding". */
 enum class EmbeddingObjectEnum(@JsonValue val value: String) {
     EMBEDDING("embedding");
 
@@ -212,15 +208,16 @@ enum class EmbeddingObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default), or as a
- * base64-encoded string when `encoding_format` is `base64`. The length of the vector depends on the model as listed in
- * the embedding guide.
+ * The embedding vector, returned as a list of floats when `encoding_format` is `float` (the
+ * default), or as a base64-encoded string when `encoding_format` is `base64`. The length of the
+ * vector depends on the model as listed in the embedding guide.
  */
 @JsonDeserialize(using = EmbeddingEmbedding.Deserializer::class)
 sealed interface EmbeddingEmbedding {
@@ -233,22 +230,31 @@ sealed interface EmbeddingEmbedding {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Double>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, EmbeddingEmbedding::class.java, "no EmbeddingEmbedding branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<Double>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EmbeddingEmbedding::class.java,
+                        "no EmbeddingEmbedding branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Double>) : EmbeddingEmbedding
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : EmbeddingEmbedding
 
     companion object {
         fun of(value: List<Double>): EmbeddingEmbedding = ListValue(value)
+
         fun of(value: String): EmbeddingEmbedding = StringValue(value)
     }
 }

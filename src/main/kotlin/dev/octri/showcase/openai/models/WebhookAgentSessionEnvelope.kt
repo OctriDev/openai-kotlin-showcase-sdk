@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
 data class WebhookAgentSessionEnvelope(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** The Unix timestamp, in seconds, when the event was created. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()

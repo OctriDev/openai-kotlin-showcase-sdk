@@ -8,48 +8,31 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Safe metadata for a first-class execution environment.
- */
+/** Safe metadata for a first-class execution environment. */
 data class PublicEnvironmentResource(
-    /**
-     * Whether the environment is hosted by OpenAI or by the application.
-     */
+    /** Whether the environment is hosted by OpenAI or by the application. */
     val type: EnvironmentTypeResource,
-    /**
-     * The ID of the environment.
-     */
+    /** The ID of the environment. */
     val id: String,
-    /**
-     * The object type. Always `agent.environment`.
-     */
+    /** The object type. Always `agent.environment`. */
     @JsonProperty("object") val `object`: PublicEnvironmentResourceObjectEnum,
-    /**
-     * The current environment connection status.
-     */
+    /** The current environment connection status. */
     val status: EnvironmentStatusResource,
-    /**
-     * Files installed in the environment, without their contents.
-     */
+    /** Files installed in the environment, without their contents. */
     val files: List<HostedEnvironmentFileResource>,
-    /**
-     * Skills installed in the environment, without their archive contents.
-     */
+    /** Skills installed in the environment, without their archive contents. */
     val skills: List<HostedSkillResource>,
-    /**
-     * Plugins installed in the environment, without their archive contents.
-     */
-    val plugins: List<HostedPluginResource>
+    /** Plugins installed in the environment, without their archive contents. */
+    val plugins: List<HostedPluginResource>,
 ) : SdkResource()
 
-/**
- * The kind of execution environment.
- */
-class EnvironmentTypeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnvironmentTypeResource && value == other.value
+/** The kind of execution environment. */
+class EnvironmentTypeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnvironmentTypeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,13 +41,12 @@ class EnvironmentTypeResource private constructor(
         @JvmField val SELF_HOSTED = EnvironmentTypeResource("self_hosted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnvironmentTypeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnvironmentTypeResource(value)
     }
 }
 
-/**
- * The object type. Always `agent.environment`.
- */
+/** The object type. Always `agent.environment`. */
 enum class PublicEnvironmentResourceObjectEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT("agent.environment");
 
@@ -73,19 +55,19 @@ enum class PublicEnvironmentResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The public lifecycle status of an execution environment.
- */
-class EnvironmentStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnvironmentStatusResource && value == other.value
+/** The public lifecycle status of an execution environment. */
+class EnvironmentStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnvironmentStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,32 +81,25 @@ class EnvironmentStatusResource private constructor(
         @JvmField val FAILED = EnvironmentStatusResource("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnvironmentStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnvironmentStatusResource(value)
     }
 }
 
 data class StoreParams(
     val name: String? = null,
-    val metadata: Map<String, String>? = null
+    val metadata: Map<String, String>? = null,
 ) : SdkResource()
 
-/**
- * A reasoning summary content part.
- */
+/** A reasoning summary content part. */
 data class SummaryTextResource(
-    /**
-     * The content type. Always `summary_text`.
-     */
+    /** The content type. Always `summary_text`. */
     val type: SummaryTextResourceTypeEnum,
-    /**
-     * The reasoning summary text.
-     */
-    val text: String
+    /** The reasoning summary text. */
+    val text: String,
 ) : SdkResource()
 
-/**
- * The content type. Always `summary_text`.
- */
+/** The content type. Always `summary_text`. */
 enum class SummaryTextResourceTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -133,33 +108,22 @@ enum class SummaryTextResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Recorded token usage for a session or turn. Usage is best effort and may change.
- */
+/** Recorded token usage for a session or turn. Usage is best effort and may change. */
 data class TokenUsageResource(
-    /**
-     * The number of input tokens used by the agent.
-     */
+    /** The number of input tokens used by the agent. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * A breakdown of the agent's input token usage.
-     */
+    /** A breakdown of the agent's input token usage. */
     @JsonProperty("input_tokens_details") val inputTokensDetails: InputTokensDetailsResource2,
-    /**
-     * The number of output tokens generated by the agent.
-     */
+    /** The number of output tokens generated by the agent. */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * A breakdown of the agent's output token usage.
-     */
+    /** A breakdown of the agent's output token usage. */
     @JsonProperty("output_tokens_details") val outputTokensDetails: OutputTokensDetailsResource2,
-    /**
-     * The total number of input and output tokens used by the agent.
-     */
-    @JsonProperty("total_tokens") val totalTokens: Long
+    /** The total number of input and output tokens used by the agent. */
+    @JsonProperty("total_tokens") val totalTokens: Long,
 ) : SdkResource()

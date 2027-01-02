@@ -16,25 +16,22 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApiError(
     @get:JsonInclude val code: String?,
     val message: String,
     @get:JsonInclude val param: String?,
     val type: String,
-    val misalignment: MisalignmentErrorDetailsResource? = null
+    val misalignment: MisalignmentErrorDetailsResource? = null,
 ) : SdkResource(), PermissionErrorResponseError
 
 data class PermissionErrorResponse(
-    /**
-     * Details about the permission error.
-     */
+    /** Details about the permission error. */
     val error: PermissionErrorResponseError
 ) : SdkResource(), dev.octri.showcase.openai.ErrorBody
 
-/**
- * Details about the permission error.
- */
+/** Details about the permission error. */
 @JsonDeserialize(using = PermissionErrorResponseError.Deserializer::class)
 sealed interface PermissionErrorResponseError {
     /** Chooses the branch this payload is shaped like. */
@@ -45,7 +42,8 @@ sealed interface PermissionErrorResponseError {
         ): PermissionErrorResponseError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out PermissionErrorResponseError>> = listOf(ApiError::class.java)
+            val objectTypes: List<Class<out PermissionErrorResponseError>> =
+                listOf(ApiError::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -54,16 +52,20 @@ sealed interface PermissionErrorResponseError {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PermissionErrorResponseError::class.java,
-                    "no PermissionErrorResponseError branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PermissionErrorResponseError::class.java,
+                        "no PermissionErrorResponseError branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PermissionErrorResponseError
 
     companion object {

@@ -15,7 +15,7 @@ import kotlin.reflect.KProperty1
 data class EmailNotificationChannel(
     val type: EmailNotificationChannelTypeEnum,
     val recipients: List<String>,
-    @JsonProperty("subject_prefix") val subjectPrefix: String? = null
+    @JsonProperty("subject_prefix") val subjectPrefix: String? = null,
 ) : SdkResource()
 
 enum class EmailNotificationChannelTypeEnum(@JsonValue val value: String) {
@@ -26,28 +26,21 @@ enum class EmailNotificationChannelTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Confirmation payload returned after deleting an organization hard spend limit.
- */
+/** Confirmation payload returned after deleting an organization hard spend limit. */
 data class OrganizationSpendLimitDeletedResource(
-    /**
-     * The object type, which is always `organization.spend_limit.deleted`.
-     */
+    /** The object type, which is always `organization.spend_limit.deleted`. */
     @JsonProperty("object") val `object`: OrganizationSpendLimitDeletedResourceObjectEnum,
-    /**
-     * Whether the hard spend limit was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the hard spend limit was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.spend_limit.deleted`.
- */
+/** The object type, which is always `organization.spend_limit.deleted`. */
 enum class OrganizationSpendLimitDeletedResourceObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_SPEND_LIMIT_DELETED("organization.spend_limit.deleted");
 
@@ -56,44 +49,32 @@ enum class OrganizationSpendLimitDeletedResourceObjectEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents a hard spend limit configured at the organization level.
- */
+/** Represents a hard spend limit configured at the organization level. */
 data class OrganizationSpendLimitResource(
-    /**
-     * The object type, which is always `organization.spend_limit`.
-     */
+    /** The object type, which is always `organization.spend_limit`. */
     @JsonProperty("object") val `object`: OrganizationSpendLimitResourceObjectEnum,
-    /**
-     * The hard spend limit amount, in cents.
-     */
+    /** The hard spend limit amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: SpendLimitCurrency,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
     val interval: SpendLimitInterval,
-    /**
-     * The current enforcement state of the hard spend limit.
-     */
+    /** The current enforcement state of the hard spend limit. */
     val enforcement: SpendLimitEnforcement,
-    /**
-     * Email notifications sent when the hard spend limit is reached.
-     */
-    @JsonProperty("notification_channel") val notificationChannel: EmailNotificationChannel
+    /** Email notifications sent when the hard spend limit is reached. */
+    @JsonProperty("notification_channel") val notificationChannel: EmailNotificationChannel,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.spend_limit`.
- */
+/** The object type, which is always `organization.spend_limit`. */
 enum class OrganizationSpendLimitResourceObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_SPEND_LIMIT("organization.spend_limit");
 
@@ -102,28 +83,21 @@ enum class OrganizationSpendLimitResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Confirmation payload returned after deleting a project hard spend limit.
- */
+/** Confirmation payload returned after deleting a project hard spend limit. */
 data class ProjectSpendLimitDeletedResource(
-    /**
-     * The object type, which is always `project.spend_limit.deleted`.
-     */
+    /** The object type, which is always `project.spend_limit.deleted`. */
     @JsonProperty("object") val `object`: ProjectSpendLimitDeletedResourceObjectEnum,
-    /**
-     * Whether the hard spend limit was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the hard spend limit was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.spend_limit.deleted`.
- */
+/** The object type, which is always `project.spend_limit.deleted`. */
 enum class ProjectSpendLimitDeletedResourceObjectEnum(@JsonValue val value: String) {
     PROJECT_SPEND_LIMIT_DELETED("project.spend_limit.deleted");
 
@@ -132,44 +106,32 @@ enum class ProjectSpendLimitDeletedResourceObjectEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents a hard spend limit configured at the project level.
- */
+/** Represents a hard spend limit configured at the project level. */
 data class ProjectSpendLimitResource(
-    /**
-     * The object type, which is always `project.spend_limit`.
-     */
+    /** The object type, which is always `project.spend_limit`. */
     @JsonProperty("object") val `object`: ProjectSpendLimitResourceObjectEnum,
-    /**
-     * The hard spend limit amount, in cents.
-     */
+    /** The hard spend limit amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: SpendLimitCurrency,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
     val interval: SpendLimitInterval,
-    /**
-     * The current enforcement state of the hard spend limit.
-     */
+    /** The current enforcement state of the hard spend limit. */
     val enforcement: SpendLimitEnforcement,
-    /**
-     * Email notifications sent when the hard spend limit is reached.
-     */
-    @JsonProperty("notification_channel") val notificationChannel: EmailNotificationChannel
+    /** Email notifications sent when the hard spend limit is reached. */
+    @JsonProperty("notification_channel") val notificationChannel: EmailNotificationChannel,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.spend_limit`.
- */
+/** The object type, which is always `project.spend_limit`. */
 enum class ProjectSpendLimitResourceObjectEnum(@JsonValue val value: String) {
     PROJECT_SPEND_LIMIT("project.spend_limit");
 
@@ -178,33 +140,31 @@ enum class ProjectSpendLimitResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 typealias SpendLimitCurrency = String
 
 /**
- * Configure email notifications when the spend limit is reached. Leave this out to keep the current settings, or send
- * null to reset to owner-only notifications.
+ * Configure email notifications when the spend limit is reached. Leave this out to keep the current
+ * settings, or send null to reset to owner-only notifications.
  */
 data class SpendLimitEmailNotificationChannelParams(
     val type: SpendLimitEmailNotificationChannelParamsTypeEnum,
-    /**
-     * Additional email recipients. Omit to keep them unchanged; send \[\] to clear them.
-     */
+    /** Additional email recipients. Omit to keep them unchanged; send \[\] to clear them. */
     val recipients: List<String>? = null,
     @JsonProperty("subject_prefix") val subjectPrefix: String? = null,
     /**
-     * The fields to send as null, such as `SpendLimitEmailNotificationChannelParams::subjectPrefix`. Any other null is
-     * left out.
+     * The fields to send as null, such as
+     * `SpendLimitEmailNotificationChannelParams::subjectPrefix`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<SpendLimitEmailNotificationChannelParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<SpendLimitEmailNotificationChannelParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class SpendLimitEmailNotificationChannelParamsTypeEnum(@JsonValue val value: String) {
@@ -215,18 +175,15 @@ enum class SpendLimitEmailNotificationChannelParamsTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The current enforcement state of a hard spend limit.
- */
+/** The current enforcement state of a hard spend limit. */
 data class SpendLimitEnforcement(
-    /**
-     * Whether the hard spend limit is currently enforcing.
-     */
+    /** Whether the hard spend limit is currently enforcing. */
     val status: SpendLimitEnforcementStatus
 ) : SdkResource()
 
@@ -234,43 +191,36 @@ typealias SpendLimitEnforcementStatus = String
 
 typealias SpendLimitInterval = String
 
-/**
- * Parameters for the hard spend limit you want to create or replace.
- */
+/** Parameters for the hard spend limit you want to create or replace. */
 data class UpdateOrganizationSpendLimitBody(
-    /**
-     * The hard spend limit amount, in cents.
-     */
+    /** The hard spend limit amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: UpdateOrganizationSpendLimitBodyCurrencyEnum,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
     val interval: UpdateOrganizationSpendLimitBodyIntervalEnum,
-    @JsonProperty("notification_channel") val notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
+    @JsonProperty("notification_channel")
+    val notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
     /**
-     * The fields to send as null, such as `UpdateOrganizationSpendLimitBody::notificationChannel`. Any other null is
-     * left out.
+     * The fields to send as null, such as `UpdateOrganizationSpendLimitBody::notificationChannel`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateOrganizationSpendLimitBody, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateOrganizationSpendLimitBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The currency for the threshold amount. Currently, only `USD` is supported.
- */
-class UpdateOrganizationSpendLimitBodyCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The currency for the threshold amount. Currently, only `USD` is supported. */
+class UpdateOrganizationSpendLimitBodyCurrencyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateOrganizationSpendLimitBodyCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -278,19 +228,22 @@ class UpdateOrganizationSpendLimitBodyCurrencyEnum private constructor(
         @JvmField val USD = UpdateOrganizationSpendLimitBodyCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateOrganizationSpendLimitBodyCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateOrganizationSpendLimitBodyCurrencyEnum(value)
     }
 }
 
 /**
- * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+ * The time interval for evaluating spend against the threshold. Currently, only `month` is
+ * supported.
  */
-class UpdateOrganizationSpendLimitBodyIntervalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateOrganizationSpendLimitBodyIntervalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateOrganizationSpendLimitBodyIntervalEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -298,46 +251,41 @@ class UpdateOrganizationSpendLimitBodyIntervalEnum private constructor(
         @JvmField val MONTH = UpdateOrganizationSpendLimitBodyIntervalEnum("month")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateOrganizationSpendLimitBodyIntervalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateOrganizationSpendLimitBodyIntervalEnum(value)
     }
 }
 
-/**
- * Parameters for the hard spend limit you want to create or replace.
- */
+/** Parameters for the hard spend limit you want to create or replace. */
 data class UpdateProjectSpendLimitBody(
-    /**
-     * The hard spend limit amount, in cents.
-     */
+    /** The hard spend limit amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: UpdateProjectSpendLimitBodyCurrencyEnum,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
     val interval: UpdateProjectSpendLimitBodyIntervalEnum,
-    @JsonProperty("notification_channel") val notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
+    @JsonProperty("notification_channel")
+    val notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
     /**
-     * The fields to send as null, such as `UpdateProjectSpendLimitBody::notificationChannel`. Any other null is left
-     * out.
+     * The fields to send as null, such as `UpdateProjectSpendLimitBody::notificationChannel`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateProjectSpendLimitBody, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateProjectSpendLimitBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The currency for the threshold amount. Currently, only `USD` is supported.
- */
-class UpdateProjectSpendLimitBodyCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectSpendLimitBodyCurrencyEnum && value == other.value
+/** The currency for the threshold amount. Currently, only `USD` is supported. */
+class UpdateProjectSpendLimitBodyCurrencyEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectSpendLimitBodyCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -345,18 +293,22 @@ class UpdateProjectSpendLimitBodyCurrencyEnum private constructor(
         @JvmField val USD = UpdateProjectSpendLimitBodyCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectSpendLimitBodyCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectSpendLimitBodyCurrencyEnum(value)
     }
 }
 
 /**
- * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+ * The time interval for evaluating spend against the threshold. Currently, only `month` is
+ * supported.
  */
-class UpdateProjectSpendLimitBodyIntervalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateProjectSpendLimitBodyIntervalEnum && value == other.value
+class UpdateProjectSpendLimitBodyIntervalEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateProjectSpendLimitBodyIntervalEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -364,6 +316,7 @@ class UpdateProjectSpendLimitBodyIntervalEnum private constructor(
         @JvmField val MONTH = UpdateProjectSpendLimitBodyIntervalEnum("month")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateProjectSpendLimitBodyIntervalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateProjectSpendLimitBodyIntervalEnum(value)
     }
 }

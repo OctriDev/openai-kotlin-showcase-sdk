@@ -9,36 +9,24 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class AgentListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: AgentListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<AgentResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class AgentListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -47,7 +35,8 @@ enum class AgentListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

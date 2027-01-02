@@ -18,34 +18,26 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Action type "find_in_page": Searches for a pattern within a loaded page.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "find_in_page": Searches for a pattern within a loaded page. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchActionFind(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: BetaWebSearchActionFindTypeEnum,
-    /**
-     * The pattern or text to search for within the page.
-     */
+    /** The pattern or text to search for within the page. */
     val pattern: String,
-    /**
-     * The URL of the page searched for the pattern, when available.
-     */
+    /** The URL of the page searched for the pattern, when available. */
     val url: String? = null,
-    /** The fields to send as null, such as `BetaWebSearchActionFind::url`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchActionFind, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchActionFind::url`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchActionFind, Any?>> = emptySet(),
 ) : SdkResource(), BetaWebSearchToolCallAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class BetaWebSearchActionFindTypeEnum(@JsonValue val value: String) {
     FIND_IN_PAGE("find_in_page");
 
@@ -54,35 +46,30 @@ enum class BetaWebSearchActionFindTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Action type "open_page" - Opens a specific URL from search results.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "open_page" - Opens a specific URL from search results. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchActionOpenPage(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: BetaWebSearchActionOpenPageTypeEnum,
-    /**
-     * The URL opened by the model.
-     */
+    /** The URL opened by the model. */
     val url: String? = null,
-    /** The fields to send as null, such as `BetaWebSearchActionOpenPage::url`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchActionOpenPage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchActionOpenPage::url`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchActionOpenPage, Any?>> = emptySet(),
 ) : SdkResource(), BetaWebSearchToolCallAction {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class BetaWebSearchActionOpenPageTypeEnum(@JsonValue val value: String) {
     OPEN_PAGE("open_page");
 
@@ -91,28 +78,21 @@ enum class BetaWebSearchActionOpenPageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A source used in the search.
- */
+/** A source used in the search. */
 data class BetaWebSearchActionSearchSourcesItem(
-    /**
-     * The type of source. Always `url`.
-     */
+    /** The type of source. Always `url`. */
     val type: BetaWebSearchActionSearchSourcesItemTypeEnum,
-    /**
-     * The URL of the source.
-     */
-    val url: String
+    /** The URL of the source. */
+    val url: String,
 ) : SdkResource()
 
-/**
- * The type of source. Always `url`.
- */
+/** The type of source. Always `url`. */
 enum class BetaWebSearchActionSearchSourcesItemTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -121,37 +101,27 @@ enum class BetaWebSearchActionSearchSourcesItemTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Action type "search" - Performs a web search query.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Action type "search" - Performs a web search query. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchActionSearch(
-    /**
-     * The action type.
-     */
+    /** The action type. */
     val type: BetaWebSearchActionSearchTypeEnum,
-    /**
-     * The search query.
-     */
+    /** The search query. */
     val query: String? = null,
-    /**
-     * The search queries.
-     */
+    /** The search queries. */
     val queries: List<String>? = null,
-    /**
-     * The sources used in the search.
-     */
-    val sources: List<BetaWebSearchActionSearchSourcesItem>? = null
+    /** The sources used in the search. */
+    val sources: List<BetaWebSearchActionSearchSourcesItem>? = null,
 ) : SdkResource(), BetaWebSearchToolCallAction
 
-/**
- * The action type.
- */
+/** The action type. */
 enum class BetaWebSearchActionSearchTypeEnum(@JsonValue val value: String) {
     SEARCH("search");
 
@@ -160,34 +130,30 @@ enum class BetaWebSearchActionSearchTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The approximate location of the user.
- */
+/** The approximate location of the user. */
 data class BetaWebSearchApproximateLocation(
-    /**
-     * The type of location approximation. Always `approximate`.
-     */
+    /** The type of location approximation. Always `approximate`. */
     val type: BetaWebSearchApproximateLocationTypeEnum? = null,
     val country: String? = null,
     val region: String? = null,
     val city: String? = null,
     val timezone: String? = null,
-    /** The fields to send as null, such as `BetaWebSearchApproximateLocation::country`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchApproximateLocation, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchApproximateLocation::country`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchApproximateLocation, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of location approximation. Always `approximate`.
- */
+/** The type of location approximation. Always `approximate`. */
 enum class BetaWebSearchApproximateLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 
@@ -196,25 +162,21 @@ enum class BetaWebSearchApproximateLocationTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchImageResult(
-    /**
-     * The result type. Always `image_result`.
-     */
+    /** The result type. Always `image_result`. */
     val type: BetaWebSearchImageResultTypeEnum,
-    /**
-     * The canonical image URL for the result.
-     */
+    /** The canonical image URL for the result. */
     @JsonProperty("image_url") val imageUrl: String,
     @get:JsonInclude @JsonProperty("thumbnail_url") val thumbnailUrl: String?,
-    /**
-     * The source website that published the image.
-     */
+    /** The source website that published the image. */
     @JsonProperty("source_website_url") val sourceWebsiteUrl: String,
     @get:JsonInclude val caption: String?,
     /**
@@ -225,19 +187,13 @@ data class BetaWebSearchImageResult(
      * Indexed original image height in pixels, when available. May differ from the current asset.
      */
     @JsonProperty("image_height") val imageHeight: Long? = null,
-    /**
-     * Indexed thumbnail width in pixels, when available. May differ from the current asset.
-     */
+    /** Indexed thumbnail width in pixels, when available. May differ from the current asset. */
     @JsonProperty("thumbnail_width") val thumbnailWidth: Long? = null,
-    /**
-     * Indexed thumbnail height in pixels, when available. May differ from the current asset.
-     */
-    @JsonProperty("thumbnail_height") val thumbnailHeight: Long? = null
+    /** Indexed thumbnail height in pixels, when available. May differ from the current asset. */
+    @JsonProperty("thumbnail_height") val thumbnailHeight: Long? = null,
 ) : SdkResource(), BetaWebSearchResult
 
-/**
- * The result type. Always `image_result`.
- */
+/** The result type. Always `image_result`. */
 enum class BetaWebSearchImageResultTypeEnum(@JsonValue val value: String) {
     IMAGE_RESULT("image_result");
 
@@ -246,42 +202,35 @@ enum class BetaWebSearchImageResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Image settings applied to web search.
- */
+/** Image settings applied to web search. */
 data class BetaWebSearchImageSettingsParam(
     @JsonProperty("max_results") val maxResults: Long? = null,
     val caption: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaWebSearchImageSettingsParam::maxResults`. Any other null is left out.
+     * The fields to send as null, such as `BetaWebSearchImageSettingsParam::maxResults`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchImageSettingsParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchImageSettingsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchResultTextResult(
     val type: BetaWebSearchResultTextResultTypeEnum,
-    /**
-     * The URL of the webpage result.
-     */
+    /** The URL of the webpage result. */
     val url: String? = null,
-    /**
-     * The title of the webpage result.
-     */
+    /** The title of the webpage result. */
     val title: String? = null,
-    /**
-     * The snippet of the webpage result.
-     */
-    val snippet: String? = null
+    /** The snippet of the webpage result. */
+    val snippet: String? = null,
 ) : SdkResource(), BetaWebSearchResult
 
 enum class BetaWebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
@@ -292,8 +241,9 @@ enum class BetaWebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -301,55 +251,58 @@ enum class BetaWebSearchResultTextResultTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaWebSearchResult.Unknown::class
+    defaultImpl = BetaWebSearchResult.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaWebSearchResultTextResult::class, name = "text_result"),
-    JsonSubTypes.Type(value = BetaWebSearchImageResult::class, name = "image_result")
+    JsonSubTypes.Type(value = BetaWebSearchImageResult::class, name = "image_result"),
 )
 sealed interface BetaWebSearchResult {
     /** A [BetaWebSearchResult] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaWebSearchResult {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaWebSearchResult {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * An object describing the specific action taken in this web search call. Includes details on how the model used the
- * web (search, open_page, find_in_page).
+ * An object describing the specific action taken in this web search call. Includes details on how
+ * the model used the web (search, open_page, find_in_page).
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaWebSearchToolCallAction.Unknown::class
+    defaultImpl = BetaWebSearchToolCallAction.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaWebSearchActionSearch::class, name = "search"),
     JsonSubTypes.Type(value = BetaWebSearchActionOpenPage::class, name = "open_page"),
-    JsonSubTypes.Type(value = BetaWebSearchActionFind::class, name = "find_in_page")
+    JsonSubTypes.Type(value = BetaWebSearchActionFind::class, name = "find_in_page"),
 )
 sealed interface BetaWebSearchToolCallAction {
-    /** A [BetaWebSearchToolCallAction] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaWebSearchToolCallAction {
+    /**
+     * A [BetaWebSearchToolCallAction] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaWebSearchToolCallAction {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Usage details for web search requests that ran while generating the response.
- */
+/** Usage details for web search requests that ran while generating the response. */
 data class BetaWebSearchUsage(
-    /**
-     * The number of billable web search requests issued.
-     */
+    /** The number of billable web search requests issued. */
     @JsonProperty("num_requests") val numRequests: Long
 ) : SdkResource()

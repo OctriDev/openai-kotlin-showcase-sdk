@@ -20,9 +20,7 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The type of the tool. Always `namespace`.
- */
+/** The type of the tool. Always `namespace`. */
 enum class BetaToolSearchOutputNamespaceToolParamTypeEnum(@JsonValue val value: String) {
     NAMESPACE("namespace");
 
@@ -31,56 +29,62 @@ enum class BetaToolSearchOutputNamespaceToolParamTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function or custom tool loaded into a namespace by tool search.
- */
+/** A function or custom tool loaded into a namespace by tool search. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaToolSearchOutputNamespaceToolParamToolsItem.Unknown::class
+    defaultImpl = BetaToolSearchOutputNamespaceToolParamToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaToolSearchOutputFunctionToolParam::class, name = "function"),
-    JsonSubTypes.Type(value = BetaCustomToolParam::class, name = "custom")
+    JsonSubTypes.Type(value = BetaCustomToolParam::class, name = "custom"),
 )
 sealed interface BetaToolSearchOutputNamespaceToolParamToolsItem {
     /**
-     * A [BetaToolSearchOutputNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BetaToolSearchOutputNamespaceToolParamToolsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaToolSearchOutputNamespaceToolParamToolsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaToolSearchOutputNamespaceToolParamToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A tool definition returned by a tool search output.
- */
+/** A tool definition returned by a tool search output. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaToolSearchOutputTool.Unknown::class
+    defaultImpl = BetaToolSearchOutputTool.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaFunctionTool::class, name = "function"),
     JsonSubTypes.Type(value = BetaFileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = BetaComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = BetaComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = BetaWebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = BetaWebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = BetaMCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = BetaCodeInterpreterTool::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = BetaProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = BetaProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = BetaImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = BetaFunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = BetaCustomToolParam::class, name = "custom"),
@@ -88,24 +92,26 @@ sealed interface BetaToolSearchOutputNamespaceToolParamToolsItem {
     JsonSubTypes.Type(value = BetaToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = BetaWebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
-    JsonSubTypes.Type(value = BetaApplyPatchToolParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = BetaApplyPatchToolParam::class, name = "apply_patch"),
 )
 sealed interface BetaToolSearchOutputTool {
-    /** A [BetaToolSearchOutputTool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaToolSearchOutputTool {
+    /**
+     * A [BetaToolSearchOutputTool] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaToolSearchOutputTool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A tool definition returned by a tool search output.
- */
+/** A tool definition returned by a tool search output. */
 @JsonDeserialize(using = BetaToolSearchOutputToolRequest.Deserializer::class)
 sealed interface BetaToolSearchOutputToolRequest {
     /** Chooses the branch this payload is shaped like. */
@@ -116,83 +122,93 @@ sealed interface BetaToolSearchOutputToolRequest {
         ): BetaToolSearchOutputToolRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaToolSearchOutputToolRequest>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function" -> BetaFunctionTool::class.java
-                "file_search" -> BetaFileSearchTool::class.java
-                "computer" -> BetaComputerTool::class.java
-                "computer_use_preview" -> BetaComputerUsePreviewTool::class.java
-                "web_search", "web_search_2025_08_26" -> BetaWebSearchTool::class.java
-                "mcp" -> BetaMCPTool::class.java
-                "code_interpreter" -> BetaCodeInterpreterTool::class.java
-                "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam::class.java
-                "image_generation" -> BetaImageGenTool::class.java
-                "shell" -> BetaFunctionShellToolParam::class.java
-                "custom" -> BetaCustomToolParam::class.java
-                "namespace" -> BetaToolSearchOutputNamespaceToolParam::class.java
-                "tool_search" -> BetaToolSearchToolParam::class.java
-                "apply_patch" -> BetaApplyPatchToolParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaToolSearchOutputToolRequest>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function" -> BetaFunctionTool::class.java
+                    "file_search" -> BetaFileSearchTool::class.java
+                    "computer" -> BetaComputerTool::class.java
+                    "computer_use_preview" -> BetaComputerUsePreviewTool::class.java
+                    "web_search",
+                    "web_search_2025_08_26" -> BetaWebSearchTool::class.java
+                    "mcp" -> BetaMCPTool::class.java
+                    "code_interpreter" -> BetaCodeInterpreterTool::class.java
+                    "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam::class.java
+                    "image_generation" -> BetaImageGenTool::class.java
+                    "shell" -> BetaFunctionShellToolParam::class.java
+                    "custom" -> BetaCustomToolParam::class.java
+                    "namespace" -> BetaToolSearchOutputNamespaceToolParam::class.java
+                    "tool_search" -> BetaToolSearchToolParam::class.java
+                    "apply_patch" -> BetaApplyPatchToolParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out BetaToolSearchOutputToolRequest>> = listOf(
-                BetaFunctionTool::class.java,
-                BetaFileSearchTool::class.java,
-                BetaComputerTool::class.java,
-                BetaComputerUsePreviewTool::class.java,
-                BetaWebSearchTool::class.java,
-                BetaMCPTool::class.java,
-                BetaCodeInterpreterTool::class.java,
-                BetaProgrammaticToolCallingParam::class.java,
-                BetaImageGenTool::class.java,
-                BetaFunctionShellToolParam::class.java,
-                BetaCustomToolParam::class.java,
-                BetaToolSearchOutputNamespaceToolParam::class.java,
-                BetaToolSearchToolParam::class.java,
-                BetaWebSearchPreviewToolRequest::class.java,
-                BetaApplyPatchToolParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaToolSearchOutputToolRequest>> =
+                listOf(
+                    BetaFunctionTool::class.java,
+                    BetaFileSearchTool::class.java,
+                    BetaComputerTool::class.java,
+                    BetaComputerUsePreviewTool::class.java,
+                    BetaWebSearchTool::class.java,
+                    BetaMCPTool::class.java,
+                    BetaCodeInterpreterTool::class.java,
+                    BetaProgrammaticToolCallingParam::class.java,
+                    BetaImageGenTool::class.java,
+                    BetaFunctionShellToolParam::class.java,
+                    BetaCustomToolParam::class.java,
+                    BetaToolSearchOutputNamespaceToolParam::class.java,
+                    BetaToolSearchToolParam::class.java,
+                    BetaWebSearchPreviewToolRequest::class.java,
+                    BetaApplyPatchToolParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [BetaToolSearchOutputToolRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaToolSearchOutputToolRequest {
+    /**
+     * A [BetaToolSearchOutputToolRequest] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaToolSearchOutputToolRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * This tool searches the web for relevant results to use in a response. Learn more about the web search tool.
+ * This tool searches the web for relevant results to use in a response. Learn more about the web
+ * search tool.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchPreviewToolRequest(
     /**
-     * The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.
+     * The type of the web search tool. One of `web_search_preview` or
+     * `web_search_preview_2025_03_11`.
      */
     val type: BetaWebSearchPreviewToolRequestTypeEnum,
     @JsonProperty("user_location") val userLocation: BetaApproximateLocation? = null,
     /**
-     * High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
-     * `high`. `medium` is the default.
+     * High level guidance for the amount of context window space to use for the search. One of
+     * `low`, `medium`, or `high`. `medium` is the default.
      */
     @JsonProperty("search_context_size") val searchContextSize: BetaSearchContextSize? = null,
     /**
-     * The fields to send as null, such as `BetaWebSearchPreviewToolRequest::userLocation`. Any other null is left out.
+     * The fields to send as null, such as `BetaWebSearchPreviewToolRequest::userLocation`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchPreviewToolRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchPreviewToolRequest, Any?>> = emptySet(),
 ) : SdkResource(), BetaToolRequest, BetaToolSearchOutputToolRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
@@ -207,7 +223,8 @@ enum class BetaWebSearchPreviewToolRequestTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -10,23 +10,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class DeletedWebhookEndpointResource(
-    /**
-     * The ID of the deleted webhook endpoint.
-     */
+    /** The ID of the deleted webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.deleted.
-     */
+    /** The object type, which is always webhook_endpoint.deleted. */
     @JsonProperty("object") val `object`: DeletedWebhookEndpointResourceObjectEnum,
-    /**
-     * Whether the endpoint was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the endpoint was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.deleted.
- */
+/** The object type, which is always webhook_endpoint.deleted. */
 enum class DeletedWebhookEndpointResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT_DELETED("webhook_endpoint.deleted");
 
@@ -35,47 +27,32 @@ enum class DeletedWebhookEndpointResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationCreateEndpointBody(
-    /**
-     * A human-readable name for the webhook endpoint.
-     */
+    /** A human-readable name for the webhook endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
-    @JsonProperty("event_types") val eventTypes: List<String>
+    /** The event types that trigger deliveries to this endpoint. */
+    @JsonProperty("event_types") val eventTypes: List<String>,
 ) : SdkResource()
 
-/**
- * Confirmation that the organization webhook endpoint was deleted.
- */
+/** Confirmation that the organization webhook endpoint was deleted. */
 data class OrganizationDeletedWebhookEndpointResource(
-    /**
-     * The ID of the deleted webhook endpoint.
-     */
+    /** The ID of the deleted webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.deleted.
-     */
+    /** The object type, which is always webhook_endpoint.deleted. */
     @JsonProperty("object") val `object`: OrganizationDeletedWebhookEndpointResourceObjectEnum,
-    /**
-     * Always true after deletion.
-     */
-    val deleted: Boolean
+    /** Always true after deletion. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.deleted.
- */
+/** The object type, which is always webhook_endpoint.deleted. */
 enum class OrganizationDeletedWebhookEndpointResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT_DELETED("webhook_endpoint.deleted");
 
@@ -84,58 +61,39 @@ enum class OrganizationDeletedWebhookEndpointResourceObjectEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationUpdateEndpointBody(
-    /**
-     * A new human-readable name for the webhook endpoint.
-     */
+    /** A new human-readable name for the webhook endpoint. */
     val name: String? = null,
-    /**
-     * A new HTTPS URL that receives webhook deliveries.
-     */
+    /** A new HTTPS URL that receives webhook deliveries. */
     val url: String? = null,
-    /**
-     * The complete set of event types that should trigger deliveries.
-     */
-    @JsonProperty("event_types") val eventTypes: List<String>? = null
+    /** The complete set of event types that should trigger deliveries. */
+    @JsonProperty("event_types") val eventTypes: List<String>? = null,
 ) : SdkResource()
 
 data class OrganizationWebhookEndpointBody(
-    /**
-     * The unique ID of the webhook endpoint.
-     */
+    /** The unique ID of the webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.
-     */
+    /** The object type, which is always webhook_endpoint. */
     @JsonProperty("object") val `object`: OrganizationWebhookEndpointBodyObjectEnum,
-    /**
-     * The Unix timestamp when the endpoint was created.
-     */
+    /** The Unix timestamp when the endpoint was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The human-readable name of the endpoint.
-     */
+    /** The human-readable name of the endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
+    /** The event types that trigger deliveries to this endpoint. */
     @JsonProperty("event_types") val eventTypes: List<String>,
     @get:JsonInclude @JsonProperty("signing_secret_hint") val signingSecretHint: String?,
-    @get:JsonInclude @JsonProperty("updated_at") val updatedAt: Long?
+    @get:JsonInclude @JsonProperty("updated_at") val updatedAt: Long?,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.
- */
+/** The object type, which is always webhook_endpoint. */
 enum class OrganizationWebhookEndpointBodyObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT("webhook_endpoint");
 
@@ -144,31 +102,24 @@ enum class OrganizationWebhookEndpointBodyObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class OrganizationWebhookEndpointListResource(
-    /**
-     * The object type, which is always list.
-     */
+    /** The object type, which is always list. */
     @JsonProperty("object") val `object`: OrganizationWebhookEndpointListResourceObjectEnum,
-    /**
-     * The webhook endpoints in this page.
-     */
+    /** The webhook endpoints in this page. */
     val data: List<OrganizationWebhookEndpointBody>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether more webhook endpoints are available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether more webhook endpoints are available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always list.
- */
+/** The object type, which is always list. */
 enum class OrganizationWebhookEndpointListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -177,77 +128,52 @@ enum class OrganizationWebhookEndpointListResourceObjectEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class PublicCreateEndpointBody(
-    /**
-     * A human-readable name for the webhook endpoint.
-     */
+    /** A human-readable name for the webhook endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
-    @JsonProperty("event_types") val eventTypes: List<ProjectEventTypeEnum>
+    /** The event types that trigger deliveries to this endpoint. */
+    @JsonProperty("event_types") val eventTypes: List<ProjectEventTypeEnum>,
 ) : SdkResource()
 
 data class PublicUpdateEndpointBody(
-    /**
-     * A new human-readable name for the webhook endpoint.
-     */
+    /** A new human-readable name for the webhook endpoint. */
     val name: String? = null,
-    /**
-     * A new HTTPS URL that receives webhook deliveries.
-     */
+    /** A new HTTPS URL that receives webhook deliveries. */
     val url: String? = null,
-    /**
-     * The complete set of event types that should trigger deliveries.
-     */
-    @JsonProperty("event_types") val eventTypes: List<ProjectEventTypeEnum>? = null
+    /** The complete set of event types that should trigger deliveries. */
+    @JsonProperty("event_types") val eventTypes: List<ProjectEventTypeEnum>? = null,
 ) : SdkResource()
 
 data class WebhookEndpointBody(
-    /**
-     * The unique ID of the webhook endpoint.
-     */
+    /** The unique ID of the webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.
-     */
+    /** The object type, which is always webhook_endpoint. */
     @JsonProperty("object") val `object`: WebhookEndpointBodyObjectEnum,
-    /**
-     * The Unix timestamp when the endpoint was created.
-     */
+    /** The Unix timestamp when the endpoint was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The human-readable name of the endpoint.
-     */
+    /** The human-readable name of the endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
+    /** The event types that trigger deliveries to this endpoint. */
     @JsonProperty("event_types") val eventTypes: List<String>,
     @get:JsonInclude @JsonProperty("signing_secret_hint") val signingSecretHint: String?,
     /**
-     * The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests
-     * and unchanged updates do not advance it.
+     * The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized
+     * at creation; tests and unchanged updates do not advance it.
      */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.
- */
+/** The object type, which is always webhook_endpoint. */
 enum class WebhookEndpointBodyObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT("webhook_endpoint");
 
@@ -256,31 +182,24 @@ enum class WebhookEndpointBodyObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class WebhookEndpointListResource(
-    /**
-     * The object type, which is always list.
-     */
+    /** The object type, which is always list. */
     @JsonProperty("object") val `object`: WebhookEndpointListResourceObjectEnum,
-    /**
-     * The webhook endpoints in this page.
-     */
+    /** The webhook endpoints in this page. */
     val data: List<WebhookEndpointBody>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether more webhook endpoints are available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether more webhook endpoints are available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always list.
- */
+/** The object type, which is always list. */
 enum class WebhookEndpointListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -289,7 +208,8 @@ enum class WebhookEndpointListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

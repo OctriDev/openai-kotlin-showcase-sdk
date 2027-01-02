@@ -13,54 +13,47 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A LabelModelGrader object which uses a model to assign labels to each item in the evaluation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A LabelModelGrader object which uses a model to assign labels to each item in the evaluation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GraderLabelModel(
-    /**
-     * The object type, which is always `label_model`.
-     */
+    /** The object type, which is always `label_model`. */
     val type: GraderLabelModelTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The model to use for the evaluation. Must support structured outputs.
-     */
+    /** The model to use for the evaluation. Must support structured outputs. */
     val model: String,
     val input: List<EvalItem>,
-    /**
-     * The labels to assign to each item in the evaluation.
-     */
+    /** The labels to assign to each item in the evaluation. */
     val labels: List<String>,
-    /**
-     * The labels that indicate a passing result. Must be a subset of labels.
-     */
-    @JsonProperty("passing_labels") val passingLabels: List<String>
+    /** The labels that indicate a passing result. Must be a subset of labels. */
+    @JsonProperty("passing_labels") val passingLabels: List<String>,
 ) : SdkResource(), GraderMultiGradersValue
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = GraderMultiGradersValue.Unknown::class
+    defaultImpl = GraderMultiGradersValue.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = GraderStringCheck::class, name = "string_check"),
     JsonSubTypes.Type(value = GraderTextSimilarity::class, name = "text_similarity"),
     JsonSubTypes.Type(value = GraderPython::class, name = "python"),
     JsonSubTypes.Type(value = GraderScoreModel::class, name = "score_model"),
-    JsonSubTypes.Type(value = GraderLabelModel::class, name = "label_model")
+    JsonSubTypes.Type(value = GraderLabelModel::class, name = "label_model"),
 )
 sealed interface GraderMultiGradersValue {
-    /** A [GraderMultiGradersValue] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : GraderMultiGradersValue {
+    /**
+     * A [GraderMultiGradersValue] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : GraderMultiGradersValue {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

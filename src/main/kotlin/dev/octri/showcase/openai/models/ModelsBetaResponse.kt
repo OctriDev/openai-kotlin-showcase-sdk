@@ -22,18 +22,13 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The output of a function tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output of a function tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFunctionCallOutputItemParam(
-    /**
-     * The type of the function tool call output. Always `function_call_output`.
-     */
+    /** The type of the function tool call output. Always `function_call_output`. */
     val type: BetaFunctionCallOutputItemParamTypeEnum,
-    /**
-     * Text, image, or file output of the function tool call.
-     */
+    /** Text, image, or file output of the function tool call. */
     val output: BetaFunctionCallOutputItemParamOutput,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
@@ -42,17 +37,16 @@ data class BetaFunctionCallOutputItemParam(
     val namespace: String? = null,
     val caller: BetaToolCallCallerParam? = null,
     val status: BetaFunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `BetaFunctionCallOutputItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaFunctionCallOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaFunctionCallOutputItemParam::agent`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaFunctionCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaResponseSteerInputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the function tool call output. Always `function_call_output`.
- */
+/** The type of the function tool call output. Always `function_call_output`. */
 enum class BetaFunctionCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -61,16 +55,18 @@ enum class BetaFunctionCallOutputItemParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaFunctionCallItemStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaFunctionCallItemStatus && value == other.value
+class BetaFunctionCallItemStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaFunctionCallItemStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,12 +76,14 @@ class BetaFunctionCallItemStatus private constructor(
         @JvmField val INCOMPLETE = BetaFunctionCallItemStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaFunctionCallItemStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaFunctionCallItemStatus(value)
     }
 }
 
 @JsonDeserialize(using = BetaInputItem.Deserializer::class)
-sealed interface BetaInputItem : BetaResponseInjectEventInputItem,
+sealed interface BetaInputItem :
+    BetaResponseInjectEventInputItem,
     BetaResponseInjectFailedEventInputItem,
     BetaResponsesAudioInputItem,
     BetaResponsesWebSocketInputItem,
@@ -98,18 +96,25 @@ sealed interface BetaInputItem : BetaResponseInjectEventInputItem,
         ): BetaInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaInputItem>> = listOf(
-                BetaEasyInputMessage::class.java,
-                BetaCompactionTriggerItemParam::class.java,
-                BetaItemReferenceParam::class.java,
-                BetaProgramItemParam::class.java,
-                BetaProgramOutputItemParam::class.java,
-                BetaItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaInputItem>> =
+                listOf(
+                    BetaEasyInputMessage::class.java,
+                    BetaCompactionTriggerItemParam::class.java,
+                    BetaItemReferenceParam::class.java,
+                    BetaProgramItemParam::class.java,
+                    BetaProgramOutputItemParam::class.java,
+                    BetaItem::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, BetaInputItem::class.java, "no BetaInputItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaInputItem::class.java,
+                        "no BetaInputItem branch accepts this payload",
+                    )
             }
         }
     }
@@ -125,33 +130,41 @@ sealed interface BetaResponseInjectEventInputItem {
         ): BetaResponseInjectEventInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaResponseInjectEventInputItem>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
-                "custom_tool_call_output" -> BetaResponsesCustomToolCallOutputItemParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaResponseInjectEventInputItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
+                    "custom_tool_call_output" ->
+                        BetaResponsesCustomToolCallOutputItemParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out BetaResponseInjectEventInputItem>> = listOf(
-                BetaResponsesFunctionCallOutputItemParam::class.java,
-                BetaResponsesCustomToolCallOutputItemParam::class.java,
-                BetaInputItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaResponseInjectEventInputItem>> =
+                listOf(
+                    BetaResponsesFunctionCallOutputItemParam::class.java,
+                    BetaResponsesCustomToolCallOutputItemParam::class.java,
+                    BetaInputItem::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [BetaResponseInjectEventInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseInjectEventInputItem {
+    /**
+     * A [BetaResponseInjectEventInputItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseInjectEventInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -165,51 +178,57 @@ sealed interface BetaResponseInjectFailedEventInputItem {
         ): BetaResponseInjectFailedEventInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaResponseInjectFailedEventInputItem>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
-                "custom_tool_call_output" -> BetaResponsesCustomToolCallOutputItemParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaResponseInjectFailedEventInputItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call_output" -> BetaResponsesFunctionCallOutputItemParam::class.java
+                    "custom_tool_call_output" ->
+                        BetaResponsesCustomToolCallOutputItemParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out BetaResponseInjectFailedEventInputItem>> = listOf(
-                BetaResponsesFunctionCallOutputItemParam::class.java,
-                BetaResponsesCustomToolCallOutputItemParam::class.java,
-                BetaInputItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaResponseInjectFailedEventInputItem>> =
+                listOf(
+                    BetaResponsesFunctionCallOutputItemParam::class.java,
+                    BetaResponsesCustomToolCallOutputItemParam::class.java,
+                    BetaInputItem::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [BetaResponseInjectFailedEventInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseInjectFailedEventInputItem {
+    /**
+     * A [BetaResponseInjectFailedEventInputItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseInjectFailedEventInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesCustomToolCallOutputItemParam(
-    /**
-     * The unique ID of the custom tool call generated by the model.
-     */
+    /** The unique ID of the custom tool call generated by the model. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The item type. Always `custom_tool_call_output`.
-     */
+    /** The item type. Always `custom_tool_call_output`. */
     val type: BetaResponsesCustomToolCallOutputItemParamTypeEnum,
     /**
-     * Tool output can mix text, images, files, and audio. Each audio part requires either an uploaded file ID in
-     * `file_id` or a base64 data URL in `audio_url`, never both. Submit tool audio when creating a response over HTTP
-     * or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations
-     * writes do not support tool audio.
+     * Tool output can mix text, images, files, and audio. Each audio part requires either an
+     * uploaded file ID in `file_id` or a base64 data URL in `audio_url`, never both. Submit tool
+     * audio when creating a response over HTTP or WebSocket (`response.create`), counting input
+     * tokens, or compacting. `response.steer` and direct Conversations writes do not support tool
+     * audio.
      */
     val output: List<BetaResponsesCustomToolCallOutputItemParamOutputItem>,
     val agent: BetaAgentTagParam? = null,
@@ -217,25 +236,23 @@ data class BetaResponsesCustomToolCallOutputItemParam(
     val caller: BetaToolCallCallerParam? = null,
     val status: BetaFunctionCallItemStatus? = null,
     /**
-     * The fields to send as null, such as `BetaResponsesCustomToolCallOutputItemParam::agent`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaResponsesCustomToolCallOutputItemParam::agent`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaResponsesCustomToolCallOutputItemParam, Any?>> = emptySet()
-) : SdkResource(),
-BetaResponsesAudioInputItem,
-BetaResponsesWebSocketInputItem,
-BetaTokenCountsBodyInputItem,
-BetaResponseInjectFailedEventInputItem,
-BetaResponseInjectEventInputItem,
-BetaTokenCountsBodyInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    val clear: Set<KProperty1<BetaResponsesCustomToolCallOutputItemParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaResponsesAudioInputItem,
+    BetaResponsesWebSocketInputItem,
+    BetaTokenCountsBodyInputItem,
+    BetaResponseInjectFailedEventInputItem,
+    BetaResponseInjectEventInputItem,
+    BetaTokenCountsBodyInputItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `custom_tool_call_output`.
- */
+/** The item type. Always `custom_tool_call_output`. */
 enum class BetaResponsesCustomToolCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     CUSTOM_TOOL_CALL_OUTPUT("custom_tool_call_output");
 
@@ -244,25 +261,24 @@ enum class BetaResponsesCustomToolCallOutputItemParamTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The output of a function tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output of a function tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesFunctionCallOutputItemParam(
-    /**
-     * The type of the function tool call output. Always `function_call_output`.
-     */
+    /** The type of the function tool call output. Always `function_call_output`. */
     val type: BetaResponsesFunctionCallOutputItemParamTypeEnum,
     /**
-     * Tool output can mix text, images, files, and audio. Each audio part requires either an uploaded file ID in
-     * `file_id` or a base64 data URL in `audio_url`, never both. Submit tool audio when creating a response over HTTP
-     * or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations
-     * writes do not support tool audio.
+     * Tool output can mix text, images, files, and audio. Each audio part requires either an
+     * uploaded file ID in `file_id` or a base64 data URL in `audio_url`, never both. Submit tool
+     * audio when creating a response over HTTP or WebSocket (`response.create`), counting input
+     * tokens, or compacting. `response.steer` and direct Conversations writes do not support tool
+     * audio.
      */
     val output: List<BetaResponsesFunctionCallOutputItemParamOutputItem>,
     val agent: BetaAgentTagParam? = null,
@@ -273,25 +289,23 @@ data class BetaResponsesFunctionCallOutputItemParam(
     val caller: BetaToolCallCallerParam? = null,
     val status: BetaFunctionCallItemStatus? = null,
     /**
-     * The fields to send as null, such as `BetaResponsesFunctionCallOutputItemParam::agent`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaResponsesFunctionCallOutputItemParam::agent`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaResponsesFunctionCallOutputItemParam, Any?>> = emptySet()
-) : SdkResource(),
-BetaResponsesAudioInputItem,
-BetaResponsesWebSocketInputItem,
-BetaTokenCountsBodyInputItem,
-BetaResponseInjectFailedEventInputItem,
-BetaResponseInjectEventInputItem,
-BetaTokenCountsBodyInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    val clear: Set<KProperty1<BetaResponsesFunctionCallOutputItemParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaResponsesAudioInputItem,
+    BetaResponsesWebSocketInputItem,
+    BetaTokenCountsBodyInputItem,
+    BetaResponseInjectFailedEventInputItem,
+    BetaResponseInjectEventInputItem,
+    BetaTokenCountsBodyInputItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the function tool call output. Always `function_call_output`.
- */
+/** The type of the function tool call output. Always `function_call_output`. */
 enum class BetaResponsesFunctionCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -300,8 +314,9 @@ enum class BetaResponsesFunctionCallOutputItemParamTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -309,10 +324,10 @@ typealias BetaResponseSteerErrorCode = String
 
 /**
  * Input to queue for a continuation of the response. Uses the same string or input-item shape as
- * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with the
- * `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an array of
- * `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles, tool
- * outputs, and item types are not supported…
+ * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only
+ * messages with the `user` role. Each message may contain only `type`, `role`, and `content`, with
+ * `content` as a string or an array of `input_text`, `input_image`, and `input_file` parts. The
+ * optional `type` must be `message`. Other roles, tool outputs, and item types are not supported…
  */
 @JsonDeserialize(using = BetaResponseSteerInput.Deserializer::class)
 sealed interface BetaResponseSteerInput {
@@ -324,9 +339,8 @@ sealed interface BetaResponseSteerInput {
         ): BetaResponseSteerInput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaResponseSteerInput>> = listOf(
-                BetaResponseSteerInputItemList::class.java
-            )
+            val objectTypes: List<Class<out BetaResponseSteerInput>> =
+                listOf(BetaResponseSteerInputItemList::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -335,14 +349,20 @@ sealed interface BetaResponseSteerInput {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, BetaResponseSteerInput::class.java, "no BetaResponseSteerInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaResponseSteerInput::class.java,
+                        "no BetaResponseSteerInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaResponseSteerInput
 
     companion object {
@@ -351,45 +371,56 @@ sealed interface BetaResponseSteerInput {
 }
 
 /**
- * `response.steer` currently accepts only user messages. The function output variant is reserved for future use. Send
- * tool results, including audio, with `response.create`.
+ * `response.steer` currently accepts only user messages. The function output variant is reserved
+ * for future use. Send tool results, including audio, with `response.create`.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseSteerInputItem.Unknown::class
+    defaultImpl = BetaResponseSteerInputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUserMessageItemParam::class, name = "message"),
-    JsonSubTypes.Type(value = BetaFunctionCallOutputItemParam::class, name = "function_call_output")
+    JsonSubTypes.Type(
+        value = BetaFunctionCallOutputItemParam::class,
+        name = "function_call_output",
+    ),
 )
 sealed interface BetaResponseSteerInputItem {
-    /** A [BetaResponseSteerInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseSteerInputItem {
+    /**
+     * A [BetaResponseSteerInputItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseSteerInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaResponseSteerInputItemList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<BetaResponseSteerInputItem>
-) : BetaResponseSteerInput
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseSteerInputItemList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<BetaResponseSteerInputItem>) : BetaResponseSteerInput
 
 typealias BetaResponseSteerPendingReason = String
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredFunctionToolCallOutput(
     val type: BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
-    val name: String
+    val name: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
     override fun toString() = value
@@ -397,18 +428,22 @@ enum class BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredCustomToolCallOutput(
     val type: BetaResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     CUSTOM_TOOL_CALL_OUTPUT("custom_tool_call_output");
 
     override fun toString() = value
@@ -416,18 +451,22 @@ enum class BetaResponseSteerRequiredInputRequiredCustomToolCallOutputTypeEnum(@J
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredComputerToolCallOutput(
     val type: BetaResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     COMPUTER_CALL_OUTPUT("computer_call_output");
 
     override fun toString() = value
@@ -435,18 +474,22 @@ enum class BetaResponseSteerRequiredInputRequiredComputerToolCallOutputTypeEnum(
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredShellToolCallOutput(
     val type: BetaResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     SHELL_CALL_OUTPUT("shell_call_output");
 
     override fun toString() = value
@@ -454,18 +497,22 @@ enum class BetaResponseSteerRequiredInputRequiredShellToolCallOutputTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutput(
     val type: BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum,
-    @JsonProperty("call_id") val callId: String
+    @JsonProperty("call_id") val callId: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnum(
+    @JsonValue val value: String
+) {
     APPLY_PATCH_CALL_OUTPUT("apply_patch_call_output");
 
     override fun toString() = value
@@ -473,19 +520,23 @@ enum class BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputTypeEnu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredToolSearchOutput(
     val type: BetaResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
-    val execution: BetaResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum
+    val execution: BetaResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(
+    @JsonValue val value: String
+) {
     TOOL_SEARCH_OUTPUT("tool_search_output");
 
     override fun toString() = value
@@ -493,12 +544,15 @@ enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(
+    @JsonValue val value: String
+) {
     CLIENT("client");
 
     override fun toString() = value
@@ -506,18 +560,22 @@ enum class BetaResponseSteerRequiredInputRequiredToolSearchOutputExecutionEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerRequiredInputRequiredMCPApprovalResponse(
     val type: BetaResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum,
-    @JsonProperty("approval_request_id") val approvalRequestId: String
+    @JsonProperty("approval_request_id") val approvalRequestId: String,
 ) : SdkResource(), BetaResponseSteerRequiredInput
 
-enum class BetaResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(
+    @JsonValue val value: String
+) {
     MCP_APPROVAL_RESPONSE("mcp_approval_response");
 
     override fun toString() = value
@@ -525,85 +583,85 @@ enum class BetaResponseSteerRequiredInputRequiredMCPApprovalResponseTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An input stub identifying an outstanding client-owned tool result or approval decision. Copy the stub and fill the
- * result fields using the corresponding `response.create` input schema. Use saved results without rerunning the tool.
- * The server does not supply results, approval decisions, or safety acknowledgements in these stubs.
+ * An input stub identifying an outstanding client-owned tool result or approval decision. Copy the
+ * stub and fill the result fields using the corresponding `response.create` input schema. Use saved
+ * results without rerunning the tool. The server does not supply results, approval decisions, or
+ * safety acknowledgements in these stubs.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseSteerRequiredInput.Unknown::class
+    defaultImpl = BetaResponseSteerRequiredInput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredFunctionToolCallOutput::class,
-        name = "function_call_output"
+        name = "function_call_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredCustomToolCallOutput::class,
-        name = "custom_tool_call_output"
+        name = "custom_tool_call_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredComputerToolCallOutput::class,
-        name = "computer_call_output"
+        name = "computer_call_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredShellToolCallOutput::class,
-        name = "shell_call_output"
+        name = "shell_call_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutput::class,
-        name = "apply_patch_call_output"
+        name = "apply_patch_call_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredToolSearchOutput::class,
-        name = "tool_search_output"
+        name = "tool_search_output",
     ),
     JsonSubTypes.Type(
         value = BetaResponseSteerRequiredInputRequiredMCPApprovalResponse::class,
-        name = "mcp_approval_response"
-    )
+        name = "mcp_approval_response",
+    ),
 )
 sealed interface BetaResponseSteerRequiredInput {
-    /** A [BetaResponseSteerRequiredInput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseSteerRequiredInput {
+    /**
+     * A [BetaResponseSteerRequiredInput] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseSteerRequiredInput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUserMessageItemParam(
-    /**
-     * The item type. Always `message`.
-     */
+    /** The item type. Always `message`. */
     val type: BetaUserMessageItemParamTypeEnum,
-    /**
-     * The message role. Always `user`.
-     */
+    /** The message role. Always `user`. */
     val role: BetaUserMessageItemParamRoleEnum,
-    /**
-     * The message content, as an array of content parts.
-     */
+    /** The message content, as an array of content parts. */
     val content: BetaUserMessageItemParamContent,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    val status: String? = null
+    val status: String? = null,
 ) : SdkResource(), BetaResponseSteerInputItem
 
-/**
- * The item type. Always `message`.
- */
+/** The item type. Always `message`. */
 enum class BetaUserMessageItemParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -612,14 +670,13 @@ enum class BetaUserMessageItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The message role. Always `user`.
- */
+/** The message role. Always `user`. */
 enum class BetaUserMessageItemParamRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -628,7 +685,8 @@ enum class BetaUserMessageItemParamRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

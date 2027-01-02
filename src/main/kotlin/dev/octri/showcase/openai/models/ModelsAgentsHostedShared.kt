@@ -17,52 +17,45 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A file materialized in an OpenAI-hosted execution environment.
- */
+/** A file materialized in an OpenAI-hosted execution environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedEnvironmentFileParam.Unknown::class
+    defaultImpl = HostedEnvironmentFileParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = HostedEnvironmentFileParamFileId::class, name = "file_id"),
-    JsonSubTypes.Type(value = HostedEnvironmentFileParamInline::class, name = "inline")
+    JsonSubTypes.Type(value = HostedEnvironmentFileParamInline::class, name = "inline"),
 )
 sealed interface HostedEnvironmentFileParam {
-    /** A [HostedEnvironmentFileParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedEnvironmentFileParam {
+    /**
+     * A [HostedEnvironmentFileParam] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedEnvironmentFileParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A file previously uploaded through the OpenAI Files API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file previously uploaded through the OpenAI Files API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedEnvironmentFileParamFileId(
-    /**
-     * The type of the object. Always `file_id`.
-     */
+    /** The type of the object. Always `file_id`. */
     val type: HostedEnvironmentFileParamFileIdTypeEnum,
-    /**
-     * The ID of the uploaded file.
-     */
+    /** The ID of the uploaded file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The absolute destination path inside `/workspace`.
-     */
-    val path: String
+    /** The absolute destination path inside `/workspace`. */
+    val path: String,
 ) : SdkResource(), HostedEnvironmentFileParam
 
-/**
- * The type of the object. Always `file_id`.
- */
+/** The type of the object. Always `file_id`. */
 enum class HostedEnvironmentFileParamFileIdTypeEnum(@JsonValue val value: String) {
     FILE_ID("file_id");
 
@@ -71,33 +64,25 @@ enum class HostedEnvironmentFileParamFileIdTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A file supplied directly as standard-base64 data.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file supplied directly as standard-base64 data. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedEnvironmentFileParamInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedEnvironmentFileParamInlineTypeEnum,
-    /**
-     * The standard-base64-encoded file contents.
-     */
+    /** The standard-base64-encoded file contents. */
     val data: String,
-    /**
-     * The absolute destination path inside `/workspace`.
-     */
-    val path: String
+    /** The absolute destination path inside `/workspace`. */
+    val path: String,
 ) : SdkResource(), HostedEnvironmentFileParam
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedEnvironmentFileParamInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -106,65 +91,56 @@ enum class HostedEnvironmentFileParamInlineTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Metadata for a file materialized in an OpenAI-hosted execution environment.
- */
+/** Metadata for a file materialized in an OpenAI-hosted execution environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedEnvironmentFileResource.Unknown::class
+    defaultImpl = HostedEnvironmentFileResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = HostedEnvironmentFileResourceFileId::class, name = "file_id"),
-    JsonSubTypes.Type(value = HostedEnvironmentFileResourceInline::class, name = "inline")
+    JsonSubTypes.Type(value = HostedEnvironmentFileResourceInline::class, name = "inline"),
 )
 sealed interface HostedEnvironmentFileResource {
-    /** A [HostedEnvironmentFileResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedEnvironmentFileResource {
+    /**
+     * A [HostedEnvironmentFileResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedEnvironmentFileResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A file copied from the OpenAI Files API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file copied from the OpenAI Files API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedEnvironmentFileResourceFileId(
-    /**
-     * The type of the object. Always `file_id`.
-     */
+    /** The type of the object. Always `file_id`. */
     val type: HostedEnvironmentFileResourceFileIdTypeEnum,
-    /**
-     * The session-scoped ID of the file in the execution environment.
-     */
+    /** The session-scoped ID of the file in the execution environment. */
     val id: String,
-    /**
-     * The ID of the uploaded file.
-     */
+    /** The ID of the uploaded file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The file's absolute path inside the environment.
-     */
+    /** The file's absolute path inside the environment. */
     val path: String,
-    /**
-     * The decoded file size in bytes.
-     */
-    @JsonProperty("size_bytes") val sizeBytes: Long
+    /** The decoded file size in bytes. */
+    @JsonProperty("size_bytes") val sizeBytes: Long,
 ) : SdkResource(), HostedEnvironmentFileResource
 
-/**
- * The type of the object. Always `file_id`.
- */
+/** The type of the object. Always `file_id`. */
 enum class HostedEnvironmentFileResourceFileIdTypeEnum(@JsonValue val value: String) {
     FILE_ID("file_id");
 
@@ -173,37 +149,27 @@ enum class HostedEnvironmentFileResourceFileIdTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A file supplied inline when the session was created.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file supplied inline when the session was created. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedEnvironmentFileResourceInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedEnvironmentFileResourceInlineTypeEnum,
-    /**
-     * The session-scoped ID of the file in the execution environment.
-     */
+    /** The session-scoped ID of the file in the execution environment. */
     val id: String,
-    /**
-     * The file's absolute path inside the environment.
-     */
+    /** The file's absolute path inside the environment. */
     val path: String,
-    /**
-     * The decoded file size in bytes.
-     */
-    @JsonProperty("size_bytes") val sizeBytes: Long
+    /** The decoded file size in bytes. */
+    @JsonProperty("size_bytes") val sizeBytes: Long,
 ) : SdkResource(), HostedEnvironmentFileResource
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedEnvironmentFileResourceInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -212,60 +178,48 @@ enum class HostedEnvironmentFileResourceInlineTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A plugin installed in an OpenAI-hosted environment.
- */
+/** A plugin installed in an OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedPluginParam.Unknown::class
+    defaultImpl = HostedPluginParam.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = HostedPluginParamInline::class, name = "inline")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = HostedPluginParamInline::class, name = "inline"))
 sealed interface HostedPluginParam {
     /** A [HostedPluginParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedPluginParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedPluginParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Supplies a plugin ZIP directly in the session request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Supplies a plugin ZIP directly in the session request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedPluginParamInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedPluginParamInlineTypeEnum,
-    /**
-     * The plugin name declared in `.codex-plugin/plugin.json`.
-     */
+    /** The plugin name declared in `.codex-plugin/plugin.json`. */
     val name: String,
-    /**
-     * The plugin description declared in `.codex-plugin/plugin.json`.
-     */
+    /** The plugin description declared in `.codex-plugin/plugin.json`. */
     val description: String,
-    /**
-     * The inline ZIP archive.
-     */
-    val source: InlineCapabilitySourceParam
+    /** The inline ZIP archive. */
+    val source: InlineCapabilitySourceParam,
 ) : SdkResource(), HostedPluginParam
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedPluginParamInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -274,56 +228,46 @@ enum class HostedPluginParamInlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A plugin installed in an OpenAI-hosted environment.
- */
+/** A plugin installed in an OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedPluginResource.Unknown::class
+    defaultImpl = HostedPluginResource.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = HostedPluginResourceInline::class, name = "inline")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = HostedPluginResourceInline::class, name = "inline"))
 sealed interface HostedPluginResource {
     /** A [HostedPluginResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedPluginResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedPluginResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A plugin installed from an inline ZIP archive.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A plugin installed from an inline ZIP archive. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedPluginResourceInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedPluginResourceInlineTypeEnum,
-    /**
-     * The installed plugin name.
-     */
+    /** The installed plugin name. */
     val name: String,
-    /**
-     * The installed plugin description.
-     */
-    val description: String
+    /** The installed plugin description. */
+    val description: String,
 ) : SdkResource(), HostedPluginResource
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedPluginResourceInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -332,61 +276,51 @@ enum class HostedPluginResourceInlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A skill installed in an OpenAI-hosted environment.
- */
+/** A skill installed in an OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedSkillParam.Unknown::class
+    defaultImpl = HostedSkillParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = HostedSkillParamSkillReference::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = HostedSkillParamInline::class, name = "inline")
+    JsonSubTypes.Type(value = HostedSkillParamInline::class, name = "inline"),
 )
 sealed interface HostedSkillParam {
     /** A [HostedSkillParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedSkillParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedSkillParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Supplies a skill ZIP directly in the session request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Supplies a skill ZIP directly in the session request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedSkillParamInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedSkillParamInlineTypeEnum,
-    /**
-     * The skill name declared in `SKILL.md`.
-     */
+    /** The skill name declared in `SKILL.md`. */
     val name: String,
-    /**
-     * The skill description declared in `SKILL.md`.
-     */
+    /** The skill description declared in `SKILL.md`. */
     val description: String,
-    /**
-     * The inline ZIP archive.
-     */
-    val source: InlineCapabilitySourceParam
+    /** The inline ZIP archive. */
+    val source: InlineCapabilitySourceParam,
 ) : SdkResource(), HostedSkillParam
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedSkillParamInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -395,40 +329,35 @@ enum class HostedSkillParamInlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * References a skill by ID.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** References a skill by ID. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedSkillParamSkillReference(
-    /**
-     * The type of the object. Always `skill_reference`.
-     */
+    /** The type of the object. Always `skill_reference`. */
     val type: HostedSkillParamSkillReferenceTypeEnum,
     /**
-     * A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as
-     * `openai/diagnose-ci-jobs`.
+     * A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by
+     * ID, such as `openai/diagnose-ci-jobs`.
      */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * The skill version, a positive integer or `latest`; omission selects the default.
-     */
+    /** The skill version, a positive integer or `latest`; omission selects the default. */
     val version: String? = null,
-    /** The fields to send as null, such as `HostedSkillParamSkillReference::version`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<HostedSkillParamSkillReference, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `HostedSkillParamSkillReference::version`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<HostedSkillParamSkillReference, Any?>> = emptySet(),
 ) : SdkResource(), HostedSkillParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `skill_reference`.
- */
+/** The type of the object. Always `skill_reference`. */
 enum class HostedSkillParamSkillReferenceTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -437,57 +366,49 @@ enum class HostedSkillParamSkillReferenceTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A skill installed in an OpenAI-hosted environment.
- */
+/** A skill installed in an OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedSkillResource.Unknown::class
+    defaultImpl = HostedSkillResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = HostedSkillResourceSkillReference::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = HostedSkillResourceInline::class, name = "inline")
+    JsonSubTypes.Type(value = HostedSkillResourceInline::class, name = "inline"),
 )
 sealed interface HostedSkillResource {
     /** A [HostedSkillResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedSkillResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedSkillResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A skill installed from an inline ZIP archive.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A skill installed from an inline ZIP archive. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedSkillResourceInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedSkillResourceInlineTypeEnum,
-    /**
-     * The installed skill name.
-     */
+    /** The installed skill name. */
     val name: String,
-    /**
-     * The installed skill description.
-     */
-    val description: String
+    /** The installed skill description. */
+    val description: String,
 ) : SdkResource(), HostedSkillResource
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedSkillResourceInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -496,41 +417,29 @@ enum class HostedSkillResourceInlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A skill installed by reference.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A skill installed by reference. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedSkillResourceSkillReference(
-    /**
-     * The type of the object. Always `skill_reference`.
-     */
+    /** The type of the object. Always `skill_reference`. */
     val type: HostedSkillResourceSkillReferenceTypeEnum,
-    /**
-     * The referenced skill ID.
-     */
+    /** The referenced skill ID. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * The concrete skill version installed for this session.
-     */
+    /** The concrete skill version installed for this session. */
     val version: String,
-    /**
-     * The installed skill name.
-     */
+    /** The installed skill name. */
     val name: String,
-    /**
-     * The installed skill description.
-     */
-    val description: String
+    /** The installed skill description. */
+    val description: String,
 ) : SdkResource(), HostedSkillResource
 
-/**
- * The type of the object. Always `skill_reference`.
- */
+/** The type of the object. Always `skill_reference`. */
 enum class HostedSkillResourceSkillReferenceTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -539,57 +448,51 @@ enum class HostedSkillResourceSkillReferenceTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Safe metadata for a file configured by an environment template.
- */
+/** Safe metadata for a file configured by an environment template. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedTemplateFileResource.Unknown::class
+    defaultImpl = HostedTemplateFileResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = HostedTemplateFileResourceFileId::class, name = "file_id"),
-    JsonSubTypes.Type(value = HostedTemplateFileResourceInline::class, name = "inline")
+    JsonSubTypes.Type(value = HostedTemplateFileResourceInline::class, name = "inline"),
 )
 sealed interface HostedTemplateFileResource {
-    /** A [HostedTemplateFileResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedTemplateFileResource {
+    /**
+     * A [HostedTemplateFileResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedTemplateFileResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A project-scoped Files API reference resolved separately for each session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A project-scoped Files API reference resolved separately for each session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedTemplateFileResourceFileId(
-    /**
-     * The type of the object. Always `file_id`.
-     */
+    /** The type of the object. Always `file_id`. */
     val type: HostedTemplateFileResourceFileIdTypeEnum,
-    /**
-     * The ID of the uploaded file.
-     */
+    /** The ID of the uploaded file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The file's absolute path inside the environment.
-     */
-    val path: String
+    /** The file's absolute path inside the environment. */
+    val path: String,
 ) : SdkResource(), HostedTemplateFileResource
 
-/**
- * The type of the object. Always `file_id`.
- */
+/** The type of the object. Always `file_id`. */
 enum class HostedTemplateFileResourceFileIdTypeEnum(@JsonValue val value: String) {
     FILE_ID("file_id");
 
@@ -598,33 +501,25 @@ enum class HostedTemplateFileResourceFileIdTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Metadata for confidential inline file contents.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Metadata for confidential inline file contents. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedTemplateFileResourceInline(
-    /**
-     * The type of the object. Always `inline`.
-     */
+    /** The type of the object. Always `inline`. */
     val type: HostedTemplateFileResourceInlineTypeEnum,
-    /**
-     * The file's absolute path inside the environment.
-     */
+    /** The file's absolute path inside the environment. */
     val path: String,
-    /**
-     * The decoded size of the inline file in bytes.
-     */
-    @JsonProperty("size_bytes") val sizeBytes: Long
+    /** The decoded size of the inline file in bytes. */
+    @JsonProperty("size_bytes") val sizeBytes: Long,
 ) : SdkResource(), HostedTemplateFileResource
 
-/**
- * The type of the object. Always `inline`.
- */
+/** The type of the object. Always `inline`. */
 enum class HostedTemplateFileResourceInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -633,31 +528,38 @@ enum class HostedTemplateFileResourceInlineTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Safe metadata for a skill configured by an environment template.
- */
+/** Safe metadata for a skill configured by an environment template. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HostedTemplateSkillResource.Unknown::class
+    defaultImpl = HostedTemplateSkillResource.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = HostedTemplateSkillResourceSkillReference::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = HostedTemplateSkillResourceInline::class, name = "inline")
+    JsonSubTypes.Type(
+        value = HostedTemplateSkillResourceSkillReference::class,
+        name = "skill_reference",
+    ),
+    JsonSubTypes.Type(value = HostedTemplateSkillResourceInline::class, name = "inline"),
 )
 sealed interface HostedTemplateSkillResource {
-    /** A [HostedTemplateSkillResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HostedTemplateSkillResource {
+    /**
+     * A [HostedTemplateSkillResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HostedTemplateSkillResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

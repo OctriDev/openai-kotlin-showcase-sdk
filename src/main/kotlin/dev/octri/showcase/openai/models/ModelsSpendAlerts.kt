@@ -13,36 +13,25 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Parameters for creating or updating a spend alert.
- */
+/** Parameters for creating or updating a spend alert. */
 data class CreateSpendAlertBody(
-    /**
-     * The alert threshold amount, in cents.
-     */
+    /** The alert threshold amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount.
-     */
+    /** The currency for the threshold amount. */
     val currency: CreateSpendAlertBodyCurrencyEnum,
-    /**
-     * The time interval for evaluating spend against the threshold.
-     */
+    /** The time interval for evaluating spend against the threshold. */
     val interval: CreateSpendAlertBodyIntervalEnum,
-    /**
-     * Email notification settings for a spend alert.
-     */
-    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel
+    /** Email notification settings for a spend alert. */
+    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel,
 ) : SdkResource()
 
-/**
- * The currency for the threshold amount.
- */
-class CreateSpendAlertBodyCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSpendAlertBodyCurrencyEnum && value == other.value
+/** The currency for the threshold amount. */
+class CreateSpendAlertBodyCurrencyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSpendAlertBodyCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,18 +39,18 @@ class CreateSpendAlertBodyCurrencyEnum private constructor(
         @JvmField val USD = CreateSpendAlertBodyCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSpendAlertBodyCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSpendAlertBodyCurrencyEnum(value)
     }
 }
 
-/**
- * The time interval for evaluating spend against the threshold.
- */
-class CreateSpendAlertBodyIntervalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSpendAlertBodyIntervalEnum && value == other.value
+/** The time interval for evaluating spend against the threshold. */
+class CreateSpendAlertBodyIntervalEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSpendAlertBodyIntervalEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,43 +58,28 @@ class CreateSpendAlertBodyIntervalEnum private constructor(
         @JvmField val MONTH = CreateSpendAlertBodyIntervalEnum("month")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSpendAlertBodyIntervalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSpendAlertBodyIntervalEnum(value)
     }
 }
 
-/**
- * Represents a spend alert configured at the organization level.
- */
+/** Represents a spend alert configured at the organization level. */
 data class OrganizationSpendAlert(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `organization.spend_alert`.
-     */
+    /** The object type, which is always `organization.spend_alert`. */
     @JsonProperty("object") val `object`: OrganizationSpendAlertObjectEnum,
-    /**
-     * The alert threshold amount, in cents.
-     */
+    /** The alert threshold amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount.
-     */
+    /** The currency for the threshold amount. */
     val currency: OrganizationSpendAlertCurrencyEnum,
-    /**
-     * The time interval for evaluating spend against the threshold.
-     */
+    /** The time interval for evaluating spend against the threshold. */
     val interval: OrganizationSpendAlertIntervalEnum,
-    /**
-     * Email notification settings for a spend alert.
-     */
-    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel
+    /** Email notification settings for a spend alert. */
+    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.spend_alert`.
- */
+/** The object type, which is always `organization.spend_alert`. */
 enum class OrganizationSpendAlertObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_SPEND_ALERT("organization.spend_alert");
 
@@ -114,19 +88,19 @@ enum class OrganizationSpendAlertObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The currency for the threshold amount.
- */
-class OrganizationSpendAlertCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationSpendAlertCurrencyEnum && value == other.value
+/** The currency for the threshold amount. */
+class OrganizationSpendAlertCurrencyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationSpendAlertCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,18 +108,18 @@ class OrganizationSpendAlertCurrencyEnum private constructor(
         @JvmField val USD = OrganizationSpendAlertCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationSpendAlertCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationSpendAlertCurrencyEnum(value)
     }
 }
 
-/**
- * The time interval for evaluating spend against the threshold.
- */
-class OrganizationSpendAlertIntervalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationSpendAlertIntervalEnum && value == other.value
+/** The time interval for evaluating spend against the threshold. */
+class OrganizationSpendAlertIntervalEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationSpendAlertIntervalEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,31 +127,22 @@ class OrganizationSpendAlertIntervalEnum private constructor(
         @JvmField val MONTH = OrganizationSpendAlertIntervalEnum("month")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationSpendAlertIntervalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationSpendAlertIntervalEnum(value)
     }
 }
 
-/**
- * Confirmation payload returned after deleting an organization spend alert.
- */
+/** Confirmation payload returned after deleting an organization spend alert. */
 data class OrganizationSpendAlertDeletedResource(
-    /**
-     * The deleted spend alert ID.
-     */
+    /** The deleted spend alert ID. */
     val id: String,
-    /**
-     * Always `organization.spend_alert.deleted`.
-     */
+    /** Always `organization.spend_alert.deleted`. */
     @JsonProperty("object") val `object`: OrganizationSpendAlertDeletedResourceObjectEnum,
-    /**
-     * Whether the spend alert was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the spend alert was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `organization.spend_alert.deleted`.
- */
+/** Always `organization.spend_alert.deleted`. */
 enum class OrganizationSpendAlertDeletedResourceObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_SPEND_ALERT_DELETED("organization.spend_alert.deleted");
 
@@ -186,40 +151,27 @@ enum class OrganizationSpendAlertDeletedResourceObjectEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of organization spend alerts.
- */
+/** Paginated list of organization spend alerts. */
 data class OrganizationSpendAlertListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: OrganizationSpendAlertListResourceObjectEnum,
-    /**
-     * Spend alerts returned in the current page.
-     */
+    /** Spend alerts returned in the current page. */
     val data: List<OrganizationSpendAlert>,
-    /**
-     * The ID of the first spend alert in this page.
-     */
+    /** The ID of the first spend alert in this page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * The ID of the last spend alert in this page.
-     */
+    /** The ID of the last spend alert in this page. */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether more spend alerts are available when paginating.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether more spend alerts are available when paginating. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class OrganizationSpendAlertListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -228,44 +180,29 @@ enum class OrganizationSpendAlertListResourceObjectEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents a spend alert configured at the project level.
- */
+/** Represents a spend alert configured at the project level. */
 data class ProjectSpendAlert(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `project.spend_alert`.
-     */
+    /** The object type, which is always `project.spend_alert`. */
     @JsonProperty("object") val `object`: ProjectSpendAlertObjectEnum,
-    /**
-     * The alert threshold amount, in cents.
-     */
+    /** The alert threshold amount, in cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount.
-     */
+    /** The currency for the threshold amount. */
     val currency: ProjectSpendAlertCurrencyEnum,
-    /**
-     * The time interval for evaluating spend against the threshold.
-     */
+    /** The time interval for evaluating spend against the threshold. */
     val interval: ProjectSpendAlertIntervalEnum,
-    /**
-     * Email notification settings for a spend alert.
-     */
-    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel
+    /** Email notification settings for a spend alert. */
+    @JsonProperty("notification_channel") val notificationChannel: SpendAlertNotificationChannel,
 ) : SdkResource()
 
-/**
- * The object type, which is always `project.spend_alert`.
- */
+/** The object type, which is always `project.spend_alert`. */
 enum class ProjectSpendAlertObjectEnum(@JsonValue val value: String) {
     PROJECT_SPEND_ALERT("project.spend_alert");
 
@@ -274,19 +211,19 @@ enum class ProjectSpendAlertObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The currency for the threshold amount.
- */
-class ProjectSpendAlertCurrencyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectSpendAlertCurrencyEnum && value == other.value
+/** The currency for the threshold amount. */
+class ProjectSpendAlertCurrencyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectSpendAlertCurrencyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -294,18 +231,18 @@ class ProjectSpendAlertCurrencyEnum private constructor(
         @JvmField val USD = ProjectSpendAlertCurrencyEnum("USD")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectSpendAlertCurrencyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectSpendAlertCurrencyEnum(value)
     }
 }
 
-/**
- * The time interval for evaluating spend against the threshold.
- */
-class ProjectSpendAlertIntervalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectSpendAlertIntervalEnum && value == other.value
+/** The time interval for evaluating spend against the threshold. */
+class ProjectSpendAlertIntervalEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectSpendAlertIntervalEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -313,31 +250,22 @@ class ProjectSpendAlertIntervalEnum private constructor(
         @JvmField val MONTH = ProjectSpendAlertIntervalEnum("month")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectSpendAlertIntervalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectSpendAlertIntervalEnum(value)
     }
 }
 
-/**
- * Confirmation payload returned after deleting a project spend alert.
- */
+/** Confirmation payload returned after deleting a project spend alert. */
 data class ProjectSpendAlertDeletedResource(
-    /**
-     * The deleted spend alert ID.
-     */
+    /** The deleted spend alert ID. */
     val id: String,
-    /**
-     * Always `project.spend_alert.deleted`.
-     */
+    /** Always `project.spend_alert.deleted`. */
     @JsonProperty("object") val `object`: ProjectSpendAlertDeletedResourceObjectEnum,
-    /**
-     * Whether the spend alert was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the spend alert was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `project.spend_alert.deleted`.
- */
+/** Always `project.spend_alert.deleted`. */
 enum class ProjectSpendAlertDeletedResourceObjectEnum(@JsonValue val value: String) {
     PROJECT_SPEND_ALERT_DELETED("project.spend_alert.deleted");
 
@@ -346,40 +274,27 @@ enum class ProjectSpendAlertDeletedResourceObjectEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of project spend alerts.
- */
+/** Paginated list of project spend alerts. */
 data class ProjectSpendAlertListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: ProjectSpendAlertListResourceObjectEnum,
-    /**
-     * Spend alerts returned in the current page.
-     */
+    /** Spend alerts returned in the current page. */
     val data: List<ProjectSpendAlert>,
-    /**
-     * The ID of the first spend alert in this page.
-     */
+    /** The ID of the first spend alert in this page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * The ID of the last spend alert in this page.
-     */
+    /** The ID of the last spend alert in this page. */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether more spend alerts are available when paginating.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether more spend alerts are available when paginating. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class ProjectSpendAlertListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -388,40 +303,30 @@ enum class ProjectSpendAlertListResourceObjectEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Email notification settings for a spend alert.
- */
+/** Email notification settings for a spend alert. */
 data class SpendAlertNotificationChannel(
-    /**
-     * The notification channel type. Currently only `email` is supported.
-     */
+    /** The notification channel type. Currently only `email` is supported. */
     val type: SpendAlertNotificationChannelTypeEnum,
-    /**
-     * Email addresses that receive the spend alert notification.
-     */
+    /** Email addresses that receive the spend alert notification. */
     val recipients: List<String>,
-    /**
-     * Optional subject prefix for alert emails.
-     */
+    /** Optional subject prefix for alert emails. */
     @JsonProperty("subject_prefix") val subjectPrefix: String? = null,
     /**
-     * The fields to send as null, such as `SpendAlertNotificationChannel::subjectPrefix`. Any other null is left out.
+     * The fields to send as null, such as `SpendAlertNotificationChannel::subjectPrefix`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SpendAlertNotificationChannel, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<SpendAlertNotificationChannel, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The notification channel type. Currently only `email` is supported.
- */
+/** The notification channel type. Currently only `email` is supported. */
 enum class SpendAlertNotificationChannelTypeEnum(@JsonValue val value: String) {
     EMAIL("email");
 
@@ -430,7 +335,8 @@ enum class SpendAlertNotificationChannelTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

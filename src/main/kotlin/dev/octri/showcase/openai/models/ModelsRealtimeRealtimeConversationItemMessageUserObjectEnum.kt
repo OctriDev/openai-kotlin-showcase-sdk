@@ -12,7 +12,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+ * Identifier for the API object being returned - always `realtime.item`. Optional when creating a
+ * new item.
  */
 enum class RealtimeConversationItemMessageUserObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
@@ -22,20 +23,20 @@ enum class RealtimeConversationItemMessageUserObjectEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item. Has no effect on the conversation.
- */
-class RealtimeConversationItemMessageUserStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item. Has no effect on the conversation. */
+class RealtimeConversationItemMessageUserStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageUserStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,136 +46,126 @@ class RealtimeConversationItemMessageUserStatusEnum private constructor(
         @JvmField val IN_PROGRESS = RealtimeConversationItemMessageUserStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageUserStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemMessageUserStatusEnum(value)
     }
 }
 
 data class RealtimeConversationItemWithReferenceContentItem(
-    /**
-     * The content type (`input_text`, `input_audio`, `item_reference`, `text`).
-     */
+    /** The content type (`input_text`, `input_audio`, `item_reference`, `text`). */
     val type: RealtimeConversationItemWithReferenceContentItemTypeEnum? = null,
-    /**
-     * The text content, used for `input_text` and `text` content types.
-     */
+    /** The text content, used for `input_text` and `text` content types. */
     val text: String? = null,
     /**
-     * ID of a previous conversation item to reference (for `item_reference` content types in `response.create` events).
-     * These can reference both client and server created items.
+     * ID of a previous conversation item to reference (for `item_reference` content types in
+     * `response.create` events). These can reference both client and server created items.
      */
     val id: String? = null,
-    /**
-     * Base64-encoded audio bytes, used for `input_audio` content type.
-     */
+    /** Base64-encoded audio bytes, used for `input_audio` content type. */
     val audio: String? = null,
-    /**
-     * The transcript of the audio, used for `input_audio` content type.
-     */
-    val transcript: String? = null
+    /** The transcript of the audio, used for `input_audio` content type. */
+    val transcript: String? = null,
 ) : SdkResource()
 
-/**
- * The content type (`input_text`, `input_audio`, `item_reference`, `text`).
- */
-class RealtimeConversationItemWithReferenceContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The content type (`input_text`, `input_audio`, `item_reference`, `text`). */
+class RealtimeConversationItemWithReferenceContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemWithReferenceContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INPUT_AUDIO = RealtimeConversationItemWithReferenceContentItemTypeEnum("input_audio")
-        @JvmField val INPUT_TEXT = RealtimeConversationItemWithReferenceContentItemTypeEnum("input_text")
-        @JvmField val ITEM_REFERENCE = RealtimeConversationItemWithReferenceContentItemTypeEnum("item_reference")
+        @JvmField
+        val INPUT_AUDIO = RealtimeConversationItemWithReferenceContentItemTypeEnum("input_audio")
+        @JvmField
+        val INPUT_TEXT = RealtimeConversationItemWithReferenceContentItemTypeEnum("input_text")
+        @JvmField
+        val ITEM_REFERENCE =
+            RealtimeConversationItemWithReferenceContentItemTypeEnum("item_reference")
         @JvmField val TEXT = RealtimeConversationItemWithReferenceContentItemTypeEnum("text")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemWithReferenceContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeConversationItemWithReferenceContentItemTypeEnum(value)
     }
 }
 
-/**
- * The item to add to the conversation.
- */
+/** The item to add to the conversation. */
 data class RealtimeConversationItemWithReference(
     /**
-     * For an item of type (`message` | `function_call` | `function_call_output`) this field allows the client to assign
-     * the unique ID of the item. It is not required because the server will generate one if not provided. For an item
-     * of type `item_reference`, this field is required and is a reference to any item that has previously existed in
-     * the conversation.
+     * For an item of type (`message` | `function_call` | `function_call_output`) this field allows
+     * the client to assign the unique ID of the item. It is not required because the server will
+     * generate one if not provided. For an item of type `item_reference`, this field is required
+     * and is a reference to any item that has previously existed in the conversation.
      */
     val id: String? = null,
     /**
      * The type of the item (`message`, `function_call`, `function_call_output`, `item_reference`).
      */
     val type: RealtimeConversationItemWithReferenceTypeEnum? = null,
-    /**
-     * Identifier for the API object being returned - always `realtime.item`.
-     */
+    /** Identifier for the API object being returned - always `realtime.item`. */
     @JsonProperty("object") val `object`: RealtimeConversationItemWithReferenceObjectEnum? = null,
     /**
-     * The status of the item (`completed`, `incomplete`, `in_progress`). These have no effect on the conversation, but
-     * are accepted for consistency with the `conversation.item.created` event.
+     * The status of the item (`completed`, `incomplete`, `in_progress`). These have no effect on
+     * the conversation, but are accepted for consistency with the `conversation.item.created`
+     * event.
      */
     val status: RealtimeConversationItemWithReferenceStatusEnum? = null,
     /**
-     * The role of the message sender (`user`, `assistant`, `system`), only applicable for `message` items.
+     * The role of the message sender (`user`, `assistant`, `system`), only applicable for `message`
+     * items.
      */
     val role: RealtimeConversationItemWithReferenceRoleEnum? = null,
     /**
-     * The content of the message, applicable for `message` items. - Message items of role `system` support only
-     * `input_text` content - Message items of role `user` support `input_text` and `input_audio` content - Message
-     * items of role `assistant` support `text` content.
+     * The content of the message, applicable for `message` items. - Message items of role `system`
+     * support only `input_text` content - Message items of role `user` support `input_text` and
+     * `input_audio` content - Message items of role `assistant` support `text` content.
      */
     val content: List<RealtimeConversationItemWithReferenceContentItem>? = null,
     /**
-     * The ID of the function call (for `function_call` and `function_call_output` items). If passed on a
-     * `function_call_output` item, the server will check that a `function_call` item with the same ID exists in the
-     * conversation history.
+     * The ID of the function call (for `function_call` and `function_call_output` items). If passed
+     * on a `function_call_output` item, the server will check that a `function_call` item with the
+     * same ID exists in the conversation history.
      */
     @JsonProperty("call_id") val callId: String? = null,
-    /**
-     * The name of the function being called (for `function_call` items).
-     */
+    /** The name of the function being called (for `function_call` items). */
     val name: String? = null,
-    /**
-     * The arguments of the function call (for `function_call` items).
-     */
+    /** The arguments of the function call (for `function_call` items). */
     val arguments: String? = null,
-    /**
-     * The output of the function call (for `function_call_output` items).
-     */
-    val output: String? = null
+    /** The output of the function call (for `function_call_output` items). */
+    val output: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the item (`message`, `function_call`, `function_call_output`, `item_reference`).
- */
-class RealtimeConversationItemWithReferenceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the item (`message`, `function_call`, `function_call_output`, `item_reference`). */
+class RealtimeConversationItemWithReferenceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemWithReferenceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val MESSAGE = RealtimeConversationItemWithReferenceTypeEnum("message")
         @JvmField val FUNCTION_CALL = RealtimeConversationItemWithReferenceTypeEnum("function_call")
-        @JvmField val FUNCTION_CALL_OUTPUT = RealtimeConversationItemWithReferenceTypeEnum("function_call_output")
+        @JvmField
+        val FUNCTION_CALL_OUTPUT =
+            RealtimeConversationItemWithReferenceTypeEnum("function_call_output")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemWithReferenceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemWithReferenceTypeEnum(value)
     }
 }
 
-/**
- * Identifier for the API object being returned - always `realtime.item`.
- */
+/** Identifier for the API object being returned - always `realtime.item`. */
 enum class RealtimeConversationItemWithReferenceObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
 
@@ -183,21 +174,23 @@ enum class RealtimeConversationItemWithReferenceObjectEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the item (`completed`, `incomplete`, `in_progress`). These have no effect on the conversation, but are
- * accepted for consistency with the `conversation.item.created` event.
+ * The status of the item (`completed`, `incomplete`, `in_progress`). These have no effect on the
+ * conversation, but are accepted for consistency with the `conversation.item.created` event.
  */
-class RealtimeConversationItemWithReferenceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeConversationItemWithReferenceStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemWithReferenceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,19 +200,22 @@ class RealtimeConversationItemWithReferenceStatusEnum private constructor(
         @JvmField val IN_PROGRESS = RealtimeConversationItemWithReferenceStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemWithReferenceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemWithReferenceStatusEnum(value)
     }
 }
 
 /**
- * The role of the message sender (`user`, `assistant`, `system`), only applicable for `message` items.
+ * The role of the message sender (`user`, `assistant`, `system`), only applicable for `message`
+ * items.
  */
-class RealtimeConversationItemWithReferenceRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeConversationItemWithReferenceRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemWithReferenceRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,40 +225,28 @@ class RealtimeConversationItemWithReferenceRoleEnum private constructor(
         @JvmField val SYSTEM = RealtimeConversationItemWithReferenceRoleEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemWithReferenceRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemWithReferenceRoleEnum(value)
     }
 }
 
-/**
- * A Realtime item requesting human approval of a tool invocation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A Realtime item requesting human approval of a tool invocation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPApprovalRequest(
-    /**
-     * The type of the item. Always `mcp_approval_request`.
-     */
+    /** The type of the item. Always `mcp_approval_request`. */
     val type: RealtimeMCPApprovalRequestTypeEnum,
-    /**
-     * The unique ID of the approval request.
-     */
+    /** The unique ID of the approval request. */
     val id: String,
-    /**
-     * The label of the MCP server making the request.
-     */
+    /** The label of the MCP server making the request. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The name of the tool to run.
-     */
+    /** The name of the tool to run. */
     val name: String,
-    /**
-     * A JSON string of arguments for the tool.
-     */
-    val arguments: String
+    /** A JSON string of arguments for the tool. */
+    val arguments: String,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `mcp_approval_request`.
- */
+/** The type of the item. Always `mcp_approval_request`. */
 enum class RealtimeMCPApprovalRequestTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_REQUEST("mcp_approval_request");
 
@@ -271,38 +255,28 @@ enum class RealtimeMCPApprovalRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A Realtime item responding to an MCP approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A Realtime item responding to an MCP approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPApprovalResponse(
-    /**
-     * The type of the item. Always `mcp_approval_response`.
-     */
+    /** The type of the item. Always `mcp_approval_response`. */
     val type: RealtimeMCPApprovalResponseTypeEnum,
-    /**
-     * The unique ID of the approval response.
-     */
+    /** The unique ID of the approval response. */
     val id: String,
-    /**
-     * The ID of the approval request being answered.
-     */
+    /** The ID of the approval request being answered. */
     @JsonProperty("approval_request_id") val approvalRequestId: String,
-    /**
-     * Whether the request was approved.
-     */
+    /** Whether the request was approved. */
     val approve: Boolean,
-    val reason: String? = null
+    val reason: String? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `mcp_approval_response`.
- */
+/** The type of the item. Always `mcp_approval_response`. */
 enum class RealtimeMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_RESPONSE("mcp_approval_response");
 
@@ -311,37 +285,27 @@ enum class RealtimeMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A Realtime item listing tools available on an MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A Realtime item listing tools available on an MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPListTools(
-    /**
-     * The type of the item. Always `mcp_list_tools`.
-     */
+    /** The type of the item. Always `mcp_list_tools`. */
     val type: RealtimeMCPListToolsTypeEnum,
-    /**
-     * The label of the MCP server.
-     */
+    /** The label of the MCP server. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The tools available on the server.
-     */
+    /** The tools available on the server. */
     val tools: List<MCPListToolsTool>,
-    /**
-     * The unique ID of the list.
-     */
-    val id: String? = null
+    /** The unique ID of the list. */
+    val id: String? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `mcp_list_tools`.
- */
+/** The type of the item. Always `mcp_list_tools`. */
 enum class RealtimeMCPListToolsTypeEnum(@JsonValue val value: String) {
     MCP_LIST_TOOLS("mcp_list_tools");
 
@@ -350,44 +314,32 @@ enum class RealtimeMCPListToolsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A Realtime item representing an invocation of a tool on an MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A Realtime item representing an invocation of a tool on an MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeMCPToolCall(
-    /**
-     * The type of the item. Always `mcp_call`.
-     */
+    /** The type of the item. Always `mcp_call`. */
     val type: RealtimeMCPToolCallTypeEnum,
-    /**
-     * The unique ID of the tool call.
-     */
+    /** The unique ID of the tool call. */
     val id: String,
-    /**
-     * The label of the MCP server running the tool.
-     */
+    /** The label of the MCP server running the tool. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The name of the tool that was run.
-     */
+    /** The name of the tool that was run. */
     val name: String,
-    /**
-     * A JSON string of the arguments passed to the tool.
-     */
+    /** A JSON string of the arguments passed to the tool. */
     val arguments: String,
     @JsonProperty("approval_request_id") val approvalRequestId: String? = null,
     val output: String? = null,
-    val error: RealtimeMCPToolCallError? = null
+    val error: RealtimeMCPToolCallError? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `mcp_call`.
- */
+/** The type of the item. Always `mcp_call`. */
 enum class RealtimeMCPToolCallTypeEnum(@JsonValue val value: String) {
     MCP_CALL("mcp_call");
 
@@ -396,7 +348,8 @@ enum class RealtimeMCPToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -13,57 +13,36 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Request payload for creating a custom role.
- */
+/** Request payload for creating a custom role. */
 data class PublicCreateOrganizationRoleBody(
-    /**
-     * Unique name for the role.
-     */
+    /** Unique name for the role. */
     @JsonProperty("role_name") val roleName: String,
-    /**
-     * Permissions to grant to the role.
-     */
+    /** Permissions to grant to the role. */
     val permissions: List<String>,
-    /**
-     * Optional description of the role.
-     */
+    /** Optional description of the role. */
     val description: String? = null,
     /**
-     * The fields to send as null, such as `PublicCreateOrganizationRoleBody::description`. Any other null is left out.
+     * The fields to send as null, such as `PublicCreateOrganizationRoleBody::description`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<PublicCreateOrganizationRoleBody, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<PublicCreateOrganizationRoleBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Paginated list of roles available on an organization or project.
- */
+/** Paginated list of roles available on an organization or project. */
 data class PublicRoleListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: PublicRoleListResourceObjectEnum,
-    /**
-     * Roles returned in the current page.
-     */
+    /** Roles returned in the current page. */
     val data: List<Role>,
-    /**
-     * Whether more roles are available when paginating.
-     */
+    /** Whether more roles are available when paginating. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Cursor to fetch the next page of results, or `null` when there are no additional roles.
-     */
-    @get:JsonInclude val next: String?
+    /** Cursor to fetch the next page of results, or `null` when there are no additional roles. */
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class PublicRoleListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -72,58 +51,40 @@ enum class PublicRoleListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Request payload for updating an existing role.
- */
+/** Request payload for updating an existing role. */
 data class PublicUpdateOrganizationRoleBody(
-    /**
-     * Updated set of permissions for the role.
-     */
+    /** Updated set of permissions for the role. */
     val permissions: List<String>? = null,
-    /**
-     * New description for the role.
-     */
+    /** New description for the role. */
     val description: String? = null,
-    /**
-     * New name for the role.
-     */
+    /** New name for the role. */
     @JsonProperty("role_name") val roleName: String? = null,
     /**
-     * The fields to send as null, such as `PublicUpdateOrganizationRoleBody::permissions`. Any other null is left out.
+     * The fields to send as null, such as `PublicUpdateOrganizationRoleBody::permissions`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<PublicUpdateOrganizationRoleBody, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<PublicUpdateOrganizationRoleBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Confirmation payload returned after deleting a role.
- */
+/** Confirmation payload returned after deleting a role. */
 data class RoleDeletedResource(
-    /**
-     * Always `role.deleted`.
-     */
+    /** Always `role.deleted`. */
     @JsonProperty("object") val `object`: RoleDeletedResourceObjectEnum,
-    /**
-     * Identifier of the deleted role.
-     */
+    /** Identifier of the deleted role. */
     val id: String,
-    /**
-     * Whether the role was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the role was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `role.deleted`.
- */
+/** Always `role.deleted`. */
 enum class RoleDeletedResourceObjectEnum(@JsonValue val value: String) {
     ROLE_DELETED("role.deleted");
 
@@ -132,7 +93,8 @@ enum class RoleDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -14,48 +14,43 @@ import kotlin.reflect.KProperty1
 
 data class ProjectUpdateRequest(
     /**
-     * Access settings for an existing project. Omit this field to keep the current settings. Send changes to
-     * `external_key_id` in a separate request.
+     * Access settings for an existing project. Omit this field to keep the current settings. Send
+     * changes to `external_key_id` in a separate request.
      */
     @JsonProperty("access_programs") val accessPrograms: UpdateProjectAccessProgramsParam? = null,
-    /**
-     * The updated name of the project, this name appears in reports.
-     */
+    /** The updated name of the project, this name appears in reports. */
     val name: String? = null,
-    /**
-     * External key ID to associate with the project.
-     */
+    /** External key ID to associate with the project. */
     @JsonProperty("external_key_id") val externalKeyId: String? = null,
     /**
-     * Geography for the project. Deprecated: use `residency` when creating a project to configure data residency. This
-     * field is retained for backward compatibility.
+     * Geography for the project. Deprecated: use `residency` when creating a project to configure
+     * data residency. This field is retained for backward compatibility.
      */
     val geography: String? = null,
-    /** The fields to send as null, such as `ProjectUpdateRequest::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ProjectUpdateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ProjectUpdateRequest::name`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ProjectUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Project access programs to update. Omitted programs keep their settings.
- */
+/** Project access programs to update. Omitted programs keep their settings. */
 data class UpdateProjectAccessProgramsParam(
     /**
-     * Use `standard` or `daybreak_blue` to disable or enable Daybreak Blue. The API rejects `daybreak_red` and changes
-     * to Cyber access on Red projects. Log into the dashboard using SSO or phishing-resistant MFA to change Daybreak
-     * Red access.
+     * Use `standard` or `daybreak_blue` to disable or enable Daybreak Blue. The API rejects
+     * `daybreak_red` and changes to Cyber access on Red projects. Log into the dashboard using SSO
+     * or phishing-resistant MFA to change Daybreak Red access.
      */
     val cyber: ProjectCyberAccessParam? = null
 ) : SdkResource()
 
-class ProjectCyberAccessParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectCyberAccessParam && value == other.value
+class ProjectCyberAccessParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectCyberAccessParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,6 +59,7 @@ class ProjectCyberAccessParam private constructor(
         @JvmField val DAYBREAK_BLUE = ProjectCyberAccessParam("daybreak_blue")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectCyberAccessParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectCyberAccessParam(value)
     }
 }

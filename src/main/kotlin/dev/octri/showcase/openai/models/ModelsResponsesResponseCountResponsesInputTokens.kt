@@ -11,25 +11,29 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * A tool that can be used to generate a response.
- */
+/** A tool that can be used to generate a response. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseContextTool.Unknown::class
+    defaultImpl = ResponseContextTool.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionTool::class, name = "function"),
     JsonSubTypes.Type(value = FileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = ComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = ComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = WebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = WebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = CodeInterpreterTool::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = ClockToolParam::class, name = "clock"),
-    JsonSubTypes.Type(value = ProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = ProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = ImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = FunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
@@ -37,17 +41,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     JsonSubTypes.Type(value = ToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = WebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
-    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch"),
 )
 sealed interface ResponseContextTool {
     /** A [ResponseContextTool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseContextTool {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseContextTool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

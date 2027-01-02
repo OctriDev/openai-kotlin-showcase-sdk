@@ -37,27 +37,26 @@ object Evals {
     data class DeleteEvalResponse(
         @JsonProperty("object") val `object`: String,
         val deleted: Boolean,
-        @JsonProperty("eval_id") val evalId: String
+        @JsonProperty("eval_id") val evalId: String,
     ) : SdkResource()
 
     data class DeleteEvalRunResponse(
         @JsonProperty("object") val `object`: String? = null,
         val deleted: Boolean? = null,
-        @JsonProperty("run_id") val runId: String? = null
+        @JsonProperty("run_id") val runId: String? = null,
     ) : SdkResource()
 
     /**
-     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @param after Identifier for the last eval from the previous pagination
-     *   request.
+     * @param after Identifier for the last eval from the previous pagination request.
      * @param limit Number of evals to retrieve.
-     * @param order Sort order for evals by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
-     * @param orderBy Evals can be ordered by creation time or last updated time. Use
-     *   `created_at` for creation time or `updated_at` for last updated time.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param order Sort order for evals by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
+     * @param orderBy Evals can be ordered by creation time or last updated time. Use `created_at`
+     *   for creation time or `updated_at` for last updated time.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -67,12 +66,15 @@ object Evals {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalList {
         return listEvalsWithRawResponse(clientConfig, after, limit, order, orderBy, options).data
     }
 
-    /** [listEvals], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listEvals], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listEvalsWithRawResponse(
         clientConfig: ClientConfig,
@@ -80,38 +82,38 @@ object Evals {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalList> {
         return SdkClient.request<EvalList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/evals",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "order_by" to SdkClient.queryValue(orderBy)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                    ),
                 operationId = "listEvals",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @param after Identifier for the last eval from the previous pagination
-     *   request.
+     * @param after Identifier for the last eval from the previous pagination request.
      * @param limit Number of evals to retrieve.
-     * @param order Sort order for evals by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
-     * @param orderBy Evals can be ordered by creation time or last updated time. Use
-     *   `created_at` for creation time or `updated_at` for last updated time.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param order Sort order for evals by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
+     * @param orderBy Evals can be ordered by creation time or last updated time. Use `created_at`
+     *   for creation time or `updated_at` for last updated time.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -121,9 +123,8 @@ object Evals {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
-    ): Flow<Eval> =
-        sdkItems(listEvalsPages(clientConfig, after, limit, order, orderBy, options))
+        options: RequestOptions? = null,
+    ): Flow<Eval> = sdkItems(listEvalsPages(clientConfig, after, limit, order, orderBy, options))
 
     /** The pages of [listEvalsPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -134,40 +135,41 @@ object Evals {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EvalList, Eval>> = sdkPages(after) { position ->
-        val answer = listEvals(clientConfig, position, limit, order, orderBy, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EvalList, Eval>> =
+        sdkPages(after) { position ->
+            val answer = listEvals(clientConfig, position, limit, order, orderBy, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates an evaluation definition that you can use to test model performance with configured data sources and
-     * testing criteria. Provide `data_source_config` to define the evaluation data schema and `testing_criteria` to
-     * specify its graders; you can add a name and metadata. This operation is closing down and will be removed on
-     * November 30, 2026.
+     * Creates an evaluation definition that you can use to test model performance with configured
+     * data sources and testing criteria. Provide `data_source_config` to define the evaluation data
+     * schema and `testing_criteria` to specify its graders; you can add a name and metadata. This
+     * operation is closing down and will be removed on November 30, 2026.
      *
-     * Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of
-     * testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation.
-     * After creating an evaluation, you can run it on different models and model parameters. We support several types
-     * of graders and datasources. For more information, see the Evals guide. The Evals API shut down on November 30, 2026.
+     * Create the structure of an evaluation that can be used to test a model's performance. An
+     * evaluation is a set of testing criteria and the config for a data source, which dictates the
+     * schema of the data used in the evaluation. After creating an evaluation, you can run it on
+     * different models and model parameters. We support several types of graders and datasources.
+     * For more information, see the Evals guide. The Evals API shut down on November 30, 2026.
      * Migrate to Promptfoo.
      *
-     * @param dataSourceConfig The configuration for the data source used for the
-     *   evaluation runs. Dictates the schema of the data used in the evaluation.
-     * @param testingCriteria A list of graders for all eval runs in this group.
-     *   Graders can reference variables in the data source using double curly braces
-     *   notation, like `{{item.variable_name}}`. To reference the model's output, use
-     *   the `sample` namespace (ie, `{{sample.output_text}}`).
+     * @param dataSourceConfig The configuration for the data source used for the evaluation runs.
+     *   Dictates the schema of the data used in the evaluation.
+     * @param testingCriteria A list of graders for all eval runs in this group. Graders can
+     *   reference variables in the data source using double curly braces notation, like
+     *   `{{item.variable_name}}`. To reference the model's output, use the `sample` namespace (ie,
+     *   `{{sample.output_text}}`).
      * @param name The name of the evaluation.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -177,12 +179,23 @@ object Evals {
         testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Eval {
-        return createEvalWithRawResponse(clientConfig, dataSourceConfig, testingCriteria, name, metadata, options).data
+        return createEvalWithRawResponse(
+                clientConfig,
+                dataSourceConfig,
+                testingCriteria,
+                name,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createEval], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEval], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createEvalWithRawResponse(
         clientConfig: ClientConfig,
@@ -190,22 +203,24 @@ object Evals {
         testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Eval> {
         return SdkClient.request<Eval>(
             SdkClient.RequestSpec(
                 "POST",
                 "/evals",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "data_source_config" to dataSourceConfig,
-                    "testing_criteria" to testingCriteria,
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "data_source_config" to dataSourceConfig,
+                        "testing_criteria" to testingCriteria,
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createEval",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
@@ -214,21 +229,27 @@ object Evals {
      * Get an evaluation by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun getEval(clientConfig: ClientConfig, evalId: String, options: RequestOptions? = null): Eval {
+    suspend fun getEval(
+        clientConfig: ClientConfig,
+        evalId: String,
+        options: RequestOptions? = null,
+    ): Eval {
         return getEvalWithRawResponse(clientConfig, evalId, options).data
     }
 
-    /** [getEval], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEval], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getEvalWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Eval> {
         return SdkClient.request<Eval>(
             SdkClient.RequestSpec(
@@ -237,25 +258,27 @@ object Evals {
                 config = clientConfig,
                 operationId = "getEval",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Updates the name or metadata of an existing evaluation. Supply either or both fields to change the corresponding
-     * evaluation properties. This operation is closing down and will be removed on November 30, 2026.
+     * Updates the name or metadata of an existing evaluation. Supply either or both fields to
+     * change the corresponding evaluation properties. This operation is closing down and will be
+     * removed on November 30, 2026.
      *
-     * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026.
+     * Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to update.
      * @param name Rename the evaluation.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -264,36 +287,41 @@ object Evals {
         evalId: String,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Eval {
         return updateEvalWithRawResponse(clientConfig, evalId, name, metadata, options).data
     }
 
-    /** [updateEval], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateEval], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun updateEvalWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Eval> {
         return SdkClient.request<Eval>(
             SdkClient.RequestSpec(
                 "POST",
                 "/evals/${SdkClient.encodePathSegment(evalId, name = "eval_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "updateEval",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -302,25 +330,27 @@ object Evals {
      * Delete an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteEval(
         clientConfig: ClientConfig,
         evalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteEvalResponse {
         return deleteEvalWithRawResponse(clientConfig, evalId, options).data
     }
 
-    /** [deleteEval], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEval], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteEvalWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteEvalResponse> {
         return SdkClient.request<DeleteEvalResponse>(
             SdkClient.RequestSpec(
@@ -329,27 +359,28 @@ object Evals {
                 config = clientConfig,
                 operationId = "deleteEval",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate
+     * to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param after Identifier for the last run from the previous pagination request.
      * @param limit Number of runs to retrieve.
-     * @param order Sort order for runs by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order. Defaults to `asc`.
-     * @param status Filter runs by status. One of `queued` | `in_progress` |
-     *   `failed` | `completed` | `canceled`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param order Sort order for runs by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order. Defaults to `asc`.
+     * @param status Filter runs by status. One of `queued` | `in_progress` | `failed` | `completed`
+     *   | `canceled`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -360,12 +391,24 @@ object Evals {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunList {
-        return getEvalRunsWithRawResponse(clientConfig, evalId, after, limit, order, status, options).data
+        return getEvalRunsWithRawResponse(
+                clientConfig,
+                evalId,
+                after,
+                limit,
+                order,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [getEvalRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEvalRuns], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getEvalRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -374,42 +417,44 @@ object Evals {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRunList> {
         return SdkClient.request<EvalRunList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/evals/${SdkClient.encodePathSegment(evalId, name = "eval_id")}/runs",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "getEvalRuns",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate
+     * to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param after Identifier for the last run from the previous pagination request.
      * @param limit Number of runs to retrieve.
-     * @param order Sort order for runs by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order. Defaults to `asc`.
-     * @param status Filter runs by status. One of `queued` | `in_progress` |
-     *   `failed` | `completed` | `canceled`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param order Sort order for runs by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order. Defaults to `asc`.
+     * @param status Filter runs by status. One of `queued` | `in_progress` | `failed` | `completed`
+     *   | `canceled`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -420,7 +465,7 @@ object Evals {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EvalRun> =
         sdkItems(getEvalRunsPages(clientConfig, evalId, after, limit, order, status, options))
 
@@ -434,33 +479,35 @@ object Evals {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EvalRunList, EvalRun>> = sdkPages(after) { position ->
-        val answer = getEvalRuns(clientConfig, evalId, position, limit, order, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EvalRunList, EvalRun>> =
+        sdkPages(after) { position ->
+            val answer = getEvalRuns(clientConfig, evalId, position, limit, order, status, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates and starts a run for an evaluation using a specified data source and model configuration. Provide
-     * `data_source` with a source configuration that matches the schema defined by the evaluation; you can also set a
-     * run name and metadata. This operation is closing down and will be removed on November 30, 2026.
+     * Creates and starts a run for an evaluation using a specified data source and model
+     * configuration. Provide `data_source` with a source configuration that matches the schema
+     * defined by the evaluation; you can also set a run name and metadata. This operation is
+     * closing down and will be removed on November 30, 2026.
      *
-     * Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to
-     * test. The datasource will be validated against the schema specified in the config of the evaluation. The Evals
-     * API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Kicks off a new run for a given evaluation, specifying the data source, and what model
+     * configuration to use to test. The datasource will be validated against the schema specified
+     * in the config of the evaluation. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
      * @param evalId The ID of the evaluation to create a run for.
      * @param dataSource Details about the run's data source.
      * @param name The name of the run.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -470,12 +517,23 @@ object Evals {
         dataSource: CreateEvalRunRequestDataSourceRequest,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRun {
-        return createEvalRunWithRawResponse(clientConfig, evalId, dataSource, name, metadata, options).data
+        return createEvalRunWithRawResponse(
+                clientConfig,
+                evalId,
+                dataSource,
+                name,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createEvalRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -483,37 +541,39 @@ object Evals {
         dataSource: CreateEvalRunRequestDataSourceRequest,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRun> {
         return SdkClient.request<EvalRun>(
             SdkClient.RequestSpec(
                 "POST",
                 "/evals/${SdkClient.encodePathSegment(evalId, name = "eval_id")}/runs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "data_source" to dataSource,
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "data_source" to dataSource,
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createEvalRun",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param runId The ID of the run to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -521,18 +581,21 @@ object Evals {
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRun {
         return getEvalRunWithRawResponse(clientConfig, evalId, runId, options).data
     }
 
-    /** [getEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getEvalRunWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRun> {
         return SdkClient.request<EvalRun>(
             SdkClient.RequestSpec(
@@ -542,11 +605,12 @@ object Evals {
                 config = clientConfig,
                 operationId = "getEvalRun",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -556,8 +620,7 @@ object Evals {
      *
      * @param evalId The ID of the evaluation to delete the run from.
      * @param runId The ID of the run to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -565,18 +628,21 @@ object Evals {
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteEvalRunResponse {
         return deleteEvalRunWithRawResponse(clientConfig, evalId, runId, options).data
     }
 
-    /** [deleteEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteEvalRunWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteEvalRunResponse> {
         return SdkClient.request<DeleteEvalRunResponse>(
             SdkClient.RequestSpec(
@@ -586,22 +652,23 @@ object Evals {
                 config = clientConfig,
                 operationId = "deleteEvalRun",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
      * @param evalId The ID of the evaluation whose run you want to cancel.
      * @param runId The ID of the run to cancel.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -609,18 +676,21 @@ object Evals {
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRun {
         return cancelEvalRunWithRawResponse(clientConfig, evalId, runId, options).data
     }
 
-    /** [cancelEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelEvalRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun cancelEvalRunWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRun> {
         return SdkClient.request<EvalRun>(
             SdkClient.RequestSpec(
@@ -630,26 +700,24 @@ object Evals {
                 config = clientConfig,
                 operationId = "cancelEvalRun",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-     * Promptfoo.
+     * Get a list of output items for an evaluation run. The Evals API shut down on November
+     * 30, 2026. Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param runId The ID of the run to retrieve output items for.
-     * @param after Identifier for the last output item from the previous pagination
-     *   request.
+     * @param after Identifier for the last output item from the previous pagination request.
      * @param limit Number of output items to retrieve.
-     * @param status Filter output items by status. Use `failed` to filter by failed
-     *   output items or `pass` to filter by passed output items.
-     * @param order Sort order for output items by timestamp. Use `asc` for ascending
-     *   order or `desc` for descending order. Defaults to `asc`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param status Filter output items by status. Use `failed` to filter by failed output items or
+     *   `pass` to filter by passed output items.
+     * @param order Sort order for output items by timestamp. Use `asc` for ascending order or
+     *   `desc` for descending order. Defaults to `asc`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -661,21 +729,25 @@ object Evals {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunOutputItemList {
         return getEvalRunOutputItemsWithRawResponse(
-            clientConfig,
-            evalId,
-            runId,
-            after,
-            limit,
-            status,
-            order,
-            options
-        ).data
+                clientConfig,
+                evalId,
+                runId,
+                after,
+                limit,
+                status,
+                order,
+                options,
+            )
+            .data
     }
 
-    /** [getEvalRunOutputItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEvalRunOutputItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getEvalRunOutputItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -685,7 +757,7 @@ object Evals {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRunOutputItemList> {
         return SdkClient.request<EvalRunOutputItemList>(
             SdkClient.RequestSpec(
@@ -693,38 +765,38 @@ object Evals {
                 "/evals/${SdkClient.encodePathSegment(evalId, name = "eval_id")}/runs" +
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/output_items",
                 config = clientConfig,
-                query = mapOf(
-                    "after" to SdkClient.queryValue(after),
-                    "limit" to SdkClient.queryValue(limit),
-                    "status" to SdkClient.queryValue(status),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                        "status" to SdkClient.queryValue(status),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "getEvalRunOutputItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-     * Promptfoo.
+     * Get a list of output items for an evaluation run. The Evals API shut down on November
+     * 30, 2026. Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param runId The ID of the run to retrieve output items for.
-     * @param after Identifier for the last output item from the previous pagination
-     *   request.
+     * @param after Identifier for the last output item from the previous pagination request.
      * @param limit Number of output items to retrieve.
-     * @param status Filter output items by status. Use `failed` to filter by failed
-     *   output items or `pass` to filter by passed output items.
-     * @param order Sort order for output items by timestamp. Use `asc` for ascending
-     *   order or `desc` for descending order. Defaults to `asc`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param status Filter output items by status. Use `failed` to filter by failed output items or
+     *   `pass` to filter by passed output items.
+     * @param order Sort order for output items by timestamp. Use `asc` for ascending order or
+     *   `desc` for descending order. Defaults to `asc`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -736,9 +808,20 @@ object Evals {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EvalRunOutputItem> =
-        sdkItems(getEvalRunOutputItemsPages(clientConfig, evalId, runId, after, limit, status, order, options))
+        sdkItems(
+            getEvalRunOutputItemsPages(
+                clientConfig,
+                evalId,
+                runId,
+                after,
+                limit,
+                status,
+                order,
+                options,
+            )
+        )
 
     /** The pages of [getEvalRunOutputItemsPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -751,23 +834,34 @@ object Evals {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EvalRunOutputItemList, EvalRunOutputItem>> = sdkPages(after) { position ->
-        val answer = getEvalRunOutputItems(clientConfig, evalId, runId, position, limit, status, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EvalRunOutputItemList, EvalRunOutputItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                getEvalRunOutputItems(
+                    clientConfig,
+                    evalId,
+                    runId,
+                    position,
+                    limit,
+                    status,
+                    order,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026.
+     * Migrate to Promptfoo.
      *
      * @param evalId The ID of the evaluation to retrieve runs for.
      * @param runId The ID of the run to retrieve.
      * @param outputItemId The ID of the output item to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -776,19 +870,29 @@ object Evals {
         evalId: String,
         runId: String,
         outputItemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunOutputItem {
-        return getEvalRunOutputItemWithRawResponse(clientConfig, evalId, runId, outputItemId, options).data
+        return getEvalRunOutputItemWithRawResponse(
+                clientConfig,
+                evalId,
+                runId,
+                outputItemId,
+                options,
+            )
+            .data
     }
 
-    /** [getEvalRunOutputItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEvalRunOutputItem], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getEvalRunOutputItemWithRawResponse(
         clientConfig: ClientConfig,
         evalId: String,
         runId: String,
         outputItemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EvalRunOutputItem> {
         return SdkClient.request<EvalRunOutputItem>(
             SdkClient.RequestSpec(
@@ -799,13 +903,13 @@ object Evals {
                 config = clientConfig,
                 operationId = "getEvalRunOutputItem",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

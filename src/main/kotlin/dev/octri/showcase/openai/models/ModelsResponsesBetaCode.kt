@@ -23,36 +23,30 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Configuration for a code interpreter container. Optionally specify the IDs of the files to run the code on.
+ * Configuration for a code interpreter container. Optionally specify the IDs of the files to run
+ * the code on.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAutoCodeInterpreterToolParam(
-    /**
-     * Always `auto`.
-     */
+    /** Always `auto`. */
     val type: BetaAutoCodeInterpreterToolParamTypeEnum,
-    /**
-     * An optional list of uploaded files to make available to your code.
-     */
+    /** An optional list of uploaded files to make available to your code. */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     @JsonProperty("memory_limit") val memoryLimit: BetaContainerMemoryLimit? = null,
+    /** Network access policy for the container. */
+    @JsonProperty("network_policy")
+    val networkPolicy: BetaAutoCodeInterpreterToolParamNetworkPolicy? = null,
     /**
-     * Network access policy for the container.
+     * The fields to send as null, such as `BetaAutoCodeInterpreterToolParam::memoryLimit`. Any
+     * other null is left out.
      */
-    @JsonProperty("network_policy") val networkPolicy: BetaAutoCodeInterpreterToolParamNetworkPolicy? = null,
-    /**
-     * The fields to send as null, such as `BetaAutoCodeInterpreterToolParam::memoryLimit`. Any other null is left out.
-     */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaAutoCodeInterpreterToolParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaAutoCodeInterpreterToolParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaCodeInterpreterToolContainer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Always `auto`.
- */
+/** Always `auto`. */
 enum class BetaAutoCodeInterpreterToolParamTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -61,16 +55,18 @@ enum class BetaAutoCodeInterpreterToolParamTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaContainerMemoryLimit private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaContainerMemoryLimit && value == other.value
+class BetaContainerMemoryLimit private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaContainerMemoryLimit && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,28 +77,22 @@ class BetaContainerMemoryLimit private constructor(
         @JvmField val V64G = BetaContainerMemoryLimit("64g")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaContainerMemoryLimit(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaContainerMemoryLimit(value)
     }
 }
 
-/**
- * The image output from the code interpreter.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The image output from the code interpreter. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCodeInterpreterOutputImage(
-    /**
-     * The type of the output. Always `image`.
-     */
+    /** The type of the output. Always `image`. */
     val type: BetaCodeInterpreterOutputImageTypeEnum,
-    /**
-     * The URL of the image output from the code interpreter.
-     */
-    val url: String
+    /** The URL of the image output from the code interpreter. */
+    val url: String,
 ) : SdkResource(), BetaCodeInterpreterToolCallOutputsItem
 
-/**
- * The type of the output. Always `image`.
- */
+/** The type of the output. Always `image`. */
 enum class BetaCodeInterpreterOutputImageTypeEnum(@JsonValue val value: String) {
     IMAGE("image");
 
@@ -111,29 +101,23 @@ enum class BetaCodeInterpreterOutputImageTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The logs output from the code interpreter.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The logs output from the code interpreter. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCodeInterpreterOutputLogs(
-    /**
-     * The type of the output. Always `logs`.
-     */
+    /** The type of the output. Always `logs`. */
     val type: BetaCodeInterpreterOutputLogsTypeEnum,
-    /**
-     * The logs output from the code interpreter.
-     */
-    val logs: String
+    /** The logs output from the code interpreter. */
+    val logs: String,
 ) : SdkResource(), BetaCodeInterpreterToolCallOutputsItem
 
-/**
- * The type of the output. Always `logs`.
- */
+/** The type of the output. Always `logs`. */
 enum class BetaCodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     LOGS("logs");
 
@@ -142,8 +126,9 @@ enum class BetaCodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -151,26 +136,31 @@ enum class BetaCodeInterpreterOutputLogsTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaCodeInterpreterToolCallOutputsItem.Unknown::class
+    defaultImpl = BetaCodeInterpreterToolCallOutputsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaCodeInterpreterOutputLogs::class, name = "logs"),
-    JsonSubTypes.Type(value = BetaCodeInterpreterOutputImage::class, name = "image")
+    JsonSubTypes.Type(value = BetaCodeInterpreterOutputImage::class, name = "image"),
 )
 sealed interface BetaCodeInterpreterToolCallOutputsItem {
-    /** A [BetaCodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaCodeInterpreterToolCallOutputsItem {
+    /**
+     * A [BetaCodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaCodeInterpreterToolCallOutputsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * The code interpreter container. Can be a container ID or an object that specifies uploaded file IDs to make available
- * to your code, along with an optional `memory_limit` setting.
+ * The code interpreter container. Can be a container ID or an object that specifies uploaded file
+ * IDs to make available to your code, along with an optional `memory_limit` setting.
  */
 @JsonDeserialize(using = BetaCodeInterpreterToolContainer.Deserializer::class)
 sealed interface BetaCodeInterpreterToolContainer {
@@ -182,9 +172,8 @@ sealed interface BetaCodeInterpreterToolContainer {
         ): BetaCodeInterpreterToolContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaCodeInterpreterToolContainer>> = listOf(
-                BetaAutoCodeInterpreterToolParam::class.java
-            )
+            val objectTypes: List<Class<out BetaCodeInterpreterToolContainer>> =
+                listOf(BetaAutoCodeInterpreterToolParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -193,16 +182,20 @@ sealed interface BetaCodeInterpreterToolContainer {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCodeInterpreterToolContainer::class.java,
-                    "no BetaCodeInterpreterToolContainer branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCodeInterpreterToolContainer::class.java,
+                        "no BetaCodeInterpreterToolContainer branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaCodeInterpreterToolContainer
 
     companion object {

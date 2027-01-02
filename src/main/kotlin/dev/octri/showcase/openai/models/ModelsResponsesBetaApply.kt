@@ -12,28 +12,19 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Instruction describing how to create a file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction describing how to create a file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchCreateFileOperation(
-    /**
-     * Create a new file with the provided diff.
-     */
+    /** Create a new file with the provided diff. */
     val type: BetaApplyPatchCreateFileOperationTypeEnum,
-    /**
-     * Path of the file to create.
-     */
+    /** Path of the file to create. */
     val path: String,
-    /**
-     * Diff to apply.
-     */
-    val diff: String
+    /** Diff to apply. */
+    val diff: String,
 ) : SdkResource(), BetaApplyPatchToolCallOperation
 
-/**
- * Create a new file with the provided diff.
- */
+/** Create a new file with the provided diff. */
 enum class BetaApplyPatchCreateFileOperationTypeEnum(@JsonValue val value: String) {
     CREATE_FILE("create_file");
 
@@ -42,33 +33,25 @@ enum class BetaApplyPatchCreateFileOperationTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Instruction for creating a new file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction for creating a new file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchCreateFileOperationParam(
-    /**
-     * The operation type. Always `create_file`.
-     */
+    /** The operation type. Always `create_file`. */
     val type: BetaApplyPatchCreateFileOperationParamTypeEnum,
-    /**
-     * Path of the file to create relative to the workspace root.
-     */
+    /** Path of the file to create relative to the workspace root. */
     val path: String,
-    /**
-     * Unified diff content to apply when creating the file.
-     */
-    val diff: String
+    /** Unified diff content to apply when creating the file. */
+    val diff: String,
 ) : SdkResource(), BetaApplyPatchOperationParam
 
-/**
- * The operation type. Always `create_file`.
- */
+/** The operation type. Always `create_file`. */
 enum class BetaApplyPatchCreateFileOperationParamTypeEnum(@JsonValue val value: String) {
     CREATE_FILE("create_file");
 
@@ -77,29 +60,23 @@ enum class BetaApplyPatchCreateFileOperationParamTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Instruction describing how to delete a file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction describing how to delete a file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchDeleteFileOperation(
-    /**
-     * Delete the specified file.
-     */
+    /** Delete the specified file. */
     val type: BetaApplyPatchDeleteFileOperationTypeEnum,
-    /**
-     * Path of the file to delete.
-     */
-    val path: String
+    /** Path of the file to delete. */
+    val path: String,
 ) : SdkResource(), BetaApplyPatchToolCallOperation
 
-/**
- * Delete the specified file.
- */
+/** Delete the specified file. */
 enum class BetaApplyPatchDeleteFileOperationTypeEnum(@JsonValue val value: String) {
     DELETE_FILE("delete_file");
 
@@ -108,29 +85,23 @@ enum class BetaApplyPatchDeleteFileOperationTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Instruction for deleting an existing file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction for deleting an existing file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchDeleteFileOperationParam(
-    /**
-     * The operation type. Always `delete_file`.
-     */
+    /** The operation type. Always `delete_file`. */
     val type: BetaApplyPatchDeleteFileOperationParamTypeEnum,
-    /**
-     * Path of the file to delete relative to the workspace root.
-     */
-    val path: String
+    /** Path of the file to delete relative to the workspace root. */
+    val path: String,
 ) : SdkResource(), BetaApplyPatchOperationParam
 
-/**
- * The operation type. Always `delete_file`.
- */
+/** The operation type. Always `delete_file`. */
 enum class BetaApplyPatchDeleteFileOperationParamTypeEnum(@JsonValue val value: String) {
     DELETE_FILE("delete_file");
 
@@ -139,8 +110,9 @@ enum class BetaApplyPatchDeleteFileOperationParamTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -151,71 +123,70 @@ enum class BetaApplyPatchDeleteFileOperationParamTypeEnum(@JsonValue val value: 
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaApplyPatchOperationParam.Unknown::class
+    defaultImpl = BetaApplyPatchOperationParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaApplyPatchCreateFileOperationParam::class, name = "create_file"),
     JsonSubTypes.Type(value = BetaApplyPatchDeleteFileOperationParam::class, name = "delete_file"),
-    JsonSubTypes.Type(value = BetaApplyPatchUpdateFileOperationParam::class, name = "update_file")
+    JsonSubTypes.Type(value = BetaApplyPatchUpdateFileOperationParam::class, name = "update_file"),
 )
 sealed interface BetaApplyPatchOperationParam {
-    /** A [BetaApplyPatchOperationParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaApplyPatchOperationParam {
+    /**
+     * A [BetaApplyPatchOperationParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaApplyPatchOperationParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * One of the create_file, delete_file, or update_file operations applied via apply_patch.
- */
+/** One of the create_file, delete_file, or update_file operations applied via apply_patch. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaApplyPatchToolCallOperation.Unknown::class
+    defaultImpl = BetaApplyPatchToolCallOperation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaApplyPatchCreateFileOperation::class, name = "create_file"),
     JsonSubTypes.Type(value = BetaApplyPatchDeleteFileOperation::class, name = "delete_file"),
-    JsonSubTypes.Type(value = BetaApplyPatchUpdateFileOperation::class, name = "update_file")
+    JsonSubTypes.Type(value = BetaApplyPatchUpdateFileOperation::class, name = "update_file"),
 )
 sealed interface BetaApplyPatchToolCallOperation {
-    /** A [BetaApplyPatchToolCallOperation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaApplyPatchToolCallOperation {
+    /**
+     * A [BetaApplyPatchToolCallOperation] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaApplyPatchToolCallOperation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Instruction describing how to update a file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction describing how to update a file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchUpdateFileOperation(
-    /**
-     * Update an existing file with the provided diff.
-     */
+    /** Update an existing file with the provided diff. */
     val type: BetaApplyPatchUpdateFileOperationTypeEnum,
-    /**
-     * Path of the file to update.
-     */
+    /** Path of the file to update. */
     val path: String,
-    /**
-     * Diff to apply.
-     */
-    val diff: String
+    /** Diff to apply. */
+    val diff: String,
 ) : SdkResource(), BetaApplyPatchToolCallOperation
 
-/**
- * Update an existing file with the provided diff.
- */
+/** Update an existing file with the provided diff. */
 enum class BetaApplyPatchUpdateFileOperationTypeEnum(@JsonValue val value: String) {
     UPDATE_FILE("update_file");
 
@@ -224,33 +195,25 @@ enum class BetaApplyPatchUpdateFileOperationTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Instruction for updating an existing file via the apply_patch tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Instruction for updating an existing file via the apply_patch tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApplyPatchUpdateFileOperationParam(
-    /**
-     * The operation type. Always `update_file`.
-     */
+    /** The operation type. Always `update_file`. */
     val type: BetaApplyPatchUpdateFileOperationParamTypeEnum,
-    /**
-     * Path of the file to update relative to the workspace root.
-     */
+    /** Path of the file to update relative to the workspace root. */
     val path: String,
-    /**
-     * Unified diff content to apply to the existing file.
-     */
-    val diff: String
+    /** Unified diff content to apply to the existing file. */
+    val diff: String,
 ) : SdkResource(), BetaApplyPatchOperationParam
 
-/**
- * The operation type. Always `update_file`.
- */
+/** The operation type. Always `update_file`. */
 enum class BetaApplyPatchUpdateFileOperationParamTypeEnum(@JsonValue val value: String) {
     UPDATE_FILE("update_file");
 
@@ -259,7 +222,8 @@ enum class BetaApplyPatchUpdateFileOperationParamTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

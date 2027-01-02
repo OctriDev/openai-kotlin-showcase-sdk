@@ -6,16 +6,15 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Options for streaming responses. Only set this when you set `stream: true`.
- */
+/** Options for streaming responses. Only set this when you set `stream: true`. */
 data class ResponseStreamOptions(
     /**
-     * When true, stream obfuscation will be enabled. Stream obfuscation adds random characters to an `obfuscation`
-     * field on streaming delta events to normalize payload sizes as a mitigation to certain side-channel attacks. These
-     * obfuscation fields are included by default, but add a small amount of overhead to the data stream. You can set
-     * `include_obfuscation` to false to optimize for bandwidth if you trust the network links between your application
-     * and the OpenAI API.
+     * When true, stream obfuscation will be enabled. Stream obfuscation adds random characters to
+     * an `obfuscation` field on streaming delta events to normalize payload sizes as a mitigation
+     * to certain side-channel attacks. These obfuscation fields are included by default, but add a
+     * small amount of overhead to the data stream. You can set `include_obfuscation` to false to
+     * optimize for bandwidth if you trust the network links between your application and the OpenAI
+     * API.
      */
     @JsonProperty("include_obfuscation") val includeObfuscation: Boolean? = null
 ) : SdkResource()

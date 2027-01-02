@@ -23,15 +23,15 @@ import kotlinx.coroutines.flow.Flow
 object Roles {
 
     /**
-     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-     * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-     * cursor when another page is available.
+     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+     * continue from the previous response's `next` cursor, and `order` to choose the sort
+     * direction. The response includes a `next` cursor when another page is available.
      *
      * Lists the roles configured for the organization.
      *
      * @param limit A limit on the number of roles to return. Defaults to 1000.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing roles.
      * @param order Sort order for the returned roles.
      */
     suspend fun listRoles(
@@ -39,18 +39,21 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicRoleListResource {
         return listRolesWithRawResponse(clientConfig, limit, after, order, options).data
     }
 
-    /** [listRoles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRoles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listRolesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicRoleListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -61,33 +64,35 @@ object Roles {
                 "GET",
                 "/organization/roles",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listRoles",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to continue from the
-     * previous response's `next` cursor, and `order` to choose the sort direction. The response includes a `next`
-     * cursor when another page is available.
+     * Lists roles configured for the organization. Use `limit` to set the page size, `after` to
+     * continue from the previous response's `next` cursor, and `order` to choose the sort
+     * direction. The response includes a `next` cursor when another page is available.
      *
      * Lists the roles configured for the organization.
      *
      * @param limit A limit on the number of roles to return. Defaults to 1000.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing roles.
      * @param order Sort order for the returned roles.
      */
     fun listRolesPaginated(
@@ -95,9 +100,8 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<Role> =
-        sdkItems(listRolesPages(clientConfig, limit, after, order, options))
+        options: RequestOptions? = null,
+    ): Flow<Role> = sdkItems(listRolesPages(clientConfig, limit, after, order, options))
 
     /** The pages of [listRolesPaginated], each with the answer it came in. */
     fun listRolesPages(
@@ -105,18 +109,20 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PublicRoleListResource, Role>> = sdkPages(after) { position ->
-        val answer = listRoles(clientConfig, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PublicRoleListResource, Role>> =
+        sdkPages(after) { position ->
+            val answer = listRoles(clientConfig, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a custom role for the organization. Supply a unique `role_name` and a `permissions` array containing the
-     * permissions to grant. You can also include an optional description for the role.
+     * Creates a custom role for the organization. Supply a unique `role_name` and a `permissions`
+     * array containing the permissions to grant. You can also include an optional description for
+     * the role.
      *
      * Creates a custom role for the organization.
      *
@@ -129,58 +135,72 @@ object Roles {
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
-        return createRoleWithRawResponse(clientConfig, roleName, permissions, description, options).data
+        return createRoleWithRawResponse(clientConfig, roleName, permissions, description, options)
+            .data
     }
 
-    /** [createRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createRoleWithRawResponse(
         clientConfig: ClientConfig,
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/roles",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "role_name" to roleName,
-                    "permissions" to permissions,
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "role_name" to roleName,
+                        "permissions" to permissions,
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "createRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a role configured for the organization or project. Supply `role_id` to identify the role. The response
-     * includes the role's name, description, permissions, resource type, and whether it is predefined.
+     * Retrieves a role configured for the organization or project. Supply `role_id` to identify the
+     * role. The response includes the role's name, description, permissions, resource type, and
+     * whether it is predefined.
      *
      * Retrieves an organization role.
      *
      * @param roleId The ID of the role to retrieve.
      */
-    suspend fun retrieveRole(clientConfig: ClientConfig, roleId: String, options: RequestOptions? = null): Role {
+    suspend fun retrieveRole(
+        clientConfig: ClientConfig,
+        roleId: String,
+        options: RequestOptions? = null,
+    ): Role {
         return retrieveRoleWithRawResponse(clientConfig, roleId, options).data
     }
 
-    /** [retrieveRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveRoleWithRawResponse(
         clientConfig: ClientConfig,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
@@ -189,18 +209,20 @@ object Roles {
                 config = clientConfig,
                 operationId = "retrieveRole",
                 options = options,
-                errors = mapOf(
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing organization role. Supply `role_id` to identify the role and include any role fields you want
-     * to change in the request body. The body can update the role name, description, or permissions.
+     * Updates an existing organization role. Supply `role_id` to identify the role and include any
+     * role fields you want to change in the request body. The body can update the role name,
+     * description, or permissions.
      *
      * Updates an existing organization role.
      *
@@ -215,45 +237,58 @@ object Roles {
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
-        return updateRoleWithRawResponse(clientConfig, roleId, permissions, description, roleName, options).data
+        return updateRoleWithRawResponse(
+                clientConfig,
+                roleId,
+                permissions,
+                description,
+                roleName,
+                options,
+            )
+            .data
     }
 
-    /** [updateRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateRoleWithRawResponse(
         clientConfig: ClientConfig,
         roleId: String,
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/roles/${SdkClient.encodePathSegment(roleId, name = "role_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "permissions" to SdkClient.omitIfNull(permissions),
-                    "description" to SdkClient.omitIfNull(description),
-                    "role_name" to SdkClient.omitIfNull(roleName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                        "description" to SdkClient.omitIfNull(description),
+                        "role_name" to SdkClient.omitIfNull(roleName),
+                    ),
                 operationId = "updateRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a custom role from the organization. Supply `role_id` to identify the role to remove. The response
-     * confirms whether the role was deleted and includes its identifier.
+     * Deletes a custom role from the organization. Supply `role_id` to identify the role to remove.
+     * The response confirms whether the role was deleted and includes its identifier.
      *
      * Deletes a custom role from the organization.
      *
@@ -262,16 +297,19 @@ object Roles {
     suspend fun deleteRole(
         clientConfig: ClientConfig,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleDeletedResource {
         return deleteRoleWithRawResponse(clientConfig, roleId, options).data
     }
 
-    /** [deleteRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteRoleWithRawResponse(
         clientConfig: ClientConfig,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleDeletedResource> {
         return SdkClient.request<RoleDeletedResource>(
             SdkClient.RequestSpec(
@@ -280,27 +318,28 @@ object Roles {
                 config = clientConfig,
                 operationId = "deleteRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after` to
-     * continue from a previous page, and `order` to choose the sort direction. The response provides a cursor and a
-     * `has_more` value for pagination.
+     * Lists the roles configured for a project. Use `limit` to control the number of roles in the
+     * response, `after` to continue from a previous page, and `order` to choose the sort direction.
+     * The response provides a cursor and a `has_more` value for pagination.
      *
      * Lists the roles configured for a project.
      *
      * @param projectId The ID of the project to inspect.
      * @param limit A limit on the number of roles to return. Defaults to 1000.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing roles.
      * @param order Sort order for the returned roles.
      */
     suspend fun listRolesProjectRoles(
@@ -309,19 +348,30 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicRoleListResource {
-        return listRolesProjectRolesWithRawResponse(clientConfig, projectId, limit, after, order, options).data
+        return listRolesProjectRolesWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
-    /** [listRolesProjectRoles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRolesProjectRoles], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listRolesProjectRolesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicRoleListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -332,34 +382,36 @@ object Roles {
                 "GET",
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/roles",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listRolesProjectRoles",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the roles configured for a project. Use `limit` to control the number of roles in the response, `after` to
-     * continue from a previous page, and `order` to choose the sort direction. The response provides a cursor and a
-     * `has_more` value for pagination.
+     * Lists the roles configured for a project. Use `limit` to control the number of roles in the
+     * response, `after` to continue from a previous page, and `order` to choose the sort direction.
+     * The response provides a cursor and a `has_more` value for pagination.
      *
      * Lists the roles configured for a project.
      *
      * @param projectId The ID of the project to inspect.
      * @param limit A limit on the number of roles to return. Defaults to 1000.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing roles.
      * @param order Sort order for the returned roles.
      */
     fun listRolesProjectRolesPaginated(
@@ -368,7 +420,7 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Role> =
         sdkItems(listRolesProjectRolesPages(clientConfig, projectId, limit, after, order, options))
 
@@ -379,18 +431,21 @@ object Roles {
         limit: Long? = null,
         after: String? = null,
         order: ListRolesProjectRolesOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PublicRoleListResource, Role>> = sdkPages(after) { position ->
-        val answer = listRolesProjectRoles(clientConfig, projectId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PublicRoleListResource, Role>> =
+        sdkPages(after) { position ->
+            val answer =
+                listRolesProjectRoles(clientConfig, projectId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a custom role for a project. Provide a unique `role_name` and the `permissions` to grant; you can also
-     * include a `description` for the role. The response returns the created role and its project resource type.
+     * Creates a custom role for a project. Provide a unique `role_name` and the `permissions` to
+     * grant; you can also include a `description` for the role. The response returns the created
+     * role and its project resource type.
      *
      * Creates a custom role for a project.
      *
@@ -405,52 +460,58 @@ object Roles {
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return createRolesProjectRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            roleName,
-            permissions,
-            description,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                roleName,
+                permissions,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [createRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createRolesProjectRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         roleName: String,
         permissions: List<String>,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
                 "POST",
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/roles",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "role_name" to roleName,
-                    "permissions" to permissions,
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "role_name" to roleName,
+                        "permissions" to permissions,
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "createRolesProjectRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify the project role you
-     * want to inspect.
+     * Retrieves a project role and its permissions. Use `project_id` and `role_id` to identify the
+     * project role you want to inspect.
      *
      * Retrieves a project role.
      *
@@ -461,19 +522,21 @@ object Roles {
         clientConfig: ClientConfig,
         projectId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
-        return retrieveRolesProjectRoleWithRawResponse(clientConfig, projectId, roleId, options).data
+        return retrieveRolesProjectRoleWithRawResponse(clientConfig, projectId, roleId, options)
+            .data
     }
 
     /**
-     * [retrieveRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveRolesProjectRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveRolesProjectRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
@@ -483,18 +546,19 @@ object Roles {
                 config = clientConfig,
                 operationId = "retrieveRolesProjectRole",
                 options = options,
-                errors = mapOf(
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing project role. Send any changes through `role_name`, `description`, or `permissions`; fields
-     * you omit are not specified for update.
+     * Updates an existing project role. Send any changes through `role_name`, `description`, or
+     * `permissions`; fields you omit are not specified for update.
      *
      * Updates an existing project role.
      *
@@ -511,20 +575,24 @@ object Roles {
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return updateRolesProjectRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            roleId,
-            permissions,
-            description,
-            roleName,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                roleId,
+                permissions,
+                description,
+                roleName,
+                options,
+            )
+            .data
     }
 
-    /** [updateRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateRolesProjectRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -532,7 +600,7 @@ object Roles {
         permissions: List<String>? = null,
         description: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Role> {
         return SdkClient.request<Role>(
             SdkClient.RequestSpec(
@@ -540,26 +608,29 @@ object Roles {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/roles" +
                     "/${SdkClient.encodePathSegment(roleId, name = "role_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "permissions" to SdkClient.omitIfNull(permissions),
-                    "description" to SdkClient.omitIfNull(description),
-                    "role_name" to SdkClient.omitIfNull(roleName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                        "description" to SdkClient.omitIfNull(description),
+                        "role_name" to SdkClient.omitIfNull(roleName),
+                    ),
                 operationId = "updateRolesProjectRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project and role to remove.
-     * The response confirms whether the role was deleted and identifies the removed role.
+     * Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project
+     * and role to remove. The response confirms whether the role was deleted and identifies the
+     * removed role.
      *
      * Deletes a custom role from a project.
      *
@@ -570,17 +641,20 @@ object Roles {
         clientConfig: ClientConfig,
         projectId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleDeletedResource {
         return deleteRolesProjectRoleWithRawResponse(clientConfig, projectId, roleId, options).data
     }
 
-    /** [deleteRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRolesProjectRole], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteRolesProjectRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleDeletedResource> {
         return SdkClient.request<RoleDeletedResource>(
             SdkClient.RequestSpec(
@@ -590,14 +664,14 @@ object Roles {
                 config = clientConfig,
                 operationId = "deleteRolesProjectRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

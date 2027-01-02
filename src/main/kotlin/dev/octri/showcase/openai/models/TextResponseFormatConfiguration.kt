@@ -12,30 +12,36 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
 /**
- * An object specifying the format that the model must output. Configuring `{ "type": "json_schema" }` enables
- * Structured Outputs, which ensures the model will match your supplied JSON schema. Learn more in the Structured
- * Outputs guide. The default format is `{ "type": "text" }` with no additional options. Setting to `{ "type":
- * "json_object" }` enables the older JSON mode, which ensures the message the model generates is valid JSON. Using
- * `json_schema` is preferred for models…
+ * An object specifying the format that the model must output. Configuring `{ "type": "json_schema"
+ * }` enables Structured Outputs, which ensures the model will match your supplied JSON schema.
+ * Learn more in the Structured Outputs guide. The default format is `{ "type": "text" }` with no
+ * additional options. Setting to `{ "type": "json_object" }` enables the older JSON mode, which
+ * ensures the message the model generates is valid JSON. Using `json_schema` is preferred for
+ * models…
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = TextResponseFormatConfiguration.Unknown::class
+    defaultImpl = TextResponseFormatConfiguration.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseFormatText::class, name = "text"),
     JsonSubTypes.Type(value = TextResponseFormatJsonSchema::class, name = "json_schema"),
-    JsonSubTypes.Type(value = ResponseFormatJsonObject::class, name = "json_object")
+    JsonSubTypes.Type(value = ResponseFormatJsonObject::class, name = "json_object"),
 )
 sealed interface TextResponseFormatConfiguration {
-    /** A [TextResponseFormatConfiguration] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : TextResponseFormatConfiguration {
+    /**
+     * A [TextResponseFormatConfiguration] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : TextResponseFormatConfiguration {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

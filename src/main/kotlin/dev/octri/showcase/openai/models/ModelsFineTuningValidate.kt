@@ -13,69 +13,71 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 data class ValidateGraderRequest(
-    /**
-     * The grader used for the fine-tuning job.
-     */
+    /** The grader used for the fine-tuning job. */
     val grader: ValidateGraderRequestGrader
 ) : SdkResource()
 
-/**
- * The grader used for the fine-tuning job.
- */
+/** The grader used for the fine-tuning job. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ValidateGraderRequestGrader.Unknown::class
+    defaultImpl = ValidateGraderRequestGrader.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = GraderStringCheck::class, name = "string_check"),
     JsonSubTypes.Type(value = GraderTextSimilarity::class, name = "text_similarity"),
     JsonSubTypes.Type(value = GraderPython::class, name = "python"),
     JsonSubTypes.Type(value = GraderScoreModel::class, name = "score_model"),
-    JsonSubTypes.Type(value = GraderMulti::class, name = "multi")
+    JsonSubTypes.Type(value = GraderMulti::class, name = "multi"),
 )
 sealed interface ValidateGraderRequestGrader {
-    /** A [ValidateGraderRequestGrader] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ValidateGraderRequestGrader {
+    /**
+     * A [ValidateGraderRequestGrader] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ValidateGraderRequestGrader {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class ValidateGraderResponse(
-    /**
-     * The grader used for the fine-tuning job.
-     */
+    /** The grader used for the fine-tuning job. */
     val grader: ValidateGraderResponseGrader? = null
 ) : SdkResource()
 
-/**
- * The grader used for the fine-tuning job.
- */
+/** The grader used for the fine-tuning job. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ValidateGraderResponseGrader.Unknown::class
+    defaultImpl = ValidateGraderResponseGrader.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = GraderStringCheck::class, name = "string_check"),
     JsonSubTypes.Type(value = GraderTextSimilarity::class, name = "text_similarity"),
     JsonSubTypes.Type(value = GraderPython::class, name = "python"),
     JsonSubTypes.Type(value = GraderScoreModel::class, name = "score_model"),
-    JsonSubTypes.Type(value = GraderMulti::class, name = "multi")
+    JsonSubTypes.Type(value = GraderMulti::class, name = "multi"),
 )
 sealed interface ValidateGraderResponseGrader {
-    /** A [ValidateGraderResponseGrader] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ValidateGraderResponseGrader {
+    /**
+     * A [ValidateGraderResponseGrader] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ValidateGraderResponseGrader {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

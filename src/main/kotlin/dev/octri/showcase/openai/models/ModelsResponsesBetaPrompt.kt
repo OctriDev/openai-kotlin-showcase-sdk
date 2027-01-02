@@ -18,46 +18,36 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Reference to a prompt template and its variables. This field is deprecated in favor of prompts in application code.
- * OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+ * Reference to a prompt template and its variables. This field is deprecated in favor of prompts in
+ * application code. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
  */
 data class BetaPrompt(
-    /**
-     * The unique identifier of the prompt template to use.
-     */
+    /** The unique identifier of the prompt template to use. */
     val id: String,
     val version: String? = null,
     /**
-     * Optional map of values to substitute in for variables in your prompt. The substitution values can either be
-     * strings, or other Response input types like images or files.
+     * Optional map of values to substitute in for variables in your prompt. The substitution values
+     * can either be strings, or other Response input types like images or files.
      */
     val variables: BetaResponsePromptVariables? = null,
     /** The fields to send as null, such as `BetaPrompt::version`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaPrompt, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaPrompt, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits
+ * the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class BetaPromptCacheBreakpointConfig(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: BetaPromptCacheBreakpointConfigModeEnum,
-    /**
-     * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
-     */
-    val ttl: BetaPromptCacheBreakpointConfigTtlEnum? = null
+    /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+    val ttl: BetaPromptCacheBreakpointConfigTtlEnum? = null,
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class BetaPromptCacheBreakpointConfigModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -66,19 +56,19 @@ enum class BetaPromptCacheBreakpointConfigModeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
- */
-class BetaPromptCacheBreakpointConfigTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheBreakpointConfigTtlEnum && value == other.value
+/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+class BetaPromptCacheBreakpointConfigTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheBreakpointConfigTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -87,28 +77,23 @@ class BetaPromptCacheBreakpointConfigTtlEnum private constructor(
         @JvmField val V12H = BetaPromptCacheBreakpointConfigTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheBreakpointConfigTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheBreakpointConfigTtlEnum(value)
     }
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits
+ * the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class BetaPromptCacheBreakpointParam(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: BetaPromptCacheBreakpointParamModeEnum,
-    /**
-     * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
-     */
-    val ttl: BetaPromptCacheBreakpointParamTtlEnum? = null
+    /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+    val ttl: BetaPromptCacheBreakpointParamTtlEnum? = null,
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class BetaPromptCacheBreakpointParamModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -117,19 +102,19 @@ enum class BetaPromptCacheBreakpointParamModeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
- */
-class BetaPromptCacheBreakpointParamTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheBreakpointParamTtlEnum && value == other.value
+/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+class BetaPromptCacheBreakpointParamTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheBreakpointParamTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,16 +123,20 @@ class BetaPromptCacheBreakpointParamTtlEnum private constructor(
         @JvmField val V12H = BetaPromptCacheBreakpointParamTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheBreakpointParamTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheBreakpointParamTtlEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
     val type: BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum
 ) : SdkResource(), BetaPromptCacheDiagnostics
 
-enum class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
+enum class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(
+    @JsonValue val value: String
+) {
     COMPARISON_RESPONSE_NOT_FOUND("comparison_response_not_found");
 
     override fun toString() = value
@@ -155,44 +144,50 @@ enum class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Prompt cache diagnostics requested for this response.
- */
+/** Prompt cache diagnostics requested for this response. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaPromptCacheDiagnostics.Unknown::class
+    defaultImpl = BetaPromptCacheDiagnostics.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaPromptCacheMissDiagnosticsBody::class, name = "cache_miss"),
     JsonSubTypes.Type(value = BetaPromptCacheHitDiagnosticsBody::class, name = "cache_hit"),
     JsonSubTypes.Type(
         value = BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody::class,
-        name = "comparison_response_not_found"
+        name = "comparison_response_not_found",
     ),
-    JsonSubTypes.Type(value = BetaPromptCacheUnavailableDiagnosticsBody::class, name = "unavailable")
+    JsonSubTypes.Type(
+        value = BetaPromptCacheUnavailableDiagnosticsBody::class,
+        name = "unavailable",
+    ),
 )
 sealed interface BetaPromptCacheDiagnostics {
-    /** A [BetaPromptCacheDiagnostics] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaPromptCacheDiagnostics {
+    /**
+     * A [BetaPromptCacheDiagnostics] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaPromptCacheDiagnostics {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaPromptCacheHitDiagnosticsBody(
-    val type: BetaPromptCacheHitDiagnosticsBodyTypeEnum
-) : SdkResource(), BetaPromptCacheDiagnostics
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaPromptCacheHitDiagnosticsBody(val type: BetaPromptCacheHitDiagnosticsBodyTypeEnum) :
+    SdkResource(), BetaPromptCacheDiagnostics
 
 enum class BetaPromptCacheHitDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
     CACHE_HIT("cache_hit");
@@ -202,26 +197,22 @@ enum class BetaPromptCacheHitDiagnosticsBodyTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPromptCacheMissDiagnosticsBody(
     val type: BetaPromptCacheMissDiagnosticsBodyTypeEnum,
-    /**
-     * The reason prompt cache reuse did not occur.
-     */
+    /** The reason prompt cache reuse did not occur. */
     val reason: BetaCacheMissReasonTypeEnum,
-    /**
-     * The estimated number of input tokens affected after the first detected divergence.
-     */
+    /** The estimated number of input tokens affected after the first detected divergence. */
     @JsonProperty("cache_missed_tokens") val cacheMissedTokens: Long,
-    /**
-     * The raw token count of the reusable prefix in the compared response.
-     */
-    @JsonProperty("comparison_reusable_tokens") val comparisonReusableTokens: Long? = null
+    /** The raw token count of the reusable prefix in the compared response. */
+    @JsonProperty("comparison_reusable_tokens") val comparisonReusableTokens: Long? = null,
 ) : SdkResource(), BetaPromptCacheDiagnostics
 
 enum class BetaPromptCacheMissDiagnosticsBodyTypeEnum(@JsonValue val value: String) {
@@ -232,58 +223,59 @@ enum class BetaPromptCacheMissDiagnosticsBodyTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaCacheMissReasonTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCacheMissReasonTypeEnum && value == other.value
+class BetaCacheMissReasonTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCacheMissReasonTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val MODEL_CHANGED = BetaCacheMissReasonTypeEnum("model_changed")
-        @JvmField val PROMPT_CACHE_KEY_CHANGED = BetaCacheMissReasonTypeEnum("prompt_cache_key_changed")
+        @JvmField
+        val PROMPT_CACHE_KEY_CHANGED = BetaCacheMissReasonTypeEnum("prompt_cache_key_changed")
         @JvmField val TOOLS_CHANGED = BetaCacheMissReasonTypeEnum("tools_changed")
         @JvmField val TEXT_FORMAT_CHANGED = BetaCacheMissReasonTypeEnum("text_format_changed")
-        @JvmField val REASONING_EFFORT_CHANGED = BetaCacheMissReasonTypeEnum("reasoning_effort_changed")
+        @JvmField
+        val REASONING_EFFORT_CHANGED = BetaCacheMissReasonTypeEnum("reasoning_effort_changed")
         @JvmField val VERBOSITY_CHANGED = BetaCacheMissReasonTypeEnum("verbosity_changed")
         @JvmField val CONTEXT_COMPACTED = BetaCacheMissReasonTypeEnum("context_compacted")
         @JvmField val INPUT_CHANGED = BetaCacheMissReasonTypeEnum("input_changed")
         @JvmField val SERVICE_TIER_CHANGED = BetaCacheMissReasonTypeEnum("service_tier_changed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCacheMissReasonTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCacheMissReasonTypeEnum(value)
     }
 }
 
 /**
- * The prompt-caching options that were applied to the response. Supported for `gpt-5.6` and later models.
+ * The prompt-caching options that were applied to the response. Supported for `gpt-5.6` and later
+ * models.
  */
 data class BetaPromptCacheOptions(
-    /**
-     * The minimum lifetime applied to each cache breakpoint.
-     */
+    /** The minimum lifetime applied to each cache breakpoint. */
     val ttl: BetaPromptCacheOptionsTtlEnum,
-    /**
-     * Whether implicit prompt-cache breakpoints were enabled.
-     */
+    /** Whether implicit prompt-cache breakpoints were enabled. */
     val mode: BetaPromptCacheModeEnum,
-    @JsonProperty("comparison_response_id") val comparisonResponseId: String? = null
+    @JsonProperty("comparison_response_id") val comparisonResponseId: String? = null,
 ) : SdkResource()
 
-/**
- * The minimum lifetime applied to each cache breakpoint.
- */
-class BetaPromptCacheOptionsTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheOptionsTtlEnum && value == other.value
+/** The minimum lifetime applied to each cache breakpoint. */
+class BetaPromptCacheOptionsTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheOptionsTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -292,15 +284,17 @@ class BetaPromptCacheOptionsTtlEnum private constructor(
         @JvmField val V12H = BetaPromptCacheOptionsTtlEnum("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheOptionsTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheOptionsTtlEnum(value)
     }
 }
 
-class BetaPromptCacheModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheModeEnum && value == other.value
+class BetaPromptCacheModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -309,37 +303,42 @@ class BetaPromptCacheModeEnum private constructor(
         @JvmField val EXPLICIT = BetaPromptCacheModeEnum("explicit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheModeEnum(value)
     }
 }
 
 /**
- * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
- * implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each
- * request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in the
- * conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint.
- * The `ttl`…
+ * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+ * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to content
+ * blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints. For cache
+ * matching, OpenAI considers up to the latest 80 breakpoints in the conversation, without a
+ * content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint. The
+ * `ttl`…
  */
 data class BetaPromptCacheOptionsParam(
     /**
-     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
-     * `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
+     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+     * request. Defaults to `30m`, which is currently the only supported value. The backend may
+     * retain cache entries for longer.
      */
     val ttl: BetaPromptCacheTTLEnum? = null,
     /**
-     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
-     * `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
-     * request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
-     * breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
+     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to
+     * `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the
+     * latest three explicit breakpoints in the request. With `explicit`, OpenAI does not create an
+     * implicit breakpoint and writes up to the latest four explicit breakpoints. If there are no
+     * explicit breakpoints, the request does not use prompt caching.
      */
-    val mode: BetaPromptCacheModeEnum? = null
+    val mode: BetaPromptCacheModeEnum? = null,
 ) : SdkResource()
 
-class BetaPromptCacheTTLEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheTTLEnum && value == other.value
+class BetaPromptCacheTTLEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheTTLEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,11 +346,13 @@ class BetaPromptCacheTTLEnum private constructor(
         @JvmField val V30M = BetaPromptCacheTTLEnum("30m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheTTLEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheTTLEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPromptCacheUnavailableDiagnosticsBody(
     val type: BetaPromptCacheUnavailableDiagnosticsBodyTypeEnum
 ) : SdkResource(), BetaPromptCacheDiagnostics
@@ -364,7 +365,8 @@ enum class BetaPromptCacheUnavailableDiagnosticsBodyTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

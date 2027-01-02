@@ -20,29 +20,25 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionMessageParamAssistant(
-    /**
-     * The type of the object. Always `assistant`.
-     */
+    /** The type of the object. Always `assistant`. */
     val role: SessionMessageParamAssistantRoleEnum,
     val content: AssistantTextParam,
-    /**
-     * The type of a message item.
-     */
+    /** The type of a message item. */
     val type: SessionMessageParamAssistantTypeEnum? = null,
     val phase: MessagePhaseParam2? = null,
-    /** The fields to send as null, such as `SessionMessageParamAssistant::phase`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SessionMessageParamAssistant, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `SessionMessageParamAssistant::phase`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<SessionMessageParamAssistant, Any?>> = emptySet(),
 ) : SdkResource(), SessionMessageParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `assistant`.
- */
+/** The type of the object. Always `assistant`. */
 enum class SessionMessageParamAssistantRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -51,14 +47,13 @@ enum class SessionMessageParamAssistantRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of a message item.
- */
+/** The type of a message item. */
 enum class SessionMessageParamAssistantTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -67,19 +62,18 @@ enum class SessionMessageParamAssistantTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The phase of an assistant message.
- */
-class MessagePhaseParam2 private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The phase of an assistant message. */
+class MessagePhaseParam2 private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MessagePhaseParam2 && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,26 +82,22 @@ class MessagePhaseParam2 private constructor(
         @JvmField val FINAL_ANSWER = MessagePhaseParam2("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagePhaseParam2(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagePhaseParam2(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionMessageParamDeveloper(
-    /**
-     * The type of the object. Always `developer`.
-     */
+    /** The type of the object. Always `developer`. */
     val role: SessionMessageParamDeveloperRoleEnum,
     val content: SessionTextParam,
-    /**
-     * The type of a message item.
-     */
-    val type: SessionMessageParamDeveloperTypeEnum? = null
+    /** The type of a message item. */
+    val type: SessionMessageParamDeveloperTypeEnum? = null,
 ) : SdkResource(), SessionMessageParam
 
-/**
- * The type of the object. Always `developer`.
- */
+/** The type of the object. Always `developer`. */
 enum class SessionMessageParamDeveloperRoleEnum(@JsonValue val value: String) {
     DEVELOPER("developer");
 
@@ -116,14 +106,13 @@ enum class SessionMessageParamDeveloperRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of a message item.
- */
+/** The type of a message item. */
 enum class SessionMessageParamDeveloperTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -132,30 +121,24 @@ enum class SessionMessageParamDeveloperTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A user message with text or structured content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A user message with text or structured content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionMessageParamUser(
-    /**
-     * The type of the object. Always `user`.
-     */
+    /** The type of the object. Always `user`. */
     val role: SessionMessageParamUserRoleEnum,
     val content: SessionMessageParamUserContent,
-    /**
-     * The type of a message item.
-     */
-    val type: SessionMessageParamUserTypeEnum? = null
+    /** The type of a message item. */
+    val type: SessionMessageParamUserTypeEnum? = null,
 ) : SdkResource(), SessionMessageParam
 
-/**
- * The type of the object. Always `user`.
- */
+/** The type of the object. Always `user`. */
 enum class SessionMessageParamUserRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -164,14 +147,13 @@ enum class SessionMessageParamUserRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of a message item.
- */
+/** The type of a message item. */
 enum class SessionMessageParamUserTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -180,8 +162,9 @@ enum class SessionMessageParamUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -196,26 +179,37 @@ sealed interface SessionMessageParamUserContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<InputContentParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SessionMessageParamUserContent::class.java,
-                    "no SessionMessageParamUserContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<InputContentParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SessionMessageParamUserContent::class.java,
+                        "no SessionMessageParamUserContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SessionMessageParamUserContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<InputContentParam>) : SessionMessageParamUserContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<InputContentParam>) :
+        SessionMessageParamUserContent
 
     companion object {
         fun of(value: String): SessionMessageParamUserContent = StringValue(value)
+
         fun of(value: List<InputContentParam>): SessionMessageParamUserContent = ListValue(value)
     }
 }

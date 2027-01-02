@@ -21,8 +21,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsCreateHistoryStoreOperation {
     /**
-     * Creates a history store. Use `name` to label the store and `metadata` to attach string key-value pairs; both
-     * fields can be omitted. A successful response includes the store ID and creation time.
+     * Creates a history store. Use `name` to label the store and `metadata` to attach string
+     * key-value pairs; both fields can be omitted. A successful response includes the store ID and
+     * creation time.
      *
      * Create a history store.
      */
@@ -30,17 +31,20 @@ internal object AgentsCreateHistoryStoreOperation {
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource {
         return createHistoryStoreWithRawResponse(clientConfig, name, metadata, options).data
     }
 
-    /** [createHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 0, max = 1048576))
@@ -51,21 +55,23 @@ internal object AgentsCreateHistoryStoreOperation {
                 "POST",
                 "/agents/history_stores",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createHistoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -73,29 +79,32 @@ internal object AgentsCreateHistoryStoreOperation {
 
 internal object AgentsListHistoryStoresOperation {
     /**
-     * Lists history stores, returning a page of results. Use `limit` to control the page size and `page` to continue
-     * from the cursor returned for the previous page; pass that cursor even if the previous page was empty.
+     * Lists history stores, returning a page of results. Use `limit` to control the page size and
+     * `page` to continue from the cursor returned for the previous page; pass that cursor even if
+     * the previous page was empty.
      *
      * List history stores.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     suspend fun listHistoryStores(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreList {
         return listHistoryStoresWithRawResponse(clientConfig, limit, page, options).data
     }
 
-    /** [listHistoryStores], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listHistoryStores], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listHistoryStoresWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -110,36 +119,41 @@ internal object AgentsListHistoryStoresOperation {
                 "GET",
                 "/agents/history_stores",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listHistoryStores",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists history stores, returning a page of results. Use `limit` to control the page size and `page` to continue
-     * from the cursor returned for the previous page; pass that cursor even if the previous page was empty.
+     * Lists history stores, returning a page of results. Use `limit` to control the page size and
+     * `page` to continue from the cursor returned for the previous page; pass that cursor even if
+     * the previous page was empty.
      *
      * List history stores.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     fun listHistoryStoresPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HistoryStoreResource> =
         sdkItems(listHistoryStoresPages(clientConfig, limit, page, options))
 
@@ -148,38 +162,46 @@ internal object AgentsListHistoryStoresOperation {
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<HistoryStoreList, HistoryStoreResource>> = sdkPages(page) { position ->
-        val answer = listHistoryStores(clientConfig, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<HistoryStoreList, HistoryStoreResource>> =
+        sdkPages(page) { position ->
+            val answer = listHistoryStores(clientConfig, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsRetrieveHistoryStoreOperation {
     /**
-     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response includes its
-     * creation time, name, and metadata.
+     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response
+     * includes its creation time, name, and metadata.
      *
      * Retrieve a history store.
      */
     suspend fun retrieveHistoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource {
         return retrieveHistoryStoreWithRawResponse(clientConfig, storeId, options).data
     }
 
-    /** [retrieveHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveHistoryStore], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<HistoryStoreResource>(
             SdkClient.RequestSpec(
@@ -189,15 +211,16 @@ internal object AgentsRetrieveHistoryStoreOperation {
                 config = clientConfig,
                 operationId = "retrieveHistoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -205,8 +228,9 @@ internal object AgentsRetrieveHistoryStoreOperation {
 
 internal object AgentsUpdateHistoryStoreOperation {
     /**
-     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you omit is not part of
-     * the update. The response returns the store with its current name and metadata.
+     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you
+     * omit is not part of the update. The response returns the store with its current name and
+     * metadata.
      *
      * Update a history store name or metadata.
      */
@@ -215,20 +239,28 @@ internal object AgentsUpdateHistoryStoreOperation {
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource {
-        return updateHistoryStoreWithRawResponse(clientConfig, storeId, name, metadata, options).data
+        return updateHistoryStoreWithRawResponse(clientConfig, storeId, name, metadata, options)
+            .data
     }
 
-    /** [updateHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 0, max = 1048576))
@@ -240,21 +272,23 @@ internal object AgentsUpdateHistoryStoreOperation {
                 "/agents/history_stores" +
                     "/${SdkClient.encodePathSegment(storeId, name = "store_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "updateHistoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -262,26 +296,33 @@ internal object AgentsUpdateHistoryStoreOperation {
 
 internal object AgentsDeleteHistoryStoreOperation {
     /**
-     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the store to remove. The
-     * response confirms whether the store was deleted and includes its ID.
+     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the
+     * store to remove. The response confirms whether the store was deleted and includes its ID.
      *
      * Delete a history store without deleting its source sessions.
      */
     suspend fun deleteHistoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHistoryStoreResource {
         return deleteHistoryStoreWithRawResponse(clientConfig, storeId, options).data
     }
 
-    /** [deleteHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteHistoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedHistoryStoreResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedHistoryStoreResource>(
             SdkClient.RequestSpec(
@@ -291,15 +332,16 @@ internal object AgentsDeleteHistoryStoreOperation {
                 config = clientConfig,
                 operationId = "deleteHistoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -307,36 +349,41 @@ internal object AgentsDeleteHistoryStoreOperation {
 
 internal object AgentsListHistoryStoreSessionsOperation {
     /**
-     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the `page` cursor from
-     * the previous response to continue through results. The response includes pagination metadata to indicate whether
-     * more sessions are available.
+     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the
+     * `page` cursor from the previous response to continue through results. The response includes
+     * pagination metadata to indicate whether more sessions are available.
      *
      * List sessions enrolled in a history store.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     suspend fun listHistoryStoreSessions(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreSessionList {
-        return listHistoryStoreSessionsWithRawResponse(clientConfig, storeId, limit, page, options).data
+        return listHistoryStoreSessionsWithRawResponse(clientConfig, storeId, limit, page, options)
+            .data
     }
 
     /**
-     * [listHistoryStoreSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listHistoryStoreSessions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listHistoryStoreSessionsWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreSessionList> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -352,38 +399,42 @@ internal object AgentsListHistoryStoreSessionsOperation {
                 "/agents/history_stores" +
                     "/${SdkClient.encodePathSegment(storeId, name = "store_id")}/sessions",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listHistoryStoreSessions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the `page` cursor from
-     * the previous response to continue through results. The response includes pagination metadata to indicate whether
-     * more sessions are available.
+     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the
+     * `page` cursor from the previous response to continue through results. The response includes
+     * pagination metadata to indicate whether more sessions are available.
      *
      * List sessions enrolled in a history store.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     fun listHistoryStoreSessionsPaginated(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionResource> =
         sdkItems(listHistoryStoreSessionsPages(clientConfig, storeId, limit, page, options))
 
@@ -393,12 +444,13 @@ internal object AgentsListHistoryStoreSessionsOperation {
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<HistoryStoreSessionList, SessionResource>> = sdkPages(page) { position ->
-        val answer = listHistoryStoreSessions(clientConfig, storeId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<HistoryStoreSessionList, SessionResource>> =
+        sdkPages(page) { position ->
+            val answer = listHistoryStoreSessions(clientConfig, storeId, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

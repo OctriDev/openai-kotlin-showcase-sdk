@@ -12,10 +12,13 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An item representing a message, tool call, tool output, reasoning, or other response element.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = BetaItemField.Unknown::class)
+/** An item representing a message, tool call, tool output, reasoning, or other response element. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = BetaItemField.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaMessage::class, name = "message"),
     JsonSubTypes.Type(value = BetaProgram::class, name = "program"),
@@ -32,70 +35,73 @@ import dev.octri.showcase.openai.SdkResource
     JsonSubTypes.Type(value = BetaWebSearchToolCall::class, name = "web_search_call"),
     JsonSubTypes.Type(value = BetaImageGenToolCall::class, name = "image_generation_call"),
     JsonSubTypes.Type(value = BetaComputerToolCall::class, name = "computer_call"),
-    JsonSubTypes.Type(value = BetaComputerToolCallOutputResource::class, name = "computer_call_output"),
+    JsonSubTypes.Type(
+        value = BetaComputerToolCallOutputResource::class,
+        name = "computer_call_output",
+    ),
     JsonSubTypes.Type(value = BetaReasoningItem::class, name = "reasoning"),
     JsonSubTypes.Type(value = BetaCompactionBody::class, name = "compaction"),
     JsonSubTypes.Type(value = BetaCodeInterpreterToolCall::class, name = "code_interpreter_call"),
     JsonSubTypes.Type(value = BetaFunctionShellCall::class, name = "shell_call"),
     JsonSubTypes.Type(value = BetaFunctionShellCallOutput::class, name = "shell_call_output"),
     JsonSubTypes.Type(value = BetaApplyPatchToolCall::class, name = "apply_patch_call"),
-    JsonSubTypes.Type(value = BetaApplyPatchToolCallOutput::class, name = "apply_patch_call_output"),
+    JsonSubTypes.Type(
+        value = BetaApplyPatchToolCallOutput::class,
+        name = "apply_patch_call_output",
+    ),
     JsonSubTypes.Type(value = BetaMCPListTools::class, name = "mcp_list_tools"),
     JsonSubTypes.Type(value = BetaMCPApprovalRequest::class, name = "mcp_approval_request"),
-    JsonSubTypes.Type(value = BetaMCPApprovalResponseResource::class, name = "mcp_approval_response"),
+    JsonSubTypes.Type(
+        value = BetaMCPApprovalResponseResource::class,
+        name = "mcp_approval_response",
+    ),
     JsonSubTypes.Type(value = BetaMCPToolCall::class, name = "mcp_call"),
     JsonSubTypes.Type(value = BetaCustomToolCall::class, name = "custom_tool_call"),
     JsonSubTypes.Type(value = BetaCustomToolCallOutput::class, name = "custom_tool_call_output"),
-    JsonSubTypes.Type(value = BetaResponseConfigurationUpdate::class, name = "configuration_update")
+    JsonSubTypes.Type(
+        value = BetaResponseConfigurationUpdate::class,
+        name = "configuration_update",
+    ),
 )
 sealed interface BetaItemField {
     /** A [BetaItemField] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaItemField {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaItemField {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A message to or from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A message to or from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessage(
-    /**
-     * The type of the message. Always set to `message`.
-     */
+    /** The type of the message. Always set to `message`. */
     val type: BetaMessageTypeEnum,
-    /**
-     * The unique ID of the message.
-     */
+    /** The unique ID of the message. */
     val id: String,
     /**
-     * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
-     * API.
+     * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items
+     * are returned via API.
      */
     val status: BetaMessageStatus,
     /**
-     * The role of the message. One of `unknown`, `user`, `assistant`, `system`, `critic`, `discriminator`, `developer`,
-     * or `tool`.
+     * The role of the message. One of `unknown`, `user`, `assistant`, `system`, `critic`,
+     * `discriminator`, `developer`, or `tool`.
      */
     val role: BetaMessageRole,
-    /**
-     * The content of the message
-     */
+    /** The content of the message */
     val content: List<BetaMessageContentItem>,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    val phase: BetaMessagePhase2? = null
+    val phase: BetaMessagePhase2? = null,
 ) : SdkResource(), BetaItemField
 
-/**
- * The type of the message. Always set to `message`.
- */
+/** The type of the message. Always set to `message`. */
 enum class BetaMessageTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -104,16 +110,17 @@ enum class BetaMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaMessageStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaMessageStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaMessageStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -123,15 +130,16 @@ class BetaMessageStatus private constructor(
         @JvmField val INCOMPLETE = BetaMessageStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMessageStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMessageStatus(value)
     }
 }
 
-class BetaMessagePhase2 private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaMessagePhase2 private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaMessagePhase2 && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,6 +148,7 @@ class BetaMessagePhase2 private constructor(
         @JvmField val FINAL_ANSWER = BetaMessagePhase2("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMessagePhase2(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMessagePhase2(value)
     }
 }

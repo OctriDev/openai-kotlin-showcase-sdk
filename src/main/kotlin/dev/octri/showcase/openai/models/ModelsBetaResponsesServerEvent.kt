@@ -18,287 +18,325 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Server events emitted by the Responses WebSocket server.
- */
+/** Server events emitted by the Responses WebSocket server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponsesServerEvent.Unknown::class
+    defaultImpl = BetaResponsesServerEvent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseAudioWsDelta::class, name = "response.audio.delta"),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseAudioWsDone::class, name = "response.audio.done"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseAudioWsDelta::class,
+        name = "response.audio.delta",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseAudioWsDone::class,
+        name = "response.audio.done",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseAudioTranscriptWsDelta::class,
-        name = "response.audio.transcript.delta"
+        name = "response.audio.transcript.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseAudioTranscriptWsDone::class,
-        name = "response.audio.transcript.done"
+        name = "response.audio.transcript.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta::class,
-        name = "response.code_interpreter_call_code.delta"
+        name = "response.code_interpreter_call_code.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone::class,
-        name = "response.code_interpreter_call_code.done"
+        name = "response.code_interpreter_call_code.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted::class,
-        name = "response.code_interpreter_call.completed"
+        name = "response.code_interpreter_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress::class,
-        name = "response.code_interpreter_call.in_progress"
+        name = "response.code_interpreter_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting::class,
-        name = "response.code_interpreter_call.interpreting"
+        name = "response.code_interpreter_call.interpreting",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCompactionWsCompacting::class,
-        name = "response.compaction.compacting"
+        name = "response.compaction.compacting",
     ),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseWsCompleted::class, name = "response.completed"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseWsCompleted::class,
+        name = "response.completed",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseContentPartWsAdded::class,
-        name = "response.content_part.added"
+        name = "response.content_part.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseContentPartWsDone::class,
-        name = "response.content_part.done"
+        name = "response.content_part.done",
     ),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseWsCreated::class, name = "response.created"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseWsCreated::class,
+        name = "response.created",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseFileSearchCallWsCompleted::class,
-        name = "response.file_search_call.completed"
+        name = "response.file_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseFileSearchCallInWsProgress::class,
-        name = "response.file_search_call.in_progress"
+        name = "response.file_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseFileSearchCallWsSearching::class,
-        name = "response.file_search_call.searching"
+        name = "response.file_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta::class,
-        name = "response.function_call_arguments.delta"
+        name = "response.function_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone::class,
-        name = "response.function_call_arguments.done"
+        name = "response.function_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseShellCallCommandWsAdded::class,
-        name = "response.shell_call_command.added"
+        name = "response.shell_call_command.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseShellCallCommandWsDelta::class,
-        name = "response.shell_call_command.delta"
+        name = "response.shell_call_command.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseShellCallCommandWsDone::class,
-        name = "response.shell_call_command.done"
+        name = "response.shell_call_command.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta::class,
-        name = "response.shell_call_output_content.delta"
+        name = "response.shell_call_output_content.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseShellCallOutputContentWsDone::class,
-        name = "response.shell_call_output_content.done"
+        name = "response.shell_call_output_content.done",
     ),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseInWsProgress::class, name = "response.in_progress"),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseWsFailed::class, name = "response.failed"),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseWsIncomplete::class, name = "response.incomplete"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseInWsProgress::class,
+        name = "response.in_progress",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseWsFailed::class,
+        name = "response.failed",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseWsIncomplete::class,
+        name = "response.incomplete",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseOutputItemWsAdded::class,
-        name = "response.output_item.added"
+        name = "response.output_item.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseOutputItemWsDone::class,
-        name = "response.output_item.done"
+        name = "response.output_item.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded::class,
-        name = "response.reasoning_summary_part.added"
+        name = "response.reasoning_summary_part.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone::class,
-        name = "response.reasoning_summary_part.done"
+        name = "response.reasoning_summary_part.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta::class,
-        name = "response.reasoning_summary_text.delta"
+        name = "response.reasoning_summary_text.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone::class,
-        name = "response.reasoning_summary_text.done"
+        name = "response.reasoning_summary_text.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningTextWsDelta::class,
-        name = "response.reasoning_text.delta"
+        name = "response.reasoning_text.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseReasoningTextWsDone::class,
-        name = "response.reasoning_text.done"
+        name = "response.reasoning_text.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseRefusalWsDelta::class,
-        name = "response.refusal.delta"
+        name = "response.refusal.delta",
     ),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseRefusalWsDone::class, name = "response.refusal.done"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseRefusalWsDone::class,
+        name = "response.refusal.done",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseTextWsDelta::class,
-        name = "response.output_text.delta"
+        name = "response.output_text.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseTextWsDone::class,
-        name = "response.output_text.done"
+        name = "response.output_text.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted::class,
-        name = "response.web_search_call.completed"
+        name = "response.web_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseWebSearchCallInWsProgress::class,
-        name = "response.web_search_call.in_progress"
+        name = "response.web_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseWebSearchCallWsSearching::class,
-        name = "response.web_search_call.searching"
+        name = "response.web_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseImageGenCallWsCompleted::class,
-        name = "response.image_generation_call.completed"
+        name = "response.image_generation_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseImageGenCallWsGenerating::class,
-        name = "response.image_generation_call.generating"
+        name = "response.image_generation_call.generating",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseImageGenCallInWsProgress::class,
-        name = "response.image_generation_call.in_progress"
+        name = "response.image_generation_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseImageGenCallPartialWsImage::class,
-        name = "response.image_generation_call.partial_image"
+        name = "response.image_generation_call.partial_image",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta::class,
-        name = "response.mcp_call_arguments.delta"
+        name = "response.mcp_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDone::class,
-        name = "response.mcp_call_arguments.done"
+        name = "response.mcp_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpCallWsCompleted::class,
-        name = "response.mcp_call.completed"
+        name = "response.mcp_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpCallWsFailed::class,
-        name = "response.mcp_call.failed"
+        name = "response.mcp_call.failed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpCallInWsProgress::class,
-        name = "response.mcp_call.in_progress"
+        name = "response.mcp_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted::class,
-        name = "response.mcp_list_tools.completed"
+        name = "response.mcp_list_tools.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpListToolsWsFailed::class,
-        name = "response.mcp_list_tools.failed"
+        name = "response.mcp_list_tools.failed",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress::class,
-        name = "response.mcp_list_tools.in_progress"
+        name = "response.mcp_list_tools.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded::class,
-        name = "response.output_text.annotation.added"
+        name = "response.output_text.annotation.added",
     ),
-    JsonSubTypes.Type(value = BetaResponsesServerEventBetaResponseWsQueued::class, name = "response.queued"),
+    JsonSubTypes.Type(
+        value = BetaResponsesServerEventBetaResponseWsQueued::class,
+        name = "response.queued",
+    ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCustomToolCallInputWsDelta::class,
-        name = "response.custom_tool_call_input.delta"
+        name = "response.custom_tool_call_input.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone::class,
-        name = "response.custom_tool_call_input.done"
+        name = "response.custom_tool_call_input.done",
     ),
     JsonSubTypes.Type(value = BetaResponseWsError::class, name = "error"),
-    JsonSubTypes.Type(value = BetaResponseSteerAcceptedEvent::class, name = "response.steer.accepted"),
-    JsonSubTypes.Type(value = BetaResponseSteerPendingEvent::class, name = "response.steer.pending"),
+    JsonSubTypes.Type(
+        value = BetaResponseSteerAcceptedEvent::class,
+        name = "response.steer.accepted",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseSteerPendingEvent::class,
+        name = "response.steer.pending",
+    ),
     JsonSubTypes.Type(value = BetaResponseSteerFailedEvent::class, name = "response.steer.failed"),
-    JsonSubTypes.Type(value = BetaResponseInjectCreatedEvent::class, name = "response.inject.created"),
-    JsonSubTypes.Type(value = BetaResponseInjectFailedEvent::class, name = "response.inject.failed"),
-    JsonSubTypes.Type(value = BetaResponseContentPartBufferCreatedEvent::class, name = "content_part_buffer.created"),
-    JsonSubTypes.Type(value = BetaResponseContentPartBufferAppendedEvent::class, name = "content_part_buffer.appended"),
-    JsonSubTypes.Type(value = BetaResponseContentPartBufferDeletedEvent::class, name = "content_part_buffer.deleted")
+    JsonSubTypes.Type(
+        value = BetaResponseInjectCreatedEvent::class,
+        name = "response.inject.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseInjectFailedEvent::class,
+        name = "response.inject.failed",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseContentPartBufferCreatedEvent::class,
+        name = "content_part_buffer.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseContentPartBufferAppendedEvent::class,
+        name = "content_part_buffer.appended",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseContentPartBufferDeletedEvent::class,
+        name = "content_part_buffer.deleted",
+    ),
 )
 sealed interface BetaResponsesServerEvent {
-    /** A [BetaResponsesServerEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponsesServerEvent {
+    /**
+     * A [BetaResponsesServerEvent] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponsesServerEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The accepted steering submission.
- */
+/** The accepted steering submission. */
 data class BetaResponseSteerAcceptedEventSteer(
-    /**
-     * The ID assigned to the steering submission.
-     */
+    /** The ID assigned to the steering submission. */
     val id: String,
-    /**
-     * The ID of the response being steered.
-     */
-    @JsonProperty("previous_response_id") val previousResponseId: String
+    /** The ID of the response being steered. */
+    @JsonProperty("previous_response_id") val previousResponseId: String,
 ) : SdkResource()
 
 /**
- * Emitted when steering input has been validated and queued. Acceptance means the server owns the input, not that it
- * has been applied. The successor's `response.created` event is the commit point. If accepted input cannot be
- * committed, `response.steer.failed` returns it with the same steering ID. When the response stops for client-owned
- * tool output or approval, the input remains queued and `response.steer.pending` is emitted after `response.completed`.
- * Fill the pending event's…
+ * Emitted when steering input has been validated and queued. Acceptance means the server owns the
+ * input, not that it has been applied. The successor's `response.created` event is the commit
+ * point. If accepted input cannot be committed, `response.steer.failed` returns it with the same
+ * steering ID. When the response stops for client-owned tool output or approval, the input remains
+ * queued and `response.steer.pending` is emitted after `response.completed`. Fill the pending
+ * event's…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerAcceptedEvent(
-    /**
-     * The event discriminator. Always `response.steer.accepted`.
-     */
+    /** The event discriminator. Always `response.steer.accepted`. */
     val type: BetaResponseSteerAcceptedEventTypeEnum,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The accepted steering submission.
-     */
+    /** The accepted steering submission. */
     val steer: BetaResponseSteerAcceptedEventSteer,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the target response's `response.create`
-     * event supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the target response's
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The event discriminator. Always `response.steer.accepted`.
- */
+/** The event discriminator. Always `response.steer.accepted`. */
 enum class BetaResponseSteerAcceptedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER_ACCEPTED("response.steer.accepted");
 
@@ -307,41 +345,39 @@ enum class BetaResponseSteerAcceptedEventTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Queues user input to steer a response on this WebSocket connection. Input can contain text, images, and files.
- * Steering is supported only for single-agent responses on models and execution modes that support steering. Responses
- * bound to a conversation or using automatic compaction do not support steering. A `response.steer.accepted` event
- * acknowledges that the server owns the queued input, not that it has been applied. The successor's `response.created`
- * event is the commit…
+ * Queues user input to steer a response on this WebSocket connection. Input can contain text,
+ * images, and files. Steering is supported only for single-agent responses on models and execution
+ * modes that support steering. Responses bound to a conversation or using automatic compaction do
+ * not support steering. A `response.steer.accepted` event acknowledges that the server owns the
+ * queued input, not that it has been applied. The successor's `response.created` event is the
+ * commit…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerEvent(
-    /**
-     * The event discriminator. Always `response.steer`.
-     */
+    /** The event discriminator. Always `response.steer`. */
     val type: BetaResponseSteerEventTypeEnum,
-    /**
-     * The ID of the response to steer on this WebSocket connection.
-     */
+    /** The ID of the response to steer on this WebSocket connection. */
     @JsonProperty("previous_response_id") val previousResponseId: String,
     /**
-     * Input to queue for a continuation of the response. Uses the same string or input-item shape as
-     * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with
-     * the `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an
-     * array of `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles,
-     * tool outputs, and item types are not supported…
+     * Input to queue for a continuation of the response. Uses the same string or input-item shape
+     * as `response.create.input`, with a non-empty array when supplying input items. Steering
+     * accepts only messages with the `user` role. Each message may contain only `type`, `role`, and
+     * `content`, with `content` as a string or an array of `input_text`, `input_image`, and
+     * `input_file` parts. The optional `type` must be `message`. Other roles, tool outputs, and
+     * item types are not supported…
      */
-    val input: BetaResponseSteerInput
+    val input: BetaResponseSteerInput,
 ) : SdkResource(), BetaResponsesClientEvent
 
-/**
- * The event discriminator. Always `response.steer`.
- */
+/** The event discriminator. Always `response.steer`. */
 enum class BetaResponseSteerEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER("response.steer");
 
@@ -350,58 +386,47 @@ enum class BetaResponseSteerEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The steering submission that could not be committed.
- */
+/** The steering submission that could not be committed. */
 data class BetaResponseSteerFailedEventSteer(
-    /**
-     * The ID of the response that was targeted for steering.
-     */
+    /** The ID of the response that was targeted for steering. */
     @JsonProperty("previous_response_id") val previousResponseId: String,
     /**
-     * Input to queue for a continuation of the response. Uses the same string or input-item shape as
-     * `response.create.input`, with a non-empty array when supplying input items. Steering accepts only messages with
-     * the `user` role. Each message may contain only `type`, `role`, and `content`, with `content` as a string or an
-     * array of `input_text`, `input_image`, and `input_file` parts. The optional `type` must be `message`. Other roles,
-     * tool outputs, and item types are not supported…
+     * Input to queue for a continuation of the response. Uses the same string or input-item shape
+     * as `response.create.input`, with a non-empty array when supplying input items. Steering
+     * accepts only messages with the `user` role. Each message may contain only `type`, `role`, and
+     * `content`, with `content` as a string or an array of `input_text`, `input_image`, and
+     * `input_file` parts. The optional `type` must be `message`. Other roles, tool outputs, and
+     * item types are not supported…
      */
     val input: BetaResponseSteerInput,
-    /**
-     * The ID assigned to the steering submission, if one was allocated.
-     */
-    val id: String? = null
+    /** The ID assigned to the steering submission, if one was allocated. */
+    val id: String? = null,
 ) : SdkResource()
 
-/**
- * Information about why the input could not be committed.
- */
+/** Information about why the input could not be committed. */
 data class BetaResponseSteerFailedEventError(
-    /**
-     * The error type. Always `invalid_request_error`.
-     */
+    /** The error type. Always `invalid_request_error`. */
     val type: BetaResponseSteerFailedEventErrorTypeEnum,
     /**
-     * A machine-readable steering error code. Clients should handle unknown values because additional codes may be
-     * introduced. Known values include: - `response_not_found`: The target response is not available on this
-     * connection. - `invalid_input`: The event or input failed validation. - `steering_not_supported`: The model or
-     * response execution mode does not support steering. - `too_many_pending_steers`: Too much steering input is
-     * pending for the response. -…
+     * A machine-readable steering error code. Clients should handle unknown values because
+     * additional codes may be introduced. Known values include: - `response_not_found`: The target
+     * response is not available on this connection. - `invalid_input`: The event or input failed
+     * validation. - `steering_not_supported`: The model or response execution mode does not support
+     * steering. - `too_many_pending_steers`: Too much steering input is pending for the response.
+     * -…
      */
     val code: BetaResponseSteerErrorCode,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String
+    /** A human-readable description of the error. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * The error type. Always `invalid_request_error`.
- */
+/** The error type. Always `invalid_request_error`. */
 enum class BetaResponseSteerFailedEventErrorTypeEnum(@JsonValue val value: String) {
     INVALID_REQUEST_ERROR("invalid_request_error");
 
@@ -410,46 +435,38 @@ enum class BetaResponseSteerFailedEventErrorTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Emitted when steering input is rejected or cannot be committed to a successor response. Returns the original,
- * uncommitted input so the client can carry it into `response.create` when appropriate. Invalid input must be corrected
- * before retrying. Failures after acceptance include the same steering ID. Failures before an ID is allocated omit
- * `steer.id`. A lost connection or missing acknowledgement leaves the outcome unknown; it is not proof that the input
- * was rejected.
+ * Emitted when steering input is rejected or cannot be committed to a successor response. Returns
+ * the original, uncommitted input so the client can carry it into `response.create` when
+ * appropriate. Invalid input must be corrected before retrying. Failures after acceptance include
+ * the same steering ID. Failures before an ID is allocated omit `steer.id`. A lost connection or
+ * missing acknowledgement leaves the outcome unknown; it is not proof that the input was rejected.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerFailedEvent(
-    /**
-     * The event discriminator. Always `response.steer.failed`.
-     */
+    /** The event discriminator. Always `response.steer.failed`. */
     val type: BetaResponseSteerFailedEventTypeEnum,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The steering submission that could not be committed.
-     */
+    /** The steering submission that could not be committed. */
     val steer: BetaResponseSteerFailedEventSteer,
-    /**
-     * Information about why the input could not be committed.
-     */
+    /** Information about why the input could not be committed. */
     val error: BetaResponseSteerFailedEventError,
     /**
-     * The WebSocket lane that emitted this event, when the target response is available and its `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event, when the target response is available and its
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The event discriminator. Always `response.steer.failed`.
- */
+/** The event discriminator. Always `response.steer.failed`. */
 enum class BetaResponseSteerFailedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER_FAILED("response.steer.failed");
 
@@ -458,67 +475,58 @@ enum class BetaResponseSteerFailedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The steering submission that remains queued.
- */
+/** The steering submission that remains queued. */
 data class BetaResponseSteerPendingEventSteer(
-    /**
-     * The ID assigned to the steering submission.
-     */
+    /** The ID assigned to the steering submission. */
     val id: String,
-    /**
-     * The ID of the response being steered.
-     */
-    @JsonProperty("previous_response_id") val previousResponseId: String
+    /** The ID of the response being steered. */
+    @JsonProperty("previous_response_id") val previousResponseId: String,
 ) : SdkResource()
 
 /**
- * Emitted when accepted steering input remains queued after the target response completes. The server still owns the
- * input. Do not resend it. The successor's `response.created` event is the commit point. When `reason` is
- * `waiting_for_required_input`, this event follows `response.completed` while the response waits for the tool results
- * or approval decisions identified by `required_input`. Copy those stubs, fill their result fields using the ordinary
+ * Emitted when accepted steering input remains queued after the target response completes. The
+ * server still owns the input. Do not resend it. The successor's `response.created` event is the
+ * commit point. When `reason` is `waiting_for_required_input`, this event follows
+ * `response.completed` while the response waits for the tool results or approval decisions
+ * identified by `required_input`. Copy those stubs, fill their result fields using the ordinary
  * `response.create` input…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSteerPendingEvent(
-    /**
-     * The event discriminator. Always `response.steer.pending`.
-     */
+    /** The event discriminator. Always `response.steer.pending`. */
     val type: BetaResponseSteerPendingEventTypeEnum,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The steering submission that remains queued.
-     */
+    /** The steering submission that remains queued. */
     val steer: BetaResponseSteerPendingEventSteer,
     /**
-     * An extensible enum describing why accepted steering input is still queued. Clients should handle unknown values
-     * because additional reasons may be introduced. Known values include: - `waiting_for_required_input`: The response
-     * is waiting for the tool results or approval decisions identified by `required_input`.
+     * An extensible enum describing why accepted steering input is still queued. Clients should
+     * handle unknown values because additional reasons may be introduced. Known values include: -
+     * `waiting_for_required_input`: The response is waiting for the tool results or approval
+     * decisions identified by `required_input`.
      */
     val reason: BetaResponseSteerPendingReason,
     /**
-     * Input stubs identifying outstanding client-owned tool results or approval decisions. Each stub contains
-     * identifying fields only; the client supplies the result before including it in `response.create`.
+     * Input stubs identifying outstanding client-owned tool results or approval decisions. Each
+     * stub contains identifying fields only; the client supplies the result before including it in
+     * `response.create`.
      */
     @JsonProperty("required_input") val requiredInput: List<BetaResponseSteerRequiredInput>,
     /**
-     * The WebSocket lane that emitted this event. This field is present when the target response's `response.create`
-     * event supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the target response's
+     * `response.create` event supplied a `stream_id`.
      */
-    @JsonProperty("stream_id") val streamId: String? = null
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
-/**
- * The event discriminator. Always `response.steer.pending`.
- */
+/** The event discriminator. Always `response.steer.pending`. */
 enum class BetaResponseSteerPendingEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_STEER_PENDING("response.steer.pending");
 
@@ -527,14 +535,13 @@ enum class BetaResponseSteerPendingEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A piece of user-message content, including audio and video references.
- */
+/** A piece of user-message content, including audio and video references. */
 @JsonDeserialize(using = BetaResponsesUserInputContent.Deserializer::class)
 sealed interface BetaResponsesUserInputContent : BetaResponsesWebSocketUserMessageContentItem {
     /** Chooses the branch this payload is shaped like. */
@@ -545,42 +552,49 @@ sealed interface BetaResponsesUserInputContent : BetaResponsesWebSocketUserMessa
         ): BetaResponsesUserInputContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaResponsesUserInputContent>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "input_text" -> BetaInputTextContentParam::class.java
-                "input_image" -> BetaInputImageContentParamAutoParam::class.java
-                "input_file" -> BetaInputFileContentParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaResponsesUserInputContent>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "input_text" -> BetaInputTextContentParam::class.java
+                    "input_image" -> BetaInputImageContentParamAutoParam::class.java
+                    "input_file" -> BetaInputFileContentParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out BetaResponsesUserInputContent>> = listOf(
-                BetaInputTextContentParam::class.java,
-                BetaInputImageContentParamAutoParam::class.java,
-                BetaInputFileContentParam::class.java,
-                BetaInputAudioParam::class.java,
-                BetaVideoReferenceParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaResponsesUserInputContent>> =
+                listOf(
+                    BetaInputTextContentParam::class.java,
+                    BetaInputImageContentParamAutoParam::class.java,
+                    BetaInputFileContentParam::class.java,
+                    BetaInputAudioParam::class.java,
+                    BetaVideoReferenceParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [BetaResponsesUserInputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponsesUserInputContent {
+    /**
+     * A [BetaResponsesUserInputContent] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponsesUserInputContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Input for a response over WebSocket. User messages may reference temporary content buffers on this connection and
- * lane.
+ * Input for a response over WebSocket. User messages may reference temporary content buffers on
+ * this connection and lane.
  */
 @JsonDeserialize(using = BetaResponsesWebSocketInput.Deserializer::class)
 sealed interface BetaResponsesWebSocketInput {
@@ -594,48 +608,62 @@ sealed interface BetaResponsesWebSocketInput {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<BetaInputItem>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<BetaInputItem>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> BetaResponsesWebSocketInputItemListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaResponsesWebSocketInputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaResponsesWebSocketInput::class.java,
-                    "no BetaResponsesWebSocketInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    BetaResponsesWebSocketInputItemListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaResponsesWebSocketInputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaResponsesWebSocketInput::class.java,
+                        "no BetaResponsesWebSocketInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaResponsesWebSocketInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaInputItem>) : BetaResponsesWebSocketInput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaInputItem>) :
+        BetaResponsesWebSocketInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BetaResponsesWebSocketInputItemListValue(
         @get:JsonValue val value: List<BetaResponsesWebSocketInputItem>
     ) : BetaResponsesWebSocketInput
 
     companion object {
         fun of(value: String): BetaResponsesWebSocketInput = StringValue(value)
+
         fun of(value: List<BetaInputItem>): BetaResponsesWebSocketInput = ListValue(value)
+
         @JvmName("ofBetaResponsesWebSocketInputItemListValue")
-        fun of(
-            value: List<BetaResponsesWebSocketInputItem>
-        ): BetaResponsesWebSocketInput = BetaResponsesWebSocketInputItemListValue(value)
+        fun of(value: List<BetaResponsesWebSocketInputItem>): BetaResponsesWebSocketInput =
+            BetaResponsesWebSocketInputItemListValue(value)
     }
 }
 
 /**
- * An input item for a response over WebSocket, including tool audio. Only user messages may reference temporary content
- * buffers.
+ * An input item for a response over WebSocket, including tool audio. Only user messages may
+ * reference temporary content buffers.
  */
 @JsonDeserialize(using = BetaResponsesWebSocketInputItem.Deserializer::class)
 sealed interface BetaResponsesWebSocketInputItem {
@@ -647,42 +675,52 @@ sealed interface BetaResponsesWebSocketInputItem {
         ): BetaResponsesWebSocketInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaResponsesWebSocketInputItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out BetaResponsesWebSocketInputItem>> = listOf(
-                BetaResponsesWebSocketUserMessage::class.java,
-                BetaResponsesFunctionCallOutputItemParam::class.java,
-                BetaResponsesCustomToolCallOutputItemParam::class.java,
-                BetaEasyInputMessage::class.java,
-                BetaInputItem::class.java,
-                BetaVideoInputItemParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                BetaResponsesWebSocketInputItemOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out BetaResponsesWebSocketInputItem>> =
+                listOf(
+                    BetaResponsesWebSocketUserMessage::class.java,
+                    BetaResponsesFunctionCallOutputItemParam::class.java,
+                    BetaResponsesCustomToolCallOutputItemParam::class.java,
+                    BetaEasyInputMessage::class.java,
+                    BetaInputItem::class.java,
+                    BetaVideoInputItemParam::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaResponsesWebSocketInputItem::class.java,
-                    "no BetaResponsesWebSocketInputItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaResponsesWebSocketInputItem::class.java,
+                        "no BetaResponsesWebSocketInputItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val BetaResponsesWebSocketInputItemOwnedTypes: List<Pair<List<String>, Class<out BetaResponsesWebSocketInputItem>>> =
+internal val BetaResponsesWebSocketInputItemOwnedTypes:
+    List<Pair<List<String>, Class<out BetaResponsesWebSocketInputItem>>> =
     listOf(
-    listOf("name", "namespace") to BetaResponsesFunctionCallOutputItemParam::class.java,
-    listOf("phase") to BetaEasyInputMessage::class.java,
-)
+        listOf("name", "namespace") to BetaResponsesFunctionCallOutputItemParam::class.java,
+        listOf("phase") to BetaEasyInputMessage::class.java,
+    )
 
 data class BetaResponsesWebSocketStreamEvent(
     /**
-     * The WebSocket lane that emitted this event. This field is present when the originating `response.create` event
-     * supplied a `stream_id`.
+     * The WebSocket lane that emitted this event. This field is present when the originating
+     * `response.create` event supplied a `stream_id`.
      */
     @JsonProperty("stream_id") val streamId: String? = null
 ) : SdkResource()
@@ -691,203 +729,251 @@ data class BetaResponsesWebSocketStreamEvent(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponsesWebSocketStreamEventValue.Unknown::class
+    defaultImpl = BetaResponsesWebSocketStreamEventValue.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseAudioDeltaEvent::class, name = "response.audio.delta"),
     JsonSubTypes.Type(value = BetaResponseAudioDoneEvent::class, name = "response.audio.done"),
-    JsonSubTypes.Type(value = BetaResponseAudioTranscriptDeltaEvent::class, name = "response.audio.transcript.delta"),
-    JsonSubTypes.Type(value = BetaResponseAudioTranscriptDoneEvent::class, name = "response.audio.transcript.done"),
+    JsonSubTypes.Type(
+        value = BetaResponseAudioTranscriptDeltaEvent::class,
+        name = "response.audio.transcript.delta",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseAudioTranscriptDoneEvent::class,
+        name = "response.audio.transcript.done",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseCodeInterpreterCallCodeDeltaEvent::class,
-        name = "response.code_interpreter_call_code.delta"
+        name = "response.code_interpreter_call_code.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCodeInterpreterCallCodeDoneEvent::class,
-        name = "response.code_interpreter_call_code.done"
+        name = "response.code_interpreter_call_code.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCodeInterpreterCallCompletedEvent::class,
-        name = "response.code_interpreter_call.completed"
+        name = "response.code_interpreter_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCodeInterpreterCallInProgressEvent::class,
-        name = "response.code_interpreter_call.in_progress"
+        name = "response.code_interpreter_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCodeInterpreterCallInterpretingEvent::class,
-        name = "response.code_interpreter_call.interpreting"
+        name = "response.code_interpreter_call.interpreting",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCompactionCompactingStreamingEvent::class,
-        name = "response.compaction.compacting"
+        name = "response.compaction.compacting",
     ),
     JsonSubTypes.Type(value = BetaResponseCompletedEvent::class, name = "response.completed"),
-    JsonSubTypes.Type(value = BetaResponseContentPartAddedEvent::class, name = "response.content_part.added"),
-    JsonSubTypes.Type(value = BetaResponseContentPartDoneEvent::class, name = "response.content_part.done"),
+    JsonSubTypes.Type(
+        value = BetaResponseContentPartAddedEvent::class,
+        name = "response.content_part.added",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseContentPartDoneEvent::class,
+        name = "response.content_part.done",
+    ),
     JsonSubTypes.Type(value = BetaResponseCreatedEvent::class, name = "response.created"),
     JsonSubTypes.Type(
         value = BetaResponseFileSearchCallCompletedEvent::class,
-        name = "response.file_search_call.completed"
+        name = "response.file_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponseFileSearchCallInProgressEvent::class,
-        name = "response.file_search_call.in_progress"
+        name = "response.file_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponseFileSearchCallSearchingEvent::class,
-        name = "response.file_search_call.searching"
+        name = "response.file_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = BetaResponseFunctionCallArgumentsDeltaEvent::class,
-        name = "response.function_call_arguments.delta"
+        name = "response.function_call_arguments.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseFunctionCallArgumentsDoneEvent::class,
-        name = "response.function_call_arguments.done"
+        name = "response.function_call_arguments.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponseShellCallCommandAddedStreamingEvent::class,
-        name = "response.shell_call_command.added"
+        name = "response.shell_call_command.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponseShellCallCommandDeltaStreamingEvent::class,
-        name = "response.shell_call_command.delta"
+        name = "response.shell_call_command.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseShellCallCommandDoneStreamingEvent::class,
-        name = "response.shell_call_command.done"
+        name = "response.shell_call_command.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponseShellCallOutputContentDeltaStreamingEvent::class,
-        name = "response.shell_call_output_content.delta"
+        name = "response.shell_call_output_content.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseShellCallOutputContentDoneStreamingEvent::class,
-        name = "response.shell_call_output_content.done"
+        name = "response.shell_call_output_content.done",
     ),
     JsonSubTypes.Type(value = BetaResponseInProgressEvent::class, name = "response.in_progress"),
     JsonSubTypes.Type(value = BetaResponseFailedEvent::class, name = "response.failed"),
     JsonSubTypes.Type(value = BetaResponseIncompleteEvent::class, name = "response.incomplete"),
-    JsonSubTypes.Type(value = BetaResponseOutputItemAddedEvent::class, name = "response.output_item.added"),
-    JsonSubTypes.Type(value = BetaResponseOutputItemDoneEvent::class, name = "response.output_item.done"),
+    JsonSubTypes.Type(
+        value = BetaResponseOutputItemAddedEvent::class,
+        name = "response.output_item.added",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseOutputItemDoneEvent::class,
+        name = "response.output_item.done",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseReasoningSummaryPartAddedEvent::class,
-        name = "response.reasoning_summary_part.added"
+        name = "response.reasoning_summary_part.added",
     ),
     JsonSubTypes.Type(
         value = BetaResponseReasoningSummaryPartDoneEvent::class,
-        name = "response.reasoning_summary_part.done"
+        name = "response.reasoning_summary_part.done",
     ),
     JsonSubTypes.Type(
         value = BetaResponseReasoningSummaryTextDeltaEvent::class,
-        name = "response.reasoning_summary_text.delta"
+        name = "response.reasoning_summary_text.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseReasoningSummaryTextDoneEvent::class,
-        name = "response.reasoning_summary_text.done"
+        name = "response.reasoning_summary_text.done",
     ),
-    JsonSubTypes.Type(value = BetaResponseReasoningTextDeltaEvent::class, name = "response.reasoning_text.delta"),
-    JsonSubTypes.Type(value = BetaResponseReasoningTextDoneEvent::class, name = "response.reasoning_text.done"),
-    JsonSubTypes.Type(value = BetaResponseRefusalDeltaEvent::class, name = "response.refusal.delta"),
+    JsonSubTypes.Type(
+        value = BetaResponseReasoningTextDeltaEvent::class,
+        name = "response.reasoning_text.delta",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseReasoningTextDoneEvent::class,
+        name = "response.reasoning_text.done",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseRefusalDeltaEvent::class,
+        name = "response.refusal.delta",
+    ),
     JsonSubTypes.Type(value = BetaResponseRefusalDoneEvent::class, name = "response.refusal.done"),
-    JsonSubTypes.Type(value = BetaResponseTextDeltaEvent::class, name = "response.output_text.delta"),
+    JsonSubTypes.Type(
+        value = BetaResponseTextDeltaEvent::class,
+        name = "response.output_text.delta",
+    ),
     JsonSubTypes.Type(value = BetaResponseTextDoneEvent::class, name = "response.output_text.done"),
     JsonSubTypes.Type(
         value = BetaResponseWebSearchCallCompletedEvent::class,
-        name = "response.web_search_call.completed"
+        name = "response.web_search_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponseWebSearchCallInProgressEvent::class,
-        name = "response.web_search_call.in_progress"
+        name = "response.web_search_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponseWebSearchCallSearchingEvent::class,
-        name = "response.web_search_call.searching"
+        name = "response.web_search_call.searching",
     ),
     JsonSubTypes.Type(
         value = BetaResponseImageGenCallCompletedEvent::class,
-        name = "response.image_generation_call.completed"
+        name = "response.image_generation_call.completed",
     ),
     JsonSubTypes.Type(
         value = BetaResponseImageGenCallGeneratingEvent::class,
-        name = "response.image_generation_call.generating"
+        name = "response.image_generation_call.generating",
     ),
     JsonSubTypes.Type(
         value = BetaResponseImageGenCallInProgressEvent::class,
-        name = "response.image_generation_call.in_progress"
+        name = "response.image_generation_call.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponseImageGenCallPartialImageEvent::class,
-        name = "response.image_generation_call.partial_image"
+        name = "response.image_generation_call.partial_image",
     ),
     JsonSubTypes.Type(
         value = BetaResponseMCPCallArgumentsDeltaEvent::class,
-        name = "response.mcp_call_arguments.delta"
+        name = "response.mcp_call_arguments.delta",
     ),
-    JsonSubTypes.Type(value = BetaResponseMCPCallArgumentsDoneEvent::class, name = "response.mcp_call_arguments.done"),
-    JsonSubTypes.Type(value = BetaResponseMCPCallCompletedEvent::class, name = "response.mcp_call.completed"),
-    JsonSubTypes.Type(value = BetaResponseMCPCallFailedEvent::class, name = "response.mcp_call.failed"),
-    JsonSubTypes.Type(value = BetaResponseMCPCallInProgressEvent::class, name = "response.mcp_call.in_progress"),
+    JsonSubTypes.Type(
+        value = BetaResponseMCPCallArgumentsDoneEvent::class,
+        name = "response.mcp_call_arguments.done",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseMCPCallCompletedEvent::class,
+        name = "response.mcp_call.completed",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseMCPCallFailedEvent::class,
+        name = "response.mcp_call.failed",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseMCPCallInProgressEvent::class,
+        name = "response.mcp_call.in_progress",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseMCPListToolsCompletedEvent::class,
-        name = "response.mcp_list_tools.completed"
+        name = "response.mcp_list_tools.completed",
     ),
-    JsonSubTypes.Type(value = BetaResponseMCPListToolsFailedEvent::class, name = "response.mcp_list_tools.failed"),
+    JsonSubTypes.Type(
+        value = BetaResponseMCPListToolsFailedEvent::class,
+        name = "response.mcp_list_tools.failed",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseMCPListToolsInProgressEvent::class,
-        name = "response.mcp_list_tools.in_progress"
+        name = "response.mcp_list_tools.in_progress",
     ),
     JsonSubTypes.Type(
         value = BetaResponseOutputTextAnnotationAddedEvent::class,
-        name = "response.output_text.annotation.added"
+        name = "response.output_text.annotation.added",
     ),
     JsonSubTypes.Type(value = BetaResponseQueuedEvent::class, name = "response.queued"),
     JsonSubTypes.Type(
         value = BetaResponseCustomToolCallInputDeltaEvent::class,
-        name = "response.custom_tool_call_input.delta"
+        name = "response.custom_tool_call_input.delta",
     ),
     JsonSubTypes.Type(
         value = BetaResponseCustomToolCallInputDoneEvent::class,
-        name = "response.custom_tool_call_input.done"
-    )
+        name = "response.custom_tool_call_input.done",
+    ),
 )
 sealed interface BetaResponsesWebSocketStreamEventValue {
-    /** A [BetaResponsesWebSocketStreamEventValue] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponsesWebSocketStreamEventValue {
+    /**
+     * A [BetaResponsesWebSocketStreamEventValue] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponsesWebSocketStreamEventValue {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * A user message with text, images, files, audio, video references, or temporary content buffers. Buffer references are
- * only accepted over WebSocket, in the content of a user message.
+ * A user message with text, images, files, audio, video references, or temporary content buffers.
+ * Buffer references are only accepted over WebSocket, in the content of a user message.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsesWebSocketUserMessage(
     val role: BetaResponsesWebSocketUserMessageRoleEnum,
     val content: BetaResponsesWebSocketUserMessageContent,
     val type: BetaResponsesWebSocketUserMessageTypeEnum? = null,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The status of the item, populated when items are returned via API.
-     */
-    val status: BetaResponsesWebSocketUserMessageStatusEnum? = null
+    /** The status of the item, populated when items are returned via API. */
+    val status: BetaResponsesWebSocketUserMessageStatusEnum? = null,
 ) : SdkResource(), BetaResponsesWebSocketInputItem
 
-class BetaResponsesWebSocketUserMessageRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaResponsesWebSocketUserMessageRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaResponsesWebSocketUserMessageRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -895,7 +981,8 @@ class BetaResponsesWebSocketUserMessageRoleEnum private constructor(
         @JvmField val USER = BetaResponsesWebSocketUserMessageRoleEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaResponsesWebSocketUserMessageRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaResponsesWebSocketUserMessageRoleEnum(value)
     }
 }
 
@@ -907,20 +994,20 @@ enum class BetaResponsesWebSocketUserMessageTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item, populated when items are returned via API.
- */
-class BetaResponsesWebSocketUserMessageStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item, populated when items are returned via API. */
+class BetaResponsesWebSocketUserMessageStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaResponsesWebSocketUserMessageStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -930,7 +1017,8 @@ class BetaResponsesWebSocketUserMessageStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaResponsesWebSocketUserMessageStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaResponsesWebSocketUserMessageStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaResponsesWebSocketUserMessageStatusEnum(value)
     }
 }
 
@@ -945,31 +1033,42 @@ sealed interface BetaResponsesWebSocketUserMessageContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<BetaResponsesWebSocketUserMessageContentItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<BetaResponsesWebSocketUserMessageContentItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaResponsesWebSocketUserMessageContent::class.java,
-                    "no BetaResponsesWebSocketUserMessageContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaResponsesWebSocketUserMessageContent::class.java,
+                        "no BetaResponsesWebSocketUserMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : BetaResponsesWebSocketUserMessageContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        BetaResponsesWebSocketUserMessageContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<BetaResponsesWebSocketUserMessageContentItem>
     ) : BetaResponsesWebSocketUserMessageContent
 
     companion object {
         fun of(value: String): BetaResponsesWebSocketUserMessageContent = StringValue(value)
+
         fun of(
             value: List<BetaResponsesWebSocketUserMessageContentItem>
         ): BetaResponsesWebSocketUserMessageContent = ListValue(value)

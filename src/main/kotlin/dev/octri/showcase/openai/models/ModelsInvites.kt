@@ -9,24 +9,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class InviteProjectsItem(
-    /**
-     * Project's public ID
-     */
+    /** Project's public ID */
     val id: String,
-    /**
-     * Project membership role
-     */
-    val role: InviteProjectsItemRoleEnum
+    /** Project membership role */
+    val role: InviteProjectsItemRoleEnum,
 ) : SdkResource()
 
-/**
- * Project membership role
- */
-class InviteProjectsItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InviteProjectsItemRoleEnum && value == other.value
+/** Project membership role */
+class InviteProjectsItemRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InviteProjectsItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -35,55 +30,34 @@ class InviteProjectsItemRoleEnum private constructor(
         @JvmField val OWNER = InviteProjectsItemRoleEnum("owner")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteProjectsItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteProjectsItemRoleEnum(value)
     }
 }
 
-/**
- * Represents an individual `invite` to the organization.
- */
+/** Represents an individual `invite` to the organization. */
 data class Invite(
-    /**
-     * The object type, which is always `organization.invite`
-     */
+    /** The object type, which is always `organization.invite` */
     @JsonProperty("object") val `object`: InviteObjectEnum,
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The email address of the individual to whom the invite was sent
-     */
+    /** The email address of the individual to whom the invite was sent */
     val email: String,
-    /**
-     * `owner` or `reader`
-     */
+    /** `owner` or `reader` */
     val role: InviteRoleEnum,
-    /**
-     * `accepted`,`expired`, or `pending`
-     */
+    /** `accepted`,`expired`, or `pending` */
     val status: InviteStatusEnum,
-    /**
-     * The Unix timestamp (in seconds) of when the invite was sent.
-     */
+    /** The Unix timestamp (in seconds) of when the invite was sent. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The projects that were granted membership upon acceptance of the invite.
-     */
+    /** The projects that were granted membership upon acceptance of the invite. */
     val projects: List<InviteProjectsItem>,
-    /**
-     * The Unix timestamp (in seconds) of when the invite expires.
-     */
+    /** The Unix timestamp (in seconds) of when the invite expires. */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) of when the invite was accepted.
-     */
-    @JsonProperty("accepted_at") val acceptedAt: Long? = null
+    /** The Unix timestamp (in seconds) of when the invite was accepted. */
+    @JsonProperty("accepted_at") val acceptedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.invite`
- */
+/** The object type, which is always `organization.invite` */
 enum class InviteObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_INVITE("organization.invite");
 
@@ -92,19 +66,18 @@ enum class InviteObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * `owner` or `reader`
- */
-class InviteRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** `owner` or `reader` */
+class InviteRoleEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InviteRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,18 +86,17 @@ class InviteRoleEnum private constructor(
         @JvmField val READER = InviteRoleEnum("reader")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteRoleEnum(value)
     }
 }
 
-/**
- * `accepted`,`expired`, or `pending`
- */
-class InviteStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** `accepted`,`expired`, or `pending` */
+class InviteStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InviteStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,22 +106,19 @@ class InviteStatusEnum private constructor(
         @JvmField val PENDING = InviteStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteStatusEnum(value)
     }
 }
 
 data class InviteDeleteResponse(
-    /**
-     * The object type, which is always `organization.invite.deleted`
-     */
+    /** The object type, which is always `organization.invite.deleted` */
     @JsonProperty("object") val `object`: InviteDeleteResponseObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.invite.deleted`
- */
+/** The object type, which is always `organization.invite.deleted` */
 enum class InviteDeleteResponseObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_INVITE_DELETED("organization.invite.deleted");
 
@@ -158,34 +127,25 @@ enum class InviteDeleteResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class InviteListResponse(
-    /**
-     * The object type, which is always `list`
-     */
+    /** The object type, which is always `list` */
     @JsonProperty("object") val `object`: InviteListResponseObjectEnum,
     val data: List<Invite>,
-    /**
-     * The `has_more` property is used for pagination to indicate there are additional results.
-     */
+    /** The `has_more` property is used for pagination to indicate there are additional results. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The first `invite_id` in the retrieved `list`
-     */
+    /** The first `invite_id` in the retrieved `list` */
     @JsonProperty("first_id") val firstId: String? = null,
-    /**
-     * The last `invite_id` in the retrieved `list`
-     */
-    @JsonProperty("last_id") val lastId: String? = null
+    /** The last `invite_id` in the retrieved `list` */
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`
- */
+/** The object type, which is always `list` */
 enum class InviteListResponseObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -194,30 +154,26 @@ enum class InviteListResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class InviteRequestProjectsItem(
-    /**
-     * Project's public ID
-     */
+    /** Project's public ID */
     val id: String,
-    /**
-     * Project membership role
-     */
-    val role: InviteRequestProjectsItemRoleEnum
+    /** Project membership role */
+    val role: InviteRequestProjectsItemRoleEnum,
 ) : SdkResource()
 
-/**
- * Project membership role
- */
-class InviteRequestProjectsItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InviteRequestProjectsItemRoleEnum && value == other.value
+/** Project membership role */
+class InviteRequestProjectsItemRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InviteRequestProjectsItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,35 +182,32 @@ class InviteRequestProjectsItemRoleEnum private constructor(
         @JvmField val OWNER = InviteRequestProjectsItemRoleEnum("owner")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteRequestProjectsItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteRequestProjectsItemRoleEnum(value)
     }
 }
 
 data class InviteRequest(
-    /**
-     * Send an email to this address
-     */
+    /** Send an email to this address */
     val email: String,
-    /**
-     * `owner` or `reader`
-     */
+    /** `owner` or `reader` */
     val role: InviteRequestRoleEnum,
     /**
-     * An array of projects to which membership is granted at the same time the org invite is accepted. If omitted, the
-     * user will be invited to the default project for compatibility with legacy behavior. If empty list is passed, the
-     * user will not be invited to any projects, including the default one.
+     * An array of projects to which membership is granted at the same time the org invite is
+     * accepted. If omitted, the user will be invited to the default project for compatibility with
+     * legacy behavior. If empty list is passed, the user will not be invited to any projects,
+     * including the default one.
      */
-    val projects: List<InviteRequestProjectsItem>? = null
+    val projects: List<InviteRequestProjectsItem>? = null,
 ) : SdkResource()
 
-/**
- * `owner` or `reader`
- */
-class InviteRequestRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InviteRequestRoleEnum && value == other.value
+/** `owner` or `reader` */
+class InviteRequestRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InviteRequestRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -263,6 +216,7 @@ class InviteRequestRoleEnum private constructor(
         @JvmField val OWNER = InviteRequestRoleEnum("owner")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InviteRequestRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InviteRequestRoleEnum(value)
     }
 }

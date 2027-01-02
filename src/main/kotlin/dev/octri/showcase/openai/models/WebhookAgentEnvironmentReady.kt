@@ -9,34 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Sent when a prewarmed OpenAI-hosted environment finishes setup before being attached to a session.
+ * Sent when a prewarmed OpenAI-hosted environment finishes setup before being attached to a
+ * session.
  */
 data class WebhookAgentEnvironmentReady(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.environment.ready`.
-     */
+    /** The event type. Always `agent.environment.ready`. */
     val type: WebhookAgentEnvironmentReadyTypeEnum,
-    /**
-     * Identifies the environment whose lifecycle changed.
-     */
-    val data: AgentEnvironmentEvent
+    /** Identifies the environment whose lifecycle changed. */
+    val data: AgentEnvironmentEvent,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.environment.ready`.
- */
+/** The event type. Always `agent.environment.ready`. */
 enum class WebhookAgentEnvironmentReadyTypeEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT_READY("agent.environment.ready");
 
@@ -45,7 +34,8 @@ enum class WebhookAgentEnvironmentReadyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

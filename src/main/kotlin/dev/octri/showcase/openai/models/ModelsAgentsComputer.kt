@@ -21,23 +21,15 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A browser screenshot emitted by the model during computer use.
- */
+/** A browser screenshot emitted by the model during computer use. */
 data class ComputerScreenshotResource(
-    /**
-     * The content type. Always `computer_screenshot`.
-     */
+    /** The content type. Always `computer_screenshot`. */
     val type: ComputerScreenshotResourceTypeEnum,
-    /**
-     * The complete JPEG image as a base64 data URL.
-     */
-    @JsonProperty("image_url") val imageUrl: String
+    /** The complete JPEG image as a base64 data URL. */
+    @JsonProperty("image_url") val imageUrl: String,
 ) : SdkResource()
 
-/**
- * The content type. Always `computer_screenshot`.
- */
+/** The content type. Always `computer_screenshot`. */
 enum class ComputerScreenshotResourceTypeEnum(@JsonValue val value: String) {
     COMPUTER_SCREENSHOT("computer_screenshot");
 
@@ -46,8 +38,9 @@ enum class ComputerScreenshotResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -55,60 +48,54 @@ enum class ComputerScreenshotResourceTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ComputerUseApprovalRequestKindResource.Unknown::class
+    defaultImpl = ComputerUseApprovalRequestKindResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ComputerUseApprovalRequestKindResourceBrowserAuthentication::class,
-        name = "browser_authentication"
+        name = "browser_authentication",
     ),
     JsonSubTypes.Type(
         value = ComputerUseApprovalRequestKindResourceBrowserOriginAccess::class,
-        name = "browser_origin_access"
-    )
+        name = "browser_origin_access",
+    ),
 )
 sealed interface ComputerUseApprovalRequestKindResource {
-    /** A [ComputerUseApprovalRequestKindResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ComputerUseApprovalRequestKindResource {
+    /**
+     * A [ComputerUseApprovalRequestKindResource] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ComputerUseApprovalRequestKindResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A registered form awaiting the application's response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A registered form awaiting the application's response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalRequestKindResourceBrowserAuthentication(
-    /**
-     * The type of the object. Always `browser_authentication`.
-     */
+    /** The type of the object. Always `browser_authentication`. */
     val type: ComputerUseApprovalRequestKindResourceBrowserAuthenticationTypeEnum,
-    /**
-     * Why the agent needs the user to sign in.
-     */
+    /** Why the agent needs the user to sign in. */
     @get:JsonInclude val reason: String?,
-    /**
-     * The registered form or frame origin where values will be entered.
-     */
+    /** The registered form or frame origin where values will be entered. */
     @get:JsonInclude @JsonProperty("credential_origin") val credentialOrigin: String?,
-    /**
-     * Controls to render. All submitted values are sensitive.
-     */
+    /** Controls to render. All submitted values are sensitive. */
     val fields: List<BrowserAuthenticationFieldResource>,
-    /**
-     * Sign-in methods. Empty for a plain form.
-     */
-    val options: List<BrowserAuthenticationOptionResource>
+    /** Sign-in methods. Empty for a plain form. */
+    val options: List<BrowserAuthenticationOptionResource>,
 ) : SdkResource(), ComputerUseApprovalRequestKindResource
 
-/**
- * The type of the object. Always `browser_authentication`.
- */
-enum class ComputerUseApprovalRequestKindResourceBrowserAuthenticationTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `browser_authentication`. */
+enum class ComputerUseApprovalRequestKindResourceBrowserAuthenticationTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -116,34 +103,28 @@ enum class ComputerUseApprovalRequestKindResourceBrowserAuthenticationTypeEnum(@
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A browser origin awaiting the application's approval decision.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A browser origin awaiting the application's approval decision. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
-    /**
-     * The type of the object. Always `browser_origin_access`.
-     */
+    /** The type of the object. Always `browser_origin_access`. */
     val type: ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeEnum,
-    /**
-     * The browser's explanation for this request, or null when unavailable.
-     */
+    /** The browser's explanation for this request, or null when unavailable. */
     @get:JsonInclude val reason: String?,
-    /**
-     * The origin the browser needs permission to access.
-     */
-    val origin: String
+    /** The origin the browser needs permission to access. */
+    val origin: String,
 ) : SdkResource(), ComputerUseApprovalRequestKindResource
 
-/**
- * The type of the object. Always `browser_origin_access`.
- */
-enum class ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `browser_origin_access`. */
+enum class ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_ORIGIN_ACCESS("browser_origin_access");
 
     override fun toString() = value
@@ -151,8 +132,9 @@ enum class ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -160,36 +142,45 @@ enum class ComputerUseApprovalRequestKindResourceBrowserOriginAccessTypeEnum(@Js
     use = JsonTypeInfo.Id.NAME,
     property = "action",
     visible = true,
-    defaultImpl = ComputerUseApprovalResponseKindResource.Unknown::class
+    defaultImpl = ComputerUseApprovalResponseKindResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource::class,
-        name = "submit"
+        name = "submit",
     ),
     JsonSubTypes.Type(
         value = ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource::class,
-        name = "cancel"
-    )
+        name = "cancel",
+    ),
 )
 sealed interface ComputerUseApprovalResponseKindResource {
-    /** A [ComputerUseApprovalResponseKindResource] whose `action` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ComputerUseApprovalResponseKindResource {
+    /**
+     * A [ComputerUseApprovalResponseKindResource] whose `action` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ComputerUseApprovalResponseKindResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("action").asText()
+        val tag: String
+            get() = raw.path("action").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
     val type: ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceTypeEnum,
-    val action: ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceActionEnum
+    val action:
+        ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceActionEnum,
 ) : SdkResource(), ComputerUseApprovalResponseKindResource
 
-enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceTypeEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -197,12 +188,15 @@ enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelRes
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceActionEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceActionEnum(
+    @JsonValue val value: String
+) {
     CANCEL("cancel");
 
     override fun toString() = value
@@ -210,22 +204,25 @@ enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelRes
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
     val type: ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceTypeEnum,
-    val action: ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceActionEnum,
-    /**
-     * The chosen sign-in method, or null when no options were offered.
-     */
-    @get:JsonInclude @JsonProperty("selected_option") val selectedOption: String?
+    val action:
+        ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceActionEnum,
+    /** The chosen sign-in method, or null when no options were offered. */
+    @get:JsonInclude @JsonProperty("selected_option") val selectedOption: String?,
 ) : SdkResource(), ComputerUseApprovalResponseKindResource
 
-enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceTypeEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -233,12 +230,15 @@ enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitRes
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceActionEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceActionEnum(
+    @JsonValue val value: String
+) {
     SUBMIT("submit");
 
     override fun toString() = value
@@ -246,8 +246,9 @@ enum class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitRes
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -261,33 +262,42 @@ sealed interface ComputerUseApprovalResponseParam {
         ): ComputerUseApprovalResponseParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ComputerUseApprovalResponseParam>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "browser_origin_access" -> ComputerUseApprovalResponseParamBrowserOriginAccessParam::class.java
-                "browser_authentication" -> ComputerUseApprovalResponseParamBrowserAuthentication::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out ComputerUseApprovalResponseParam>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "browser_origin_access" ->
+                        ComputerUseApprovalResponseParamBrowserOriginAccessParam::class.java
+                    "browser_authentication" ->
+                        ComputerUseApprovalResponseParamBrowserAuthentication::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ComputerUseApprovalResponseParam>> = listOf(
-                ComputerUseApprovalResponseParamBrowserOriginAccessParam::class.java,
-                ComputerUseApprovalResponseParamBrowserAuthentication::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ComputerUseApprovalResponseParam>> =
+                listOf(
+                    ComputerUseApprovalResponseParamBrowserOriginAccessParam::class.java,
+                    ComputerUseApprovalResponseParamBrowserAuthentication::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [ComputerUseApprovalResponseParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ComputerUseApprovalResponseParam {
+    /**
+     * A [ComputerUseApprovalResponseParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ComputerUseApprovalResponseParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -295,33 +305,46 @@ sealed interface ComputerUseApprovalResponseParam {
     use = JsonTypeInfo.Id.NAME,
     property = "action",
     visible = true,
-    defaultImpl = ComputerUseApprovalResponseParamBrowserAuthentication.Unknown::class
+    defaultImpl = ComputerUseApprovalResponseParamBrowserAuthentication.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam::class, name = "submit"),
-    JsonSubTypes.Type(value = ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam::class, name = "cancel")
+    JsonSubTypes.Type(
+        value = ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam::class,
+        name = "submit",
+    ),
+    JsonSubTypes.Type(
+        value = ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam::class,
+        name = "cancel",
+    ),
 )
-sealed interface ComputerUseApprovalResponseParamBrowserAuthentication : ComputerUseApprovalResponseParam {
+sealed interface ComputerUseApprovalResponseParamBrowserAuthentication :
+    ComputerUseApprovalResponseParam {
     /**
-     * A [ComputerUseApprovalResponseParamBrowserAuthentication] whose `action` names no branch this SDK knows, kept as
-     * received.
+     * A [ComputerUseApprovalResponseParamBrowserAuthentication] whose `action` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ComputerUseApprovalResponseParamBrowserAuthentication {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        ComputerUseApprovalResponseParamBrowserAuthentication {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("action").asText()
+        val tag: String
+            get() = raw.path("action").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam(
     val type: ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamTypeEnum,
-    val action: ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamActionEnum
+    val action: ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamActionEnum,
 ) : SdkResource(), ComputerUseApprovalResponseParamBrowserAuthentication
 
-enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamTypeEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -329,12 +352,15 @@ enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamTypeE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamActionEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamActionEnum(
+    @JsonValue val value: String
+) {
     CANCEL("cancel");
 
     override fun toString() = value
@@ -342,36 +368,40 @@ enum class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamActio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam(
     val type: ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamTypeEnum,
     val action: ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamActionEnum,
     /**
-     * Values for up to six active fields in the required action. The submitted field-value mapping and selected option
-     * must fit within 120 KiB of JSON.
+     * Values for up to six active fields in the required action. The submitted field-value mapping
+     * and selected option must fit within 120 KiB of JSON.
      */
     val fields: List<BrowserAuthenticationFieldValueParam>,
-    /**
-     * The chosen method. Required when the required action contains options.
-     */
+    /** The chosen method. Required when the required action contains options. */
     @JsonProperty("selected_option") val selectedOption: String? = null,
     /**
      * The fields to send as null, such as
-     * `ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam::selectedOption`. Any other null is left out.
+     * `ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam::selectedOption`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam, Any?>> = emptySet()
+    val clear:
+        Set<KProperty1<ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam, Any?>> =
+        emptySet(),
 ) : SdkResource(), ComputerUseApprovalResponseParamBrowserAuthentication {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamTypeEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_AUTHENTICATION("browser_authentication");
 
     override fun toString() = value
@@ -379,12 +409,15 @@ enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamTypeE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamActionEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamActionEnum(
+    @JsonValue val value: String
+) {
     SUBMIT("submit");
 
     override fun toString() = value
@@ -392,21 +425,23 @@ enum class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamActio
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalResponseParamBrowserOriginAccessParam(
     val type: ComputerUseApprovalResponseParamBrowserOriginAccessParamTypeEnum,
-    /**
-     * Whether to allow, deny, or cancel the requested origin access.
-     */
-    val decision: BrowserOriginAccessDecisionParam
+    /** Whether to allow, deny, or cancel the requested origin access. */
+    val decision: BrowserOriginAccessDecisionParam,
 ) : SdkResource(), ComputerUseApprovalResponseParam
 
-enum class ComputerUseApprovalResponseParamBrowserOriginAccessParamTypeEnum(@JsonValue val value: String) {
+enum class ComputerUseApprovalResponseParamBrowserOriginAccessParamTypeEnum(
+    @JsonValue val value: String
+) {
     BROWSER_ORIGIN_ACCESS("browser_origin_access");
 
     override fun toString() = value
@@ -414,19 +449,19 @@ enum class ComputerUseApprovalResponseParamBrowserOriginAccessParamTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The user's decision for a browser origin access request.
- */
-class BrowserOriginAccessDecisionParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BrowserOriginAccessDecisionParam && value == other.value
+/** The user's decision for a browser origin access request. */
+class BrowserOriginAccessDecisionParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BrowserOriginAccessDecisionParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -436,6 +471,7 @@ class BrowserOriginAccessDecisionParam private constructor(
         @JvmField val CANCEL = BrowserOriginAccessDecisionParam("cancel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BrowserOriginAccessDecisionParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = BrowserOriginAccessDecisionParam(value)
     }
 }

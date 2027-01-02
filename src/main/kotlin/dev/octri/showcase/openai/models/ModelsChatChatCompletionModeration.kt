@@ -12,42 +12,27 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Moderation results or errors for the request input and generated output.
- */
+/** Moderation results or errors for the request input and generated output. */
 data class ChatCompletionModeration(
-    /**
-     * Moderation for the request input.
-     */
+    /** Moderation for the request input. */
     val input: ChatCompletionModerationInput,
-    /**
-     * Moderation for the generated output.
-     */
-    val output: ChatCompletionModerationOutput
+    /** Moderation for the generated output. */
+    val output: ChatCompletionModerationOutput,
 ) : SdkResource()
 
-/**
- * An error produced while attempting moderation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An error produced while attempting moderation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionModerationError(
-    /**
-     * The object type, which is always `error`.
-     */
+    /** The object type, which is always `error`. */
     val type: ChatCompletionModerationErrorTypeEnum,
-    /**
-     * The error code.
-     */
+    /** The error code. */
     val code: String,
-    /**
-     * The error message.
-     */
-    val message: String
+    /** The error message. */
+    val message: String,
 ) : SdkResource(), ChatCompletionModerationInput, ChatCompletionModerationOutput
 
-/**
- * The object type, which is always `error`.
- */
+/** The object type, which is always `error`. */
 enum class ChatCompletionModerationErrorTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -56,81 +41,79 @@ enum class ChatCompletionModerationErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Moderation for the request input.
- */
+/** Moderation for the request input. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ChatCompletionModerationInput.Unknown::class
+    defaultImpl = ChatCompletionModerationInput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ChatCompletionModerationResults::class, name = "moderation_results"),
-    JsonSubTypes.Type(value = ChatCompletionModerationError::class, name = "error")
+    JsonSubTypes.Type(value = ChatCompletionModerationError::class, name = "error"),
 )
 sealed interface ChatCompletionModerationInput {
-    /** A [ChatCompletionModerationInput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ChatCompletionModerationInput {
+    /**
+     * A [ChatCompletionModerationInput] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ChatCompletionModerationInput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Moderation for the generated output.
- */
+/** Moderation for the generated output. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ChatCompletionModerationOutput.Unknown::class
+    defaultImpl = ChatCompletionModerationOutput.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ChatCompletionModerationResults::class, name = "moderation_results"),
-    JsonSubTypes.Type(value = ChatCompletionModerationError::class, name = "error")
+    JsonSubTypes.Type(value = ChatCompletionModerationError::class, name = "error"),
 )
 sealed interface ChatCompletionModerationOutput {
-    /** A [ChatCompletionModerationOutput] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ChatCompletionModerationOutput {
+    /**
+     * A [ChatCompletionModerationOutput] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ChatCompletionModerationOutput {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Successful moderation results for the request input or generated output.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Successful moderation results for the request input or generated output. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionModerationResults(
-    /**
-     * The object type, which is always `moderation_results`.
-     */
+    /** The object type, which is always `moderation_results`. */
     val type: ChatCompletionModerationResultsTypeEnum,
-    /**
-     * The moderation model used to generate the results.
-     */
+    /** The moderation model used to generate the results. */
     val model: String,
-    /**
-     * A list of moderation results.
-     */
-    val results: List<ModerationResultBody>
+    /** A list of moderation results. */
+    val results: List<ModerationResultBody>,
 ) : SdkResource(), ChatCompletionModerationInput, ChatCompletionModerationOutput
 
-/**
- * The object type, which is always `moderation_results`.
- */
+/** The object type, which is always `moderation_results`. */
 enum class ChatCompletionModerationResultsTypeEnum(@JsonValue val value: String) {
     MODERATION_RESULTS("moderation_results");
 
@@ -139,7 +122,8 @@ enum class ChatCompletionModerationResultsTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

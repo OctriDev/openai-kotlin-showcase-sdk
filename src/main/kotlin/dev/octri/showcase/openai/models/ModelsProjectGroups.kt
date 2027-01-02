@@ -9,53 +9,31 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Request payload for granting a group access to a project.
- */
+/** Request payload for granting a group access to a project. */
 data class InviteProjectGroupBody(
-    /**
-     * Identifier of the group to add to the project.
-     */
+    /** Identifier of the group to add to the project. */
     @JsonProperty("group_id") val groupId: String,
-    /**
-     * Identifier of the project role to grant to the group.
-     */
-    val role: String
+    /** Identifier of the project role to grant to the group. */
+    val role: String,
 ) : SdkResource()
 
-/**
- * Details about a group's membership in a project.
- */
+/** Details about a group's membership in a project. */
 data class ProjectGroup(
-    /**
-     * Always `project.group`.
-     */
+    /** Always `project.group`. */
     @JsonProperty("object") val `object`: ProjectGroupObjectEnum,
-    /**
-     * Identifier of the project.
-     */
+    /** Identifier of the project. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * Identifier of the group that has access to the project.
-     */
+    /** Identifier of the group that has access to the project. */
     @JsonProperty("group_id") val groupId: String,
-    /**
-     * Display name of the group.
-     */
+    /** Display name of the group. */
     @JsonProperty("group_name") val groupName: String,
-    /**
-     * The type of the group.
-     */
+    /** The type of the group. */
     @JsonProperty("group_type") val groupType: ProjectGroupGroupTypeEnum,
-    /**
-     * Unix timestamp (in seconds) when the group was granted project access.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** Unix timestamp (in seconds) when the group was granted project access. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
-/**
- * Always `project.group`.
- */
+/** Always `project.group`. */
 enum class ProjectGroupObjectEnum(@JsonValue val value: String) {
     PROJECT_GROUP("project.group");
 
@@ -64,19 +42,19 @@ enum class ProjectGroupObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of the group.
- */
-class ProjectGroupGroupTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectGroupGroupTypeEnum && value == other.value
+/** The type of the group. */
+class ProjectGroupGroupTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectGroupGroupTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -85,27 +63,20 @@ class ProjectGroupGroupTypeEnum private constructor(
         @JvmField val TENANT_GROUP = ProjectGroupGroupTypeEnum("tenant_group")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectGroupGroupTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectGroupGroupTypeEnum(value)
     }
 }
 
-/**
- * Confirmation payload returned after removing a group from a project.
- */
+/** Confirmation payload returned after removing a group from a project. */
 data class ProjectGroupDeletedResource(
-    /**
-     * Always `project.group.deleted`.
-     */
+    /** Always `project.group.deleted`. */
     @JsonProperty("object") val `object`: ProjectGroupDeletedResourceObjectEnum,
-    /**
-     * Whether the group membership in the project was removed.
-     */
-    val deleted: Boolean
+    /** Whether the group membership in the project was removed. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `project.group.deleted`.
- */
+/** Always `project.group.deleted`. */
 enum class ProjectGroupDeletedResourceObjectEnum(@JsonValue val value: String) {
     PROJECT_GROUP_DELETED("project.group.deleted");
 
@@ -114,36 +85,25 @@ enum class ProjectGroupDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of groups that have access to a project.
- */
+/** Paginated list of groups that have access to a project. */
 data class ProjectGroupListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: ProjectGroupListResourceObjectEnum,
-    /**
-     * Project group memberships returned in the current page.
-     */
+    /** Project group memberships returned in the current page. */
     val data: List<ProjectGroup>,
-    /**
-     * Whether additional project group memberships are available.
-     */
+    /** Whether additional project group memberships are available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Cursor to fetch the next page of results, or `null` when there are no more results.
-     */
-    @get:JsonInclude val next: String?
+    /** Cursor to fetch the next page of results, or `null` when there are no more results. */
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class ProjectGroupListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -152,7 +112,8 @@ enum class ProjectGroupListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

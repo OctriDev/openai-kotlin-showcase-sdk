@@ -15,27 +15,30 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * Use a JSON schema for structured output or text to return to plain text.
- */
+/** Use a JSON schema for structured output or text to return to plain text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseConfigurationUpdateTextFormat.Unknown::class
+    defaultImpl = ResponseConfigurationUpdateTextFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseFormatText::class, name = "text"),
-    JsonSubTypes.Type(value = TextResponseFormatJsonSchema::class, name = "json_schema")
+    JsonSubTypes.Type(value = TextResponseFormatJsonSchema::class, name = "json_schema"),
 )
 sealed interface ResponseConfigurationUpdateTextFormat {
-    /** A [ResponseConfigurationUpdateTextFormat] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseConfigurationUpdateTextFormat {
+    /**
+     * A [ResponseConfigurationUpdateTextFormat] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseConfigurationUpdateTextFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -53,42 +56,51 @@ sealed interface ResponsePromptVariablesValue {
         ): ResponsePromptVariablesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ResponsePromptVariablesValue>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "input_text" -> InputTextContent::class.java
-                "input_image" -> InputImageContent::class.java
-                "input_file" -> InputFileContent::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out ResponsePromptVariablesValue>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "input_text" -> InputTextContent::class.java
+                    "input_image" -> InputImageContent::class.java
+                    "input_file" -> InputFileContent::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ResponsePromptVariablesValue>> = listOf(
-                InputTextContent::class.java,
-                InputImageContent::class.java,
-                InputFileContent::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ResponsePromptVariablesValue>> =
+                listOf(
+                    InputTextContent::class.java,
+                    InputImageContent::class.java,
+                    InputFileContent::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
                 else -> Unknown(node)
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ResponsePromptVariablesValue
 
     companion object {
         fun of(value: String): ResponsePromptVariablesValue = StringValue(value)
     }
 
-    /** A [ResponsePromptVariablesValue] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponsePromptVariablesValue {
+    /**
+     * A [ResponsePromptVariablesValue] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponsePromptVariablesValue {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

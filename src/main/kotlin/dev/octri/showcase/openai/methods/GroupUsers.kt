@@ -24,16 +24,16 @@ import kotlinx.coroutines.flow.Flow
 object GroupUsers {
 
     /**
-     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response, and
-     * use `limit` and `order` to control the page size and sort direction.
+     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+     * previous response, and use `limit` and `order` to control the page size and sort direction.
      *
      * Lists the users assigned to a group.
      *
      * @param groupId The ID of the group to inspect.
-     * @param limit A limit on the number of users to be returned. Limit can range
-     *   between 0 and 1000, and the default is 100.
-     * @param after A cursor for use in pagination. Provide the ID of the last user
-     *   from the previous list response to retrieve the next page.
+     * @param limit A limit on the number of users to be returned. Limit can range between 0 and
+     *   1000, and the default is 100.
+     * @param after A cursor for use in pagination. Provide the ID of the last user from the
+     *   previous list response to retrieve the next page.
      * @param order Specifies the sort order of users in the list.
      */
     suspend fun listGroupUsers(
@@ -42,19 +42,23 @@ object GroupUsers {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserListResource {
-        return listGroupUsersWithRawResponse(clientConfig, groupId, limit, after, order, options).data
+        return listGroupUsersWithRawResponse(clientConfig, groupId, limit, after, order, options)
+            .data
     }
 
-    /** [listGroupUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listGroupUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listGroupUsersWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -66,35 +70,37 @@ object GroupUsers {
                 "/organization/groups/${SdkClient.encodePathSegment(groupId, name = "group_id")}" +
                     "/users",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listGroupUsers",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "502" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "502" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a previous response, and
-     * use `limit` and `order` to control the page size and sort direction.
+     * Lists the users assigned to a group. Use `after` to continue from the last user ID in a
+     * previous response, and use `limit` and `order` to control the page size and sort direction.
      *
      * Lists the users assigned to a group.
      *
      * @param groupId The ID of the group to inspect.
-     * @param limit A limit on the number of users to be returned. Limit can range
-     *   between 0 and 1000, and the default is 100.
-     * @param after A cursor for use in pagination. Provide the ID of the last user
-     *   from the previous list response to retrieve the next page.
+     * @param limit A limit on the number of users to be returned. Limit can range between 0 and
+     *   1000, and the default is 100.
+     * @param after A cursor for use in pagination. Provide the ID of the last user from the
+     *   previous list response to retrieve the next page.
      * @param order Specifies the sort order of users in the list.
      */
     fun listGroupUsersPaginated(
@@ -103,7 +109,7 @@ object GroupUsers {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GroupUser> =
         sdkItems(listGroupUsersPages(clientConfig, groupId, limit, after, order, options))
 
@@ -114,18 +120,20 @@ object GroupUsers {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupUsersOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<UserListResource, GroupUser>> = sdkPages(after) { position ->
-        val answer = listGroupUsers(clientConfig, groupId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<UserListResource, GroupUser>> =
+        sdkPages(after) { position ->
+            val answer = listGroupUsers(clientConfig, groupId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and identify the target group with
-     * `group_id`. A 200 response confirms the group and user IDs associated with the membership.
+     * Adds a user to a group in the organization. Provide the user’s ID in `user_id` and identify
+     * the target group with `group_id`. A 200 response confirms the group and user IDs associated
+     * with the membership.
      *
      * Adds a user to a group.
      *
@@ -136,17 +144,20 @@ object GroupUsers {
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupUserAssignment {
         return addGroupUserWithRawResponse(clientConfig, groupId, userId, options).data
     }
 
-    /** [addGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun addGroupUserWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupUserAssignment> {
         return SdkClient.request<GroupUserAssignment>(
             SdkClient.RequestSpec(
@@ -157,20 +168,21 @@ object GroupUsers {
                 body = SdkClient.bodyMap("user_id" to userId),
                 operationId = "addGroupUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to identify the group
-     * membership to inspect.
+     * Retrieves a user who belongs to an organization group. Use `group_id` and `user_id` to
+     * identify the group membership to inspect.
      *
      * Retrieves a user in a group.
      *
@@ -181,17 +193,20 @@ object GroupUsers {
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupMemberUser {
         return retrieveGroupUserWithRawResponse(clientConfig, groupId, userId, options).data
     }
 
-    /** [retrieveGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveGroupUserWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupMemberUser> {
         return SdkClient.request<GroupMemberUser>(
             SdkClient.RequestSpec(
@@ -201,19 +216,21 @@ object GroupUsers {
                 config = clientConfig,
                 operationId = "retrieveGroupUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes a user’s membership from a group in the organization. Use `group_id` and `user_id` to identify the group
-     * membership to remove. A 200 response confirms that the membership was deleted.
+     * Removes a user’s membership from a group in the organization. Use `group_id` and `user_id` to
+     * identify the group membership to remove. A 200 response confirms that the membership was
+     * deleted.
      *
      * Removes a user from a group.
      *
@@ -224,17 +241,20 @@ object GroupUsers {
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupUserDeletedResource {
         return removeGroupUserWithRawResponse(clientConfig, groupId, userId, options).data
     }
 
-    /** [removeGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeGroupUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun removeGroupUserWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupUserDeletedResource> {
         return SdkClient.request<GroupUserDeletedResource>(
             SdkClient.RequestSpec(
@@ -244,15 +264,15 @@ object GroupUsers {
                 config = clientConfig,
                 operationId = "removeGroupUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

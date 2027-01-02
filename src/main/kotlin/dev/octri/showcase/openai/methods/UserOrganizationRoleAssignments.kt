@@ -27,8 +27,8 @@ object UserOrganizationRoleAssignments {
      *
      * @param userId The ID of the user to inspect.
      * @param limit A limit on the number of organization role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing organization roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing organization roles.
      * @param order Sort order for the returned organization roles.
      */
     suspend fun listUserRoleAssignments(
@@ -37,13 +37,22 @@ object UserOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleListResource {
-        return listUserRoleAssignmentsWithRawResponse(clientConfig, userId, limit, after, order, options).data
+        return listUserRoleAssignmentsWithRawResponse(
+                clientConfig,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listUserRoleAssignments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listUserRoleAssignments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listUserRoleAssignmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,7 +60,7 @@ object UserOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -63,19 +72,21 @@ object UserOrganizationRoleAssignments {
                 "/organization/users/${SdkClient.encodePathSegment(userId, name = "user_id")}" +
                     "/roles",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listUserRoleAssignments",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -85,8 +96,8 @@ object UserOrganizationRoleAssignments {
      *
      * @param userId The ID of the user to inspect.
      * @param limit A limit on the number of organization role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing organization roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing organization roles.
      * @param order Sort order for the returned organization roles.
      */
     fun listUserRoleAssignmentsPaginated(
@@ -95,7 +106,7 @@ object UserOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssignedRoleDetails> =
         sdkItems(listUserRoleAssignmentsPages(clientConfig, userId, limit, after, order, options))
 
@@ -106,14 +117,16 @@ object UserOrganizationRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> = sdkPages(after) { position ->
-        val answer = listUserRoleAssignments(clientConfig, userId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> =
+        sdkPages(after) { position ->
+            val answer =
+                listUserRoleAssignments(clientConfig, userId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Assigns an organization role to a user within the organization.
@@ -125,17 +138,20 @@ object UserOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserRoleAssignment {
         return assignUserRoleWithRawResponse(clientConfig, userId, roleId, options).data
     }
 
-    /** [assignUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [assignUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun assignUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserRoleAssignment> {
         return SdkClient.request<UserRoleAssignment>(
             SdkClient.RequestSpec(
@@ -146,12 +162,13 @@ object UserOrganizationRoleAssignments {
                 body = SdkClient.bodyMap("role_id" to roleId),
                 operationId = "assignUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -166,17 +183,20 @@ object UserOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedRoleDetails {
         return retrieveUserRoleWithRawResponse(clientConfig, userId, roleId, options).data
     }
 
-    /** [retrieveUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveUserRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssignedRoleDetails> {
         return SdkClient.request<AssignedRoleDetails>(
             SdkClient.RequestSpec(
@@ -186,12 +206,13 @@ object UserOrganizationRoleAssignments {
                 config = clientConfig,
                 operationId = "retrieveUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -206,17 +227,20 @@ object UserOrganizationRoleAssignments {
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedRoleAssignmentResource {
         return unassignUserRoleWithRawResponse(clientConfig, userId, roleId, options).data
     }
 
-    /** [unassignUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unassignUserRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun unassignUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedRoleAssignmentResource> {
         return SdkClient.request<DeletedRoleAssignmentResource>(
             SdkClient.RequestSpec(
@@ -226,14 +250,14 @@ object UserOrganizationRoleAssignments {
                 config = clientConfig,
                 operationId = "unassignUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

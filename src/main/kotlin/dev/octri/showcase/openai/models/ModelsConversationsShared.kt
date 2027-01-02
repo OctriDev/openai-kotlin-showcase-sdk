@@ -16,29 +16,20 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AdditionalTools(
-    /**
-     * The type of the item. Always `additional_tools`.
-     */
+    /** The type of the item. Always `additional_tools`. */
     val type: AdditionalToolsTypeEnum,
-    /**
-     * The unique ID of the additional tools item.
-     */
+    /** The unique ID of the additional tools item. */
     val id: String,
-    /**
-     * The role that provided the additional tools.
-     */
+    /** The role that provided the additional tools. */
     val role: MessageRole,
-    /**
-     * The additional tool definitions made available at this item.
-     */
-    val tools: List<ReplayTool>
+    /** The additional tool definitions made available at this item. */
+    val tools: List<ReplayTool>,
 ) : SdkResource(), ConversationItem, ItemResource, OutputItem, ItemField
 
-/**
- * The type of the item. Always `additional_tools`.
- */
+/** The type of the item. Always `additional_tools`. */
 enum class AdditionalToolsTypeEnum(@JsonValue val value: String) {
     ADDITIONAL_TOOLS("additional_tools");
 
@@ -47,16 +38,17 @@ enum class AdditionalToolsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class MessageRole private constructor(
-    @get:JsonValue val value: String,
-) {
+class MessageRole private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MessageRole && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -71,36 +63,31 @@ class MessageRole private constructor(
         @JvmField val TOOL = MessageRole("tool")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageRole(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AdditionalToolsItemParam(
-    /**
-     * The item type. Always `additional_tools`.
-     */
+    /** The item type. Always `additional_tools`. */
     val type: AdditionalToolsItemParamTypeEnum,
-    /**
-     * The role that provided the additional tools. Only `developer` is supported.
-     */
+    /** The role that provided the additional tools. Only `developer` is supported. */
     val role: AdditionalToolsItemParamRoleEnum,
-    /**
-     * A list of additional tools made available at this item.
-     */
+    /** A list of additional tools made available at this item. */
     val tools: List<ReplayTool>,
     val id: String? = null,
-    /** The fields to send as null, such as `AdditionalToolsItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AdditionalToolsItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AdditionalToolsItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AdditionalToolsItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `additional_tools`.
- */
+/** The item type. Always `additional_tools`. */
 enum class AdditionalToolsItemParamTypeEnum(@JsonValue val value: String) {
     ADDITIONAL_TOOLS("additional_tools");
 
@@ -109,14 +96,13 @@ enum class AdditionalToolsItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role that provided the additional tools. Only `developer` is supported.
- */
+/** The role that provided the additional tools. Only `developer` is supported. */
 enum class AdditionalToolsItemParamRoleEnum(@JsonValue val value: String) {
     DEVELOPER("developer");
 
@@ -125,46 +111,32 @@ enum class AdditionalToolsItemParamRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool call that applies file diffs by creating, deleting, or updating files.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool call that applies file diffs by creating, deleting, or updating files. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApplyPatchToolCall(
-    /**
-     * The type of the item. Always `apply_patch_call`.
-     */
+    /** The type of the item. Always `apply_patch_call`. */
     val type: ApplyPatchToolCallTypeEnum,
-    /**
-     * The unique ID of the apply patch tool call. Populated when this item is returned via API.
-     */
+    /** The unique ID of the apply patch tool call. Populated when this item is returned via API. */
     val id: String,
-    /**
-     * The unique ID of the apply patch tool call generated by the model.
-     */
+    /** The unique ID of the apply patch tool call generated by the model. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The status of the apply patch tool call. One of `in_progress` or `completed`.
-     */
+    /** The status of the apply patch tool call. One of `in_progress` or `completed`. */
     val status: ApplyPatchCallStatus,
-    /**
-     * One of the create_file, delete_file, or update_file operations applied via apply_patch.
-     */
+    /** One of the create_file, delete_file, or update_file operations applied via apply_patch. */
     val operation: ApplyPatchToolCallOperation,
     val caller: ToolCallCaller? = null,
-    /**
-     * The ID of the entity that created this tool call.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The ID of the entity that created this tool call. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), ConversationItem, ItemResource, OutputItem, ItemField
 
-/**
- * The type of the item. Always `apply_patch_call`.
- */
+/** The type of the item. Always `apply_patch_call`. */
 enum class ApplyPatchToolCallTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH_CALL("apply_patch_call");
 
@@ -173,16 +145,18 @@ enum class ApplyPatchToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ApplyPatchCallStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApplyPatchCallStatus && value == other.value
+class ApplyPatchCallStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApplyPatchCallStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -191,44 +165,35 @@ class ApplyPatchCallStatus private constructor(
         @JvmField val COMPLETED = ApplyPatchCallStatus("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApplyPatchCallStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApplyPatchCallStatus(value)
     }
 }
 
-/**
- * A tool call representing a request to create, delete, or update files using diff patches.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool call representing a request to create, delete, or update files using diff patches. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApplyPatchToolCallItemParam(
-    /**
-     * The type of the item. Always `apply_patch_call`.
-     */
+    /** The type of the item. Always `apply_patch_call`. */
     val type: ApplyPatchToolCallItemParamTypeEnum,
-    /**
-     * The unique ID of the apply patch tool call generated by the model.
-     */
+    /** The unique ID of the apply patch tool call generated by the model. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The status of the apply patch tool call. One of `in_progress` or `completed`.
-     */
+    /** The status of the apply patch tool call. One of `in_progress` or `completed`. */
     val status: ApplyPatchCallStatusParam,
-    /**
-     * The specific create, delete, or update instruction for the apply_patch tool call.
-     */
+    /** The specific create, delete, or update instruction for the apply_patch tool call. */
     val operation: ApplyPatchOperationParam,
     val id: String? = null,
     val caller: ToolCallCallerParam? = null,
-    /** The fields to send as null, such as `ApplyPatchToolCallItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ApplyPatchToolCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ApplyPatchToolCallItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ApplyPatchToolCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `apply_patch_call`.
- */
+/** The type of the item. Always `apply_patch_call`. */
 enum class ApplyPatchToolCallItemParamTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH_CALL("apply_patch_call");
 
@@ -237,19 +202,19 @@ enum class ApplyPatchToolCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Status values reported for apply_patch tool calls.
- */
-class ApplyPatchCallStatusParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApplyPatchCallStatusParam && value == other.value
+/** Status values reported for apply_patch tool calls. */
+class ApplyPatchCallStatusParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApplyPatchCallStatusParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -258,42 +223,33 @@ class ApplyPatchCallStatusParam private constructor(
         @JvmField val COMPLETED = ApplyPatchCallStatusParam("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApplyPatchCallStatusParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApplyPatchCallStatusParam(value)
     }
 }
 
-/**
- * The output emitted by an apply patch tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output emitted by an apply patch tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApplyPatchToolCallOutput(
-    /**
-     * The type of the item. Always `apply_patch_call_output`.
-     */
+    /** The type of the item. Always `apply_patch_call_output`. */
     val type: ApplyPatchToolCallOutputTypeEnum,
     /**
-     * The unique ID of the apply patch tool call output. Populated when this item is returned via API.
+     * The unique ID of the apply patch tool call output. Populated when this item is returned via
+     * API.
      */
     val id: String,
-    /**
-     * The unique ID of the apply patch tool call generated by the model.
-     */
+    /** The unique ID of the apply patch tool call generated by the model. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The status of the apply patch tool call output. One of `completed` or `failed`.
-     */
+    /** The status of the apply patch tool call output. One of `completed` or `failed`. */
     val status: ApplyPatchCallOutputStatus,
     val caller: ToolCallCaller? = null,
     val output: String? = null,
-    /**
-     * The ID of the entity that created this tool call output.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The ID of the entity that created this tool call output. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), ConversationItem, ItemResource, OutputItem, ItemField
 
-/**
- * The type of the item. Always `apply_patch_call_output`.
- */
+/** The type of the item. Always `apply_patch_call_output`. */
 enum class ApplyPatchToolCallOutputTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH_CALL_OUTPUT("apply_patch_call_output");
 
@@ -302,16 +258,18 @@ enum class ApplyPatchToolCallOutputTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ApplyPatchCallOutputStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApplyPatchCallOutputStatus && value == other.value
+class ApplyPatchCallOutputStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApplyPatchCallOutputStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -320,41 +278,35 @@ class ApplyPatchCallOutputStatus private constructor(
         @JvmField val FAILED = ApplyPatchCallOutputStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApplyPatchCallOutputStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApplyPatchCallOutputStatus(value)
     }
 }
 
-/**
- * The streamed output emitted by an apply patch tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The streamed output emitted by an apply patch tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ApplyPatchToolCallOutputItemParam(
-    /**
-     * The type of the item. Always `apply_patch_call_output`.
-     */
+    /** The type of the item. Always `apply_patch_call_output`. */
     val type: ApplyPatchToolCallOutputItemParamTypeEnum,
-    /**
-     * The unique ID of the apply patch tool call generated by the model.
-     */
+    /** The unique ID of the apply patch tool call generated by the model. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The status of the apply patch tool call output. One of `completed` or `failed`.
-     */
+    /** The status of the apply patch tool call output. One of `completed` or `failed`. */
     val status: ApplyPatchCallOutputStatusParam,
     val id: String? = null,
     val caller: ToolCallCallerParam? = null,
     val output: String? = null,
-    /** The fields to send as null, such as `ApplyPatchToolCallOutputItemParam::id`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `ApplyPatchToolCallOutputItemParam::id`. Any other null
+     * is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ApplyPatchToolCallOutputItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<ApplyPatchToolCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `apply_patch_call_output`.
- */
+/** The type of the item. Always `apply_patch_call_output`. */
 enum class ApplyPatchToolCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH_CALL_OUTPUT("apply_patch_call_output");
 
@@ -363,19 +315,19 @@ enum class ApplyPatchToolCallOutputItemParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Outcome values reported for apply_patch tool call outputs.
- */
-class ApplyPatchCallOutputStatusParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApplyPatchCallOutputStatusParam && value == other.value
+/** Outcome values reported for apply_patch tool call outputs. */
+class ApplyPatchCallOutputStatusParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApplyPatchCallOutputStatusParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -384,50 +336,44 @@ class ApplyPatchCallOutputStatusParam private constructor(
         @JvmField val FAILED = ApplyPatchCallOutputStatusParam("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApplyPatchCallOutputStatusParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApplyPatchCallOutputStatusParam(value)
     }
 }
 
-/**
- * A tool call to run code.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A tool call to run code. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeInterpreterToolCall(
-    /**
-     * The type of the code interpreter tool call. Always `code_interpreter_call`.
-     */
+    /** The type of the code interpreter tool call. Always `code_interpreter_call`. */
     val type: CodeInterpreterToolCallTypeEnum,
-    /**
-     * The unique ID of the code interpreter tool call.
-     */
+    /** The unique ID of the code interpreter tool call. */
     val id: String,
     /**
-     * The status of the code interpreter tool call. Valid values are `in_progress`, `completed`, `incomplete`,
-     * `interpreting`, and `failed`.
+     * The status of the code interpreter tool call. Valid values are `in_progress`, `completed`,
+     * `incomplete`, `interpreting`, and `failed`.
      */
     val status: CodeInterpreterToolCallStatusEnum,
-    /**
-     * The ID of the container used to run the code.
-     */
+    /** The ID of the container used to run the code. */
     @JsonProperty("container_id") val containerId: String,
     @get:JsonInclude val code: String?,
     /**
-     * The outputs generated by the code interpreter, such as logs or images. Can be null if no outputs are available.
+     * The outputs generated by the code interpreter, such as logs or images. Can be null if no
+     * outputs are available.
      */
-    @get:JsonInclude val outputs: List<CodeInterpreterToolCallOutputsItem>?
-) : SdkResource(),
-ConversationItem,
-Item,
-ItemResource,
-OutputItem,
-ItemField,
-ConversationInputItem,
-ConversationInputItemRequest,
-ItemRequest
+    @get:JsonInclude val outputs: List<CodeInterpreterToolCallOutputsItem>?,
+) :
+    SdkResource(),
+    ConversationItem,
+    Item,
+    ItemResource,
+    OutputItem,
+    ItemField,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    ItemRequest
 
-/**
- * The type of the code interpreter tool call. Always `code_interpreter_call`.
- */
+/** The type of the code interpreter tool call. Always `code_interpreter_call`. */
 enum class CodeInterpreterToolCallTypeEnum(@JsonValue val value: String) {
     CODE_INTERPRETER_CALL("code_interpreter_call");
 
@@ -436,20 +382,22 @@ enum class CodeInterpreterToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of the code interpreter tool call. Valid values are `in_progress`, `completed`, `incomplete`,
- * `interpreting`, and `failed`.
+ * The status of the code interpreter tool call. Valid values are `in_progress`, `completed`,
+ * `incomplete`, `interpreting`, and `failed`.
  */
-class CodeInterpreterToolCallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeInterpreterToolCallStatusEnum && value == other.value
+class CodeInterpreterToolCallStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeInterpreterToolCallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -461,36 +409,26 @@ class CodeInterpreterToolCallStatusEnum private constructor(
         @JvmField val FAILED = CodeInterpreterToolCallStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeInterpreterToolCallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeInterpreterToolCallStatusEnum(value)
     }
 }
 
-/**
- * A compaction item generated by the `v1/responses/compact` API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A compaction item generated by the `v1/responses/compact` API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CompactionBody(
-    /**
-     * The type of the item. Always `compaction`.
-     */
+    /** The type of the item. Always `compaction`. */
     val type: CompactionBodyTypeEnum,
-    /**
-     * The unique ID of the compaction item.
-     */
+    /** The unique ID of the compaction item. */
     val id: String,
-    /**
-     * The encrypted content that was produced by compaction.
-     */
+    /** The encrypted content that was produced by compaction. */
     @JsonProperty("encrypted_content") val encryptedContent: String,
-    /**
-     * The identifier of the actor that created the item.
-     */
-    @JsonProperty("created_by") val createdBy: String? = null
+    /** The identifier of the actor that created the item. */
+    @JsonProperty("created_by") val createdBy: String? = null,
 ) : SdkResource(), ConversationItem, ItemResource, OutputItem, ItemField
 
-/**
- * The type of the item. Always `compaction`.
- */
+/** The type of the item. Always `compaction`. */
 enum class CompactionBodyTypeEnum(@JsonValue val value: String) {
     COMPACTION("compaction");
 
@@ -499,36 +437,31 @@ enum class CompactionBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A compaction item generated by the `v1/responses/compact` API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A compaction item generated by the `v1/responses/compact` API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CompactionSummaryItemParam(
-    /**
-     * The type of the item. Always `compaction`.
-     */
+    /** The type of the item. Always `compaction`. */
     val type: CompactionSummaryItemParamTypeEnum,
-    /**
-     * The encrypted content of the compaction summary.
-     */
+    /** The encrypted content of the compaction summary. */
     @JsonProperty("encrypted_content") val encryptedContent: String,
     val id: String? = null,
-    /** The fields to send as null, such as `CompactionSummaryItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CompactionSummaryItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CompactionSummaryItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CompactionSummaryItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `compaction`.
- */
+/** The type of the item. Always `compaction`. */
 enum class CompactionSummaryItemParamTypeEnum(@JsonValue val value: String) {
     COMPACTION("compaction");
 
@@ -537,32 +470,34 @@ enum class CompactionSummaryItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Compacts the current context. Must be the final input item.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Compacts the current context. Must be the final input item. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CompactionTriggerItemParam(
-    /**
-     * The type of the item. Always `compaction_trigger`.
-     */
+    /** The type of the item. Always `compaction_trigger`. */
     val type: CompactionTriggerItemParamTypeEnum,
     val id: String? = null,
-    /** The fields to send as null, such as `CompactionTriggerItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CompactionTriggerItemParam, Any?>> = emptySet()
-) : SdkResource(), InputItem, ConversationInputItem, ConversationInputItemRequest, InputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `CompactionTriggerItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CompactionTriggerItemParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    InputItem,
+    ConversationInputItem,
+    ConversationInputItemRequest,
+    InputItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `compaction_trigger`.
- */
+/** The type of the item. Always `compaction_trigger`. */
 enum class CompactionTriggerItemParamTypeEnum(@JsonValue val value: String) {
     COMPACTION_TRIGGER("compaction_trigger");
 
@@ -571,46 +506,37 @@ enum class CompactionTriggerItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The output of a computer tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The output of a computer tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerCallOutputItemParam(
-    /**
-     * The ID of the computer tool call that produced the output.
-     */
+    /** The ID of the computer tool call that produced the output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The type of the computer tool call output. Always `computer_call_output`.
-     */
+    /** The type of the computer tool call output. Always `computer_call_output`. */
     val type: ComputerCallOutputItemParamTypeEnum,
-    /**
-     * A computer screenshot image used with the computer use tool.
-     */
+    /** A computer screenshot image used with the computer use tool. */
     val output: ComputerScreenshotImage,
     val id: String? = null,
-    /**
-     * The safety checks reported by the API that have been acknowledged by the developer.
-     */
+    /** The safety checks reported by the API that have been acknowledged by the developer. */
     @JsonProperty("acknowledged_safety_checks")
     val acknowledgedSafetyChecks: List<ComputerCallSafetyCheckParam>? = null,
     val status: FunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `ComputerCallOutputItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerCallOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerCallOutputItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerCallOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem, ConversationInputItemRequest, ItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the computer tool call output. Always `computer_call_output`.
- */
+/** The type of the computer tool call output. Always `computer_call_output`. */
 enum class ComputerCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     COMPUTER_CALL_OUTPUT("computer_call_output");
 
@@ -619,16 +545,18 @@ enum class ComputerCallOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class FunctionCallItemStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FunctionCallItemStatus && value == other.value
+class FunctionCallItemStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FunctionCallItemStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -638,6 +566,7 @@ class FunctionCallItemStatus private constructor(
         @JvmField val INCOMPLETE = FunctionCallItemStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FunctionCallItemStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = FunctionCallItemStatus(value)
     }
 }

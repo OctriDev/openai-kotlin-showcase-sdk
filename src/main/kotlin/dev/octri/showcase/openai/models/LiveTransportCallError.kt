@@ -9,15 +9,11 @@ import dev.octri.showcase.openai.SdkResource
 
 data class LiveTransportCallError(
     val type: LiveTransportCallErrorTypeEnum,
-    /**
-     * The call setup failure code.
-     */
+    /** The call setup failure code. */
     val code: String,
     val message: String,
-    /**
-     * The parameter related to the error, if any. Empty when no parameter applies.
-     */
-    val param: String? = null
+    /** The parameter related to the error, if any. Empty when no parameter applies. */
+    val param: String? = null,
 ) : SdkResource()
 
 enum class LiveTransportCallErrorTypeEnum(@JsonValue val value: String) {
@@ -28,7 +24,8 @@ enum class LiveTransportCallErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

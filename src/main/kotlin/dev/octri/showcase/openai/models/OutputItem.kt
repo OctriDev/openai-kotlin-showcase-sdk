@@ -11,7 +11,12 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = OutputItem.Unknown::class)
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = OutputItem.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = OutputMessage::class, name = "message"),
     JsonSubTypes.Type(value = FileSearchToolCall::class, name = "file_search_call"),
@@ -42,20 +47,25 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     JsonSubTypes.Type(value = MCPApprovalRequest::class, name = "mcp_approval_request"),
     JsonSubTypes.Type(value = MCPApprovalResponseResource::class, name = "mcp_approval_response"),
     JsonSubTypes.Type(value = CustomToolCall::class, name = "custom_tool_call"),
-    JsonSubTypes.Type(value = CustomToolCallOutputResource::class, name = "custom_tool_call_output"),
+    JsonSubTypes.Type(
+        value = CustomToolCallOutputResource::class,
+        name = "custom_tool_call_output",
+    ),
     JsonSubTypes.Type(value = VideoMetadataCall::class, name = "video_metadata_call"),
     JsonSubTypes.Type(value = VideoMetadataCallOutput::class, name = "video_metadata_call_output"),
     JsonSubTypes.Type(value = VideoReadCall::class, name = "video_read_call"),
     JsonSubTypes.Type(value = VideoReadCallOutput::class, name = "video_read_call_output"),
-    JsonSubTypes.Type(value = ResponseConfigurationUpdate::class, name = "configuration_update")
+    JsonSubTypes.Type(value = ResponseConfigurationUpdate::class, name = "configuration_update"),
 )
 sealed interface OutputItem {
     /** A [OutputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : OutputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : OutputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

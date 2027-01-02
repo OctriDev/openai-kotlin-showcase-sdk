@@ -9,36 +9,24 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class MemoryNoteList(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: MemoryNoteListObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<MemoryNoteMetadataResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class MemoryNoteListObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -47,8 +35,9 @@ enum class MemoryNoteListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -57,7 +46,7 @@ data class MemoryNoteMetadataResource(
     val path: String,
     val revision: Long,
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("updated_at") val updatedAt: Long
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
 data class MemoryNoteResource(
@@ -66,20 +55,16 @@ data class MemoryNoteResource(
     val content: String,
     val revision: Long,
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("updated_at") val updatedAt: Long
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
 data class MemoryStoreList(
     @JsonProperty("object") val `object`: MemoryStoreListObjectEnum,
     val data: List<MemoryStoreResource>,
-    /**
-     * Pass this cursor as page to continue scanning. Null means the scan is complete.
-     */
+    /** Pass this cursor as page to continue scanning. Null means the scan is complete. */
     @get:JsonInclude val next: String?,
-    /**
-     * More candidates remain to check. A page can contain fewer than limit results or be empty.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** More candidates remain to check. A page can contain fewer than limit results or be empty. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class MemoryStoreListObjectEnum(@JsonValue val value: String) {
@@ -90,8 +75,9 @@ enum class MemoryStoreListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -99,5 +85,5 @@ data class MemoryStoreResource(
     val id: String,
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude val name: String?,
-    @get:JsonInclude val metadata: Map<String, String>?
+    @get:JsonInclude val metadata: Map<String, String>?,
 ) : SdkResource()

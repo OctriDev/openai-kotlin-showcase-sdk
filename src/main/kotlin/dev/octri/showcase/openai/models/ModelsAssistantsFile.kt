@@ -9,28 +9,26 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * The ranking options for the file search. If not specified, the file search tool will use the `auto` ranker and a
- * score_threshold of 0. See the file search tool documentation for more information.
+ * The ranking options for the file search. If not specified, the file search tool will use the
+ * `auto` ranker and a score_threshold of 0. See the file search tool documentation for more
+ * information.
  */
 data class FileSearchRankingOptions(
     /**
-     * The score threshold for the file search. All values must be a floating point number between 0 and 1.
+     * The score threshold for the file search. All values must be a floating point number between 0
+     * and 1.
      */
     @JsonProperty("score_threshold") val scoreThreshold: Double,
-    /**
-     * The ranker to use for the file search. If not specified will use the `auto` ranker.
-     */
-    val ranker: FileSearchRanker? = null
+    /** The ranker to use for the file search. If not specified will use the `auto` ranker. */
+    val ranker: FileSearchRanker? = null,
 ) : SdkResource()
 
-/**
- * The ranker to use for the file search. If not specified will use the `auto` ranker.
- */
-class FileSearchRanker private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The ranker to use for the file search. If not specified will use the `auto` ranker. */
+class FileSearchRanker private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is FileSearchRanker && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,6 +37,7 @@ class FileSearchRanker private constructor(
         @JvmField val DEFAULT_2024_08_21 = FileSearchRanker("default_2024_08_21")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FileSearchRanker(value)
+        @JvmStatic
+        fun fromValue(value: String) = FileSearchRanker(value)
     }
 }

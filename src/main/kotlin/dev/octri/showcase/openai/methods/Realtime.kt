@@ -63,269 +63,276 @@ import kotlin.reflect.KProperty1
 object Realtime {
 
     /**
-     * When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`. Set
-     * `noise_reduction` to `null` to turn off input audio noise reduction. Noise reduction filters audio added to the
-     * input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD and turn detection
-     * accuracy (reducing false positives) and model performance by improving perception of the input audio.
+     * When you supply a `noise_reduction` object, you must set `type` to `near_field` or
+     * `far_field`. Set `noise_reduction` to `null` to turn off input audio noise reduction. Noise
+     * reduction filters audio added to the input audio buffer before it is sent to VAD and the
+     * model. Filtering the audio can improve VAD and turn detection accuracy (reducing false
+     * positives) and model performance by improving perception of the input audio.
      */
     data class RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
         /**
-         * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
-         * far-field microphones such as laptop or conference room microphones.
+         * Type of noise reduction. `near_field` is for close-talking microphones such as
+         * headphones, `far_field` is for far-field microphones such as laptop or conference room
+         * microphones.
          */
         val type: NoiseReductionType? = null,
         /**
-         * Input noise suppression strength. Higher values apply more suppression. Defaults to 1 when noise reduction is
-         * first enabled. Omitting strength from a session update preserves the current strength.
+         * Input noise suppression strength. Higher values apply more suppression. Defaults to 1
+         * when noise reduction is first enabled. Omitting strength from a session update preserves
+         * the current strength.
          */
-        val strength: RealtimeNoiseReductionStrength? = null
+        val strength: RealtimeNoiseReductionStrength? = null,
     ) : SdkResource()
 
     /**
-     * Leave turn detection at its default for automatic replies. The example uses manual turns for live transcription.
-     * Send `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
+     * Leave turn detection at its default for automatic replies. The example uses manual turns for
+     * live transcription. Send `input_audio_buffer.commit` after each turn, then `response.create`
+     * to trigger a reply.
      */
     data class RealtimeSessionCreateRequestGAAudioInput(
-        /**
-         * The format of the input audio.
-         */
+        /** The format of the input audio. */
         val format: RealtimeAudioFormats? = null,
         /**
-         * Optional input transcription runs separately from the voice model. The transcript may differ from what the
-         * model heard. Set this field to `null` to turn transcription off. See Realtime transcription for model and
-         * language options.
+         * Optional input transcription runs separately from the voice model. The transcript may
+         * differ from what the model heard. Set this field to `null` to turn transcription off. See
+         * Realtime transcription for model and language options.
          */
         val transcription: AudioTranscription? = null,
         /**
-         * When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`. Set
-         * `noise_reduction` to `null` to turn off input audio noise reduction. Noise reduction filters audio added to
-         * the input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD and turn
-         * detection accuracy (reducing false positives) and model performance by improving perception of the input
-         * audio.
+         * When you supply a `noise_reduction` object, you must set `type` to `near_field` or
+         * `far_field`. Set `noise_reduction` to `null` to turn off input audio noise reduction.
+         * Noise reduction filters audio added to the input audio buffer before it is sent to VAD
+         * and the model. Filtering the audio can improve VAD and turn detection accuracy (reducing
+         * false positives) and model performance by improving perception of the input audio.
          */
         @JsonProperty("noise_reduction")
         val noiseReduction: RealtimeSessionCreateRequestGAAudioInputNoiseReduction? = null,
         /**
-         * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to `null` to turn off,
-         * in which case the client must manually trigger model response. Server VAD means that the model will detect
-         * the start and end of speech based on audio volume and respond at the end of user speech. Semantic VAD is more
-         * advanced and uses a turn detection model (in conjunction with VAD) to semantically estimate whether the user
-         * has finished speaking, then dynamically sets…
+         * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to
+         * `null` to turn off, in which case the client must manually trigger model response. Server
+         * VAD means that the model will detect the start and end of speech based on audio volume
+         * and respond at the end of user speech. Semantic VAD is more advanced and uses a turn
+         * detection model (in conjunction with VAD) to semantically estimate whether the user has
+         * finished speaking, then dynamically sets…
          */
         @JsonProperty("turn_detection") val turnDetection: RealtimeTurnDetection? = null,
         /**
-         * The fields to send as null, such as `RealtimeSessionCreateRequestGAAudioInput::noiseReduction`. Any other
-         * null is left out.
+         * The fields to send as null, such as
+         * `RealtimeSessionCreateRequestGAAudioInput::noiseReduction`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<RealtimeSessionCreateRequestGAAudioInput, Any?>> = emptySet()
+        val clear: Set<KProperty1<RealtimeSessionCreateRequestGAAudioInput, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class RealtimeSessionCreateRequestGAAudioOutput(
-        /**
-         * The format of the output audio.
-         */
+        /** The format of the output audio. */
         val format: RealtimeAudioFormats? = null,
         /**
-         * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`, `echo`,
-         * `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom voice object with an `id`,
-         * for example `{ "id": "voice_1234" }`. Voice cannot be changed during the session once the model has responded
-         * with audio at least once. Custom voices must be created from audio samples. Voices created from text prompts
+         * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`,
+         * `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also
+         * provide a custom voice object with an `id`, for example `{ "id": "voice_1234" }`. Voice
+         * cannot be changed during the session once the model has responded with audio at least
+         * once. Custom voices must be created from audio samples. Voices created from text prompts
          * are supported only in Live. We recommend…
          */
         val voice: VoiceIdsOrCustomVoice? = null,
         /**
-         * The speed of the model's spoken response as a multiple of the original speed. 1.0 is the default speed. 0.25
-         * is the minimum speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not
-         * while a response is in progress. This parameter is a post-processing adjustment to the audio after it is
-         * generated, it's also possible to prompt the model to speak faster or slower.
+         * The speed of the model's spoken response as a multiple of the original speed. 1.0 is the
+         * default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only
+         * be changed in between model turns, not while a response is in progress. This parameter is
+         * a post-processing adjustment to the audio after it is generated, it's also possible to
+         * prompt the model to speak faster or slower.
          */
-        val speed: Double? = null
+        val speed: Double? = null,
     ) : SdkResource()
 
-    /**
-     * Configuration for input and output audio.
-     */
+    /** Configuration for input and output audio. */
     data class RealtimeSessionCreateRequestGAAudio(
         /**
-         * Leave turn detection at its default for automatic replies. The example uses manual turns for live
-         * transcription. Send `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
+         * Leave turn detection at its default for automatic replies. The example uses manual turns
+         * for live transcription. Send `input_audio_buffer.commit` after each turn, then
+         * `response.create` to trigger a reply.
          */
         val input: RealtimeSessionCreateRequestGAAudioInput? = null,
-        val output: RealtimeSessionCreateRequestGAAudioOutput? = null
+        val output: RealtimeSessionCreateRequestGAAudioOutput? = null,
     ) : SdkResource()
 
     /**
-     * Configuration for the client secret expiration. Expiration refers to the time after which a client secret will no
-     * longer be valid for creating sessions. The session itself may continue after that time once started. A secret can
-     * be used to create multiple sessions until it expires.
+     * Configuration for the client secret expiration. Expiration refers to the time after which a
+     * client secret will no longer be valid for creating sessions. The session itself may continue
+     * after that time once started. A secret can be used to create multiple sessions until it
+     * expires.
      */
     data class RealtimeCreateClientSecretRequestExpiresAfter(
         /**
-         * The anchor point for the client secret expiration, meaning that `seconds` will be added to the `created_at`
-         * time of the client secret to produce an expiration timestamp. Only `created_at` is currently supported.
+         * The anchor point for the client secret expiration, meaning that `seconds` will be added
+         * to the `created_at` time of the client secret to produce an expiration timestamp. Only
+         * `created_at` is currently supported.
          */
         val anchor: RealtimeCreateClientSecretRequestExpiresAfterAnchorEnum? = null,
         /**
-         * The number of seconds from the anchor point to the expiration. Select a value between `10` and `7200` (2
-         * hours). This default to 600 seconds (10 minutes) if not specified.
+         * The number of seconds from the anchor point to the expiration. Select a value between
+         * `10` and `7200` (2 hours). This default to 600 seconds (10 minutes) if not specified.
          */
-        val seconds: Long? = null
+        val seconds: Long? = null,
     ) : SdkResource()
 
-    /**
-     * Ephemeral key returned by the API.
-     */
+    /** Ephemeral key returned by the API. */
     data class RealtimeSessionCreateRequestClientSecret(
         /**
-         * Ephemeral key usable in client environments to authenticate connections to the Realtime API. Use this in
-         * client-side environments rather than a standard API token, which should only be used server-side.
+         * Ephemeral key usable in client environments to authenticate connections to the Realtime
+         * API. Use this in client-side environments rather than a standard API token, which should
+         * only be used server-side.
          */
         val value: String,
-        /**
-         * Timestamp for when the token expires. Currently, all tokens expire after one minute.
-         */
-        @JsonProperty("expires_at") val expiresAt: Long
+        /** Timestamp for when the token expires. Currently, all tokens expire after one minute. */
+        @JsonProperty("expires_at") val expiresAt: Long,
     ) : SdkResource()
 
     /**
-     * Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input
-     * audio transcription is not native to the model, since the model consumes audio directly. Transcription runs
-     * asynchronously and should be treated as rough guidance rather than the representation understood by the model.
+     * Configuration for input audio transcription, defaults to off and can be set to `null` to turn
+     * off once on. Input audio transcription is not native to the model, since the model consumes
+     * audio directly. Transcription runs asynchronously and should be treated as rough guidance
+     * rather than the representation understood by the model.
      */
     data class RealtimeSessionCreateRequestInputAudioTranscription(
-        /**
-         * The model to use for transcription.
-         */
+        /** The model to use for transcription. */
         val model: String? = null
     ) : SdkResource()
 
     /**
-     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect
-     * the start and end of speech based on audio volume and respond at the end of user speech.
+     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the
+     * model will detect the start and end of speech based on audio volume and respond at the end of
+     * user speech.
      */
     data class RealtimeSessionCreateRequestTurnDetection(
-        /**
-         * Type of turn detection, only `server_vad` is currently supported.
-         */
+        /** Type of turn detection, only `server_vad` is currently supported. */
         val type: String? = null,
         /**
-         * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio
-         * to activate the model, and thus might perform better in noisy environments.
+         * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+         * require louder audio to activate the model, and thus might perform better in noisy
+         * environments.
          */
         val threshold: Double? = null,
         /**
-         * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+         * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+         * 300ms.
          */
         @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
         /**
-         * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-         * will respond more quickly, but may jump in on short pauses from the user.
+         * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With
+         * shorter values the model will respond more quickly, but may jump in on short pauses from
+         * the user.
          */
-        @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+        @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
     ) : SdkResource()
 
     data class RealtimeSessionCreateRequestToolsItem(
-        /**
-         * The type of the tool, i.e. `function`.
-         */
+        /** The type of the tool, i.e. `function`. */
         val type: RealtimeSessionCreateRequestToolsItemTypeEnum? = null,
-        /**
-         * The name of the function.
-         */
+        /** The name of the function. */
         val name: String? = null,
         /**
-         * The description of the function, including guidance on when and how to call it, and guidance about what to
-         * tell the user when calling (if anything).
+         * The description of the function, including guidance on when and how to call it, and
+         * guidance about what to tell the user when calling (if anything).
          */
         val description: String? = null,
-        /**
-         * Parameters of the function in JSON Schema.
-         */
-        val parameters: Map<String, Any>? = null
+        /** Parameters of the function in JSON Schema. */
+        val parameters: Map<String, Any>? = null,
     ) : SdkResource()
 
     /**
-     * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session update, omitting this
-     * field preserves the current setting for models that support VAD. Switching to `gpt-live-transcribe` disables VAD
-     * even when you omit this field. Server VAD detects when speech starts and stops based on audio volume.
+     * Set `turn_detection` to `null` to disable voice activity detection (VAD). On a session
+     * update, omitting this field preserves the current setting for models that support VAD.
+     * Switching to `gpt-live-transcribe` disables VAD even when you omit this field. Server VAD
+     * detects when speech starts and stops based on audio volume.
      */
     data class RealtimeTranscriptionSessionCreateRequestTurnDetection(
         /**
-         * Type of turn detection. Only `server_vad` is currently supported for transcription sessions.
+         * Type of turn detection. Only `server_vad` is currently supported for transcription
+         * sessions.
          */
         val type: RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeEnum? = null,
         /**
-         * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio
-         * to activate the model, and thus might perform better in noisy environments.
+         * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+         * require louder audio to activate the model, and thus might perform better in noisy
+         * environments.
          */
         val threshold: Double? = null,
         /**
-         * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+         * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+         * 300ms.
          */
         @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
         /**
-         * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-         * will respond more quickly, but may jump in on short pauses from the user.
+         * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With
+         * shorter values the model will respond more quickly, but may jump in on short pauses from
+         * the user.
          */
-        @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+        @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
     ) : SdkResource()
 
     /**
-     * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise reduction filters
-     * audio added to the input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD
-     * and turn detection accuracy (reducing false positives) and model performance by improving perception of the input
-     * audio.
+     * Configuration for input audio noise reduction. This can be set to `null` to turn off. Noise
+     * reduction filters audio added to the input audio buffer before it is sent to VAD and the
+     * model. Filtering the audio can improve VAD and turn detection accuracy (reducing false
+     * positives) and model performance by improving perception of the input audio.
      */
     data class RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction(
         /**
-         * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
-         * far-field microphones such as laptop or conference room microphones.
+         * Type of noise reduction. `near_field` is for close-talking microphones such as
+         * headphones, `far_field` is for far-field microphones such as laptop or conference room
+         * microphones.
          */
         val type: NoiseReductionType? = null
     ) : SdkResource()
 
     /**
-     * Configuration for the client secret expiration. Expiration refers to the time after which a client secret will no
-     * longer be valid for creating sessions. The session itself may continue after that time once started. A secret can
-     * be used to create multiple sessions until it expires.
+     * Configuration for the client secret expiration. Expiration refers to the time after which a
+     * client secret will no longer be valid for creating sessions. The session itself may continue
+     * after that time once started. A secret can be used to create multiple sessions until it
+     * expires.
      */
     data class RealtimeTranslationClientSecretCreateRequestExpiresAfter(
         /**
-         * The anchor point for the client secret expiration, meaning that `seconds` will be added to the `created_at`
-         * time of the client secret to produce an expiration timestamp. Only `created_at` is currently supported.
+         * The anchor point for the client secret expiration, meaning that `seconds` will be added
+         * to the `created_at` time of the client secret to produce an expiration timestamp. Only
+         * `created_at` is currently supported.
          */
         val anchor: RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchorEnum? = null,
         /**
-         * The number of seconds from the anchor point to the expiration. Select a value between `10` and `7200` (2
-         * hours). This default to 600 seconds (10 minutes) if not specified.
+         * The number of seconds from the anchor point to the expiration. Select a value between
+         * `10` and `7200` (2 hours). This default to 600 seconds (10 minutes) if not specified.
          */
-        val seconds: Long? = null
+        val seconds: Long? = null,
     ) : SdkResource()
 
     /**
-     * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the peer connection.
-     * Provide an SDP offer in the `sdp` field and optionally include `session` configuration to apply before creating
-     * the session.
+     * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the
+     * peer connection. Provide an SDP offer in the `sdp` field and optionally include `session`
+     * configuration to apply before creating the session.
      *
-     * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+     * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the
+     * peer connection.
      */
     suspend fun createRealtimeCall(
         clientConfig: ClientConfig,
         body: CreateRealtimeCallBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
         return createRealtimeCallWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [createRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createRealtimeCallWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateRealtimeCallBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<String> {
         return SdkClient.request<String>(
             SdkClient.RequestSpec(
@@ -336,76 +343,73 @@ object Realtime {
                 contentType = body.mediaType,
                 operationId = "createRealtimeCall",
                 decoder = SdkClient.ResponseDecoder.TEXT,
-                options = options
+                options = options,
             )
         )
     }
 
     /** The request body: one of the values the operation accepts, each sent as its media type. */
-    class CreateRealtimeCallBody private constructor(internal val value: Any, internal val mediaType: String) {
+    class CreateRealtimeCallBody
+    private constructor(internal val value: Any, internal val mediaType: String) {
         companion object {
             /** Sent as `multipart/form-data`. */
-            fun ofRealtimeCallCreateRequest(value: RealtimeCallCreateRequest): CreateRealtimeCallBody =
-                CreateRealtimeCallBody(value, "multipart/form-data")
+            fun ofRealtimeCallCreateRequest(
+                value: RealtimeCallCreateRequest
+            ): CreateRealtimeCallBody = CreateRealtimeCallBody(value, "multipart/form-data")
 
             /** Sent as `application/sdp`. */
-            fun ofBytes(value: ByteArray): CreateRealtimeCallBody = CreateRealtimeCallBody(value, "application/sdp")
+            fun ofBytes(value: ByteArray): CreateRealtimeCallBody =
+                CreateRealtimeCallBody(value, "application/sdp")
         }
     }
+
     /**
-     * Accepts an incoming SIP call and configures the Realtime session that handles it. Use `call_id` from the
-     * `realtime.call.incoming` webhook and provide the session configuration to apply before bridging the caller to the
-     * model.
+     * Accepts an incoming SIP call and configures the Realtime session that handles it. Use
+     * `call_id` from the `realtime.call.incoming` webhook and provide the session configuration to
+     * apply before bridging the caller to the model.
      *
      * Accept an incoming SIP call and configure the realtime session that will handle it.
      *
-     * @param callId The identifier for the call provided in the
-     *   `realtime.call.incoming` webhook.
-     * @param type The type of session to create. Always `realtime` for the Realtime
-     *   API.
-     * @param outputModalities The set of modalities the model can respond with. It
-     *   defaults to `["audio"]`, indicating that the model will respond with audio
-     *   plus a transcript. `["text"]` can be used to make the model respond with text
-     *   only. It is not possible to request both `text` and `audio` at the same time.
+     * @param callId The identifier for the call provided in the `realtime.call.incoming` webhook.
+     * @param type The type of session to create. Always `realtime` for the Realtime API.
+     * @param outputModalities The set of modalities the model can respond with. It defaults to
+     *   `["audio"]`, indicating that the model will respond with audio plus a transcript.
+     *   `["text"]` can be used to make the model respond with text only. It is not possible to
+     *   request both `text` and `audio` at the same time.
      * @param model The Realtime model used for this session.
-     * @param instructions The default system instructions (i.e. system message)
-     *   prepended to model calls. This field allows the client to guide the model on
-     *   desired responses. The model can be instructed on response content and format,
-     *   (e.g. "be extremely succinct", "act friendly", "here are examples of good
-     *   responses") and on audio behavior (e.g. "talk quickly", "inject emotion into
-     *   your voice", "laugh frequently"). The instructions are not guaranteed to be
-     *   followed by the model, but they provide…
+     * @param instructions The default system instructions (i.e. system message) prepended to model
+     *   calls. This field allows the client to guide the model on desired responses. The model can
+     *   be instructed on response content and format, (e.g. "be extremely succinct", "act
+     *   friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
+     *   quickly", "inject emotion into your voice", "laugh frequently"). The instructions are not
+     *   guaranteed to be followed by the model, but they provide…
      * @param audio Configuration for input and output audio.
      * @param include Additional fields to include in server outputs.
-     *   `item.input_audio_transcription.logprobs`: Include logprobs for input audio
-     *   transcription on supported models. Omit this option with
-     *   `gpt-live-transcribe`.
-     * @param tracing Realtime API can write session traces to the Traces Dashboard.
-     *   Set to null to disable tracing. Once tracing is enabled for a session, the
-     *   configuration cannot be modified. `auto` will create a trace for the session
-     *   with default values for the workflow name, group id, and metadata.
+     *   `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription
+     *   on supported models. Omit this option with `gpt-live-transcribe`.
+     * @param tracing Realtime API can write session traces to the Traces Dashboard. Set to null to
+     *   disable tracing. Once tracing is enabled for a session, the configuration cannot be
+     *   modified. `auto` will create a trace for the session with default values for the workflow
+     *   name, group id, and metadata.
      * @param tools Tools available to the model.
-     * @param toolChoice How the model chooses tools. Provide one of the string modes
-     *   or force a specific function/MCP tool.
-     * @param parallelToolCalls Whether the model may call multiple tools in
-     *   parallel. Only supported by reasoning Realtime models such as
-     *   `gpt-realtime-2.1`.
+     * @param toolChoice How the model chooses tools. Provide one of the string modes or force a
+     *   specific function/MCP tool.
+     * @param parallelToolCalls Whether the model may call multiple tools in parallel. Only
+     *   supported by reasoning Realtime models such as `gpt-realtime-2.1`.
      * @param reasoning Configuration for reasoning-capable Realtime models such as
      *   `gpt-realtime-2.1`.
-     * @param maxOutputTokens Maximum number of output tokens for a single assistant
-     *   response, inclusive of tool calls. Provide an integer between 1 and 4096 to
-     *   limit output tokens, or `inf` for the maximum available tokens for a given
-     *   model. Defaults to `inf`.
-     * @param truncation When the number of tokens in a conversation exceeds the
-     *   model's input token limit, the conversation be truncated, meaning messages
-     *   (starting from the oldest) will not be included in the model's context. A 32k
-     *   context model with 4,096 max output tokens can only include 28,224 tokens in
-     *   the context before truncation occurs. Clients can configure truncation
-     *   behavior to truncate with a lower max token limit, which is an effective way
-     *   to control token usage and cost. Truncation…
-     * @param prompt Reference to a prompt template and its variables. This field is
-     *   deprecated in favor of prompts in application code. OpenAI scheduled the
-     *   shutdown of saved prompts for November 30, 2026.
+     * @param maxOutputTokens Maximum number of output tokens for a single assistant response,
+     *   inclusive of tool calls. Provide an integer between 1 and 4096 to limit output tokens, or
+     *   `inf` for the maximum available tokens for a given model. Defaults to `inf`.
+     * @param truncation When the number of tokens in a conversation exceeds the model's input token
+     *   limit, the conversation be truncated, meaning messages (starting from the oldest) will not
+     *   be included in the model's context. A 32k context model with 4,096 max output tokens can
+     *   only include 28,224 tokens in the context before truncation occurs. Clients can configure
+     *   truncation behavior to truncate with a lower max token limit, which is an effective way to
+     *   control token usage and cost. Truncation…
+     * @param prompt Reference to a prompt template and its variables. This field is deprecated in
+     *   favor of prompts in application code. OpenAI scheduled the shutdown of saved prompts for
+     *   November 30, 2026.
      */
     suspend fun acceptRealtimeCall(
         clientConfig: ClientConfig,
@@ -424,30 +428,34 @@ object Realtime {
         maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return acceptRealtimeCallWithRawResponse(
-            clientConfig,
-            callId,
-            type,
-            outputModalities,
-            model,
-            instructions,
-            audio,
-            include,
-            tracing,
-            tools,
-            toolChoice,
-            parallelToolCalls,
-            reasoning,
-            maxOutputTokens,
-            truncation,
-            prompt,
-            options
-        ).data
+                clientConfig,
+                callId,
+                type,
+                outputModalities,
+                model,
+                instructions,
+                audio,
+                include,
+                tracing,
+                tools,
+                toolChoice,
+                parallelToolCalls,
+                reasoning,
+                maxOutputTokens,
+                truncation,
+                prompt,
+                options,
+            )
+            .data
     }
 
-    /** [acceptRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [acceptRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun acceptRealtimeCallWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
@@ -465,15 +473,17 @@ object Realtime {
         maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "POST",
                 "/realtime/calls/${SdkClient.encodePathSegment(callId, name = "call_id")}/accept",
                 config = clientConfig,
-                body = SdkClient.bodyMap("type" to type, "output_modalities" to
-                        SdkClient.omitIfNull(outputModalities),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "output_modalities" to SdkClient.omitIfNull(outputModalities),
                         "model" to SdkClient.omitIfNull(model),
                         "instructions" to SdkClient.omitIfNull(instructions),
                         "audio" to SdkClient.omitIfNull(audio),
@@ -481,16 +491,17 @@ object Realtime {
                         "tracing" to SdkClient.omitIfNull(tracing),
                         "tools" to SdkClient.omitIfNull(tools),
                         "tool_choice" to SdkClient.omitIfNull(toolChoice),
-                        "parallel_tool_calls" to
-                        SdkClient.omitIfNull(parallelToolCalls),
+                        "parallel_tool_calls" to SdkClient.omitIfNull(parallelToolCalls),
                         "reasoning" to SdkClient.omitIfNull(reasoning),
                         "max_output_tokens" to SdkClient.omitIfNull(maxOutputTokens),
                         "truncation" to SdkClient.omitIfNull(truncation),
-                        "prompt" to SdkClient.omitIfNull(prompt)),
+                        "prompt" to SdkClient.omitIfNull(prompt),
+                    ),
                 operationId = "acceptRealtimeCall",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "409" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "409" to ErrorResponse::class.java),
             )
         )
     }
@@ -498,20 +509,26 @@ object Realtime {
     /**
      * End an active Realtime API call, whether it was initiated over SIP or WebRTC.
      *
-     * @param callId The identifier for the call. For SIP calls, use the value
-     *   provided in the `realtime.call.incoming` webhook. For WebRTC sessions, reuse
-     *   the call ID returned in the `Location` header when creating the call with
-     *   `POST /v1/realtime/calls`.
+     * @param callId The identifier for the call. For SIP calls, use the value provided in the
+     *   `realtime.call.incoming` webhook. For WebRTC sessions, reuse the call ID returned in the
+     *   `Location` header when creating the call with `POST /v1/realtime/calls`.
      */
-    suspend fun hangupRealtimeCall(clientConfig: ClientConfig, callId: String, options: RequestOptions? = null): Unit {
+    suspend fun hangupRealtimeCall(
+        clientConfig: ClientConfig,
+        callId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return hangupRealtimeCallWithRawResponse(clientConfig, callId, options).data
     }
 
-    /** [hangupRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [hangupRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun hangupRealtimeCallWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -521,7 +538,7 @@ object Realtime {
                 operationId = "hangupRealtimeCall",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java)
+                errors = mapOf("404" to ErrorResponse::class.java),
             )
         )
     }
@@ -529,26 +546,28 @@ object Realtime {
     /**
      * Transfer an active SIP call to a new destination using the SIP REFER verb.
      *
-     * @param callId The identifier for the call provided in the
-     *   `realtime.call.incoming` webhook.
-     * @param targetUri URI that should appear in the SIP Refer-To header. Supports
-     *   values like `tel:+14155550123` or `sip:agent@example.com`.
+     * @param callId The identifier for the call provided in the `realtime.call.incoming` webhook.
+     * @param targetUri URI that should appear in the SIP Refer-To header. Supports values like
+     *   `tel:+14155550123` or `sip:agent@example.com`.
      */
     suspend fun referRealtimeCall(
         clientConfig: ClientConfig,
         callId: String,
         targetUri: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return referRealtimeCallWithRawResponse(clientConfig, callId, targetUri, options).data
     }
 
-    /** [referRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [referRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun referRealtimeCallWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
         targetUri: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -559,7 +578,7 @@ object Realtime {
                 operationId = "referRealtimeCall",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java)
+                errors = mapOf("404" to ErrorResponse::class.java),
             )
         )
     }
@@ -567,26 +586,28 @@ object Realtime {
     /**
      * Decline an incoming SIP call by returning a SIP status code to the caller.
      *
-     * @param callId The identifier for the call provided in the
-     *   `realtime.call.incoming` webhook.
-     * @param statusCode SIP response code to send back to the caller. Defaults to
-     *   `603` (Decline) when omitted.
+     * @param callId The identifier for the call provided in the `realtime.call.incoming` webhook.
+     * @param statusCode SIP response code to send back to the caller. Defaults to `603` (Decline)
+     *   when omitted.
      */
     suspend fun rejectRealtimeCall(
         clientConfig: ClientConfig,
         callId: String,
         statusCode: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return rejectRealtimeCallWithRawResponse(clientConfig, callId, statusCode, options).data
     }
 
-    /** [rejectRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rejectRealtimeCall], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun rejectRealtimeCallWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
         statusCode: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -597,130 +618,136 @@ object Realtime {
                 operationId = "rejectRealtimeCall",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "409" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "409" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Create a Realtime client secret with an associated session configuration. Client secrets are short-lived tokens
-     * that can be passed to a client app, such as a web frontend or mobile client, which grants access to the Realtime
-     * API without leaking your main API key. You can configure a custom TTL for each client secret. You can also attach
-     * session configuration options to the client secret, which will be applied to any sessions created using that
-     * client secret, but these can…
+     * Create a Realtime client secret with an associated session configuration. Client secrets are
+     * short-lived tokens that can be passed to a client app, such as a web frontend or mobile
+     * client, which grants access to the Realtime API without leaking your main API key. You can
+     * configure a custom TTL for each client secret. You can also attach session configuration
+     * options to the client secret, which will be applied to any sessions created using that client
+     * secret, but these can…
      *
-     * @param expiresAfter Configuration for the client secret expiration. Expiration
-     *   refers to the time after which a client secret will no longer be valid for
-     *   creating sessions. The session itself may continue after that time once
-     *   started. A secret can be used to create multiple sessions until it expires.
-     * @param session Session configuration to use for the client secret. Choose
-     *   either a realtime session or a transcription session.
+     * @param expiresAfter Configuration for the client secret expiration. Expiration refers to the
+     *   time after which a client secret will no longer be valid for creating sessions. The session
+     *   itself may continue after that time once started. A secret can be used to create multiple
+     *   sessions until it expires.
+     * @param session Session configuration to use for the client secret. Choose either a realtime
+     *   session or a transcription session.
      */
     suspend fun createRealtimeClientSecret(
         clientConfig: ClientConfig,
         expiresAfter: RealtimeCreateClientSecretRequestExpiresAfter? = null,
         session: RealtimeCreateClientSecretRequestSession? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeCreateClientSecretResponse {
-        return createRealtimeClientSecretWithRawResponse(clientConfig, expiresAfter, session, options).data
+        return createRealtimeClientSecretWithRawResponse(
+                clientConfig,
+                expiresAfter,
+                session,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createRealtimeClientSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createRealtimeClientSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createRealtimeClientSecretWithRawResponse(
         clientConfig: ClientConfig,
         expiresAfter: RealtimeCreateClientSecretRequestExpiresAfter? = null,
         session: RealtimeCreateClientSecretRequestSession? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RealtimeCreateClientSecretResponse> {
         return SdkClient.request<RealtimeCreateClientSecretResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/realtime/client_secrets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "expires_after" to SdkClient.omitIfNull(expiresAfter),
-                    "session" to SdkClient.omitIfNull(session)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                        "session" to SdkClient.omitIfNull(session),
+                    ),
                 operationId = "createRealtimeClientSecret",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates an ephemeral API token and Realtime session configuration for authenticating browser clients. Configure
-     * session settings such as `modalities`, `turn_detection`, and `tools`; set the session type to `realtime` and the
-     * model to `gpt-realtime-2.1` for this legacy route. For new integrations, use `POST /v1/realtime/client_secrets`
-     * instead.
+     * Creates an ephemeral API token and Realtime session configuration for authenticating browser
+     * clients. Configure session settings such as `modalities`, `turn_detection`, and `tools`; set
+     * the session type to `realtime` and the model to `gpt-realtime-2.1` for this legacy route. For
+     * new integrations, use `POST /v1/realtime/client_secrets` instead.
      *
-     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type` to
-     * `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy route uses the older session format. Create an
-     * ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same
-     * session parameters as the `session.update` client event. It responds with a session object, plus a
-     * `client_secret` key which contains a usable…
+     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set
+     * `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy route
+     * uses the older session format. Create an ephemeral API token for use in client-side
+     * applications with the Realtime API. Can be configured with the same session parameters as the
+     * `session.update` client event. It responds with a session object, plus a `client_secret` key
+     * which contains a usable…
      *
      * @param clientSecret Ephemeral key returned by the API.
-     * @param modalities The set of modalities the model can respond with. To disable
-     *   audio, set this to \["text"\].
-     * @param instructions The default system instructions (i.e. system message)
-     *   prepended to model calls. This field allows the client to guide the model on
-     *   desired responses. The model can be instructed on response content and format,
-     *   (e.g. "be extremely succinct", "act friendly", "here are examples of good
-     *   responses") and on audio behavior (e.g. "talk quickly", "inject emotion into
-     *   your voice", "laugh frequently"). The instructions are not guaranteed to be
-     *   followed by the model, but they provide…
-     * @param voice The voice the model uses to respond. Supported built-in voices
-     *   are `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`,
-     *   `marin`, and `cedar`. You may also provide a custom voice object with an `id`,
-     *   for example `{ "id": "voice_1234" }`. Voice cannot be changed during the
-     *   session once the model has responded with audio at least once. Custom voices
-     *   must be created from audio samples. Voices created from text prompts are
-     *   supported only in Live.
-     * @param inputAudioFormat The format of input audio. Options are `pcm16`,
-     *   `g711_ulaw`, or `g711_alaw`.
-     * @param outputAudioFormat The format of output audio. Options are `pcm16`,
-     *   `g711_ulaw`, or `g711_alaw`.
-     * @param inputAudioTranscription Configuration for input audio transcription,
-     *   defaults to off and can be set to `null` to turn off once on. Input audio
-     *   transcription is not native to the model, since the model consumes audio
-     *   directly. Transcription runs asynchronously and should be treated as rough
-     *   guidance rather than the representation understood by the model.
-     * @param speed The speed of the model's spoken response. 1.0 is the default
-     *   speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can
-     *   only be changed in between model turns, not while a response is in progress.
-     * @param tracing Configuration options for tracing. Set to null to disable
-     *   tracing. Once tracing is enabled for a session, the configuration cannot be
-     *   modified. `auto` will create a trace for the session with default values for
-     *   the workflow name, group id, and metadata.
-     * @param turnDetection Configuration for turn detection. Can be set to `null` to
-     *   turn off. Server VAD means that the model will detect the start and end of
-     *   speech based on audio volume and respond at the end of user speech.
+     * @param modalities The set of modalities the model can respond with. To disable audio, set
+     *   this to \["text"\].
+     * @param instructions The default system instructions (i.e. system message) prepended to model
+     *   calls. This field allows the client to guide the model on desired responses. The model can
+     *   be instructed on response content and format, (e.g. "be extremely succinct", "act
+     *   friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
+     *   quickly", "inject emotion into your voice", "laugh frequently"). The instructions are not
+     *   guaranteed to be followed by the model, but they provide…
+     * @param voice The voice the model uses to respond. Supported built-in voices are `alloy`,
+     *   `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may
+     *   also provide a custom voice object with an `id`, for example `{ "id": "voice_1234" }`.
+     *   Voice cannot be changed during the session once the model has responded with audio at least
+     *   once. Custom voices must be created from audio samples. Voices created from text prompts
+     *   are supported only in Live.
+     * @param inputAudioFormat The format of input audio. Options are `pcm16`, `g711_ulaw`, or
+     *   `g711_alaw`.
+     * @param outputAudioFormat The format of output audio. Options are `pcm16`, `g711_ulaw`, or
+     *   `g711_alaw`.
+     * @param inputAudioTranscription Configuration for input audio transcription, defaults to off
+     *   and can be set to `null` to turn off once on. Input audio transcription is not native to
+     *   the model, since the model consumes audio directly. Transcription runs asynchronously and
+     *   should be treated as rough guidance rather than the representation understood by the model.
+     * @param speed The speed of the model's spoken response. 1.0 is the default speed. 0.25 is the
+     *   minimum speed. 1.5 is the maximum speed. This value can only be changed in between model
+     *   turns, not while a response is in progress.
+     * @param tracing Configuration options for tracing. Set to null to disable tracing. Once
+     *   tracing is enabled for a session, the configuration cannot be modified. `auto` will create
+     *   a trace for the session with default values for the workflow name, group id, and metadata.
+     * @param turnDetection Configuration for turn detection. Can be set to `null` to turn off.
+     *   Server VAD means that the model will detect the start and end of speech based on audio
+     *   volume and respond at the end of user speech.
      * @param tools Tools (functions) available to the model.
-     * @param toolChoice How the model chooses tools. Options are `auto`, `none`,
-     *   `required`, or specify a function.
-     * @param temperature Sampling temperature for the model, limited to \[0.6, 1.2\].
-     *   Defaults to 0.8.
-     * @param maxResponseOutputTokens Maximum number of output tokens for a single
-     *   assistant response, inclusive of tool calls. Provide an integer between 1 and
-     *   4096 to limit output tokens, or `inf` for the maximum available tokens for a
-     *   given model. Defaults to `inf`.
-     * @param truncation When the number of tokens in a conversation exceeds the
-     *   model's input token limit, the conversation be truncated, meaning messages
-     *   (starting from the oldest) will not be included in the model's context. A 32k
-     *   context model with 4,096 max output tokens can only include 28,224 tokens in
-     *   the context before truncation occurs. Clients can configure truncation
-     *   behavior to truncate with a lower max token limit, which is an effective way
-     *   to control token usage and cost. Truncation…
-     * @param prompt Reference to a prompt template and its variables. This field is
-     *   deprecated in favor of prompts in application code. OpenAI scheduled the
-     *   shutdown of saved prompts for November 30, 2026.
+     * @param toolChoice How the model chooses tools. Options are `auto`, `none`, `required`, or
+     *   specify a function.
+     * @param temperature Sampling temperature for the model, limited to \[0.6, 1.2\]. Defaults to
+     *   0.8.
+     * @param maxResponseOutputTokens Maximum number of output tokens for a single assistant
+     *   response, inclusive of tool calls. Provide an integer between 1 and 4096 to limit output
+     *   tokens, or `inf` for the maximum available tokens for a given model. Defaults to `inf`.
+     * @param truncation When the number of tokens in a conversation exceeds the model's input token
+     *   limit, the conversation be truncated, meaning messages (starting from the oldest) will not
+     *   be included in the model's context. A 32k context model with 4,096 max output tokens can
+     *   only include 28,224 tokens in the context before truncation occurs. Clients can configure
+     *   truncation behavior to truncate with a lower max token limit, which is an effective way to
+     *   control token usage and cost. Truncation…
+     * @param prompt Reference to a prompt template and its variables. This field is deprecated in
+     *   favor of prompts in application code. OpenAI scheduled the shutdown of saved prompts for
+     *   November 30, 2026.
      */
     suspend fun createRealtimeSession(
         clientConfig: ClientConfig,
@@ -740,31 +767,35 @@ object Realtime {
         maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeSessionCreateResponse {
         return createRealtimeSessionWithRawResponse(
-            clientConfig,
-            clientSecret,
-            modalities,
-            instructions,
-            voice,
-            inputAudioFormat,
-            outputAudioFormat,
-            inputAudioTranscription,
-            speed,
-            tracing,
-            turnDetection,
-            tools,
-            toolChoice,
-            temperature,
-            maxResponseOutputTokens,
-            truncation,
-            prompt,
-            options
-        ).data
+                clientConfig,
+                clientSecret,
+                modalities,
+                instructions,
+                voice,
+                inputAudioFormat,
+                outputAudioFormat,
+                inputAudioTranscription,
+                speed,
+                tracing,
+                turnDetection,
+                tools,
+                toolChoice,
+                temperature,
+                maxResponseOutputTokens,
+                truncation,
+                prompt,
+                options,
+            )
+            .data
     }
 
-    /** [createRealtimeSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRealtimeSession], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createRealtimeSessionWithRawResponse(
         clientConfig: ClientConfig,
         clientSecret: RealtimeSessionCreateRequestClientSecret,
@@ -783,7 +814,7 @@ object Realtime {
         maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RealtimeSessionCreateResponse> {
         if (speed != null) {
             Validation.validateRange("speed", speed, Validation.RangeOpts(min = 0.25, max = 1.5))
@@ -794,156 +825,177 @@ object Realtime {
                 "POST",
                 "/realtime/sessions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "client_secret" to clientSecret,
-                    "modalities" to SdkClient.omitIfNull(modalities),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "voice" to SdkClient.omitIfNull(voice),
-                    "input_audio_format" to
-                            SdkClient.omitIfNull(inputAudioFormat), "output_audio_format" to
-                            SdkClient.omitIfNull(outputAudioFormat), "input_audio_transcription" to
+                body =
+                    SdkClient.bodyMap(
+                        "client_secret" to clientSecret,
+                        "modalities" to SdkClient.omitIfNull(modalities),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "voice" to SdkClient.omitIfNull(voice),
+                        "input_audio_format" to SdkClient.omitIfNull(inputAudioFormat),
+                        "output_audio_format" to SdkClient.omitIfNull(outputAudioFormat),
+                        "input_audio_transcription" to
                             SdkClient.omitIfNull(inputAudioTranscription),
-                            "speed" to SdkClient.omitIfNull(speed),
-                            "tracing" to SdkClient.omitIfNull(tracing),
-                            "turn_detection" to SdkClient.omitIfNull(turnDetection),
-                            "tools" to SdkClient.omitIfNull(tools),
-                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
-                            "temperature" to SdkClient.omitIfNull(temperature),
-                            "max_response_output_tokens" to
+                        "speed" to SdkClient.omitIfNull(speed),
+                        "tracing" to SdkClient.omitIfNull(tracing),
+                        "turn_detection" to SdkClient.omitIfNull(turnDetection),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                        "temperature" to SdkClient.omitIfNull(temperature),
+                        "max_response_output_tokens" to
                             SdkClient.omitIfNull(maxResponseOutputTokens),
-                            "truncation" to SdkClient.omitIfNull(truncation),
-                            "prompt" to SdkClient.omitIfNull(prompt)),
+                        "truncation" to SdkClient.omitIfNull(truncation),
+                        "prompt" to SdkClient.omitIfNull(prompt),
+                    ),
                 operationId = "createRealtimeSession",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type` to
-     * `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`. This legacy route uses
-     * the older session format. The example uses WebSocket transcription after a committed turn. Create an ephemeral
-     * API token for use in client-side applications with the Realtime API specifically for realtime transcriptions. Can
+     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set
+     * `session.type` to `transcription` and `session.audio.input.transcription.model` to
+     * `gpt-live-transcribe`. This legacy route uses the older session format. The example uses
+     * WebSocket transcription after a committed turn. Create an ephemeral API token for use in
+     * client-side applications with the Realtime API specifically for realtime transcriptions. Can
      * be configured with the same…
      *
-     * @param turnDetection Set `turn_detection` to `null` to disable voice activity
-     *   detection (VAD). On a session update, omitting this field preserves the
-     *   current setting for models that support VAD. Switching to
-     *   `gpt-live-transcribe` disables VAD even when you omit this field. Server VAD
-     *   detects when speech starts and stops based on audio volume.
-     * @param inputAudioNoiseReduction Configuration for input audio noise reduction.
-     *   This can be set to `null` to turn off. Noise reduction filters audio added to
-     *   the input audio buffer before it is sent to VAD and the model. Filtering the
-     *   audio can improve VAD and turn detection accuracy (reducing false positives)
-     *   and model performance by improving perception of the input audio.
-     * @param inputAudioFormat The format of input audio. Options are `pcm16`,
-     *   `g711_ulaw`, or `g711_alaw`. For `pcm16`, input audio must be 16-bit PCM at a
-     *   24kHz sample rate, single channel (mono), and little-endian byte order.
-     * @param inputAudioTranscription Configuration for input audio transcription.
-     *   The client can optionally set the language and prompt for transcription, these
-     *   offer additional guidance to the transcription service.
-     * @param include The set of items to include in the transcription. Current
-     *   available items are: `item.input_audio_transcription.logprobs`
+     * @param turnDetection Set `turn_detection` to `null` to disable voice activity detection
+     *   (VAD). On a session update, omitting this field preserves the current setting for models
+     *   that support VAD. Switching to `gpt-live-transcribe` disables VAD even when you omit this
+     *   field. Server VAD detects when speech starts and stops based on audio volume.
+     * @param inputAudioNoiseReduction Configuration for input audio noise reduction. This can be
+     *   set to `null` to turn off. Noise reduction filters audio added to the input audio buffer
+     *   before it is sent to VAD and the model. Filtering the audio can improve VAD and turn
+     *   detection accuracy (reducing false positives) and model performance by improving perception
+     *   of the input audio.
+     * @param inputAudioFormat The format of input audio. Options are `pcm16`, `g711_ulaw`, or
+     *   `g711_alaw`. For `pcm16`, input audio must be 16-bit PCM at a 24kHz sample rate, single
+     *   channel (mono), and little-endian byte order.
+     * @param inputAudioTranscription Configuration for input audio transcription. The client can
+     *   optionally set the language and prompt for transcription, these offer additional guidance
+     *   to the transcription service.
+     * @param include The set of items to include in the transcription. Current available items are:
+     *   `item.input_audio_transcription.logprobs`
      */
     suspend fun createRealtimeTranscriptionSession(
         clientConfig: ClientConfig,
         turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = null,
-        inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? = null,
+        inputAudioNoiseReduction:
+            RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
+            null,
         inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
         inputAudioTranscription: AudioTranscription? = null,
         include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeTranscriptionSessionCreateResponse {
         return createRealtimeTranscriptionSessionWithRawResponse(
-            clientConfig,
-            turnDetection,
-            inputAudioNoiseReduction,
-            inputAudioFormat,
-            inputAudioTranscription,
-            include,
-            options
-        ).data
+                clientConfig,
+                turnDetection,
+                inputAudioNoiseReduction,
+                inputAudioFormat,
+                inputAudioTranscription,
+                include,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createRealtimeTranscriptionSession], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createRealtimeTranscriptionSession], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createRealtimeTranscriptionSessionWithRawResponse(
         clientConfig: ClientConfig,
         turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = null,
-        inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? = null,
+        inputAudioNoiseReduction:
+            RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
+            null,
         inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
         inputAudioTranscription: AudioTranscription? = null,
         include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RealtimeTranscriptionSessionCreateResponse> {
         return SdkClient.request<RealtimeTranscriptionSessionCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/realtime/transcription_sessions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "turn_detection" to SdkClient.omitIfNull(turnDetection),
-                    "input_audio_noise_reduction" to
-                            SdkClient.omitIfNull(inputAudioNoiseReduction), "input_audio_format" to
-                            SdkClient.omitIfNull(inputAudioFormat), "input_audio_transcription" to
-                            SdkClient.omitIfNull(inputAudioTranscription), "include" to SdkClient.omitIfNull(include)),
+                body =
+                    SdkClient.bodyMap(
+                        "turn_detection" to SdkClient.omitIfNull(turnDetection),
+                        "input_audio_noise_reduction" to
+                            SdkClient.omitIfNull(inputAudioNoiseReduction),
+                        "input_audio_format" to SdkClient.omitIfNull(inputAudioFormat),
+                        "input_audio_transcription" to
+                            SdkClient.omitIfNull(inputAudioTranscription),
+                        "include" to SdkClient.omitIfNull(include),
+                    ),
                 operationId = "createRealtimeTranscriptionSession",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Create a Realtime translation client secret with an associated translation session configuration. Client secrets
-     * are short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants
-     * access to the Realtime Translation API without leaking your main API key. You can configure a custom TTL for each
-     * client secret. Returns the created client secret and the effective translation session object. The client secret
-     * is a string that looks…
+     * Create a Realtime translation client secret with an associated translation session
+     * configuration. Client secrets are short-lived tokens that can be passed to a client app, such
+     * as a web frontend or mobile client, which grants access to the Realtime Translation API
+     * without leaking your main API key. You can configure a custom TTL for each client secret.
+     * Returns the created client secret and the effective translation session object. The client
+     * secret is a string that looks…
      *
-     * @param session Realtime translation session configuration. Translation
-     *   sessions stream source audio in and translated audio plus transcript deltas
-     *   out continuously.
-     * @param expiresAfter Configuration for the client secret expiration. Expiration
-     *   refers to the time after which a client secret will no longer be valid for
-     *   creating sessions. The session itself may continue after that time once
-     *   started. A secret can be used to create multiple sessions until it expires.
+     * @param session Realtime translation session configuration. Translation sessions stream source
+     *   audio in and translated audio plus transcript deltas out continuously.
+     * @param expiresAfter Configuration for the client secret expiration. Expiration refers to the
+     *   time after which a client secret will no longer be valid for creating sessions. The session
+     *   itself may continue after that time once started. A secret can be used to create multiple
+     *   sessions until it expires.
      */
     suspend fun createRealtimeTranslationClientSecret(
         clientConfig: ClientConfig,
         session: RealtimeTranslationSessionCreateRequest,
         expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeTranslationClientSecretCreateResponse {
-        return createRealtimeTranslationClientSecretWithRawResponse(clientConfig, session, expiresAfter, options).data
+        return createRealtimeTranslationClientSecretWithRawResponse(
+                clientConfig,
+                session,
+                expiresAfter,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createRealtimeTranslationClientSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [createRealtimeTranslationClientSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createRealtimeTranslationClientSecretWithRawResponse(
         clientConfig: ClientConfig,
         session: RealtimeTranslationSessionCreateRequest,
         expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RealtimeTranslationClientSecretCreateResponse> {
         return SdkClient.request<RealtimeTranslationClientSecretCreateResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/realtime/translations/client_secrets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("session" to session, "expires_after" to SdkClient.omitIfNull(expiresAfter)),
+                body =
+                    SdkClient.bodyMap(
+                        "session" to session,
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                    ),
                 operationId = "createRealtimeTranslationClientSecret",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -25,8 +25,9 @@ data class CreatePlatformWorkloadIdentityProviderBody(
     val audience: String,
     val verification: CreatePlatformWorkloadIdentityProviderBodyVerification? = null,
     val description: String? = null,
-    @JsonProperty("attribute_transformations") val attributeTransformations: List<TransformationParam>? = null,
-    val enabled: Boolean? = null
+    @JsonProperty("attribute_transformations")
+    val attributeTransformations: List<TransformationParam>? = null,
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
 enum class CreatePlatformWorkloadIdentityProviderBodyTypeEnum(@JsonValue val value: String) {
@@ -37,8 +38,9 @@ enum class CreatePlatformWorkloadIdentityProviderBodyTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -46,30 +48,34 @@ enum class CreatePlatformWorkloadIdentityProviderBodyTypeEnum(@JsonValue val val
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreatePlatformWorkloadIdentityProviderBodyVerification.Unknown::class
+    defaultImpl = CreatePlatformWorkloadIdentityProviderBodyVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DiscoveryVerificationParam::class, name = "discovery"),
-    JsonSubTypes.Type(value = UploadedJwksVerificationParam::class, name = "uploaded_jwks")
+    JsonSubTypes.Type(value = UploadedJwksVerificationParam::class, name = "uploaded_jwks"),
 )
 sealed interface CreatePlatformWorkloadIdentityProviderBodyVerification {
     /**
-     * A [CreatePlatformWorkloadIdentityProviderBodyVerification] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [CreatePlatformWorkloadIdentityProviderBodyVerification] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreatePlatformWorkloadIdentityProviderBodyVerification {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        CreatePlatformWorkloadIdentityProviderBodyVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DiscoveryVerification(
     val type: DiscoveryVerificationTypeEnum,
-    @get:JsonInclude @JsonProperty("discovery_url") val discoveryUrl: String?
+    @get:JsonInclude @JsonProperty("discovery_url") val discoveryUrl: String?,
 ) : SdkResource(), PlatformProviderVerification
 
 enum class DiscoveryVerificationTypeEnum(@JsonValue val value: String) {
@@ -80,18 +86,21 @@ enum class DiscoveryVerificationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DiscoveryVerificationParam(
     val type: DiscoveryVerificationParamTypeEnum,
-    @get:JsonInclude @JsonProperty("discovery_url") val discoveryUrl: String?
-) : SdkResource(),
-CreatePlatformWorkloadIdentityProviderBodyVerification,
-UpdatePlatformWorkloadIdentityProviderBodyVerification
+    @get:JsonInclude @JsonProperty("discovery_url") val discoveryUrl: String?,
+) :
+    SdkResource(),
+    CreatePlatformWorkloadIdentityProviderBodyVerification,
+    UpdatePlatformWorkloadIdentityProviderBodyVerification
 
 enum class DiscoveryVerificationParamTypeEnum(@JsonValue val value: String) {
     DISCOVERY("discovery");
@@ -101,8 +110,9 @@ enum class DiscoveryVerificationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -118,7 +128,7 @@ data class PlatformProvider(
     @JsonProperty("attribute_transformations") val attributeTransformations: List<Transformation>,
     val enabled: Boolean,
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("updated_at") val updatedAt: Long
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
 enum class PlatformProviderObjectEnum(@JsonValue val value: String) {
@@ -129,8 +139,9 @@ enum class PlatformProviderObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -142,27 +153,31 @@ enum class PlatformProviderTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class PlatformProviderDeletedResource(
     @JsonProperty("object") val `object`: PlatformProviderDeletedResourceObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class PlatformProviderDeletedResourceObjectEnum(@JsonValue val value: String) {
-    ORGANIZATION_WORKLOAD_IDENTITY_PROVIDER_DELETED("organization.workload_identity_provider.deleted");
+    ORGANIZATION_WORKLOAD_IDENTITY_PROVIDER_DELETED(
+        "organization.workload_identity_provider.deleted"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -171,7 +186,7 @@ data class PlatformProviderListResource(
     val data: List<PlatformProvider>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class PlatformProviderListResourceObjectEnum(@JsonValue val value: String) {
@@ -182,8 +197,9 @@ enum class PlatformProviderListResourceObjectEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -191,31 +207,36 @@ enum class PlatformProviderListResourceObjectEnum(@JsonValue val value: String) 
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PlatformProviderVerification.Unknown::class
+    defaultImpl = PlatformProviderVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DiscoveryVerification::class, name = "discovery"),
-    JsonSubTypes.Type(value = UploadedJwksVerification::class, name = "uploaded_jwks")
+    JsonSubTypes.Type(value = UploadedJwksVerification::class, name = "uploaded_jwks"),
 )
 sealed interface PlatformProviderVerification {
-    /** A [PlatformProviderVerification] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PlatformProviderVerification {
+    /**
+     * A [PlatformProviderVerification] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PlatformProviderVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class Transformation(
     val attribute: String,
-    val expression: String
+    val expression: String,
 ) : SdkResource()
 
 data class TransformationParam(
     val attribute: String,
-    val expression: String
+    val expression: String,
 ) : SdkResource()
 
 data class UpdatePlatformWorkloadIdentityProviderBody(
@@ -224,47 +245,51 @@ data class UpdatePlatformWorkloadIdentityProviderBody(
     val audience: String? = null,
     val verification: UpdatePlatformWorkloadIdentityProviderBodyVerification? = null,
     val description: String? = null,
-    @JsonProperty("attribute_transformations") val attributeTransformations: List<TransformationParam>? = null,
+    @JsonProperty("attribute_transformations")
+    val attributeTransformations: List<TransformationParam>? = null,
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `UpdatePlatformWorkloadIdentityProviderBody::description`. Any other null is
-     * left out.
+     * The fields to send as null, such as
+     * `UpdatePlatformWorkloadIdentityProviderBody::description`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<UpdatePlatformWorkloadIdentityProviderBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<UpdatePlatformWorkloadIdentityProviderBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = UpdatePlatformWorkloadIdentityProviderBodyVerification.Unknown::class
+    defaultImpl = UpdatePlatformWorkloadIdentityProviderBodyVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DiscoveryVerificationParam::class, name = "discovery"),
-    JsonSubTypes.Type(value = UploadedJwksVerificationParam::class, name = "uploaded_jwks")
+    JsonSubTypes.Type(value = UploadedJwksVerificationParam::class, name = "uploaded_jwks"),
 )
 sealed interface UpdatePlatformWorkloadIdentityProviderBodyVerification {
     /**
-     * A [UpdatePlatformWorkloadIdentityProviderBodyVerification] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [UpdatePlatformWorkloadIdentityProviderBodyVerification] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UpdatePlatformWorkloadIdentityProviderBodyVerification {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        UpdatePlatformWorkloadIdentityProviderBodyVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UploadedJwksVerification(
     val type: UploadedJwksVerificationTypeEnum,
-    val jwks: Map<String, Any>
+    val jwks: Map<String, Any>,
 ) : SdkResource(), PlatformProviderVerification
 
 enum class UploadedJwksVerificationTypeEnum(@JsonValue val value: String) {
@@ -275,18 +300,21 @@ enum class UploadedJwksVerificationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UploadedJwksVerificationParam(
     val type: UploadedJwksVerificationParamTypeEnum,
-    val jwks: Map<String, Any>
-) : SdkResource(),
-CreatePlatformWorkloadIdentityProviderBodyVerification,
-UpdatePlatformWorkloadIdentityProviderBodyVerification
+    val jwks: Map<String, Any>,
+) :
+    SdkResource(),
+    CreatePlatformWorkloadIdentityProviderBodyVerification,
+    UpdatePlatformWorkloadIdentityProviderBodyVerification
 
 enum class UploadedJwksVerificationParamTypeEnum(@JsonValue val value: String) {
     UPLOADED_JWKS("uploaded_jwks");
@@ -296,7 +324,8 @@ enum class UploadedJwksVerificationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

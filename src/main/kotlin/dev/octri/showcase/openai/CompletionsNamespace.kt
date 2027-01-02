@@ -11,17 +11,16 @@ import kotlin.Deprecated
 
 class CompletionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Generates a text completion from a prompt using a legacy completion model. This operation is closing down and
-     * will be removed on September 28, 2026. Migrate new text-generation requests to `POST /v1/responses`; the legacy
-     * `suffix` parameter has no direct equivalent.
+     * Generates a text completion from a prompt using a legacy completion model. This operation is
+     * closing down and will be removed on September 28, 2026. Migrate new text-generation requests
+     * to `POST /v1/responses`; the legacy `suffix` parameter has no direct equivalent.
      *
-     * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate to Responses. For short
-     * text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the
-     * SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct
-     * equivalent.
+     * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate to
+     * Responses. For short text tasks, send `input` instead of `prompt` to `POST /v1/responses`
+     * with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta`
+     * events when streaming. The legacy `suffix` parameter has no direct equivalent.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -44,7 +43,7 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
         temperature: Double? = null,
         topP: Double? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateCompletionResponse {
         return dev.octri.showcase.openai.methods.Completions.createCompletion(
             clientConfig,
@@ -66,22 +65,21 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
             temperature,
             topP,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Generates a text completion from a prompt using a legacy completion model. This operation is closing down and
-     * will be removed on September 28, 2026. Migrate new text-generation requests to `POST /v1/responses`; the legacy
-     * `suffix` parameter has no direct equivalent.
+     * Generates a text completion from a prompt using a legacy completion model. This operation is
+     * closing down and will be removed on September 28, 2026. Migrate new text-generation requests
+     * to `POST /v1/responses`; the legacy `suffix` parameter has no direct equivalent.
      *
-     * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate to Responses. For short
-     * text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the
-     * SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct
-     * equivalent.
+     * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate to
+     * Responses. For short text tasks, send `input` instead of `prompt` to `POST /v1/responses`
+     * with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta`
+     * events when streaming. The legacy `suffix` parameter has no direct equivalent.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -103,7 +101,7 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
         temperature: Double? = null,
         topP: Double? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<CreateCompletionResponse> {
         return dev.octri.showcase.openai.methods.Completions.createCompletionStream(
             clientConfig,
@@ -124,27 +122,33 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
             temperature,
             topP,
             user,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CompletionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CompletionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Generates a text completion from a prompt using a legacy completion model. This operation is closing down and
-         * will be removed on September 28, 2026. Migrate new text-generation requests to `POST /v1/responses`; the
-         * legacy `suffix` parameter has no direct equivalent.
+         * Generates a text completion from a prompt using a legacy completion model. This operation
+         * is closing down and will be removed on September 28, 2026. Migrate new text-generation
+         * requests to `POST /v1/responses`; the legacy `suffix` parameter has no direct equivalent.
          *
-         * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate to Responses. For
-         * short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read
-         * `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix`
-         * parameter has no direct equivalent.
+         * All listed base models for this legacy endpoint shut down on September 28, 2026. Migrate
+         * to Responses. For short text tasks, send `input` instead of `prompt` to `POST
+         * /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle
+         * `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no
+         * direct equivalent.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -167,7 +171,7 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
             temperature: Double? = null,
             topP: Double? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateCompletionResponse> {
             return dev.octri.showcase.openai.methods.Completions.createCompletionWithRawResponse(
                 clientConfig,
@@ -189,9 +193,8 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
                 temperature,
                 topP,
                 user,
-                options
+                options,
             )
         }
-
     }
 }

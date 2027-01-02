@@ -17,25 +17,20 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Workflow metadata and state returned for the session.
- */
+/** Workflow metadata and state returned for the session. */
 data class ChatkitWorkflow(
-    /**
-     * Identifier of the workflow backing the session.
-     */
+    /** Identifier of the workflow backing the session. */
     val id: String,
     @get:JsonInclude val version: String?,
     /**
-     * State variable key-value pairs applied when invoking the workflow. Defaults to null when no overrides were
-     * provided.
+     * State variable key-value pairs applied when invoking the workflow. Defaults to null when no
+     * overrides were provided.
      */
     @get:JsonInclude
-    @JsonProperty("state_variables") val stateVariables: Map<String, ChatkitWorkflowStateVariablesValue?>?,
-    /**
-     * Tracing settings applied to the workflow.
-     */
-    val tracing: ChatkitWorkflowTracing
+    @JsonProperty("state_variables")
+    val stateVariables: Map<String, ChatkitWorkflowStateVariablesValue?>?,
+    /** Tracing settings applied to the workflow. */
+    val tracing: ChatkitWorkflowTracing,
 ) : SdkResource()
 
 @JsonDeserialize(using = ChatkitWorkflowStateVariablesValue.Deserializer::class)
@@ -49,44 +44,53 @@ sealed interface ChatkitWorkflowStateVariablesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ChatkitWorkflowStateVariablesValue::class.java,
-                    "no ChatkitWorkflowStateVariablesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChatkitWorkflowStateVariablesValue::class.java,
+                        "no ChatkitWorkflowStateVariablesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ChatkitWorkflowStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : ChatkitWorkflowStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : ChatkitWorkflowStateVariablesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : ChatkitWorkflowStateVariablesValue
 
     companion object {
         fun of(value: String): ChatkitWorkflowStateVariablesValue = StringValue(value)
+
         fun of(value: Long): ChatkitWorkflowStateVariablesValue = LongValue(value)
+
         fun of(value: Boolean): ChatkitWorkflowStateVariablesValue = BooleanValue(value)
+
         fun of(value: Double): ChatkitWorkflowStateVariablesValue = DoubleValue(value)
     }
 }
 
-/**
- * Controls diagnostic tracing during the session.
- */
+/** Controls diagnostic tracing during the session. */
 data class ChatkitWorkflowTracing(
-    /**
-     * Indicates whether tracing is enabled.
-     */
+    /** Indicates whether tracing is enabled. */
     val enabled: Boolean
 ) : SdkResource()

@@ -18,9 +18,7 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The type of the object. Always `memory`.
- */
+/** The type of the object. Always `memory`. */
 enum class PersistedAgentToolResourceMemoryTypeEnum(@JsonValue val value: String) {
     MEMORY("memory");
 
@@ -29,29 +27,23 @@ enum class PersistedAgentToolResourceMemoryTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Enables calling tools from model-generated code.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Enables calling tools from model-generated code. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceProgrammaticToolCalling(
-    /**
-     * The type of the object. Always `programmatic_tool_calling`.
-     */
+    /** The type of the object. Always `programmatic_tool_calling`. */
     val type: PersistedAgentToolResourceProgrammaticToolCallingTypeEnum,
-    /**
-     * Whether tools can be called from model-generated code.
-     */
-    val enabled: Boolean
+    /** Whether tools can be called from model-generated code. */
+    val enabled: Boolean,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `programmatic_tool_calling`.
- */
+/** The type of the object. Always `programmatic_tool_calling`. */
 enum class PersistedAgentToolResourceProgrammaticToolCallingTypeEnum(@JsonValue val value: String) {
     PROGRAMMATIC_TOOL_CALLING("programmatic_tool_calling");
 
@@ -60,25 +52,21 @@ enum class PersistedAgentToolResourceProgrammaticToolCallingTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Discovers deferred function tools and loads them into the model context.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Discovers deferred function tools and loads them into the model context. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceToolSearch(
-    /**
-     * The type of the object. Always `tool_search`.
-     */
+    /** The type of the object. Always `tool_search`. */
     val type: PersistedAgentToolResourceToolSearchTypeEnum
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `tool_search`.
- */
+/** The type of the object. Always `tool_search`. */
 enum class PersistedAgentToolResourceToolSearchTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH("tool_search");
 
@@ -87,41 +75,29 @@ enum class PersistedAgentToolResourceToolSearchTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Web search.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Web search. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedAgentToolResourceWebSearch(
-    /**
-     * The type of the object. Always `web_search`.
-     */
+    /** The type of the object. Always `web_search`. */
     val type: PersistedAgentToolResourceWebSearchTypeEnum,
-    /**
-     * The source used for web search results.
-     */
+    /** The source used for web search results. */
     val mode: WebSearchModeResource,
-    /**
-     * The amount of search context made available to the model. Defaults to `medium`.
-     */
+    /** The amount of search context made available to the model. Defaults to `medium`. */
     @JsonProperty("context_size") val contextSize: WebSearchContextSizeResource,
-    /**
-     * Allowed search domains, or `null` when the search is unrestricted.
-     */
+    /** Allowed search domains, or `null` when the search is unrestricted. */
     @get:JsonInclude @JsonProperty("allowed_domains") val allowedDomains: List<String>?,
-    /**
-     * Approximate location used to localize search results, if provided.
-     */
-    @get:JsonInclude val location: WebSearchLocationResource?
+    /** Approximate location used to localize search results, if provided. */
+    @get:JsonInclude val location: WebSearchLocationResource?,
 ) : SdkResource(), PersistedAgentToolResource
 
-/**
- * The type of the object. Always `web_search`.
- */
+/** The type of the object. Always `web_search`. */
 enum class PersistedAgentToolResourceWebSearchTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -130,65 +106,60 @@ enum class PersistedAgentToolResourceWebSearchTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A credential-free transport used to connect to an MCP server.
- */
+/** A credential-free transport used to connect to an MCP server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PersistedMcpTransportConfigParam.Unknown::class
+    defaultImpl = PersistedMcpTransportConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PersistedMcpTransportConfigParamHttp::class, name = "http"),
-    JsonSubTypes.Type(value = PersistedMcpTransportConfigParamStdio::class, name = "stdio")
+    JsonSubTypes.Type(value = PersistedMcpTransportConfigParamStdio::class, name = "stdio"),
 )
 sealed interface PersistedMcpTransportConfigParam {
-    /** A [PersistedMcpTransportConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PersistedMcpTransportConfigParam {
+    /**
+     * A [PersistedMcpTransportConfigParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PersistedMcpTransportConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Connects to an MCP server over HTTP.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Connects to an MCP server over HTTP. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedMcpTransportConfigParamHttp(
-    /**
-     * The type of the object. Always `http`.
-     */
+    /** The type of the object. Always `http`. */
     val type: PersistedMcpTransportConfigParamHttpTypeEnum,
-    /**
-     * The URL of the MCP server.
-     */
+    /** The URL of the MCP server. */
     @JsonProperty("server_url") val serverUrl: String,
-    /**
-     * Non-secret HTTP headers sent to the MCP server.
-     */
+    /** Non-secret HTTP headers sent to the MCP server. */
     val headers: Map<String, String>? = null,
     /**
-     * The fields to send as null, such as `PersistedMcpTransportConfigParamHttp::headers`. Any other null is left out.
+     * The fields to send as null, such as `PersistedMcpTransportConfigParamHttp::headers`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedMcpTransportConfigParamHttp, Any?>> = emptySet()
+    val clear: Set<KProperty1<PersistedMcpTransportConfigParamHttp, Any?>> = emptySet(),
 ) : SdkResource(), PersistedMcpTransportConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `http`.
- */
+/** The type of the object. Always `http`. */
 enum class PersistedMcpTransportConfigParamHttpTypeEnum(@JsonValue val value: String) {
     HTTP("http");
 
@@ -197,49 +168,37 @@ enum class PersistedMcpTransportConfigParamHttpTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Starts an MCP server as a local process.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Starts an MCP server as a local process. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedMcpTransportConfigParamStdio(
-    /**
-     * The type of the object. Always `stdio`.
-     */
+    /** The type of the object. Always `stdio`. */
     val type: PersistedMcpTransportConfigParamStdioTypeEnum,
-    /**
-     * The command used to start the MCP server.
-     */
+    /** The command used to start the MCP server. */
     val command: String,
-    /**
-     * The working directory used to start the MCP server.
-     */
+    /** The working directory used to start the MCP server. */
     val cwd: String,
-    /**
-     * Arguments passed to the MCP server command.
-     */
+    /** Arguments passed to the MCP server command. */
     val args: List<String>? = null,
-    /**
-     * Environment variable names to inherit from the selected execution environment.
-     */
+    /** Environment variable names to inherit from the selected execution environment. */
     @JsonProperty("env_vars") val envVars: List<String>? = null,
     /**
-     * The fields to send as null, such as `PersistedMcpTransportConfigParamStdio::args`. Any other null is left out.
+     * The fields to send as null, such as `PersistedMcpTransportConfigParamStdio::args`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<PersistedMcpTransportConfigParamStdio, Any?>> = emptySet()
+    val clear: Set<KProperty1<PersistedMcpTransportConfigParamStdio, Any?>> = emptySet(),
 ) : SdkResource(), PersistedMcpTransportConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `stdio`.
- */
+/** The type of the object. Always `stdio`. */
 enum class PersistedMcpTransportConfigParamStdioTypeEnum(@JsonValue val value: String) {
     STDIO("stdio");
 
@@ -248,57 +207,52 @@ enum class PersistedMcpTransportConfigParamStdioTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A credential-free transport used to connect to an MCP server.
- */
+/** A credential-free transport used to connect to an MCP server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = PersistedMcpTransportResource.Unknown::class
+    defaultImpl = PersistedMcpTransportResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PersistedMcpTransportResourceHttp::class, name = "http"),
-    JsonSubTypes.Type(value = PersistedMcpTransportResourceStdio::class, name = "stdio")
+    JsonSubTypes.Type(value = PersistedMcpTransportResourceStdio::class, name = "stdio"),
 )
 sealed interface PersistedMcpTransportResource {
-    /** A [PersistedMcpTransportResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PersistedMcpTransportResource {
+    /**
+     * A [PersistedMcpTransportResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PersistedMcpTransportResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Connects to an MCP server over HTTP.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Connects to an MCP server over HTTP. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedMcpTransportResourceHttp(
-    /**
-     * The type of the object. Always `http`.
-     */
+    /** The type of the object. Always `http`. */
     val type: PersistedMcpTransportResourceHttpTypeEnum,
-    /**
-     * The URL of the MCP server.
-     */
+    /** The URL of the MCP server. */
     @JsonProperty("server_url") val serverUrl: String,
-    /**
-     * Non-secret HTTP headers sent to the MCP server.
-     */
-    val headers: Map<String, String>
+    /** Non-secret HTTP headers sent to the MCP server. */
+    val headers: Map<String, String>,
 ) : SdkResource(), PersistedMcpTransportResource
 
-/**
- * The type of the object. Always `http`.
- */
+/** The type of the object. Always `http`. */
 enum class PersistedMcpTransportResourceHttpTypeEnum(@JsonValue val value: String) {
     HTTP("http");
 
@@ -307,41 +261,29 @@ enum class PersistedMcpTransportResourceHttpTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Starts an MCP server as a local process.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Starts an MCP server as a local process. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PersistedMcpTransportResourceStdio(
-    /**
-     * The type of the object. Always `stdio`.
-     */
+    /** The type of the object. Always `stdio`. */
     val type: PersistedMcpTransportResourceStdioTypeEnum,
-    /**
-     * The command used to start the MCP server.
-     */
+    /** The command used to start the MCP server. */
     val command: String,
-    /**
-     * Arguments passed to the MCP server command.
-     */
+    /** Arguments passed to the MCP server command. */
     val args: List<String>,
-    /**
-     * The working directory used to start the MCP server.
-     */
+    /** The working directory used to start the MCP server. */
     val cwd: String,
-    /**
-     * Environment variable names inherited from the execution environment.
-     */
-    @JsonProperty("env_vars") val envVars: List<String>
+    /** Environment variable names inherited from the execution environment. */
+    @JsonProperty("env_vars") val envVars: List<String>,
 ) : SdkResource(), PersistedMcpTransportResource
 
-/**
- * The type of the object. Always `stdio`.
- */
+/** The type of the object. Always `stdio`. */
 enum class PersistedMcpTransportResourceStdioTypeEnum(@JsonValue val value: String) {
     STDIO("stdio");
 
@@ -350,7 +292,8 @@ enum class PersistedMcpTransportResourceStdioTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

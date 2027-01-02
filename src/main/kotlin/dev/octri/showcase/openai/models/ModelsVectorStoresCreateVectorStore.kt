@@ -19,61 +19,63 @@ import kotlin.reflect.KProperty1
 
 data class CreateVectorStoreRequest(
     /**
-     * A list of File IDs that the vector store should use. Useful for tools like `file_search` that can access files.
+     * A list of File IDs that the vector store should use. Useful for tools like `file_search` that
+     * can access files.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
-    /**
-     * The name of the vector store.
-     */
+    /** The name of the vector store. */
     val name: String? = null,
-    /**
-     * A description for the vector store. Can be used to describe the vector store's purpose.
-     */
+    /** A description for the vector store. Can be used to describe the vector store's purpose. */
     val description: String? = null,
-    /**
-     * The expiration policy for a vector store.
-     */
+    /** The expiration policy for a vector store. */
     @JsonProperty("expires_after") val expiresAfter: VectorStoreExpirationAfter? = null,
     /**
-     * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. Only applicable if
-     * `file_ids` is non-empty.
+     * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
+     * Only applicable if `file_ids` is non-empty.
      */
-    @JsonProperty("chunking_strategy") val chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
+    @JsonProperty("chunking_strategy")
+    val chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /** The fields to send as null, such as `CreateVectorStoreRequest::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateVectorStoreRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateVectorStoreRequest::metadata`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateVectorStoreRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. Only applicable if
- * `file_ids` is non-empty.
+ * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. Only
+ * applicable if `file_ids` is non-empty.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateVectorStoreRequestChunkingStrategy.Unknown::class
+    defaultImpl = CreateVectorStoreRequestChunkingStrategy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutoChunkingStrategyRequestParam::class, name = "auto"),
-    JsonSubTypes.Type(value = StaticChunkingStrategyRequestParam::class, name = "static")
+    JsonSubTypes.Type(value = StaticChunkingStrategyRequestParam::class, name = "static"),
 )
 sealed interface CreateVectorStoreRequestChunkingStrategy {
-    /** A [CreateVectorStoreRequestChunkingStrategy] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateVectorStoreRequestChunkingStrategy {
+    /**
+     * A [CreateVectorStoreRequestChunkingStrategy] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateVectorStoreRequestChunkingStrategy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

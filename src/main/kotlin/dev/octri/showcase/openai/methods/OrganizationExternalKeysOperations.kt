@@ -21,28 +21,30 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrganizationAddanexternalkeyconfigforanorganizationOperation {
     /**
-     * Creates an external key configuration for an organization. Provide the fields required for the chosen provider
-     * configuration, such as AWS, GCP, or Azure, and ensure its identifiers and key references match that provider's
-     * format. The response includes the created configuration and its identifier.
+     * Creates an external key configuration for an organization. Provide the fields required for
+     * the chosen provider configuration, such as AWS, GCP, or Azure, and ensure its identifiers and
+     * key references match that provider's format. The response includes the created configuration
+     * and its identifier.
      *
      * Add an external key config for an organization
      */
     suspend fun addanexternalkeyconfigforanorganization(
         clientConfig: ClientConfig,
         body: V1OrganizationExternalKeysPostRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
-        return addanexternalkeyconfigforanorganizationWithRawResponse(clientConfig, body, options).data
+        return addanexternalkeyconfigforanorganizationWithRawResponse(clientConfig, body, options)
+            .data
     }
 
     /**
-     * [addanexternalkeyconfigforanorganization], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [addanexternalkeyconfigforanorganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun addanexternalkeyconfigforanorganizationWithRawResponse(
         clientConfig: ClientConfig,
         body: V1OrganizationExternalKeysPostRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalKeyResource> {
         return SdkClient.request<ExternalKeyResource>(
             SdkClient.RequestSpec(
@@ -51,7 +53,7 @@ internal object OrganizationAddanexternalkeyconfigforanorganizationOperation {
                 config = clientConfig,
                 body = body,
                 operationId = "addanexternalkeyconfigforanorganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -59,13 +61,13 @@ internal object OrganizationAddanexternalkeyconfigforanorganizationOperation {
 
 internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganizationOpe {
     /**
-     * Lists external key configurations registered to the organization. Filter the results by `purpose` and use `after`
-     * to continue listing from a prior result; the response includes pagination identifiers and a `has_more` indicator.
+     * Lists external key configurations registered to the organization. Filter the results by
+     * `purpose` and use `after` to continue listing from a prior result; the response includes
+     * pagination identifiers and a `has_more` indicator.
      *
      * List the external key configs registered on the user's organization
      *
-     * @param purpose Filter by key purpose. When omitted, returns keys of all
-     *   purposes.
+     * @param purpose Filter by key purpose. When omitted, returns keys of all purposes.
      */
     suspend fun listtheexternalkeyconfigsregisteredontheuserSorganization(
         clientConfig: ClientConfig,
@@ -73,21 +75,22 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListExternalKeysResource {
         return listtheexternalkeyconfigsregisteredontheuserSorganizationWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            purpose,
-            options
-        ).data
+                clientConfig,
+                limit,
+                order,
+                after,
+                purpose,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listtheexternalkeyconfigsregisteredontheuserSorganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [listtheexternalkeyconfigsregisteredontheuserSorganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun listtheexternalkeyconfigsregisteredontheuserSorganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -95,7 +98,7 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListExternalKeysResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -106,26 +109,27 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
                 "GET",
                 "/organization/external_keys",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "purpose" to SdkClient.queryValue(purpose)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "purpose" to SdkClient.queryValue(purpose),
+                    ),
                 operationId = "listtheexternalkeyconfigsregisteredontheuserSorganization",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists external key configurations registered to the organization. Filter the results by `purpose` and use `after`
-     * to continue listing from a prior result; the response includes pagination identifiers and a `has_more` indicator.
+     * Lists external key configurations registered to the organization. Filter the results by
+     * `purpose` and use `after` to continue listing from a prior result; the response includes
+     * pagination identifiers and a `has_more` indicator.
      *
      * List the external key configs registered on the user's organization
      *
-     * @param purpose Filter by key purpose. When omitted, returns keys of all
-     *   purposes.
+     * @param purpose Filter by key purpose. When omitted, returns keys of all purposes.
      */
     fun listtheexternalkeyconfigsregisteredontheuserSorganizationPaginated(
         clientConfig: ClientConfig,
@@ -133,7 +137,7 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ExternalKeyResource> =
         sdkItems(
             listtheexternalkeyconfigsregisteredontheuserSorganizationPages(
@@ -142,13 +146,13 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
                 order,
                 after,
                 purpose,
-                options
+                options,
             )
         )
 
     /**
-     * The pages of [listtheexternalkeyconfigsregisteredontheuserSorganizationPaginated], each with the answer it came
-     * in.
+     * The pages of [listtheexternalkeyconfigsregisteredontheuserSorganizationPaginated], each with
+     * the answer it came in.
      */
     fun listtheexternalkeyconfigsregisteredontheuserSorganizationPages(
         clientConfig: ClientConfig,
@@ -156,46 +160,53 @@ internal object OrganizationListtheexternalkeyconfigsregisteredontheuserSorganiz
         order: OrderEnum? = null,
         after: String? = null,
         purpose: ExternalKeyPurpose? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListExternalKeysResource, ExternalKeyResource>> = sdkPages(after) { position ->
-        val answer = listtheexternalkeyconfigsregisteredontheuserSorganization(
-            clientConfig,
-            limit,
-            order,
-            position,
-            purpose,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListExternalKeysResource, ExternalKeyResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listtheexternalkeyconfigsregisteredontheuserSorganization(
+                    clientConfig,
+                    limit,
+                    order,
+                    position,
+                    purpose,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object OrganizationRetrieveanexternalkeyregistrationOperation {
     /**
-     * Retrieves a stored external key registration for the organization. Use `external_key_id` to select the
-     * registration and inspect its provider details and identifiers.
+     * Retrieves a stored external key registration for the organization. Use `external_key_id` to
+     * select the registration and inspect its provider details and identifiers.
      *
      * Retrieve a stored external key registration for the user's organization.
      */
     suspend fun retrieveanexternalkeyregistration(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
-        return retrieveanexternalkeyregistrationWithRawResponse(clientConfig, externalKeyId, options).data
+        return retrieveanexternalkeyregistrationWithRawResponse(
+                clientConfig,
+                externalKeyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveanexternalkeyregistration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveanexternalkeyregistration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveanexternalkeyregistrationWithRawResponse(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalKeyResource> {
         return SdkClient.request<ExternalKeyResource>(
             SdkClient.RequestSpec(
@@ -204,7 +215,7 @@ internal object OrganizationRetrieveanexternalkeyregistrationOperation {
                     "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}",
                 config = clientConfig,
                 operationId = "retrieveanexternalkeyregistration",
-                options = options
+                options = options,
             )
         )
     }
@@ -212,31 +223,33 @@ internal object OrganizationRetrieveanexternalkeyregistrationOperation {
 
 internal object OrganizationDeleteanexternalkeyconfigfortheuserSorganizationOperation {
     /**
-     * Deletes an external key configuration registered to the organization. Supply `external_key_id` to select the
-     * configuration to remove; the response contains the configuration record.
+     * Deletes an external key configuration registered to the organization. Supply
+     * `external_key_id` to select the configuration to remove; the response contains the
+     * configuration record.
      *
      * Delete an external key config for the user's organization
      */
     suspend fun deleteanexternalkeyconfigfortheuserSorganization(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalKeyResource {
         return deleteanexternalkeyconfigfortheuserSorganizationWithRawResponse(
-            clientConfig,
-            externalKeyId,
-            options
-        ).data
+                clientConfig,
+                externalKeyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteanexternalkeyconfigfortheuserSorganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [deleteanexternalkeyconfigfortheuserSorganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun deleteanexternalkeyconfigfortheuserSorganizationWithRawResponse(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalKeyResource> {
         return SdkClient.request<ExternalKeyResource>(
             SdkClient.RequestSpec(
@@ -245,7 +258,7 @@ internal object OrganizationDeleteanexternalkeyconfigfortheuserSorganizationOper
                     "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}",
                 config = clientConfig,
                 operationId = "deleteanexternalkeyconfigfortheuserSorganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -253,31 +266,32 @@ internal object OrganizationDeleteanexternalkeyconfigfortheuserSorganizationOper
 
 internal object OrganizationValidateanexternalkeyconfigfortheuserSorganizationOperation {
     /**
-     * Verifies an external key configuration registered to the organization. Supply `external_key_id` to select the
-     * configuration; the response reports the validation status.
+     * Verifies an external key configuration registered to the organization. Supply
+     * `external_key_id` to select the configuration; the response reports the validation status.
      *
      * Validate an external key config for the user's organization
      */
     suspend fun validateanexternalkeyconfigfortheuserSorganization(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ValidateExternalKeyResource {
         return validateanexternalkeyconfigfortheuserSorganizationWithRawResponse(
-            clientConfig,
-            externalKeyId,
-            options
-        ).data
+                clientConfig,
+                externalKeyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [validateanexternalkeyconfigfortheuserSorganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [validateanexternalkeyconfigfortheuserSorganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun validateanexternalkeyconfigfortheuserSorganizationWithRawResponse(
         clientConfig: ClientConfig,
         externalKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ValidateExternalKeyResource> {
         return SdkClient.request<ValidateExternalKeyResource>(
             SdkClient.RequestSpec(
@@ -287,7 +301,7 @@ internal object OrganizationValidateanexternalkeyconfigfortheuserSorganizationOp
                     "/validate",
                 config = clientConfig,
                 operationId = "validateanexternalkeyconfigfortheuserSorganization",
-                options = options
+                options = options,
             )
         )
     }

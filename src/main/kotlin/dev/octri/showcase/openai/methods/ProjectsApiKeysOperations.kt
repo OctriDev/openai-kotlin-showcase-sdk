@@ -23,28 +23,29 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ProjectsListProjectApiKeysOperation {
     /**
-     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive
-     * keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering,
-     * which can include expired keys. Status-filtered lists may take time to reflect changes, including revocations.
-     * Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained
-     * metadata, use the retrieve…
+     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+     * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status`
+     * preserves the existing results and ordering, which can include expired keys. Status-filtered
+     * lists may take time to reflect changes, including revocations. Keep filters unchanged between
+     * pages; each page is a separate read. To check a known key's current retained metadata, use
+     * the retrieve…
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param ownerProjectAccess Filter API keys by whether the owner currently has
-     *   effective access to the project. Use `active` for owners with access,
-     *   `inactive` for owners without access, or `any` to include retained keys whose
-     *   owners have lost access. This filter is independent of the key's `status`. If
-     *   omitted, the endpoint applies its existing membership-based visibility rules.
-     * @param status Filter by the credential's status, independently of its owner's
-     *   project access. Use `active` for enabled, unexpired keys, `inactive` for
-     *   expired, disabled, or revoked keys, or `all` for both. If omitted, existing
-     *   results and ordering are preserved, which can include expired keys.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param ownerProjectAccess Filter API keys by whether the owner currently has effective access
+     *   to the project. Use `active` for owners with access, `inactive` for owners without access,
+     *   or `any` to include retained keys whose owners have lost access. This filter is independent
+     *   of the key's `status`. If omitted, the endpoint applies its existing membership-based
+     *   visibility rules.
+     * @param status Filter by the credential's status, independently of its owner's project access.
+     *   Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked
+     *   keys, or `all` for both. If omitted, existing results and ordering are preserved, which can
+     *   include expired keys.
      */
     suspend fun listProjectApiKeys(
         clientConfig: ClientConfig,
@@ -53,20 +54,24 @@ internal object ProjectsListProjectApiKeysOperation {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyListResponse {
         return listProjectApiKeysWithRawResponse(
-            clientConfig,
-            projectId,
-            limit,
-            after,
-            ownerProjectAccess,
-            status,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                ownerProjectAccess,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listProjectApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -74,7 +79,7 @@ internal object ProjectsListProjectApiKeysOperation {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectApiKeyListResponse> {
         return SdkClient.request<ProjectApiKeyListResponse>(
             SdkClient.RequestSpec(
@@ -82,46 +87,50 @@ internal object ProjectsListProjectApiKeysOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/api_keys",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "owner_project_access" to
-                            SdkClient.queryValue(ownerProjectAccess), "status" to SdkClient.queryValue(status)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "owner_project_access" to SdkClient.queryValue(ownerProjectAccess),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "listProjectApiKeys",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive
-     * keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering,
-     * which can include expired keys. Status-filtered lists may take time to reflect changes, including revocations.
-     * Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained
-     * metadata, use the retrieve…
+     * Returns a list of API keys in the project. Use `status` to list active, inactive, or all
+     * retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status`
+     * preserves the existing results and ordering, which can include expired keys. Status-filtered
+     * lists may take time to reflect changes, including revocations. Keep filters unchanged between
+     * pages; each page is a separate read. To check a known key's current retained metadata, use
+     * the retrieve…
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param ownerProjectAccess Filter API keys by whether the owner currently has
-     *   effective access to the project. Use `active` for owners with access,
-     *   `inactive` for owners without access, or `any` to include retained keys whose
-     *   owners have lost access. This filter is independent of the key's `status`. If
-     *   omitted, the endpoint applies its existing membership-based visibility rules.
-     * @param status Filter by the credential's status, independently of its owner's
-     *   project access. Use `active` for enabled, unexpired keys, `inactive` for
-     *   expired, disabled, or revoked keys, or `all` for both. If omitted, existing
-     *   results and ordering are preserved, which can include expired keys.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param ownerProjectAccess Filter API keys by whether the owner currently has effective access
+     *   to the project. Use `active` for owners with access, `inactive` for owners without access,
+     *   or `any` to include retained keys whose owners have lost access. This filter is independent
+     *   of the key's `status`. If omitted, the endpoint applies its existing membership-based
+     *   visibility rules.
+     * @param status Filter by the credential's status, independently of its owner's project access.
+     *   Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked
+     *   keys, or `all` for both. If omitted, existing results and ordering are preserved, which can
+     *   include expired keys.
      */
     fun listProjectApiKeysPaginated(
         clientConfig: ClientConfig,
@@ -130,9 +139,19 @@ internal object ProjectsListProjectApiKeysOperation {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectApiKey> =
-        sdkItems(listProjectApiKeysPages(clientConfig, projectId, limit, after, ownerProjectAccess, status, options))
+        sdkItems(
+            listProjectApiKeysPages(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                ownerProjectAccess,
+                status,
+                options,
+            )
+        )
 
     /** The pages of [listProjectApiKeysPaginated], each with the answer it came in. */
     fun listProjectApiKeysPages(
@@ -142,47 +161,68 @@ internal object ProjectsListProjectApiKeysOperation {
         after: String? = null,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = null,
         status: ProjectApiKeyStatusFilter? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>> = sdkPages(after) { position ->
-        val answer = listProjectApiKeys(clientConfig, projectId, limit, position, ownerProjectAccess, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>> =
+        sdkPages(after) { position ->
+            val answer =
+                listProjectApiKeys(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    position,
+                    ownerProjectAccess,
+                    status,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object ProjectsRetrieveProjectApiKeyOperation {
     /**
-     * Retrieves an API key's current retained metadata in the project. Set `include_disabled=true` to retrieve disabled
-     * or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status: "inactive"`.
-     * Without this option, existing not-found responses are preserved. Keys whose owner or redacted value is no longer
-     * retained return `404` even when `include_disabled=true`.
+     * Retrieves an API key's current retained metadata in the project. Set `include_disabled=true`
+     * to retrieve disabled or revoked keys, or active keys whose owners have lost project access.
+     * Revoked keys return `status: "inactive"`. Without this option, existing not-found responses
+     * are preserved. Keys whose owner or redacted value is no longer retained return `404` even
+     * when `include_disabled=true`.
      *
      * @param projectId The ID of the project.
      * @param apiKeyId The ID of the API key.
-     * @param includeDisabled Allow retrieval of disabled or revoked keys with
-     *   retained owner and redacted metadata. Also returns active keys whose owners
-     *   have lost project access; their `owner_project_access` is `inactive`. Defaults
-     *   to `false`, preserving existing not-found responses.
+     * @param includeDisabled Allow retrieval of disabled or revoked keys with retained owner and
+     *   redacted metadata. Also returns active keys whose owners have lost project access; their
+     *   `owner_project_access` is `inactive`. Defaults to `false`, preserving existing not-found
+     *   responses.
      */
     suspend fun retrieveProjectApiKey(
         clientConfig: ClientConfig,
         projectId: String,
         apiKeyId: String,
         includeDisabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKey {
-        return retrieveProjectApiKeyWithRawResponse(clientConfig, projectId, apiKeyId, includeDisabled, options).data
+        return retrieveProjectApiKeyWithRawResponse(
+                clientConfig,
+                projectId,
+                apiKeyId,
+                includeDisabled,
+                options,
+            )
+            .data
     }
 
-    /** [retrieveProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveProjectApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         apiKeyId: String,
         includeDisabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectApiKey> {
         return SdkClient.request<ProjectApiKey>(
             SdkClient.RequestSpec(
@@ -194,12 +234,13 @@ internal object ProjectsRetrieveProjectApiKeyOperation {
                 query = mapOf("include_disabled" to SdkClient.queryValue(includeDisabled)),
                 operationId = "retrieveProjectApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -207,9 +248,9 @@ internal object ProjectsRetrieveProjectApiKeyOperation {
 
 internal object ProjectsDeleteProjectApiKeyOperation {
     /**
-     * Deletes an API key from the project, including keys owned by service accounts. Requires permission to write
-     * project API keys. Deleting a service-account key does not delete the service account or its other keys. Returns
-     * confirmation of the key deletion.
+     * Deletes an API key from the project, including keys owned by service accounts. Requires
+     * permission to write project API keys. Deleting a service-account key does not delete the
+     * service account or its other keys. Returns confirmation of the key deletion.
      *
      * @param projectId The ID of the project.
      * @param apiKeyId The ID of the API key.
@@ -218,17 +259,20 @@ internal object ProjectsDeleteProjectApiKeyOperation {
         clientConfig: ClientConfig,
         projectId: String,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKeyDeleteResponse {
         return deleteProjectApiKeyWithRawResponse(clientConfig, projectId, apiKeyId, options).data
     }
 
-    /** [deleteProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteProjectApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectApiKeyDeleteResponse> {
         return SdkClient.request<ProjectApiKeyDeleteResponse>(
             SdkClient.RequestSpec(
@@ -239,12 +283,13 @@ internal object ProjectsDeleteProjectApiKeyOperation {
                 config = clientConfig,
                 operationId = "deleteProjectApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -252,28 +297,28 @@ internal object ProjectsDeleteProjectApiKeyOperation {
 
 internal object ProjectsUpdateProjectApiKeyOperation {
     /**
-     * Updates the scopes, expiration, or monthly hard spend limit of a project API key, including keys owned by service
-     * accounts. Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`; omitted fields remain
-     * unchanged, and setting `spend_limit` to `null` removes the limit. The response includes a redacted key value, not
-     * the key secret.
+     * Updates the scopes, expiration, or monthly hard spend limit of a project API key, including
+     * keys owned by service accounts. Provide at least one of `scopes`, `expires_in_seconds`, or
+     * `spend_limit`; omitted fields remain unchanged, and setting `spend_limit` to `null` removes
+     * the limit. The response includes a redacted key value, not the key secret.
      *
-     * Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys owned
-     * by service accounts. Requires permission to write project API keys. Provide at least one of `scopes`,
-     * `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the
-     * limit. `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty
-     * array means All permissions, subject…
+     * Updates the scopes, expiration, or monthly hard spend limit of an existing project API key,
+     * including keys owned by service accounts. Requires permission to write project API keys.
+     * Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted fields stay
+     * unchanged. Set `spend_limit` to `null` to remove the limit. `scopes` replaces the key's scope
+     * restrictions using the same scope identifiers as the dashboard. An empty array means All
+     * permissions, subject…
      *
      * @param projectId The ID of the project.
      * @param apiKeyId The ID of the API key.
-     * @param expiresInSeconds Number of seconds from this request until the API key
-     *   expires. Must comply with the organization and project expiry policies.
-     *   Expired keys cannot be updated. Retrying resets the expiry relative to the new
-     *   request. Omit to keep the current expiration.
-     * @param scopes Replace the API key scope restrictions. Omit to leave scopes
-     *   unchanged. An empty array removes key restrictions (All permissions), subject
-     *   to the owner's effective permissions. Use \["api.all.read"\] for read-only
-     *   access. Scopes do not change the owner's roles or grant administrative
-     *   permissions.
+     * @param expiresInSeconds Number of seconds from this request until the API key expires. Must
+     *   comply with the organization and project expiry policies. Expired keys cannot be updated.
+     *   Retrying resets the expiry relative to the new request. Omit to keep the current
+     *   expiration.
+     * @param scopes Replace the API key scope restrictions. Omit to leave scopes unchanged. An
+     *   empty array removes key restrictions (All permissions), subject to the owner's effective
+     *   permissions. Use \["api.all.read"\] for read-only access. Scopes do not change the owner's
+     *   roles or grant administrative permissions.
      */
     suspend fun updateProjectApiKey(
         clientConfig: ClientConfig,
@@ -282,20 +327,24 @@ internal object ProjectsUpdateProjectApiKeyOperation {
         spendLimit: UpdateProjectKeySpendLimitParams? = null,
         expiresInSeconds: Long? = null,
         scopes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectApiKey {
         return updateProjectApiKeyWithRawResponse(
-            clientConfig,
-            projectId,
-            apiKeyId,
-            spendLimit,
-            expiresInSeconds,
-            scopes,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                apiKeyId,
+                spendLimit,
+                expiresInSeconds,
+                scopes,
+                options,
+            )
+            .data
     }
 
-    /** [updateProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateProjectApiKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateProjectApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -303,13 +352,13 @@ internal object ProjectsUpdateProjectApiKeyOperation {
         spendLimit: UpdateProjectKeySpendLimitParams? = null,
         expiresInSeconds: Long? = null,
         scopes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectApiKey> {
         if (expiresInSeconds != null) {
             Validation.validateRange(
                 "expires_in_seconds",
                 expiresInSeconds,
-                Validation.RangeOpts(min = 1.0, max = 31536000.0)
+                Validation.RangeOpts(min = 1.0, max = 31536000.0),
             )
         }
 
@@ -320,16 +369,21 @@ internal object ProjectsUpdateProjectApiKeyOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/api_keys" +
                     "/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("spend_limit" to SdkClient.omitIfNull(spendLimit), "expires_in_seconds" to
-                        SdkClient.omitIfNull(expiresInSeconds), "scopes" to SdkClient.omitIfNull(scopes)),
+                body =
+                    SdkClient.bodyMap(
+                        "spend_limit" to SdkClient.omitIfNull(spendLimit),
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                    ),
                 operationId = "updateProjectApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

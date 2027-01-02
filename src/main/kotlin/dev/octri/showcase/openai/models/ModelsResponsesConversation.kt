@@ -16,9 +16,9 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * The conversation that this response belongs to. Items from this conversation are prepended to `input_items` for this
- * response request. Input items and output items from this response are automatically added to this conversation after
- * this response completes.
+ * The conversation that this response belongs to. Items from this conversation are prepended to
+ * `input_items` for this response request. Input items and output items from this response are
+ * automatically added to this conversation after this response completes.
  */
 @JsonDeserialize(using = ConversationParam.Deserializer::class)
 sealed interface ConversationParam {
@@ -30,7 +30,8 @@ sealed interface ConversationParam {
         ): ConversationParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ConversationParam>> = listOf(ConversationParam2::class.java)
+            val objectTypes: List<Class<out ConversationParam>> =
+                listOf(ConversationParam2::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -39,14 +40,20 @@ sealed interface ConversationParam {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ConversationParam::class.java, "no ConversationParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConversationParam::class.java,
+                        "no ConversationParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ConversationParam
 
     companion object {
@@ -54,13 +61,10 @@ sealed interface ConversationParam {
     }
 }
 
-/**
- * The conversation that this response belongs to.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The conversation that this response belongs to. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationParam2(
-    /**
-     * The unique ID of the conversation.
-     */
+    /** The unique ID of the conversation. */
     val id: String
 ) : SdkResource(), ConversationParam

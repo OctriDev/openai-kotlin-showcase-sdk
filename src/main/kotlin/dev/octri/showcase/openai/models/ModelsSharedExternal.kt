@@ -13,11 +13,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomEndpointProviderResponse(
     val type: CustomEndpointProviderResponseTypeEnum,
     @JsonProperty("endpoint_url") val endpointUrl: String,
-    @JsonProperty("signing_secret_hint") val signingSecretHint: String
+    @JsonProperty("signing_secret_hint") val signingSecretHint: String,
 ) : SdkResource(), ExternalStorageResponseProvider
 
 enum class CustomEndpointProviderResponseTypeEnum(@JsonValue val value: String) {
@@ -28,8 +29,9 @@ enum class CustomEndpointProviderResponseTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -40,7 +42,7 @@ data class ExternalStorageResponse(
     val provider: ExternalStorageResponseProvider,
     val geography: String,
     val status: ExternalStorageStatus,
-    @JsonProperty("created_at") val createdAt: Long
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
 enum class ExternalStorageResponseObjectEnum(@JsonValue val value: String) {
@@ -51,8 +53,9 @@ enum class ExternalStorageResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -60,22 +63,27 @@ enum class ExternalStorageResponseObjectEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ExternalStorageResponseProvider.Unknown::class
+    defaultImpl = ExternalStorageResponseProvider.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AwsExternalStorageProviderResponse::class, name = "aws"),
     JsonSubTypes.Type(value = AzureExternalStorageProviderResponse::class, name = "azure"),
     JsonSubTypes.Type(value = GcpExternalStorageProviderResponse::class, name = "gcp"),
     JsonSubTypes.Type(value = OciExternalStorageProviderResponse::class, name = "oci"),
-    JsonSubTypes.Type(value = CustomEndpointProviderResponse::class, name = "custom_endpoint")
+    JsonSubTypes.Type(value = CustomEndpointProviderResponse::class, name = "custom_endpoint"),
 )
 sealed interface ExternalStorageResponseProvider {
-    /** A [ExternalStorageResponseProvider] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ExternalStorageResponseProvider {
+    /**
+     * A [ExternalStorageResponseProvider] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ExternalStorageResponseProvider {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

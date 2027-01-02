@@ -25,25 +25,23 @@ internal object UsageDecisionsUsageOperation {
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h`
-     *   and `1d` are supported, default to `1d`.
-     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`:
-     *   default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 -
-     *   `bucket_width=1m`: default: 60, max: 1440
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h` and `1d` are
+     *   supported, default to `1d`.
+     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max:
+     *   31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      * @param projectIds Return only usage for these projects.
-     * @param groupBy Group the usage data by the specified fields. Support fields
-     *   include `project_id`, `user_id`, `api_key_id`, `model`, `batch`,
-     *   `service_tier`, `api_source` or any combination of them. When grouped by
-     *   `api_source`, results use `agents_api` for attributed Agents API activity and
-     *   `unlabeled` for all other activity. Without source grouping, `api_source` is
-     *   null.
+     * @param groupBy Group the usage data by the specified fields. Support fields include
+     *   `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or
+     *   any combination of them. When grouped by `api_source`, results use `agents_api` for
+     *   attributed Agents API activity and `unlabeled` for all other activity. Without source
+     *   grouping, `api_source` is null.
      * @param userIds Return only usage for these users.
      * @param apiKeyIds Return only usage for these API keys.
      * @param models Return only usage for these models.
-     * @param batch If `true`, return batch jobs only. If `false`, return non-batch
-     *   jobs only. By default, return both.
+     * @param batch If `true`, return batch jobs only. If `false`, return non-batch jobs only. By
+     *   default, return both.
      */
     suspend fun decisionsUsage(
         clientConfig: ClientConfig,
@@ -58,26 +56,30 @@ internal object UsageDecisionsUsageOperation {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicDecisionsUsageResponseResource {
         return decisionsUsageWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            limit,
-            page,
-            projectIds,
-            groupBy,
-            userIds,
-            apiKeyIds,
-            models,
-            batch,
-            options
-        ).data
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                limit,
+                page,
+                projectIds,
+                groupBy,
+                userIds,
+                apiKeyIds,
+                models,
+                batch,
+                options,
+            )
+            .data
     }
 
-    /** [decisionsUsage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [decisionsUsage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun decisionsUsageWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -91,33 +93,35 @@ internal object UsageDecisionsUsageOperation {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicDecisionsUsageResponseResource> {
         return SdkClient.request<PublicDecisionsUsageResponseResource>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/usage/decisions",
                 config = clientConfig,
-                query = mapOf(
-                    "start_time" to SdkClient.queryValue(startTime),
-                    "end_time" to SdkClient.queryValue(endTime),
-                    "bucket_width" to SdkClient.queryValue(bucketWidth),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "project_ids" to SdkClient.queryValue(projectIds),
-                    "group_by" to SdkClient.queryValue(groupBy),
-                    "user_ids" to SdkClient.queryValue(userIds),
-                    "api_key_ids" to SdkClient.queryValue(apiKeyIds),
-                    "models" to SdkClient.queryValue(models),
-                    "batch" to SdkClient.queryValue(batch)
-                ),
+                query =
+                    mapOf(
+                        "start_time" to SdkClient.queryValue(startTime),
+                        "end_time" to SdkClient.queryValue(endTime),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "project_ids" to SdkClient.queryValue(projectIds),
+                        "group_by" to SdkClient.queryValue(groupBy),
+                        "user_ids" to SdkClient.queryValue(userIds),
+                        "api_key_ids" to SdkClient.queryValue(apiKeyIds),
+                        "models" to SdkClient.queryValue(models),
+                        "batch" to SdkClient.queryValue(batch),
+                    ),
                 operationId = "decisionsUsage",
                 options = options,
-                errors = mapOf(
-                    "400" to DecisionsUsageErrorResponse::class.java,
-                    "403" to DecisionsUsagePermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to DecisionsUsageErrorResponse::class.java,
+                        "403" to DecisionsUsagePermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -127,25 +131,23 @@ internal object UsageDecisionsUsageOperation {
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h`
-     *   and `1d` are supported, default to `1d`.
-     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`:
-     *   default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 -
-     *   `bucket_width=1m`: default: 60, max: 1440
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param bucketWidth Width of each time bucket in response. Currently `1m`, `1h` and `1d` are
+     *   supported, default to `1d`.
+     * @param limit Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max:
+     *   31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      * @param projectIds Return only usage for these projects.
-     * @param groupBy Group the usage data by the specified fields. Support fields
-     *   include `project_id`, `user_id`, `api_key_id`, `model`, `batch`,
-     *   `service_tier`, `api_source` or any combination of them. When grouped by
-     *   `api_source`, results use `agents_api` for attributed Agents API activity and
-     *   `unlabeled` for all other activity. Without source grouping, `api_source` is
-     *   null.
+     * @param groupBy Group the usage data by the specified fields. Support fields include
+     *   `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or
+     *   any combination of them. When grouped by `api_source`, results use `agents_api` for
+     *   attributed Agents API activity and `unlabeled` for all other activity. Without source
+     *   grouping, `api_source` is null.
      * @param userIds Return only usage for these users.
      * @param apiKeyIds Return only usage for these API keys.
      * @param models Return only usage for these models.
-     * @param batch If `true`, return batch jobs only. If `false`, return non-batch
-     *   jobs only. By default, return both.
+     * @param batch If `true`, return batch jobs only. If `false`, return non-batch jobs only. By
+     *   default, return both.
      */
     fun decisionsUsagePaginated(
         clientConfig: ClientConfig,
@@ -160,7 +162,7 @@ internal object UsageDecisionsUsageOperation {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DecisionsUsageBucket> =
         sdkItems(
             decisionsUsagePages(
@@ -176,7 +178,7 @@ internal object UsageDecisionsUsageOperation {
                 apiKeyIds,
                 models,
                 batch,
-                options
+                options,
             )
         )
 
@@ -194,26 +196,28 @@ internal object UsageDecisionsUsageOperation {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>> = sdkPages(page) { position ->
-        val answer = decisionsUsage(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            limit,
-            position,
-            projectIds,
-            groupBy,
-            userIds,
-            apiKeyIds,
-            models,
-            batch,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>> =
+        sdkPages(page) { position ->
+            val answer =
+                decisionsUsage(
+                    clientConfig,
+                    startTime,
+                    endTime,
+                    bucketWidth,
+                    limit,
+                    position,
+                    projectIds,
+                    groupBy,
+                    userIds,
+                    apiKeyIds,
+                    models,
+                    batch,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

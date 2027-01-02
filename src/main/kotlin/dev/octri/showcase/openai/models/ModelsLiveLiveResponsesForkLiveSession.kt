@@ -21,12 +21,11 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Responses backend settings to update. Omitted settings keep their existing values.
- */
+/** Responses backend settings to update. Omitted settings keep their existing values. */
 data class LiveResponsesDelegationSettingsUpdateInputParamRequest(
     /**
-     * The Responses backend model to use for subsequent delegated requests. Omit to keep the current backend model.
+     * The Responses backend model to use for subsequent delegated requests. Omit to keep the
+     * current backend model.
      */
     val model: String? = null,
     val instructions: String? = null,
@@ -39,45 +38,57 @@ data class LiveResponsesDelegationSettingsUpdateInputParamRequest(
      */
     val tools: List<LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest>? = null,
     /**
-     * Controls which tool the Responses backend uses when handling a task delegated by the Live model.
+     * Controls which tool the Responses backend uses when handling a task delegated by the Live
+     * model.
      */
-    @JsonProperty("tool_choice") val toolChoice: LiveResponsesDelegationSettingsUpdateInputParamToolChoice? = null,
+    @JsonProperty("tool_choice")
+    val toolChoice: LiveResponsesDelegationSettingsUpdateInputParamToolChoice? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
     /**
-     * The fields to send as null, such as `LiveResponsesDelegationSettingsUpdateInputParamRequest::instructions`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `LiveResponsesDelegationSettingsUpdateInputParamRequest::instructions`. Any other null is
+     * left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveResponsesDelegationSettingsUpdateInputParamRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveResponsesDelegationSettingsUpdateInputParamRequest, Any?>> =
+        emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
  * Controls which tool the Responses backend uses when handling a task delegated by the Live model.
  */
-@JsonDeserialize(using = LiveResponsesDelegationSettingsUpdateInputParamToolChoice.Deserializer::class)
+@JsonDeserialize(
+    using = LiveResponsesDelegationSettingsUpdateInputParamToolChoice.Deserializer::class
+)
 sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<LiveResponsesDelegationSettingsUpdateInputParamToolChoice>() {
+    class Deserializer :
+        JsonDeserializer<LiveResponsesDelegationSettingsUpdateInputParamToolChoice>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out LiveResponsesDelegationSettingsUpdateInputParamToolChoice>> = listOf(
-                LiveToolChoiceEnum::class.java,
-                LiveAllowedToolsChoiceParam::class.java,
-                LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out LiveResponsesDelegationSettingsUpdateInputParamToolChoice>> =
+                listOf(
+                    LiveToolChoiceEnum::class.java,
+                    LiveAllowedToolsChoiceParam::class.java,
+                    LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveResponsesDelegationSettingsUpdateInputParamToolChoice::class.java,
-                    "no LiveResponsesDelegationSettingsUpdateInputParamToolChoice branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveResponsesDelegationSettingsUpdateInputParamToolChoice::class.java,
+                        "no LiveResponsesDelegationSettingsUpdateInputParamToolChoice branch accepts this payload",
+                    )
             }
         }
     }
@@ -87,33 +98,43 @@ sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolChoiceParam::class, name = "function"),
     JsonSubTypes.Type(value = LiveMCPToolChoiceParam::class, name = "mcp"),
     JsonSubTypes.Type(value = LiveSpecificFileSearchParam::class, name = "file_search"),
     JsonSubTypes.Type(value = LiveSpecificWebSearchParam::class, name = "web_search"),
-    JsonSubTypes.Type(value = LiveSpecificWebSearchPreviewParam::class, name = "web_search_preview"),
+    JsonSubTypes.Type(
+        value = LiveSpecificWebSearchPreviewParam::class,
+        name = "web_search_preview",
+    ),
     JsonSubTypes.Type(value = LiveSpecificImageGenParam::class, name = "image_generation"),
     JsonSubTypes.Type(value = LiveSpecificComputerParam::class, name = "computer"),
     JsonSubTypes.Type(value = LiveSpecificCodeInterpreterParam::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = LiveSpecificProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveSpecificProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveSpecificFunctionShellParam::class, name = "shell"),
     JsonSubTypes.Type(value = LiveSpecificCustomToolParam::class, name = "custom"),
-    JsonSubTypes.Type(value = LiveSpecificApplyPatchParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveSpecificApplyPatchParam::class, name = "apply_patch"),
 )
-sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice : LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice :
+    LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
     /**
-     * A [LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice] whose `type` names no branch this SDK knows,
-     * kept as received.
+     * A [LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice] whose `type` names no
+     * branch this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -121,7 +142,7 @@ sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolInputParam::class, name = "function"),
@@ -134,21 +155,27 @@ sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice
     JsonSubTypes.Type(value = LiveCustomToolInputParam::class, name = "custom"),
     JsonSubTypes.Type(value = LiveNamespaceToolInputParam::class, name = "namespace"),
     JsonSubTypes.Type(value = LiveToolSearchToolInputParam::class, name = "tool_search"),
-    JsonSubTypes.Type(value = LiveProgrammaticToolInputParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveProgrammaticToolInputParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveComputerToolInputParam::class, name = "computer"),
-    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch"),
 )
 sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
     /**
-     * A [LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest] whose `type` names no branch this SDK knows,
-     * kept as received.
+     * A [LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest] whose `type` names no
+     * branch this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -156,27 +183,21 @@ sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
  * Update the Responses backend for an existing Live session without changing delegation ownership.
  */
 data class LiveResponsesDelegationUpdateParamRequest(
-    /**
-     * The delegation owner. Always `responses` for tasks handled by the Responses API.
-     */
+    /** The delegation owner. Always `responses` for tasks handled by the Responses API. */
     val type: LiveResponsesDelegationUpdateParamRequestTypeEnum,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
     @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
-    /**
-     * Responses backend settings to update. Omitted settings keep their existing values.
-     */
-    val responses: LiveResponsesDelegationSettingsUpdateInputParamRequest? = null
+    /** Responses backend settings to update. Omitted settings keep their existing values. */
+    val responses: LiveResponsesDelegationSettingsUpdateInputParamRequest? = null,
 ) : SdkResource()
 
-/**
- * The delegation owner. Always `responses` for tasks handled by the Responses API.
- */
+/** The delegation owner. Always `responses` for tasks handled by the Responses API. */
 enum class LiveResponsesDelegationUpdateParamRequestTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -185,7 +206,8 @@ enum class LiveResponsesDelegationUpdateParamRequestTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -13,20 +13,19 @@ import kotlin.reflect.KProperty1
 
 data class AccessProgramsParam2(
     /**
-     * Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to
-     * use the model default.
+     * Selects a cyber access program compatible with the model. Daybreak requires access to the
+     * selected tier. Omit to use the model default.
      */
     val cyber: CyberAccessProgramParam? = null
 ) : SdkResource()
 
-/**
- * Cyber access program selected for a session.
- */
-class CyberAccessProgramParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CyberAccessProgramParam && value == other.value
+/** Cyber access program selected for a session. */
+class CyberAccessProgramParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CyberAccessProgramParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,25 +35,23 @@ class CyberAccessProgramParam private constructor(
         @JvmField val DAYBREAK_RED = CyberAccessProgramParam("daybreak_red")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CyberAccessProgramParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = CyberAccessProgramParam(value)
     }
 }
 
 data class AccessProgramsResource(
-    /**
-     * The cyber access program explicitly selected for this session.
-     */
+    /** The cyber access program explicitly selected for this session. */
     val cyber: CyberAccessProgramResource
 ) : SdkResource()
 
-/**
- * Cyber access program selected for a session.
- */
-class CyberAccessProgramResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CyberAccessProgramResource && value == other.value
+/** Cyber access program selected for a session. */
+class CyberAccessProgramResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CyberAccessProgramResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,20 +61,22 @@ class CyberAccessProgramResource private constructor(
         @JvmField val DAYBREAK_RED = CyberAccessProgramResource("daybreak_red")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CyberAccessProgramResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = CyberAccessProgramResource(value)
     }
 }
 
 data class AccessProgramsUpdateParam(
     /**
-     * Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model
-     * default.
+     * Cyber access program for subsequent turns. Omit to keep the current selection or send null to
+     * restore the model default.
      */
     val cyber: CyberAccessProgramParam? = null,
-    /** The fields to send as null, such as `AccessProgramsUpdateParam::cyber`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AccessProgramsUpdateParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AccessProgramsUpdateParam::cyber`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AccessProgramsUpdateParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

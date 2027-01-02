@@ -21,24 +21,18 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class ProjectServiceAccountApiKey(
-    /**
-     * The object type, which is always `organization.project.service_account.api_key`
-     */
+    /** The object type, which is always `organization.project.service_account.api_key` */
     @JsonProperty("object") val `object`: ProjectServiceAccountApiKeyObjectEnum,
     val value: String,
     val name: String,
     @JsonProperty("created_at") val createdAt: Long,
     val id: String,
     @JsonProperty("spend_limit") val spendLimit: SpendLimit? = null,
-    /**
-     * The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** The Unix timestamp (in seconds) when the API key expires, or null if it does not expire. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.service_account.api_key`
- */
+/** The object type, which is always `organization.project.service_account.api_key` */
 enum class ProjectServiceAccountApiKeyObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_SERVICE_ACCOUNT_API_KEY("organization.project.service_account.api_key");
 
@@ -47,33 +41,32 @@ enum class ProjectServiceAccountApiKeyObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ProjectServiceAccountCreateRequest(
-    /**
-     * The name of the service account being created.
-     */
+    /** The name of the service account being created. */
     val name: String,
     @JsonProperty("spend_limit") val spendLimit: PropertiesSpendLimit? = null,
     @JsonProperty("create_service_account_only") val createServiceAccountOnly: Boolean? = null,
     /**
-     * Number of seconds until the initial API key expires. If omitted or null, the key does not expire unless the
-     * effective organization or project policy requires an expiration. When a policy sets a maximum lifetime, this
-     * value must be provided and must not exceed that limit. A non-null value cannot be used when
-     * `create_service_account_only` is true.
+     * Number of seconds until the initial API key expires. If omitted or null, the key does not
+     * expire unless the effective organization or project policy requires an expiration. When a
+     * policy sets a maximum lifetime, this value must be provided and must not exceed that limit. A
+     * non-null value cannot be used when `create_service_account_only` is true.
      */
     @JsonProperty("expires_in_seconds") val expiresInSeconds: Long? = null,
     /**
-     * The fields to send as null, such as `ProjectServiceAccountCreateRequest::spendLimit`. Any other null is left out.
+     * The fields to send as null, such as `ProjectServiceAccountCreateRequest::spendLimit`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ProjectServiceAccountCreateRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<ProjectServiceAccountCreateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class ProjectServiceAccountCreateResponse(
@@ -81,12 +74,12 @@ data class ProjectServiceAccountCreateResponse(
     val id: String,
     val name: String,
     /**
-     * Service accounts created with default project membership have role `member`. Accounts created with
-     * `create_service_account_only` have role `none`.
+     * Service accounts created with default project membership have role `member`. Accounts created
+     * with `create_service_account_only` have role `none`.
      */
     val role: ProjectServiceAccountCreateResponseRoleEnum,
     @JsonProperty("created_at") val createdAt: Long,
-    @get:JsonInclude @JsonProperty("api_key") val apiKey: ProjectServiceAccountApiKey?
+    @get:JsonInclude @JsonProperty("api_key") val apiKey: ProjectServiceAccountApiKey?,
 ) : SdkResource()
 
 enum class ProjectServiceAccountCreateResponseObjectEnum(@JsonValue val value: String) {
@@ -97,21 +90,23 @@ enum class ProjectServiceAccountCreateResponseObjectEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Service accounts created with default project membership have role `member`. Accounts created with
- * `create_service_account_only` have role `none`.
+ * Service accounts created with default project membership have role `member`. Accounts created
+ * with `create_service_account_only` have role `none`.
  */
-class ProjectServiceAccountCreateResponseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ProjectServiceAccountCreateResponseRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectServiceAccountCreateResponseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,7 +115,8 @@ class ProjectServiceAccountCreateResponseRoleEnum private constructor(
         @JvmField val NONE = ProjectServiceAccountCreateResponseRoleEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectServiceAccountCreateResponseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectServiceAccountCreateResponseRoleEnum(value)
     }
 }
 
@@ -134,7 +130,8 @@ sealed interface PropertiesSpendLimit {
         ): PropertiesSpendLimit {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out PropertiesSpendLimit>> = listOf(CreateSpendLimitParams::class.java)
+            val objectTypes: List<Class<out PropertiesSpendLimit>> =
+                listOf(CreateSpendLimitParams::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -143,8 +140,12 @@ sealed interface PropertiesSpendLimit {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, PropertiesSpendLimit::class.java, "no PropertiesSpendLimit branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PropertiesSpendLimit::class.java,
+                        "no PropertiesSpendLimit branch accepts this payload",
+                    )
             }
         }
     }

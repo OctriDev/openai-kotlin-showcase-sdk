@@ -11,34 +11,27 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An audio input to the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An audio input to the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputAudioContent(
-    /**
-     * The type of the input item. Always `input_audio`.
-     */
+    /** The type of the input item. Always `input_audio`. */
     val type: BetaInputAudioContentTypeEnum,
-    /**
-     * The base64-encoded audio data URL.
-     */
+    /** The base64-encoded audio data URL. */
     @JsonProperty("audio_url") val audioUrl: String? = null,
-    /**
-     * The ID of the uploaded audio file.
-     */
+    /** The ID of the uploaded audio file. */
     @JsonProperty("file_id") val fileId: String? = null,
     val format: BetaReturnedInputAudioFormat? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
 ) : SdkResource(), BetaReturnedInputContent
 
-/**
- * The type of the input item. Always `input_audio`.
- */
+/** The type of the input item. Always `input_audio`. */
 enum class BetaInputAudioContentTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO("input_audio");
 
@@ -47,31 +40,29 @@ enum class BetaInputAudioContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A stored video reference with its resolved execution mode and source ID.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A stored video reference with its resolved execution mode and source ID. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputVideoReference(
     val type: BetaInputVideoReferenceTypeEnum,
     val execution: BetaVideoExecution,
-    /**
-     * The local identifier returned for client execution.
-     */
+    /** The local identifier returned for client execution. */
     @JsonProperty("video_id") val videoId: String? = null,
-    /**
-     * The uploaded file ID returned for server execution.
-     */
+    /** The uploaded file ID returned for server execution. */
     @JsonProperty("file_id") val fileId: String? = null,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
 ) : SdkResource(), BetaReturnedInputContent
 
 enum class BetaInputVideoReferenceTypeEnum(@JsonValue val value: String) {
@@ -82,7 +73,8 @@ enum class BetaInputVideoReferenceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.openai.SdkResource
 
 data class CacheWriteTokensDetails(
-    /**
-     * The number of input tokens written with 30-minute retention.
-     */
+    /** The number of input tokens written with 30-minute retention. */
     @JsonProperty("ttl_30m_tokens") val ttl30mTokens: Long,
-    /**
-     * The number of input tokens written with 12-hour retention.
-     */
-    @JsonProperty("ttl_12h_tokens") val ttl12hTokens: Long
+    /** The number of input tokens written with 12-hour retention. */
+    @JsonProperty("ttl_12h_tokens") val ttl12hTokens: Long,
 ) : SdkResource()

@@ -11,23 +11,23 @@ import dev.octri.showcase.openai.models.OrganizationApiKeyExpiryPolicyResource
 
 internal object OrganizationGetOrganizationApiKeyExpiryPolicyOperation {
     /**
-     * Retrieve the organization's API key expiry policy. A null maximum means the organization does not require
-     * expiration. Individual projects can set a stricter limit.
+     * Retrieve the organization's API key expiry policy. A null maximum means the organization does
+     * not require expiration. Individual projects can set a stricter limit.
      */
     suspend fun getOrganizationApiKeyExpiryPolicy(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationApiKeyExpiryPolicyResource {
         return getOrganizationApiKeyExpiryPolicyWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getOrganizationApiKeyExpiryPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getOrganizationApiKeyExpiryPolicy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getOrganizationApiKeyExpiryPolicyWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationApiKeyExpiryPolicyResource> {
         return SdkClient.request<OrganizationApiKeyExpiryPolicyResource>(
             SdkClient.RequestSpec(
@@ -35,7 +35,7 @@ internal object OrganizationGetOrganizationApiKeyExpiryPolicyOperation {
                 "/organization/api_key_expiry_policy",
                 config = clientConfig,
                 operationId = "getOrganizationApiKeyExpiryPolicy",
-                options = options
+                options = options,
             )
         )
     }

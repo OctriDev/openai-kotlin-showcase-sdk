@@ -31,85 +31,94 @@ import kotlinx.coroutines.flow.Flow
 object Certificates {
 
     /**
-     * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue from
-     * a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+     * `after` to continue from a certificate ID, and `order` to sort by creation time; the response
+     * includes pagination cursors and a `has_more` indicator.
      *
      * List uploaded certificates for this organization.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
      */
     suspend fun listCertificatesForOrganization(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCertificatesResponse {
-        return listCertificatesForOrganizationWithRawResponse(clientConfig, limit, after, order, options).data
+        return listCertificatesForOrganizationWithRawResponse(
+                clientConfig,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listCertificatesForOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listCertificatesForOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listCertificatesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListCertificatesResponse> {
         return SdkClient.request<ListCertificatesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/certificates",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listCertificatesForOrganization",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists certificates uploaded for your organization. Use `limit` to control the page size, `after` to continue from
-     * a certificate ID, and `order` to sort by creation time; the response includes pagination cursors and a `has_more`
-     * indicator.
+     * Lists certificates uploaded for your organization. Use `limit` to control the page size,
+     * `after` to continue from a certificate ID, and `order` to sort by creation time; the response
+     * includes pagination cursors and a `has_more` indicator.
      *
      * List uploaded certificates for this organization.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
      */
     fun listCertificatesForOrganizationPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationCertificate> =
         sdkItems(listCertificatesForOrganizationPages(clientConfig, limit, after, order, options))
 
@@ -119,18 +128,20 @@ object Certificates {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForOrganizationOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListCertificatesResponse, OrganizationCertificate>> = sdkPages(after) { position ->
-        val answer = listCertificatesForOrganization(clientConfig, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListCertificatesResponse, OrganizationCertificate>> =
+        sdkPages(after) { position ->
+            val answer =
+                listCertificatesForOrganization(clientConfig, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Upload a certificate to the organization. This does **not** automatically activate the certificate. Organizations
-     * can upload up to 50 certificates.
+     * Upload a certificate to the organization. This does **not** automatically activate the
+     * certificate. Organizations can upload up to 50 certificates.
      *
      * @param certificate The certificate content in PEM format
      * @param name An optional name for the certificate
@@ -139,61 +150,78 @@ object Certificates {
         clientConfig: ClientConfig,
         certificate: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Certificate {
         return uploadCertificateWithRawResponse(clientConfig, certificate, name, options).data
     }
 
-    /** [uploadCertificate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [uploadCertificate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun uploadCertificateWithRawResponse(
         clientConfig: ClientConfig,
         certificate: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Certificate> {
         return SdkClient.request<Certificate>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/certificates",
                 config = clientConfig,
-                body = SdkClient.bodyMap("certificate" to certificate, "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "certificate" to certificate,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "uploadCertificate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Activates certificates configured at the organization level. Supply `certificate_ids` to activate between 1 and
-     * 10 certificates in a single atomic, idempotent operation. The response includes the activation result and the
-     * affected certificate records.
+     * Activates certificates configured at the organization level. Supply `certificate_ids` to
+     * activate between 1 and 10 certificates in a single atomic, idempotent operation. The response
+     * includes the activation result and the affected certificate records.
      *
-     * Activate certificates at the organization level. You can atomically and idempotently activate up to 10
-     * certificates at a time.
+     * Activate certificates at the organization level. You can atomically and idempotently activate
+     * up to 10 certificates at a time.
      */
     suspend fun activateCertificatesForOrganization(
         clientConfig: ClientConfig,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationCertificateActivationResponse {
-        return activateCertificatesForOrganizationWithRawResponse(clientConfig, certificateIds, options).data
+        return activateCertificatesForOrganizationWithRawResponse(
+                clientConfig,
+                certificateIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activateCertificatesForOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activateCertificatesForOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activateCertificatesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationCertificateActivationResponse> {
-        Validation.validateItems("certificate_ids", certificateIds, Validation.LengthOpts(min = 1, max = 10))
+        Validation.validateItems(
+            "certificate_ids",
+            certificateIds,
+            Validation.LengthOpts(min = 1, max = 10),
+        )
 
         return SdkClient.request<OrganizationCertificateActivationResponse>(
             SdkClient.RequestSpec(
@@ -203,43 +231,53 @@ object Certificates {
                 body = SdkClient.bodyMap("certificate_ids" to certificateIds),
                 operationId = "activateCertificatesForOrganization",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deactivates certificates configured at the organization level. Supply `certificate_ids` to deactivate between 1
-     * and 10 certificates in a single atomic, idempotent operation. The response includes the deactivation result and
-     * the affected certificate records.
+     * Deactivates certificates configured at the organization level. Supply `certificate_ids` to
+     * deactivate between 1 and 10 certificates in a single atomic, idempotent operation. The
+     * response includes the deactivation result and the affected certificate records.
      *
-     * Deactivate certificates at the organization level. You can atomically and idempotently deactivate up to 10
-     * certificates at a time.
+     * Deactivate certificates at the organization level. You can atomically and idempotently
+     * deactivate up to 10 certificates at a time.
      */
     suspend fun deactivateCertificatesForOrganization(
         clientConfig: ClientConfig,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationCertificateDeactivationResponse {
-        return deactivateCertificatesForOrganizationWithRawResponse(clientConfig, certificateIds, options).data
+        return deactivateCertificatesForOrganizationWithRawResponse(
+                clientConfig,
+                certificateIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deactivateCertificatesForOrganization], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [deactivateCertificatesForOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deactivateCertificatesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationCertificateDeactivationResponse> {
-        Validation.validateItems("certificate_ids", certificateIds, Validation.LengthOpts(min = 1, max = 10))
+        Validation.validateItems(
+            "certificate_ids",
+            certificateIds,
+            Validation.LengthOpts(min = 1, max = 10),
+        )
 
         return SdkClient.request<OrganizationCertificateDeactivationResponse>(
             SdkClient.RequestSpec(
@@ -249,41 +287,44 @@ object Certificates {
                 body = SdkClient.bodyMap("certificate_ids" to certificateIds),
                 operationId = "deactivateCertificatesForOrganization",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether it
-     * is active or not.
+     * Get a certificate that has been uploaded to the organization. You can get a certificate
+     * regardless of whether it is active or not.
      *
      * @param certificateId Unique ID of the certificate to retrieve.
-     * @param include A list of additional fields to include in the response.
-     *   Currently the only supported value is `content` to fetch the PEM content of
-     *   the certificate.
+     * @param include A list of additional fields to include in the response. Currently the only
+     *   supported value is `content` to fetch the PEM content of the certificate.
      */
     suspend fun getCertificate(
         clientConfig: ClientConfig,
         certificateId: String,
         include: List<GetCertificateInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Certificate {
         return getCertificateWithRawResponse(clientConfig, certificateId, include, options).data
     }
 
-    /** [getCertificate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCertificate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getCertificateWithRawResponse(
         clientConfig: ClientConfig,
         certificateId: String,
         include: List<GetCertificateInclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Certificate> {
         return SdkClient.request<Certificate>(
             SdkClient.RequestSpec(
@@ -294,12 +335,13 @@ object Certificates {
                 query = mapOf("include" to SdkClient.queryValue(include)),
                 operationId = "getCertificate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -314,17 +356,20 @@ object Certificates {
         clientConfig: ClientConfig,
         certificateId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Certificate {
         return modifyCertificateWithRawResponse(clientConfig, certificateId, name, options).data
     }
 
-    /** [modifyCertificate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyCertificate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun modifyCertificateWithRawResponse(
         clientConfig: ClientConfig,
         certificateId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Certificate> {
         return SdkClient.request<Certificate>(
             SdkClient.RequestSpec(
@@ -335,36 +380,40 @@ object Certificates {
                 body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
                 operationId = "modifyCertificate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Delete a certificate from the organization. The certificate must be inactive for the organization and all
-     * projects.
+     * Delete a certificate from the organization. The certificate must be inactive for the
+     * organization and all projects.
      *
      * @param certificateId Unique ID of the certificate to delete.
      */
     suspend fun deleteCertificate(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteCertificateResponse {
         return deleteCertificateWithRawResponse(clientConfig, certificateId, options).data
     }
 
-    /** [deleteCertificate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteCertificate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteCertificateWithRawResponse(
         clientConfig: ClientConfig,
         certificateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteCertificateResponse> {
         return SdkClient.request<DeleteCertificateResponse>(
             SdkClient.RequestSpec(
@@ -374,32 +423,34 @@ object Certificates {
                 config = clientConfig,
                 operationId = "deleteCertificate",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-     * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes pagination
-     * cursors and indicates whether more results are available.
+     * Lists certificates configured for a project. Use `limit` to control the number of
+     * certificates returned and `after` to continue from a certificate ID; set `order` to sort by
+     * creation time. The response includes pagination cursors and indicates whether more results
+     * are available.
      *
      * List certificates for this project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
      */
     suspend fun listCertificatesForProject(
         clientConfig: ClientConfig,
@@ -407,13 +458,22 @@ object Certificates {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectCertificatesResponse {
-        return listCertificatesForProjectWithRawResponse(clientConfig, projectId, limit, after, order, options).data
+        return listCertificatesForProjectWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listCertificatesForProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listCertificatesForProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listCertificatesForProjectWithRawResponse(
         clientConfig: ClientConfig,
@@ -421,7 +481,7 @@ object Certificates {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProjectCertificatesResponse> {
         return SdkClient.request<ListProjectCertificatesResponse>(
             SdkClient.RequestSpec(
@@ -429,38 +489,41 @@ object Certificates {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/certificates",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listCertificatesForProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists certificates configured for a project. Use `limit` to control the number of certificates returned and
-     * `after` to continue from a certificate ID; set `order` to sort by creation time. The response includes pagination
-     * cursors and indicates whether more results are available.
+     * Lists certificates configured for a project. Use `limit` to control the number of
+     * certificates returned and `after` to continue from a certificate ID; set `order` to sort by
+     * creation time. The response includes pagination cursors and indicates whether more results
+     * are available.
      *
      * List certificates for this project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
      */
     fun listCertificatesForProjectPaginated(
         clientConfig: ClientConfig,
@@ -468,9 +531,11 @@ object Certificates {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationProjectCertificate> =
-        sdkItems(listCertificatesForProjectPages(clientConfig, projectId, limit, after, order, options))
+        sdkItems(
+            listCertificatesForProjectPages(clientConfig, projectId, limit, after, order, options)
+        )
 
     /** The pages of [listCertificatesForProjectPaginated], each with the answer it came in. */
     fun listCertificatesForProjectPages(
@@ -479,22 +544,24 @@ object Certificates {
         limit: Long? = null,
         after: String? = null,
         order: ListCertificatesForProjectOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>> = sdkPages(after) { position ->
-        val answer = listCertificatesForProject(clientConfig, projectId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>> =
+        sdkPages(after) { position ->
+            val answer =
+                listCertificatesForProject(clientConfig, projectId, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can activate up to 10
-     * certificates atomically and idempotently in one request. The response contains the activation result and the
-     * certificates processed.
+     * Activates certificates for a project. Provide the certificate IDs in `certificate_ids`; you
+     * can activate up to 10 certificates atomically and idempotently in one request. The response
+     * contains the activation result and the certificates processed.
      *
-     * Activate certificates at the project level. You can atomically and idempotently activate up to 10 certificates at
-     * a time.
+     * Activate certificates at the project level. You can atomically and idempotently activate up
+     * to 10 certificates at a time.
      *
      * @param projectId The ID of the project.
      */
@@ -502,22 +569,32 @@ object Certificates {
         clientConfig: ClientConfig,
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationProjectCertificateActivationResponse {
-        return activateCertificatesForProjectWithRawResponse(clientConfig, projectId, certificateIds, options).data
+        return activateCertificatesForProjectWithRawResponse(
+                clientConfig,
+                projectId,
+                certificateIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activateCertificatesForProject], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activateCertificatesForProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activateCertificatesForProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationProjectCertificateActivationResponse> {
-        Validation.validateItems("certificate_ids", certificateIds, Validation.LengthOpts(min = 1, max = 10))
+        Validation.validateItems(
+            "certificate_ids",
+            certificateIds,
+            Validation.LengthOpts(min = 1, max = 10),
+        )
 
         return SdkClient.request<OrganizationProjectCertificateActivationResponse>(
             SdkClient.RequestSpec(
@@ -529,24 +606,25 @@ object Certificates {
                 body = SdkClient.bodyMap("certificate_ids" to certificateIds),
                 operationId = "activateCertificatesForProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`; you can deactivate up
-     * to 10 certificates atomically and idempotently in one request. The response contains the deactivation result and
-     * the certificates processed.
+     * Deactivates certificates for a project. Provide the certificate IDs in `certificate_ids`; you
+     * can deactivate up to 10 certificates atomically and idempotently in one request. The response
+     * contains the deactivation result and the certificates processed.
      *
-     * Deactivate certificates at the project level. You can atomically and idempotently deactivate up to 10
-     * certificates at a time.
+     * Deactivate certificates at the project level. You can atomically and idempotently deactivate
+     * up to 10 certificates at a time.
      *
      * @param projectId The ID of the project.
      */
@@ -554,22 +632,32 @@ object Certificates {
         clientConfig: ClientConfig,
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationProjectCertificateDeactivationResponse {
-        return deactivateCertificatesForProjectWithRawResponse(clientConfig, projectId, certificateIds, options).data
+        return deactivateCertificatesForProjectWithRawResponse(
+                clientConfig,
+                projectId,
+                certificateIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deactivateCertificatesForProject], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deactivateCertificatesForProject], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deactivateCertificatesForProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         certificateIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationProjectCertificateDeactivationResponse> {
-        Validation.validateItems("certificate_ids", certificateIds, Validation.LengthOpts(min = 1, max = 10))
+        Validation.validateItems(
+            "certificate_ids",
+            certificateIds,
+            Validation.LengthOpts(min = 1, max = 10),
+        )
 
         return SdkClient.request<OrganizationProjectCertificateDeactivationResponse>(
             SdkClient.RequestSpec(
@@ -581,15 +669,15 @@ object Certificates {
                 body = SdkClient.bodyMap("certificate_ids" to certificateIds),
                 operationId = "deactivateCertificatesForProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

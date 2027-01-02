@@ -12,22 +12,25 @@ data class RealtimeConnectDocumentationParams(
     val model: String? = null,
     @JsonProperty("call_id") val callId: String? = null,
     /**
-     * Selects the session type. Set `transcription` and omit `model` for a transcription session. If omitted, the
-     * session type from a client secret applies when present; otherwise the intent is `realtime`.
+     * Selects the session type. Set `transcription` and omit `model` for a transcription session.
+     * If omitted, the session type from a client secret applies when present; otherwise the intent
+     * is `realtime`.
      */
-    val intent: RealtimeConnectDocumentationParamsIntentEnum? = null
+    val intent: RealtimeConnectDocumentationParamsIntentEnum? = null,
 ) : SdkResource()
 
 /**
- * Selects the session type. Set `transcription` and omit `model` for a transcription session. If omitted, the session
- * type from a client secret applies when present; otherwise the intent is `realtime`.
+ * Selects the session type. Set `transcription` and omit `model` for a transcription session. If
+ * omitted, the session type from a client secret applies when present; otherwise the intent is
+ * `realtime`.
  */
-class RealtimeConnectDocumentationParamsIntentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeConnectDocumentationParamsIntentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConnectDocumentationParamsIntentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,11 +39,12 @@ class RealtimeConnectDocumentationParamsIntentEnum private constructor(
         @JvmField val TRANSCRIPTION = RealtimeConnectDocumentationParamsIntentEnum("transcription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConnectDocumentationParamsIntentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConnectDocumentationParamsIntentEnum(value)
     }
 }
 
 data class RealtimeConnectParams(
     val model: String? = null,
-    @JsonProperty("call_id") val callId: String? = null
+    @JsonProperty("call_id") val callId: String? = null,
 ) : SdkResource()

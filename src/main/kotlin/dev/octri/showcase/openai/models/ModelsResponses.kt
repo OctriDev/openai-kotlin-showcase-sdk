@@ -30,7 +30,8 @@ sealed interface Betacontext {
         ): Betacontext {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out Betacontext>> = listOf(BetaReasoningContextEffectiveEnum::class.java)
+            val objectTypes: List<Class<out Betacontext>> =
+                listOf(BetaReasoningContextEffectiveEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -39,19 +40,25 @@ sealed interface Betacontext {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Betacontext::class.java, "no Betacontext branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Betacontext::class.java,
+                        "no Betacontext branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class BetaReasoningContextEffectiveEnum private constructor(
-    @get:JsonValue val value: String,
-) : Betacontext {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningContextEffectiveEnum && value == other.value
+class BetaReasoningContextEffectiveEnum private constructor(@get:JsonValue val value: String) :
+    Betacontext {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningContextEffectiveEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,13 +67,12 @@ class BetaReasoningContextEffectiveEnum private constructor(
         @JvmField val ALL_TURNS = BetaReasoningContextEffectiveEnum("all_turns")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningContextEffectiveEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningContextEffectiveEnum(value)
     }
 }
 
-/**
- * The reasoning effort that was requested for the model, if specified.
- */
+/** The reasoning effort that was requested for the model, if specified. */
 @JsonDeserialize(using = Betaeffort.Deserializer::class)
 sealed interface Betaeffort {
     /** Chooses the branch this payload is shaped like. */
@@ -77,7 +83,8 @@ sealed interface Betaeffort {
         ): Betaeffort {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out Betaeffort>> = listOf(BetaReasoningEffortEnum::class.java)
+            val objectTypes: List<Class<out Betaeffort>> =
+                listOf(BetaReasoningEffortEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -86,19 +93,24 @@ sealed interface Betaeffort {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Betaeffort::class.java, "no Betaeffort branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Betaeffort::class.java,
+                        "no Betaeffort branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class BetaReasoningEffortEnum private constructor(
-    @get:JsonValue val value: String,
-) : Betaeffort {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningEffortEnum && value == other.value
+class BetaReasoningEffortEnum private constructor(@get:JsonValue val value: String) : Betaeffort {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningEffortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,7 +124,8 @@ class BetaReasoningEffortEnum private constructor(
         @JvmField val MAX = BetaReasoningEffortEnum("max")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningEffortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningEffortEnum(value)
     }
 }
 
@@ -126,7 +139,8 @@ sealed interface BetagenerateSummary {
         ): BetagenerateSummary {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetagenerateSummary>> = listOf(BetaReasoningSummaryEnum::class.java)
+            val objectTypes: List<Class<out BetagenerateSummary>> =
+                listOf(BetaReasoningSummaryEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -135,19 +149,25 @@ sealed interface BetagenerateSummary {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, BetagenerateSummary::class.java, "no BetagenerateSummary branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetagenerateSummary::class.java,
+                        "no BetagenerateSummary branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class BetaReasoningSummaryEnum private constructor(
-    @get:JsonValue val value: String,
-) : BetagenerateSummary, Betasummary {
-    override fun equals(other: Any?): Boolean = other is BetaReasoningSummaryEnum && value == other.value
+class BetaReasoningSummaryEnum private constructor(@get:JsonValue val value: String) :
+    BetagenerateSummary, Betasummary {
+    override fun equals(other: Any?): Boolean =
+        other is BetaReasoningSummaryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,7 +177,8 @@ class BetaReasoningSummaryEnum private constructor(
         @JvmField val AUTO = BetaReasoningSummaryEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaReasoningSummaryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaReasoningSummaryEnum(value)
     }
 }
 
@@ -165,11 +186,12 @@ typealias Betaresults = List<BetaWebSearchResult>
 
 typealias BetasearchContentTypes = List<BetaSearchContentType>
 
-class BetaSearchContentType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSearchContentType && value == other.value
+class BetaSearchContentType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSearchContentType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,7 +200,8 @@ class BetaSearchContentType private constructor(
         @JvmField val IMAGE = BetaSearchContentType("image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSearchContentType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSearchContentType(value)
     }
 }
 
@@ -192,7 +215,8 @@ sealed interface BetastorageRouting {
         ): BetastorageRouting {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetastorageRouting>> = listOf(BetaStorageRoutingParam::class.java)
+            val objectTypes: List<Class<out BetastorageRouting>> =
+                listOf(BetaStorageRoutingParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -201,25 +225,29 @@ sealed interface BetastorageRouting {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, BetastorageRouting::class.java, "no BetastorageRouting branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetastorageRouting::class.java,
+                        "no BetastorageRouting branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * Routing for customer-hosted PSP storage.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Routing for customer-hosted PSP storage. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaStorageRoutingParam(
     @JsonProperty("routing_key") val routingKey: String? = null,
-    /** The fields to send as null, such as `BetaStorageRoutingParam::routingKey`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaStorageRoutingParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaStorageRoutingParam::routingKey`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaStorageRoutingParam, Any?>> = emptySet(),
 ) : SdkResource(), BetastorageRouting {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = Betasummary.Deserializer::class)
@@ -232,7 +260,8 @@ sealed interface Betasummary {
         ): Betasummary {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out Betasummary>> = listOf(BetaReasoningSummaryEnum::class.java)
+            val objectTypes: List<Class<out Betasummary>> =
+                listOf(BetaReasoningSummaryEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -241,8 +270,12 @@ sealed interface Betasummary {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Betasummary::class.java, "no Betasummary branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Betasummary::class.java,
+                        "no Betasummary branch accepts this payload",
+                    )
             }
         }
     }
@@ -250,30 +283,26 @@ sealed interface Betasummary {
 
 data class CachedUsageDetails(
     @JsonProperty("cached_text_tokens") val cachedTextTokens: Long,
-    @JsonProperty("cached_image_tokens") val cachedImageTokens: Long
+    @JsonProperty("cached_image_tokens") val cachedImageTokens: Long,
 ) : SdkResource()
 
-/**
- * A video the client reads locally.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A video the client reads locally. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ClientVideoReferenceParam(
     val type: ClientVideoReferenceParamTypeEnum,
     val execution: ClientVideoReferenceParamExecutionEnum,
-    /**
-     * The client video ID, 1 to 64 UTF-8 bytes.
-     */
+    /** The client video ID, 1 to 64 UTF-8 bytes. */
     @JsonProperty("video_id") val videoId: String,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `ClientVideoReferenceParam::promptCacheBreakpoint`. Any other null is left
-     * out.
+     * The fields to send as null, such as `ClientVideoReferenceParam::promptCacheBreakpoint`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ClientVideoReferenceParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<ClientVideoReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoReferenceParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class ClientVideoReferenceParamTypeEnum(@JsonValue val value: String) {
@@ -284,8 +313,9 @@ enum class ClientVideoReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -297,14 +327,13 @@ enum class ClientVideoReferenceParamExecutionEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The reasoning effort that was requested for the model, if specified.
- */
+/** The reasoning effort that was requested for the model, if specified. */
 @JsonDeserialize(using = Effort.Deserializer::class)
 sealed interface Effort {
     /** Chooses the branch this payload is shaped like. */
@@ -324,8 +353,12 @@ sealed interface Effort {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Effort::class.java, "no Effort branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Effort::class.java,
+                        "no Effort branch accepts this payload",
+                    )
             }
         }
     }
@@ -333,9 +366,9 @@ sealed interface Effort {
 
 data class ExperimentalReasoningParam(
     /**
-     * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort`
-     * or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a
-     * final answer starts another 24 hours.
+     * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit
+     * `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the
+     * existing deadline. A new user turn after a final answer starts another 24 hours.
      */
     val persistent: PersistentReasoningParam? = null
 ) : SdkResource()
@@ -350,7 +383,8 @@ sealed interface GenerateSummary {
         ): GenerateSummary {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out GenerateSummary>> = listOf(ReasoningSummaryEnum::class.java)
+            val objectTypes: List<Class<out GenerateSummary>> =
+                listOf(ReasoningSummaryEnum::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -359,19 +393,25 @@ sealed interface GenerateSummary {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, GenerateSummary::class.java, "no GenerateSummary branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GenerateSummary::class.java,
+                        "no GenerateSummary branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class ReasoningSummaryEnum private constructor(
-    @get:JsonValue val value: String,
-) : GenerateSummary, Summary {
-    override fun equals(other: Any?): Boolean = other is ReasoningSummaryEnum && value == other.value
+class ReasoningSummaryEnum private constructor(@get:JsonValue val value: String) :
+    GenerateSummary, Summary {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningSummaryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -381,31 +421,28 @@ class ReasoningSummaryEnum private constructor(
         @JvmField val AUTO = ReasoningSummaryEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningSummaryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningSummaryEnum(value)
     }
 }
 
-/**
- * An uploaded video the server reads through the Files API.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An uploaded video the server reads through the Files API. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class HostedVideoReferenceParam(
     val type: HostedVideoReferenceParamTypeEnum,
     val execution: HostedVideoReferenceParamExecutionEnum,
-    /**
-     * The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
-     */
+    /** The ID of the uploaded video file, 1 to 64 UTF-8 bytes. */
     @JsonProperty("file_id") val fileId: String,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `HostedVideoReferenceParam::promptCacheBreakpoint`. Any other null is left
-     * out.
+     * The fields to send as null, such as `HostedVideoReferenceParam::promptCacheBreakpoint`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<HostedVideoReferenceParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<HostedVideoReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), VideoReferenceParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class HostedVideoReferenceParamTypeEnum(@JsonValue val value: String) {
@@ -416,8 +453,9 @@ enum class HostedVideoReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -429,33 +467,35 @@ enum class HostedVideoReferenceParamExecutionEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or
- * set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final
- * answer starts another 24 hours.
+ * To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit
+ * `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing
+ * deadline. A new user turn after a final answer starts another 24 hours.
  */
 data class PersistentReasoningParam(
     /**
-     * Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records
-     * the exact UTC cutoff.
+     * Allow up to 24 hours for the turn, including time spent waiting for tools. The
+     * `reasoning_deadline` item records the exact UTC cutoff.
      */
     val deadline: PersistentReasoningParamDeadlineEnum
 ) : SdkResource()
 
 /**
- * Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the
- * exact UTC cutoff.
+ * Allow up to 24 hours for the turn, including time spent waiting for tools. The
+ * `reasoning_deadline` item records the exact UTC cutoff.
  */
-class PersistentReasoningParamDeadlineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PersistentReasoningParamDeadlineEnum && value == other.value
+class PersistentReasoningParamDeadlineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PersistentReasoningParamDeadlineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -463,24 +503,19 @@ class PersistentReasoningParamDeadlineEnum private constructor(
         @JvmField val V24H = PersistentReasoningParamDeadlineEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PersistentReasoningParamDeadlineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PersistentReasoningParamDeadlineEnum(value)
     }
 }
 
 typealias PersonalityEnum = String
 
-/**
- * A delta of stdout/stderr emitted while a shell call was running.
- */
+/** A delta of stdout/stderr emitted while a shell call was running. */
 data class ShellCallOutputDelta(
-    /**
-     * The stdout delta that was emitted.
-     */
+    /** The stdout delta that was emitted. */
     val stdout: String? = null,
-    /**
-     * The stderr delta that was emitted.
-     */
-    val stderr: String? = null
+    /** The stderr delta that was emitted. */
+    val stderr: String? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = Summary.Deserializer::class)
@@ -502,19 +537,19 @@ sealed interface Summary {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Summary::class.java, "no Summary branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Summary::class.java,
+                        "no Summary branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * Usage details for web search requests that ran while generating the response.
- */
+/** Usage details for web search requests that ran while generating the response. */
 data class WebSearchUsage(
-    /**
-     * The number of billable web search requests issued.
-     */
+    /** The number of billable web search requests issued. */
     @JsonProperty("num_requests") val numRequests: Long
 ) : SdkResource()

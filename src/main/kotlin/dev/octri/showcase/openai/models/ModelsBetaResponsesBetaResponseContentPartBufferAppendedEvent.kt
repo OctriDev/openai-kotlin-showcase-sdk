@@ -11,24 +11,17 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Acknowledges an append and reports the refreshed expiration time.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges an append and reports the refreshed expiration time. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferAppendedEvent(
     val type: BetaResponseContentPartBufferAppendedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * Unix timestamp in seconds when this unused buffer expires.
-     */
+    /** Unix timestamp in seconds when this unused buffer expires. */
     @JsonProperty("expires_at") val expiresAt: Long,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
 enum class BetaResponseContentPartBufferAppendedEventTypeEnum(@JsonValue val value: String) {
@@ -39,33 +32,29 @@ enum class BetaResponseContentPartBufferAppendedEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Append successive chunks of one recording in order. Encode each chunk independently as standard base64, without a
- * data URL prefix, and wait for `content_part_buffer.appended` before appending again or creating a response. Each
- * append is limited to 256 KiB of decoded audio and 512 KiB of control-event JSON. The complete clip must be at most 20
- * minutes and fit within the 50 MiB data URL limit after base64 encoding, including its prefix. Do not replay an append
- * after an error…
+ * Append successive chunks of one recording in order. Encode each chunk independently as standard
+ * base64, without a data URL prefix, and wait for `content_part_buffer.appended` before appending
+ * again or creating a response. Each append is limited to 256 KiB of decoded audio and 512 KiB of
+ * control-event JSON. The complete clip must be at most 20 minutes and fit within the 50 MiB data
+ * URL limit after base64 encoding, including its prefix. Do not replay an append after an error…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferAppendEvent(
     val type: BetaResponseContentPartBufferAppendEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * Independently encoded standard base64 audio bytes, without a data URL prefix.
-     */
+    /** Independently encoded standard base64 audio bytes, without a data URL prefix. */
     val data: ByteArray,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesClientEvent
 
 enum class BetaResponseContentPartBufferAppendEventTypeEnum(@JsonValue val value: String) {
@@ -76,34 +65,29 @@ enum class BetaResponseContentPartBufferAppendEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Acknowledges buffer creation and reports its expiration time.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges buffer creation and reports its expiration time. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferCreatedEvent(
     val type: BetaResponseContentPartBufferCreatedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
     /**
-     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
-     * valid file; raw chunks must concatenate into valid samples in the declared format.
+     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+     * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+     * declared format.
      */
     val content: BetaContentPartBufferAudio,
-    /**
-     * Unix timestamp in seconds when this unused buffer expires.
-     */
+    /** Unix timestamp in seconds when this unused buffer expires. */
     @JsonProperty("expires_at") val expiresAt: Long,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
 enum class BetaResponseContentPartBufferCreatedEventTypeEnum(@JsonValue val value: String) {
@@ -114,34 +98,33 @@ enum class BetaResponseContentPartBufferCreatedEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Create a temporary audio buffer on this connection and lane. Declare the actual source format and wait for
- * `content_part_buffer.created` before appending. The buffer expires five minutes after creation or the last successful
- * append. At most 16 buffers may be live on one connection. Live buffers and accepted in-flight buffered responses
- * share a 64 MiB audio budget. Closing the connection discards its buffers. Each control event must fit within 512 KiB
- * of JSON.
+ * Create a temporary audio buffer on this connection and lane. Declare the actual source format and
+ * wait for `content_part_buffer.created` before appending. The buffer expires five minutes after
+ * creation or the last successful append. At most 16 buffers may be live on one connection. Live
+ * buffers and accepted in-flight buffered responses share a 64 MiB audio budget. Closing the
+ * connection discards its buffers. Each control event must fit within 512 KiB of JSON.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferCreateEvent(
     val type: BetaResponseContentPartBufferCreateEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
     /**
-     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
-     * valid file; raw chunks must concatenate into valid samples in the declared format.
+     * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+     * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+     * declared format.
      */
     val content: BetaContentPartBufferAudio,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesClientEvent
 
 enum class BetaResponseContentPartBufferCreateEventTypeEnum(@JsonValue val value: String) {
@@ -152,25 +135,21 @@ enum class BetaResponseContentPartBufferCreateEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Acknowledges deletion of an unused audio buffer.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Acknowledges deletion of an unused audio buffer. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferDeletedEvent(
     val type: BetaResponseContentPartBufferDeletedEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesServerEvent
 
 enum class BetaResponseContentPartBufferDeletedEventTypeEnum(@JsonValue val value: String) {
@@ -181,25 +160,21 @@ enum class BetaResponseContentPartBufferDeletedEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Discard a live, unused audio buffer on this connection and lane.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Discard a live, unused audio buffer on this connection and lane. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartBufferDeleteEvent(
     val type: BetaResponseContentPartBufferDeleteEventTypeEnum,
-    /**
-     * The buffer identifier, scoped to this WebSocket connection and lane.
-     */
+    /** The buffer identifier, scoped to this WebSocket connection and lane. */
     @JsonProperty("buffer_id") val bufferId: String,
-    /**
-     * The WebSocket lane. Omit this field to use the default lane.
-     */
-    @JsonProperty("stream_id") val streamId: String? = null
+    /** The WebSocket lane. Omit this field to use the default lane. */
+    @JsonProperty("stream_id") val streamId: String? = null,
 ) : SdkResource(), BetaResponsesClientEvent
 
 enum class BetaResponseContentPartBufferDeleteEventTypeEnum(@JsonValue val value: String) {
@@ -210,49 +185,33 @@ enum class BetaResponseContentPartBufferDeleteEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a content part is done.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a content part is done. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentPartDoneEvent(
-    /**
-     * The type of the event. Always `response.content_part.done`.
-     */
+    /** The type of the event. Always `response.content_part.done`. */
     val type: BetaResponseContentPartDoneEventTypeEnum,
-    /**
-     * The ID of the output item that the content part was added to.
-     */
+    /** The ID of the output item that the content part was added to. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the content part was added to.
-     */
+    /** The index of the output item that the content part was added to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part that is done.
-     */
+    /** The index of the content part that is done. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The content part that is done.
-     */
+    /** The content part that is done. */
     val part: BetaOutputContent,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.content_part.done`.
- */
+/** The type of the event. Always `response.content_part.done`. */
 enum class BetaResponseContentPartDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_CONTENT_PART_DONE("response.content_part.done");
 
@@ -261,37 +220,27 @@ enum class BetaResponseContentPartDoneEventTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An event that is emitted when a response is created.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An event that is emitted when a response is created. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCreatedEvent(
-    /**
-     * The type of the event. Always `response.created`.
-     */
+    /** The type of the event. Always `response.created`. */
     val type: BetaResponseCreatedEventTypeEnum,
-    /**
-     * The response that was created.
-     */
+    /** The response that was created. */
     val response: BetaResponse,
-    /**
-     * The sequence number for this event.
-     */
+    /** The sequence number for this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.created`.
- */
+/** The type of the event. Always `response.created`. */
 enum class BetaResponseCreatedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_CREATED("response.created");
 
@@ -300,45 +249,31 @@ enum class BetaResponseCreatedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Event representing a delta (partial update) to the input of a custom tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Event representing a delta (partial update) to the input of a custom tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCustomToolCallInputDeltaEvent(
-    /**
-     * The event type identifier.
-     */
+    /** The event type identifier. */
     val type: BetaResponseCustomToolCallInputDeltaEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output this delta applies to.
-     */
+    /** The index of the output this delta applies to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique identifier for the API item associated with this event.
-     */
+    /** Unique identifier for the API item associated with this event. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The incremental input data (delta) for the custom tool call.
-     */
+    /** The incremental input data (delta) for the custom tool call. */
     val delta: String,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The event type identifier.
- */
+/** The event type identifier. */
 enum class BetaResponseCustomToolCallInputDeltaEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_CUSTOM_TOOL_CALL_INPUT_DELTA("response.custom_tool_call_input.delta");
 
@@ -347,45 +282,31 @@ enum class BetaResponseCustomToolCallInputDeltaEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Event indicating that input for a custom tool call is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Event indicating that input for a custom tool call is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCustomToolCallInputDoneEvent(
-    /**
-     * The event type identifier.
-     */
+    /** The event type identifier. */
     val type: BetaResponseCustomToolCallInputDoneEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The index of the output this event applies to.
-     */
+    /** The index of the output this event applies to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * Unique identifier for the API item associated with this event.
-     */
+    /** Unique identifier for the API item associated with this event. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The complete input data for the custom tool call.
-     */
+    /** The complete input data for the custom tool call. */
     val input: String,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The event type identifier.
- */
+/** The event type identifier. */
 enum class BetaResponseCustomToolCallInputDoneEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_CUSTOM_TOOL_CALL_INPUT_DONE("response.custom_tool_call_input.done");
 
@@ -394,37 +315,27 @@ enum class BetaResponseCustomToolCallInputDoneEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An event that is emitted when a response fails.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An event that is emitted when a response fails. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFailedEvent(
-    /**
-     * The type of the event. Always `response.failed`.
-     */
+    /** The type of the event. Always `response.failed`. */
     val type: BetaResponseFailedEventTypeEnum,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The response that failed.
-     */
+    /** The response that failed. */
     val response: BetaResponse,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.failed`.
- */
+/** The type of the event. Always `response.failed`. */
 enum class BetaResponseFailedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_FAILED("response.failed");
 
@@ -433,41 +344,29 @@ enum class BetaResponseFailedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a file search call is completed (results found).
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a file search call is completed (results found). */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFileSearchCallCompletedEvent(
-    /**
-     * The type of the event. Always `response.file_search_call.completed`.
-     */
+    /** The type of the event. Always `response.file_search_call.completed`. */
     val type: BetaResponseFileSearchCallCompletedEventTypeEnum,
-    /**
-     * The index of the output item that the file search call is initiated.
-     */
+    /** The index of the output item that the file search call is initiated. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The ID of the output item that the file search call is initiated.
-     */
+    /** The ID of the output item that the file search call is initiated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.file_search_call.completed`.
- */
+/** The type of the event. Always `response.file_search_call.completed`. */
 enum class BetaResponseFileSearchCallCompletedEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_FILE_SEARCH_CALL_COMPLETED("response.file_search_call.completed");
 
@@ -476,41 +375,29 @@ enum class BetaResponseFileSearchCallCompletedEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a file search call is initiated.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a file search call is initiated. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFileSearchCallInProgressEvent(
-    /**
-     * The type of the event. Always `response.file_search_call.in_progress`.
-     */
+    /** The type of the event. Always `response.file_search_call.in_progress`. */
     val type: BetaResponseFileSearchCallInProgressEventTypeEnum,
-    /**
-     * The index of the output item that the file search call is initiated.
-     */
+    /** The index of the output item that the file search call is initiated. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The ID of the output item that the file search call is initiated.
-     */
+    /** The ID of the output item that the file search call is initiated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.file_search_call.in_progress`.
- */
+/** The type of the event. Always `response.file_search_call.in_progress`. */
 enum class BetaResponseFileSearchCallInProgressEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_FILE_SEARCH_CALL_IN_PROGRESS("response.file_search_call.in_progress");
 
@@ -519,41 +406,29 @@ enum class BetaResponseFileSearchCallInProgressEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a file search is currently searching.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a file search is currently searching. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFileSearchCallSearchingEvent(
-    /**
-     * The type of the event. Always `response.file_search_call.searching`.
-     */
+    /** The type of the event. Always `response.file_search_call.searching`. */
     val type: BetaResponseFileSearchCallSearchingEventTypeEnum,
-    /**
-     * The index of the output item that the file search call is searching.
-     */
+    /** The index of the output item that the file search call is searching. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The ID of the output item that the file search call is initiated.
-     */
+    /** The ID of the output item that the file search call is initiated. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.file_search_call.searching`.
- */
+/** The type of the event. Always `response.file_search_call.searching`. */
 enum class BetaResponseFileSearchCallSearchingEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_FILE_SEARCH_CALL_SEARCHING("response.file_search_call.searching");
 
@@ -562,45 +437,31 @@ enum class BetaResponseFileSearchCallSearchingEventTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when there is a partial function-call arguments delta.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when there is a partial function-call arguments delta. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFunctionCallArgumentsDeltaEvent(
-    /**
-     * The type of the event. Always `response.function_call_arguments.delta`.
-     */
+    /** The type of the event. Always `response.function_call_arguments.delta`. */
     val type: BetaResponseFunctionCallArgumentsDeltaEventTypeEnum,
-    /**
-     * The ID of the output item that the function-call arguments delta is added to.
-     */
+    /** The ID of the output item that the function-call arguments delta is added to. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item that the function-call arguments delta is added to.
-     */
+    /** The index of the output item that the function-call arguments delta is added to. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The function-call arguments delta that is added.
-     */
+    /** The function-call arguments delta that is added. */
     val delta: String,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue
 
-/**
- * The type of the event. Always `response.function_call_arguments.delta`.
- */
+/** The type of the event. Always `response.function_call_arguments.delta`. */
 enum class BetaResponseFunctionCallArgumentsDeltaEventTypeEnum(@JsonValue val value: String) {
     RESPONSE_FUNCTION_CALL_ARGUMENTS_DELTA("response.function_call_arguments.delta");
 
@@ -609,35 +470,25 @@ enum class BetaResponseFunctionCallArgumentsDeltaEventTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when function-call arguments are finalized.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when function-call arguments are finalized. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFunctionCallArgumentsDoneEvent(
     val type: BetaResponseFunctionCallArgumentsDoneEventTypeEnum,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item.
-     */
+    /** The index of the output item. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The sequence number of this event.
-     */
+    /** The sequence number of this event. */
     @JsonProperty("sequence_number") val sequenceNumber: Long,
-    /**
-     * The function-call arguments.
-     */
+    /** The function-call arguments. */
     val arguments: String,
-    /**
-     * The agent that owns this multi-agent streaming event.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that owns this multi-agent streaming event. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaResponseStreamEvent, BetaResponsesWebSocketStreamEventValue

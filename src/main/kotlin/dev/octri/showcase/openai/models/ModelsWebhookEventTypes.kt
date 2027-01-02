@@ -8,23 +8,15 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Webhook event types available to the authenticated organization.
- */
+/** Webhook event types available to the authenticated organization. */
 data class OrganizationWebhookEventTypeListResource(
-    /**
-     * The object type, which is always list.
-     */
+    /** The object type, which is always list. */
     @JsonProperty("object") val `object`: OrganizationWebhookEventTypeListResourceObjectEnum,
-    /**
-     * The webhook event types available to the authenticated organization.
-     */
-    val data: List<String>
+    /** The webhook event types available to the authenticated organization. */
+    val data: List<String>,
 ) : SdkResource()
 
-/**
- * The object type, which is always list.
- */
+/** The object type, which is always list. */
 enum class OrganizationWebhookEventTypeListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -33,25 +25,20 @@ enum class OrganizationWebhookEventTypeListResourceObjectEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class WebhookEventTypeListResource(
-    /**
-     * The object type, which is always list.
-     */
+    /** The object type, which is always list. */
     @JsonProperty("object") val `object`: WebhookEventTypeListResourceObjectEnum,
-    /**
-     * The webhook event types available to the authenticated project.
-     */
-    val data: List<String>
+    /** The webhook event types available to the authenticated project. */
+    val data: List<String>,
 ) : SdkResource()
 
-/**
- * The object type, which is always list.
- */
+/** The object type, which is always list. */
 enum class WebhookEventTypeListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -60,7 +47,8 @@ enum class WebhookEventTypeListResourceObjectEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -14,91 +14,67 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Inline agent configuration without a generated session-local identity.
- */
+/** Inline agent configuration without a generated session-local identity. */
 data class AutomationAgentConfigResource(
-    /**
-     * The requested model name.
-     */
+    /** The requested model name. */
     val model: String,
-    /**
-     * The configured reasoning policy.
-     */
+    /** The configured reasoning policy. */
     val reasoning: ReasoningResource,
-    /**
-     * The configured output format and verbosity.
-     */
+    /** The configured output format and verbosity. */
     val text: TextResource,
-    /**
-     * The configured service-tier policy.
-     */
+    /** The configured service-tier policy. */
     @JsonProperty("service_tier") val serviceTier: ServiceTierResource,
-    /**
-     * Custom instructions, or null when absent.
-     */
+    /** Custom instructions, or null when absent. */
     @get:JsonInclude val instructions: String?,
-    /**
-     * Configured tools, excluding confidential credentials.
-     */
+    /** Configured tools, excluding confidential credentials. */
     val tools: List<AgentToolResource>,
-    /**
-     * The configuration for creating and coordinating subagents.
-     */
+    /** The configuration for creating and coordinating subagents. */
     @JsonProperty("multi_agent") val multiAgent: MultiAgentConfigResource,
-    /**
-     * The effective context compaction settings.
-     */
+    /** The effective context compaction settings. */
     val compaction: CompactionResource? = null,
-    /**
-     * The effective experimental settings for the agent.
-     */
-    val experimental: ExperimentalConfigResource? = null
+    /** The effective experimental settings for the agent. */
+    val experimental: ExperimentalConfigResource? = null,
 ) : SdkResource()
 
-/**
- * How the automation was created, independently of how an invocation started.
- */
+/** How the automation was created, independently of how an invocation started. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationCreatedByResource.Unknown::class
+    defaultImpl = AutomationCreatedByResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationCreatedByResourceDeveloper::class, name = "developer"),
-    JsonSubTypes.Type(value = AutomationCreatedByResourceAgent::class, name = "agent")
+    JsonSubTypes.Type(value = AutomationCreatedByResourceAgent::class, name = "agent"),
 )
 sealed interface AutomationCreatedByResource {
-    /** A [AutomationCreatedByResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationCreatedByResource {
+    /**
+     * A [AutomationCreatedByResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationCreatedByResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationCreatedByResourceAgent(
-    /**
-     * The type of the object. Always `agent`.
-     */
+    /** The type of the object. Always `agent`. */
     val type: AutomationCreatedByResourceAgentTypeEnum,
-    /**
-     * The creator session, which is also the automation's target.
-     */
+    /** The creator session, which is also the automation's target. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The tool call that created the automation.
-     */
-    @JsonProperty("tool_call_id") val toolCallId: String
+    /** The tool call that created the automation. */
+    @JsonProperty("tool_call_id") val toolCallId: String,
 ) : SdkResource(), AutomationCreatedByResource
 
-/**
- * The type of the object. Always `agent`.
- */
+/** The type of the object. Always `agent`. */
 enum class AutomationCreatedByResourceAgentTypeEnum(@JsonValue val value: String) {
     AGENT("agent");
 
@@ -107,22 +83,20 @@ enum class AutomationCreatedByResourceAgentTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationCreatedByResourceDeveloper(
-    /**
-     * The type of the object. Always `developer`.
-     */
+    /** The type of the object. Always `developer`. */
     val type: AutomationCreatedByResourceDeveloperTypeEnum
 ) : SdkResource(), AutomationCreatedByResource
 
-/**
- * The type of the object. Always `developer`.
- */
+/** The type of the object. Always `developer`. */
 enum class AutomationCreatedByResourceDeveloperTypeEnum(@JsonValue val value: String) {
     DEVELOPER("developer");
 
@@ -131,47 +105,51 @@ enum class AutomationCreatedByResourceDeveloperTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Environment selection saved before an invocation creates its session.
- */
+/** Environment selection saved before an invocation creates its session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationEnvironmentResource.Unknown::class
+    defaultImpl = AutomationEnvironmentResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationEnvironmentResourceNone::class, name = "none"),
-    JsonSubTypes.Type(value = AutomationEnvironmentResourceOpenaiHosted::class, name = "openai_hosted"),
-    JsonSubTypes.Type(value = AutomationEnvironmentResourceSelfHosted::class, name = "self_hosted")
+    JsonSubTypes.Type(
+        value = AutomationEnvironmentResourceOpenaiHosted::class,
+        name = "openai_hosted",
+    ),
+    JsonSubTypes.Type(value = AutomationEnvironmentResourceSelfHosted::class, name = "self_hosted"),
 )
 sealed interface AutomationEnvironmentResource {
-    /** A [AutomationEnvironmentResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationEnvironmentResource {
+    /**
+     * A [AutomationEnvironmentResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationEnvironmentResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationEnvironmentResourceNone(
-    /**
-     * The type of the object. Always `none`.
-     */
+    /** The type of the object. Always `none`. */
     val type: AutomationEnvironmentResourceNoneTypeEnum
 ) : SdkResource(), AutomationEnvironmentResource
 
-/**
- * The type of the object. Always `none`.
- */
+/** The type of the object. Always `none`. */
 enum class AutomationEnvironmentResourceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -180,65 +158,43 @@ enum class AutomationEnvironmentResourceNoneTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Hosted environment selection with confidential setup commands and variables omitted.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Hosted environment selection with confidential setup commands and variables omitted. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationEnvironmentResourceOpenaiHosted(
-    /**
-     * The type of the object. Always `openai_hosted`.
-     */
+    /** The type of the object. Always `openai_hosted`. */
     val type: AutomationEnvironmentResourceOpenaiHostedTypeEnum,
-    /**
-     * An existing environment reference, or null when provisioning a new environment.
-     */
+    /** An existing environment reference, or null when provisioning a new environment. */
     @get:JsonInclude @JsonProperty("environment_id") val environmentId: String?,
-    /**
-     * A template reference, or null when no template is selected.
-     */
+    /** A template reference, or null when no template is selected. */
     @get:JsonInclude @JsonProperty("environment_template_id") val environmentTemplateId: String?,
-    /**
-     * The configured container size, or null to use the creation default.
-     */
+    /** The configured container size, or null to use the creation default. */
     @get:JsonInclude @JsonProperty("container_size") val containerSize: ContainerSizeResource?,
-    /**
-     * Package overrides, or null to inherit the template or creation default.
-     */
+    /** Package overrides, or null to inherit the template or creation default. */
     @get:JsonInclude val packages: EnvironmentPackagesResource?,
-    /**
-     * Network overrides, or null to inherit the template or creation default.
-     */
+    /** Network overrides, or null to inherit the template or creation default. */
     @get:JsonInclude val network: NetworkPolicyResource?,
-    /**
-     * Desktop overrides, or null to inherit the template or creation default.
-     */
+    /** Desktop overrides, or null to inherit the template or creation default. */
     @get:JsonInclude val desktop: DesktopResource?,
-    /**
-     * Directory overrides, or null to inherit the template or creation default.
-     */
-    @get:JsonInclude @JsonProperty("capability_directories") val capabilityDirectories: List<String>?,
-    /**
-     * Skill overrides, excluding archive contents, or null to inherit.
-     */
+    /** Directory overrides, or null to inherit the template or creation default. */
+    @get:JsonInclude
+    @JsonProperty("capability_directories")
+    val capabilityDirectories: List<String>?,
+    /** Skill overrides, excluding archive contents, or null to inherit. */
     @get:JsonInclude val skills: List<HostedTemplateSkillResource>?,
-    /**
-     * Plugin overrides, excluding archive contents, or null to inherit.
-     */
+    /** Plugin overrides, excluding archive contents, or null to inherit. */
     @get:JsonInclude val plugins: List<HostedPluginResource>?,
-    /**
-     * File overrides, excluding contents, or null to inherit.
-     */
-    @get:JsonInclude val files: List<HostedTemplateFileResource>?
+    /** File overrides, excluding contents, or null to inherit. */
+    @get:JsonInclude val files: List<HostedTemplateFileResource>?,
 ) : SdkResource(), AutomationEnvironmentResource
 
-/**
- * The type of the object. Always `openai_hosted`.
- */
+/** The type of the object. Always `openai_hosted`. */
 enum class AutomationEnvironmentResourceOpenaiHostedTypeEnum(@JsonValue val value: String) {
     OPENAI_HOSTED("openai_hosted");
 
@@ -247,34 +203,26 @@ enum class AutomationEnvironmentResourceOpenaiHostedTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationEnvironmentResourceSelfHosted(
-    /**
-     * The type of the object. Always `self_hosted`.
-     */
+    /** The type of the object. Always `self_hosted`. */
     val type: AutomationEnvironmentResourceSelfHostedTypeEnum,
-    /**
-     * An existing registration, or null to create a session-owned environment.
-     */
+    /** An existing registration, or null to create a session-owned environment. */
     @get:JsonInclude @JsonProperty("environment_id") val environmentId: String?,
-    /**
-     * The absolute project directory in the environment.
-     */
+    /** The absolute project directory in the environment. */
     @JsonProperty("workspace_directory") val workspaceDirectory: String,
-    /**
-     * Directories that expose capabilities to the agent.
-     */
-    @JsonProperty("capability_directories") val capabilityDirectories: List<String>
+    /** Directories that expose capabilities to the agent. */
+    @JsonProperty("capability_directories") val capabilityDirectories: List<String>,
 ) : SdkResource(), AutomationEnvironmentResource
 
-/**
- * The type of the object. Always `self_hosted`.
- */
+/** The type of the object. Always `self_hosted`. */
 enum class AutomationEnvironmentResourceSelfHostedTypeEnum(@JsonValue val value: String) {
     SELF_HOSTED("self_hosted");
 
@@ -283,72 +231,46 @@ enum class AutomationEnvironmentResourceSelfHostedTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class AutomationInvocationErrorResource(
-    /**
-     * A machine-readable error code.
-     */
+    /** A machine-readable error code. */
     val code: String,
-    /**
-     * A public explanation of the delivery failure.
-     */
-    val message: String
+    /** A public explanation of the delivery failure. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * One attempted delivery by an automation.
- */
+/** One attempted delivery by an automation. */
 data class AutomationInvocationResource(
-    /**
-     * The invocation ID.
-     */
+    /** The invocation ID. */
     val id: String,
-    /**
-     * Always `agent.automation.invocation`.
-     */
+    /** Always `agent.automation.invocation`. */
     @JsonProperty("object") val `object`: AutomationInvocationResourceObjectEnum,
-    /**
-     * The automation that owns the invocation.
-     */
+    /** The automation that owns the invocation. */
     @JsonProperty("automation_id") val automationId: String,
-    /**
-     * The creation time as a Unix timestamp in seconds.
-     */
+    /** The creation time as a Unix timestamp in seconds. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Whether the invocation was manual or scheduled.
-     */
+    /** Whether the invocation was manual or scheduled. */
     val source: AutomationInvocationSourceResource,
-    /**
-     * The intended occurrence as a Unix timestamp in seconds, or null for manual runs.
-     */
+    /** The intended occurrence as a Unix timestamp in seconds, or null for manual runs. */
     @get:JsonInclude @JsonProperty("scheduled_at") val scheduledAt: Long?,
-    /**
-     * The target or newly created session ID, or null before one is available.
-     */
+    /** The target or newly created session ID, or null before one is available. */
     @get:JsonInclude @JsonProperty("session_id") val sessionId: String?,
-    /**
-     * Delivery status; completed does not mean the agent's work has finished.
-     */
+    /** Delivery status; completed does not mean the agent's work has finished. */
     val status: AutomationInvocationStatusResource,
-    /**
-     * Why an occurrence was skipped, or null when it was not skipped.
-     */
+    /** Why an occurrence was skipped, or null when it was not skipped. */
     @get:JsonInclude
-    @JsonProperty("skip_reason") val skipReason: AutomationInvocationResourceSkipReasonPendingDeliveryEnum?,
-    /**
-     * The permanent delivery failure, or null when no failure occurred.
-     */
-    @get:JsonInclude val error: AutomationInvocationErrorResource?
+    @JsonProperty("skip_reason")
+    val skipReason: AutomationInvocationResourceSkipReasonPendingDeliveryEnum?,
+    /** The permanent delivery failure, or null when no failure occurred. */
+    @get:JsonInclude val error: AutomationInvocationErrorResource?,
 ) : SdkResource()
 
-/**
- * Always `agent.automation.invocation`.
- */
+/** Always `agent.automation.invocation`. */
 enum class AutomationInvocationResourceObjectEnum(@JsonValue val value: String) {
     AGENT_AUTOMATION_INVOCATION("agent.automation.invocation");
 
@@ -357,16 +279,18 @@ enum class AutomationInvocationResourceObjectEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class AutomationInvocationStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutomationInvocationStatusResource && value == other.value
+class AutomationInvocationStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutomationInvocationStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -377,7 +301,8 @@ class AutomationInvocationStatusResource private constructor(
         @JvmField val SKIPPED = AutomationInvocationStatusResource("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutomationInvocationStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutomationInvocationStatusResource(value)
     }
 }
 
@@ -389,8 +314,9 @@ enum class AutomationInvocationResourceSkipReasonPendingDeliveryEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -398,38 +324,41 @@ enum class AutomationInvocationResourceSkipReasonPendingDeliveryEnum(@JsonValue 
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationInvocationSourceResource.Unknown::class
+    defaultImpl = AutomationInvocationSourceResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationInvocationSourceResourceManual::class, name = "manual"),
-    JsonSubTypes.Type(value = AutomationInvocationSourceResourceAutomation::class, name = "automation")
+    JsonSubTypes.Type(
+        value = AutomationInvocationSourceResourceAutomation::class,
+        name = "automation",
+    ),
 )
 sealed interface AutomationInvocationSourceResource {
-    /** A [AutomationInvocationSourceResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationInvocationSourceResource {
+    /**
+     * A [AutomationInvocationSourceResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationInvocationSourceResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationInvocationSourceResourceAutomation(
-    /**
-     * The type of the object. Always `automation`.
-     */
+    /** The type of the object. Always `automation`. */
     val type: AutomationInvocationSourceResourceAutomationTypeEnum,
-    /**
-     * The automation snapshot for this occurrence, excluding confidential values.
-     */
-    val automation: AutomationResource
+    /** The automation snapshot for this occurrence, excluding confidential values. */
+    val automation: AutomationResource,
 ) : SdkResource(), AutomationInvocationSourceResource
 
-/**
- * The type of the object. Always `automation`.
- */
+/** The type of the object. Always `automation`. */
 enum class AutomationInvocationSourceResourceAutomationTypeEnum(@JsonValue val value: String) {
     AUTOMATION("automation");
 
@@ -438,22 +367,20 @@ enum class AutomationInvocationSourceResourceAutomationTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationInvocationSourceResourceManual(
-    /**
-     * The type of the object. Always `manual`.
-     */
+    /** The type of the object. Always `manual`. */
     val type: AutomationInvocationSourceResourceManualTypeEnum
 ) : SdkResource(), AutomationInvocationSourceResource
 
-/**
- * The type of the object. Always `manual`.
- */
+/** The type of the object. Always `manual`. */
 enum class AutomationInvocationSourceResourceManualTypeEnum(@JsonValue val value: String) {
     MANUAL("manual");
 
@@ -462,89 +389,66 @@ enum class AutomationInvocationSourceResourceManualTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A saved automation and its schedule.
- */
+/** A saved automation and its schedule. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AutomationResource.Unknown::class
+    defaultImpl = AutomationResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AutomationResourcePeriodic::class, name = "periodic"),
-    JsonSubTypes.Type(value = AutomationResourceOnce::class, name = "once")
+    JsonSubTypes.Type(value = AutomationResourceOnce::class, name = "once"),
 )
 sealed interface AutomationResource {
     /** A [AutomationResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AutomationResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AutomationResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Fields shared by periodic and one-time automations.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Fields shared by periodic and one-time automations. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AutomationResourceOnce(
-    /**
-     * The type of the object. Always `once`.
-     */
+    /** The type of the object. Always `once`. */
     val type: AutomationResourceOnceTypeEnum,
-    /**
-     * The automation ID.
-     */
+    /** The automation ID. */
     val id: String,
-    /**
-     * Always `agent.automation`.
-     */
+    /** Always `agent.automation`. */
     @JsonProperty("object") val `object`: AutomationResourceOnceObjectEnum,
-    /**
-     * The creation time as a Unix timestamp in seconds.
-     */
+    /** The creation time as a Unix timestamp in seconds. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The automation's display name.
-     */
+    /** The automation's display name. */
     val name: String,
-    /**
-     * The session configuration or existing session receiving invocations.
-     */
+    /** The session configuration or existing session receiving invocations. */
     val target: AutomationTargetResource,
-    /**
-     * Custom string key-value pairs attached to the automation.
-     */
+    /** Custom string key-value pairs attached to the automation. */
     val metadata: Map<String, String>,
-    /**
-     * Service-recorded provenance; callers cannot supply this field.
-     */
+    /** Service-recorded provenance; callers cannot supply this field. */
     @JsonProperty("created_by") val createdBy: AutomationCreatedByResource,
-    /**
-     * The Unix timestamp, in seconds, of the scheduled occurrence.
-     */
+    /** The Unix timestamp, in seconds, of the scheduled occurrence. */
     @JsonProperty("run_at") val runAt: Long,
-    /**
-     * Completion means the schedule has finished, not the agent's work.
-     */
+    /** Completion means the schedule has finished, not the agent's work. */
     val status: OnceAutomationStatusResource,
-    /**
-     * Why the service paused this schedule, or null for other schedules.
-     */
-    @JsonProperty("pause_reason") val pauseReason: AutomationResourceOncePauseReasonTargetSessionFailedEnum? = null
+    /** Why the service paused this schedule, or null for other schedules. */
+    @JsonProperty("pause_reason")
+    val pauseReason: AutomationResourceOncePauseReasonTargetSessionFailedEnum? = null,
 ) : SdkResource(), AutomationResource
 
-/**
- * The type of the object. Always `once`.
- */
+/** The type of the object. Always `once`. */
 enum class AutomationResourceOnceTypeEnum(@JsonValue val value: String) {
     ONCE("once");
 
@@ -553,14 +457,13 @@ enum class AutomationResourceOnceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Always `agent.automation`.
- */
+/** Always `agent.automation`. */
 enum class AutomationResourceOnceObjectEnum(@JsonValue val value: String) {
     AGENT_AUTOMATION("agent.automation");
 
@@ -569,16 +472,18 @@ enum class AutomationResourceOnceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class OnceAutomationStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OnceAutomationStatusResource && value == other.value
+class OnceAutomationStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OnceAutomationStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -588,7 +493,8 @@ class OnceAutomationStatusResource private constructor(
         @JvmField val COMPLETED = OnceAutomationStatusResource("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OnceAutomationStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = OnceAutomationStatusResource(value)
     }
 }
 
@@ -600,7 +506,8 @@ enum class AutomationResourceOncePauseReasonTargetSessionFailedEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

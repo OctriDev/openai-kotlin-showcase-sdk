@@ -11,40 +11,41 @@ import dev.octri.showcase.openai.SdkResource
 
 data class BetaCompactResponseMethodPublicBody(
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project.
      */
     @get:JsonInclude val model: BetaModelIdsCompaction?,
     val input: BetaInputParam? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     val instructions: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
-    /**
-     * A list of tools that the model may call while generating the response.
-     */
+    /** A list of tools that the model may call while generating the response. */
     val tools: List<BetaTool>? = null,
     val reasoning: BetaReasoning? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: BetaImageOptionsParam? = null,
     @JsonProperty("prompt_cache_key") val promptCacheKey: String? = null,
-    @JsonProperty("prompt_cache_retention") val promptCacheRetention: BetaPromptCacheRetentionEnum? = null,
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: BetaPromptCacheOptionsParam? = null,
-    @JsonProperty("service_tier") val serviceTier: BetaServiceTierEnum? = null
+    @JsonProperty("prompt_cache_retention")
+    val promptCacheRetention: BetaPromptCacheRetentionEnum? = null,
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: BetaPromptCacheOptionsParam? = null,
+    @JsonProperty("service_tier") val serviceTier: BetaServiceTierEnum? = null,
 ) : SdkResource()
 
 /**
- * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
- * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare available
- * models. For Daybreak, use an explicit model ID approved for your project.
+ * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+ * models with different capabilities, performance characteristics, and price points. Refer to the
+ * model guide to browse and compare available models. For Daybreak, use an explicit model ID
+ * approved for your project.
  */
-class BetaModelIdsCompaction private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaModelIdsCompaction && value == other.value
+class BetaModelIdsCompaction private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaModelIdsCompaction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,11 +55,16 @@ class BetaModelIdsCompaction private constructor(
         @JvmField val O3_PRO = BetaModelIdsCompaction("o3-pro")
         @JvmField val O3_PRO_2025_06_10 = BetaModelIdsCompaction("o3-pro-2025-06-10")
         @JvmField val O3_DEEP_RESEARCH = BetaModelIdsCompaction("o3-deep-research")
-        @JvmField val O3_DEEP_RESEARCH_2025_06_26 = BetaModelIdsCompaction("o3-deep-research-2025-06-26")
+        @JvmField
+        val O3_DEEP_RESEARCH_2025_06_26 = BetaModelIdsCompaction("o3-deep-research-2025-06-26")
         @JvmField val O4_MINI_DEEP_RESEARCH = BetaModelIdsCompaction("o4-mini-deep-research")
-        @JvmField val O4_MINI_DEEP_RESEARCH_2025_06_26 = BetaModelIdsCompaction("o4-mini-deep-research-2025-06-26")
+        @JvmField
+        val O4_MINI_DEEP_RESEARCH_2025_06_26 =
+            BetaModelIdsCompaction("o4-mini-deep-research-2025-06-26")
         @JvmField val COMPUTER_USE_PREVIEW = BetaModelIdsCompaction("computer-use-preview")
-        @JvmField val COMPUTER_USE_PREVIEW_2025_03_11 = BetaModelIdsCompaction("computer-use-preview-2025-03-11")
+        @JvmField
+        val COMPUTER_USE_PREVIEW_2025_03_11 =
+            BetaModelIdsCompaction("computer-use-preview-2025-03-11")
         @JvmField val GPT_5_5_PRO = BetaModelIdsCompaction("gpt-5.5-pro")
         @JvmField val GPT_5_5_PRO_2026_04_23 = BetaModelIdsCompaction("gpt-5.5-pro-2026-04-23")
         @JvmField val GPT_5_CODEX = BetaModelIdsCompaction("gpt-5-codex")
@@ -83,15 +89,17 @@ class BetaModelIdsCompaction private constructor(
         @JvmField val GPT_6_LUNA_HEALTHCARE = BetaModelIdsCompaction("gpt-6-luna-healthcare")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaModelIdsCompaction(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaModelIdsCompaction(value)
     }
 }
 
-class BetaPromptCacheRetentionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaPromptCacheRetentionEnum && value == other.value
+class BetaPromptCacheRetentionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaPromptCacheRetentionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,15 +108,16 @@ class BetaPromptCacheRetentionEnum private constructor(
         @JvmField val V24H = BetaPromptCacheRetentionEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPromptCacheRetentionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPromptCacheRetentionEnum(value)
     }
 }
 
-class BetaServiceTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaServiceTierEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaServiceTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,50 +129,38 @@ class BetaServiceTierEnum private constructor(
         @JvmField val PRIORITY = BetaServiceTierEnum("priority")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaServiceTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaServiceTierEnum(value)
     }
 }
 
-/**
- * An error payload that was emitted for a streaming error event.
- */
+/** An error payload that was emitted for a streaming error event. */
 data class BetaErrorPayload(
-    /**
-     * The error type that was emitted.
-     */
+    /** The error type that was emitted. */
     val type: String,
     @get:JsonInclude val code: String?,
-    /**
-     * The human-readable error message that was emitted.
-     */
+    /** The human-readable error message that was emitted. */
     val message: String,
     @get:JsonInclude val param: String?,
-    /**
-     * The response headers that were emitted with the error, if any.
-     */
+    /** The response headers that were emitted with the error, if any. */
     val headers: Map<String, String>? = null,
-    val misalignment: BetaMisalignmentErrorDetailsResource? = null
+    val misalignment: BetaMisalignmentErrorDetailsResource? = null,
 ) : SdkResource()
 
 data class BetaInputAudioInputAudio(
-    /**
-     * Base64-encoded audio data.
-     */
+    /** Base64-encoded audio data. */
     val data: String,
-    /**
-     * The format of the audio data. Currently supported formats are `mp3` and `wav`.
-     */
-    val format: BetaInputAudioInputAudioFormatEnum
+    /** The format of the audio data. Currently supported formats are `mp3` and `wav`. */
+    val format: BetaInputAudioInputAudioFormatEnum,
 ) : SdkResource()
 
-/**
- * The format of the audio data. Currently supported formats are `mp3` and `wav`.
- */
-class BetaInputAudioInputAudioFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputAudioInputAudioFormatEnum && value == other.value
+/** The format of the audio data. Currently supported formats are `mp3` and `wav`. */
+class BetaInputAudioInputAudioFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputAudioInputAudioFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,24 +169,19 @@ class BetaInputAudioInputAudioFormatEnum private constructor(
         @JvmField val WAV = BetaInputAudioInputAudioFormatEnum("wav")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputAudioInputAudioFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputAudioInputAudioFormatEnum(value)
     }
 }
 
-/**
- * An audio input to the model.
- */
+/** An audio input to the model. */
 data class BetaInputAudio(
-    /**
-     * The type of the input item. Always `input_audio`.
-     */
+    /** The type of the input item. Always `input_audio`. */
     val type: BetaInputAudioTypeEnum,
-    @JsonProperty("input_audio") val inputAudio: BetaInputAudioInputAudio
+    @JsonProperty("input_audio") val inputAudio: BetaInputAudioInputAudio,
 ) : SdkResource()
 
-/**
- * The type of the input item. Always `input_audio`.
- */
+/** The type of the input item. Always `input_audio`. */
 enum class BetaInputAudioTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO("input_audio");
 
@@ -198,34 +190,25 @@ enum class BetaInputAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 typealias BetaModelIdsShared = String
 
-/**
- * An audio output from the model.
- */
+/** An audio output from the model. */
 data class BetaOutputAudio(
-    /**
-     * The type of the output audio. Always `output_audio`.
-     */
+    /** The type of the output audio. Always `output_audio`. */
     val type: BetaOutputAudioTypeEnum,
-    /**
-     * Base64-encoded audio data from the model.
-     */
+    /** Base64-encoded audio data from the model. */
     val data: String,
-    /**
-     * The transcript of the audio data from the model.
-     */
-    val transcript: String
+    /** The transcript of the audio data from the model. */
+    val transcript: String,
 ) : SdkResource()
 
-/**
- * The type of the output audio. Always `output_audio`.
- */
+/** The type of the output audio. Always `output_audio`. */
 enum class BetaOutputAudioTypeEnum(@JsonValue val value: String) {
     OUTPUT_AUDIO("output_audio");
 
@@ -234,7 +217,8 @@ enum class BetaOutputAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

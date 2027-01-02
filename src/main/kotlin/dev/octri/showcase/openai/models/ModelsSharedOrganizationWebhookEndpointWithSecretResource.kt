@@ -20,41 +20,28 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 data class OrganizationWebhookEndpointWithSecretResource(
-    /**
-     * The unique ID of the webhook endpoint.
-     */
+    /** The unique ID of the webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.
-     */
+    /** The object type, which is always webhook_endpoint. */
     @JsonProperty("object") val `object`: OrganizationWebhookEndpointWithSecretResourceObjectEnum,
-    /**
-     * The Unix timestamp when the endpoint was created.
-     */
+    /** The Unix timestamp when the endpoint was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The human-readable name of the endpoint.
-     */
+    /** The human-readable name of the endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
+    /** The event types that trigger deliveries to this endpoint. */
     @JsonProperty("event_types") val eventTypes: List<String>,
     @get:JsonInclude @JsonProperty("signing_secret_hint") val signingSecretHint: String?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: Long?,
     /**
-     * The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
+     * The endpoint's signing secret. This is returned only when the endpoint is created or the
+     * secret is rotated.
      */
-    @JsonProperty("signing_secret") val signingSecret: String
+    @JsonProperty("signing_secret") val signingSecret: String,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.
- */
+/** The object type, which is always webhook_endpoint. */
 enum class OrganizationWebhookEndpointWithSecretResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT("webhook_endpoint");
 
@@ -63,22 +50,22 @@ enum class OrganizationWebhookEndpointWithSecretResourceObjectEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 typealias ParallelToolCalls = Boolean
 
-data class PersistentReasoning(
-    val deadline: PersistentReasoningDeadlineEnum
-) : SdkResource()
+data class PersistentReasoning(val deadline: PersistentReasoningDeadlineEnum) : SdkResource()
 
-class PersistentReasoningDeadlineEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PersistentReasoningDeadlineEnum && value == other.value
+class PersistentReasoningDeadlineEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PersistentReasoningDeadlineEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,42 +73,37 @@ class PersistentReasoningDeadlineEnum private constructor(
         @JvmField val V24H = PersistentReasoningDeadlineEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PersistentReasoningDeadlineEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PersistentReasoningDeadlineEnum(value)
     }
 }
 
-/**
- * Request payload for assigning a role to a group or user.
- */
+/** Request payload for assigning a role to a group or user. */
 data class PublicAssignOrganizationGroupRoleBody(
-    /**
-     * Identifier of the role to assign.
-     */
+    /** Identifier of the role to assign. */
     @JsonProperty("role_id") val roleId: String
 ) : SdkResource()
 
 data class RankingOptions(
-    /**
-     * The ranker to use for the file search.
-     */
+    /** The ranker to use for the file search. */
     val ranker: RankerVersionType? = null,
     /**
-     * The score threshold for the file search, a number between 0 and 1. Numbers closer to 1 will attempt to return
-     * only the most relevant results, but may return fewer results.
+     * The score threshold for the file search, a number between 0 and 1. Numbers closer to 1 will
+     * attempt to return only the most relevant results, but may return fewer results.
      */
     @JsonProperty("score_threshold") val scoreThreshold: Double? = null,
     /**
-     * Weights that control how reciprocal rank fusion balances semantic embedding matches versus sparse keyword matches
-     * when hybrid search is enabled.
+     * Weights that control how reciprocal rank fusion balances semantic embedding matches versus
+     * sparse keyword matches when hybrid search is enabled.
      */
-    @JsonProperty("hybrid_search") val hybridSearch: HybridSearchOptions? = null
+    @JsonProperty("hybrid_search") val hybridSearch: HybridSearchOptions? = null,
 ) : SdkResource()
 
-class RankerVersionType private constructor(
-    @get:JsonValue val value: String,
-) {
+class RankerVersionType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RankerVersionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,23 +112,33 @@ class RankerVersionType private constructor(
         @JvmField val DEFAULT_2024_11_15 = RankerVersionType("default-2024-11-15")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RankerVersionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = RankerVersionType(value)
     }
 }
 
-/**
- * A tool that can be used to generate a response.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = ReplayTool.Unknown::class)
+/** A tool that can be used to generate a response. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ReplayTool.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionTool::class, name = "function"),
     JsonSubTypes.Type(value = FileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = ComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = ComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = WebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = WebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = CodeInterpreterTool::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = ProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = ProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = ImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = FunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
@@ -154,37 +146,36 @@ class RankerVersionType private constructor(
     JsonSubTypes.Type(value = ToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = WebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
-    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch"),
 )
 sealed interface ReplayTool {
     /** A [ReplayTool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ReplayTool {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ReplayTool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 typealias Results = List<WebSearchResult>
 
 data class ReturnedInputAudioFormat(
-    /**
-     * The source encoding, such as audio/pcm or audio/wav.
-     */
+    /** The source encoding, such as audio/pcm or audio/wav. */
     val type: String,
-    /**
-     * The source sample rate in Hz for raw audio.
-     */
-    @JsonProperty("sample_rate") val sampleRate: Long? = null
+    /** The source sample rate in Hz for raw audio. */
+    @JsonProperty("sample_rate") val sampleRate: Long? = null,
 ) : SdkResource()
 
 /**
- * Omit `stop` for models that do not support stop sequences, including `gpt-6.3-astra` and `gpt-6-luna`. Up to 4
- * sequences where the API will stop generating further tokens. The returned text will not contain the stop sequence.
+ * Omit `stop` for models that do not support stop sequences, including `gpt-6.3-astra` and
+ * `gpt-6-luna`. Up to 4 sequences where the API will stop generating further tokens. The returned
+ * text will not contain the stop sequence.
  */
 @JsonDeserialize(using = StopConfiguration.Deserializer::class)
 sealed interface StopConfiguration {
@@ -197,66 +188,63 @@ sealed interface StopConfiguration {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, StopConfiguration::class.java, "no StopConfiguration branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        StopConfiguration::class.java,
+                        "no StopConfiguration branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : StopConfiguration
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : StopConfiguration
 
     companion object {
         fun of(value: String): StopConfiguration = StringValue(value)
+
         fun of(value: List<String>): StopConfiguration = ListValue(value)
     }
 }
 
-/**
- * The top log probability of a token.
- */
+/** The top log probability of a token. */
 data class TopLogProb(
     val token: String,
     val logprob: Double,
-    val bytes: List<Long>
+    val bytes: List<Long>,
 ) : SdkResource()
 
-/**
- * A citation for a web resource used to generate a model response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A citation for a web resource used to generate a model response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UrlCitationBody(
-    /**
-     * The type of the URL citation. Always `url_citation`.
-     */
+    /** The type of the URL citation. Always `url_citation`. */
     val type: UrlCitationBodyTypeEnum,
-    /**
-     * The URL of the web resource.
-     */
+    /** The URL of the web resource. */
     val url: String,
-    /**
-     * Where the citation starts in this part's `text`. Count Unicode code points from zero.
-     */
+    /** Where the citation starts in this part's `text`. Count Unicode code points from zero. */
     @JsonProperty("start_index") val startIndex: Long,
     /**
-     * The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the
-     * citation ends the part, `end_index` equals the length of `text` in code points.
+     * The position immediately after the citation in this part's `text`. Count Unicode code points
+     * from zero. If the citation ends the part, `end_index` equals the length of `text` in code
+     * points.
      */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The title of the web resource.
-     */
-    val title: String
+    /** The title of the web resource. */
+    val title: String,
 ) : SdkResource(), AnnotationModel
 
-/**
- * The type of the URL citation. Always `url_citation`.
- */
+/** The type of the URL citation. Always `url_citation`. */
 enum class UrlCitationBodyTypeEnum(@JsonValue val value: String) {
     URL_CITATION("url_citation");
 
@@ -265,8 +253,9 @@ enum class UrlCitationBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -281,14 +270,20 @@ sealed interface Verbosity {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, Verbosity::class.java, "no Verbosity branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Verbosity::class.java,
+                        "no Verbosity branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : Verbosity
 
     companion object {
@@ -297,45 +292,32 @@ sealed interface Verbosity {
 }
 
 data class WebhookEndpointWithSecretResource(
-    /**
-     * The unique ID of the webhook endpoint.
-     */
+    /** The unique ID of the webhook endpoint. */
     val id: String,
-    /**
-     * The object type, which is always webhook_endpoint.
-     */
+    /** The object type, which is always webhook_endpoint. */
     @JsonProperty("object") val `object`: WebhookEndpointWithSecretResourceObjectEnum,
-    /**
-     * The Unix timestamp when the endpoint was created.
-     */
+    /** The Unix timestamp when the endpoint was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The human-readable name of the endpoint.
-     */
+    /** The human-readable name of the endpoint. */
     val name: String,
-    /**
-     * The HTTPS URL that receives webhook deliveries.
-     */
+    /** The HTTPS URL that receives webhook deliveries. */
     val url: String,
-    /**
-     * The event types that trigger deliveries to this endpoint.
-     */
+    /** The event types that trigger deliveries to this endpoint. */
     @JsonProperty("event_types") val eventTypes: List<String>,
     @get:JsonInclude @JsonProperty("signing_secret_hint") val signingSecretHint: String?,
     /**
-     * The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
+     * The endpoint's signing secret. This is returned only when the endpoint is created or the
+     * secret is rotated.
      */
     @JsonProperty("signing_secret") val signingSecret: String,
     /**
-     * The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests
-     * and unchanged updates do not advance it.
+     * The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized
+     * at creation; tests and unchanged updates do not advance it.
      */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.
- */
+/** The object type, which is always webhook_endpoint. */
 enum class WebhookEndpointWithSecretResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT("webhook_endpoint");
 
@@ -344,7 +326,8 @@ enum class WebhookEndpointWithSecretResourceObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -19,11 +19,11 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-class BetaImageBackground private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaImageBackground private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaImageBackground && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -33,15 +33,17 @@ class BetaImageBackground private constructor(
         @JvmField val AUTO = BetaImageBackground("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaImageBackground(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaImageBackground(value)
     }
 }
 
-class BetaImageOutputFormat private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaImageOutputFormat && value == other.value
+class BetaImageOutputFormat private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaImageOutputFormat && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,53 +55,47 @@ class BetaImageOutputFormat private constructor(
         @JvmField val SVG = BetaImageOutputFormat("svg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaImageOutputFormat(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaImageOutputFormat(value)
     }
 }
 
 /**
- * A message input to the model with a role indicating instruction following hierarchy. Instructions given with the
- * `developer` or `system` role take precedence over instructions given with the `user` role.
+ * A message input to the model with a role indicating instruction following hierarchy. Instructions
+ * given with the `developer` or `system` role take precedence over instructions given with the
+ * `user` role.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputMessage(
-    /**
-     * The role of the message input. One of `user`, `system`, or `developer`.
-     */
+    /** The role of the message input. One of `user`, `system`, or `developer`. */
     val role: BetaInputMessageRoleEnum,
-    /**
-     * A list of one or many input items to the model, containing different content types.
-     */
+    /** A list of one or many input items to the model, containing different content types. */
     val content: BetaInputMessageContentList,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /**
-     * The type of the message input. Always set to `message`.
-     */
+    /** The type of the message input. Always set to `message`. */
     val type: BetaInputMessageTypeEnum? = null,
     /**
-     * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via
-     * API.
+     * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items
+     * are returned via API.
      */
     val status: BetaInputMessageStatusEnum? = null,
-    /** The fields to send as null, such as `BetaInputMessage::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaInputMessage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaInputMessage::agent`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaInputMessage, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The role of the message input. One of `user`, `system`, or `developer`.
- */
-class BetaInputMessageRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputMessageRoleEnum && value == other.value
+/** The role of the message input. One of `user`, `system`, or `developer`. */
+class BetaInputMessageRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputMessageRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,13 +105,12 @@ class BetaInputMessageRoleEnum private constructor(
         @JvmField val DEVELOPER = BetaInputMessageRoleEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputMessageRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputMessageRoleEnum(value)
     }
 }
 
-/**
- * The type of the message input. Always set to `message`.
- */
+/** The type of the message input. Always set to `message`. */
 enum class BetaInputMessageTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -124,19 +119,22 @@ enum class BetaInputMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via API.
+ * The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are
+ * returned via API.
  */
-class BetaInputMessageStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputMessageStatusEnum && value == other.value
+class BetaInputMessageStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputMessageStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -146,13 +144,12 @@ class BetaInputMessageStatusEnum private constructor(
         @JvmField val INCOMPLETE = BetaInputMessageStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputMessageStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputMessageStatusEnum(value)
     }
 }
 
-/**
- * Content item used to generate a response.
- */
+/** Content item used to generate a response. */
 @JsonDeserialize(using = BetaItem.Deserializer::class)
 sealed interface BetaItem : BetaInputItem {
     /** Chooses the branch this payload is shaped like. */
@@ -163,42 +160,45 @@ sealed interface BetaItem : BetaInputItem {
         ): BetaItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaItem>? = when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
-                "file_search_call" -> BetaFileSearchToolCall::class.java
-                "computer_call" -> BetaComputerToolCall::class.java
-                "computer_call_output" -> BetaComputerCallOutputItemParam::class.java
-                "web_search_call" -> BetaWebSearchToolCall::class.java
-                "function_call" -> BetaFunctionToolCall::class.java
-                "function_call_output" -> BetaFunctionCallOutputItemParam::class.java
-                "agent_message" -> BetaAgentMessageItemParam::class.java
-                "multi_agent_call" -> BetaMultiAgentCallItemParam::class.java
-                "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam::class.java
-                "tool_search_call" -> BetaToolSearchCallItemParam::class.java
-                "tool_search_output" -> BetaToolSearchOutputItemParam::class.java
-                "additional_tools" -> BetaAdditionalToolsItemParam::class.java
-                "configuration_update" -> BetaResponseConfigurationUpdateItemParam::class.java
-                "reasoning" -> BetaReasoningItem::class.java
-                "reasoning_deadline" -> BetaReasoningDeadlineItemParam::class.java
-                "current_time_reminder" -> BetaCurrentTimeReminderItemParam::class.java
-                "clock_call" -> BetaClockCallItemParam::class.java
-                "clock_call_output" -> BetaClockCallOutputItemParam::class.java
-                "compaction" -> BetaCompactionSummaryItemParam::class.java
-                "image_generation_call" -> BetaImageGenToolCall::class.java
-                "code_interpreter_call" -> BetaCodeInterpreterToolCall::class.java
-                "shell_call" -> BetaFunctionShellCallItemParam::class.java
-                "shell_call_output" -> BetaFunctionShellCallOutputItemParam::class.java
-                "apply_patch_call" -> BetaApplyPatchToolCallItemParam::class.java
-                "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam::class.java
-                "mcp_list_tools" -> BetaMCPListTools::class.java
-                "mcp_approval_request" -> BetaMCPApprovalRequest::class.java
-                "mcp_approval_response" -> BetaMCPApprovalResponse::class.java
-                "mcp_call" -> BetaMCPToolCall::class.java
-                "custom_tool_call" -> BetaCustomToolCall::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "file_search_call" -> BetaFileSearchToolCall::class.java
+                    "computer_call" -> BetaComputerToolCall::class.java
+                    "computer_call_output" -> BetaComputerCallOutputItemParam::class.java
+                    "web_search_call" -> BetaWebSearchToolCall::class.java
+                    "function_call" -> BetaFunctionToolCall::class.java
+                    "function_call_output" -> BetaFunctionCallOutputItemParam::class.java
+                    "agent_message" -> BetaAgentMessageItemParam::class.java
+                    "multi_agent_call" -> BetaMultiAgentCallItemParam::class.java
+                    "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam::class.java
+                    "tool_search_call" -> BetaToolSearchCallItemParam::class.java
+                    "tool_search_output" -> BetaToolSearchOutputItemParam::class.java
+                    "additional_tools" -> BetaAdditionalToolsItemParam::class.java
+                    "configuration_update" -> BetaResponseConfigurationUpdateItemParam::class.java
+                    "reasoning" -> BetaReasoningItem::class.java
+                    "reasoning_deadline" -> BetaReasoningDeadlineItemParam::class.java
+                    "current_time_reminder" -> BetaCurrentTimeReminderItemParam::class.java
+                    "clock_call" -> BetaClockCallItemParam::class.java
+                    "clock_call_output" -> BetaClockCallOutputItemParam::class.java
+                    "compaction" -> BetaCompactionSummaryItemParam::class.java
+                    "image_generation_call" -> BetaImageGenToolCall::class.java
+                    "code_interpreter_call" -> BetaCodeInterpreterToolCall::class.java
+                    "shell_call" -> BetaFunctionShellCallItemParam::class.java
+                    "shell_call_output" -> BetaFunctionShellCallOutputItemParam::class.java
+                    "apply_patch_call" -> BetaApplyPatchToolCallItemParam::class.java
+                    "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam::class.java
+                    "mcp_list_tools" -> BetaMCPListTools::class.java
+                    "mcp_approval_request" -> BetaMCPApprovalRequest::class.java
+                    "mcp_approval_response" -> BetaMCPApprovalResponse::class.java
+                    "mcp_call" -> BetaMCPToolCall::class.java
+                    "custom_tool_call" -> BetaCustomToolCall::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
             val objectTypes = BetaItemObjectTypes
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -206,91 +206,80 @@ sealed interface BetaItem : BetaInputItem {
     }
 
     /** A [BetaItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-internal val BetaItemObjectTypes: List<Class<out BetaItem>> = listOf(
-    BetaInputMessage::class.java,
-    BetaOutputMessage::class.java,
-    BetaFileSearchToolCall::class.java,
-    BetaComputerToolCall::class.java,
-    BetaComputerCallOutputItemParam::class.java,
-    BetaWebSearchToolCall::class.java,
-    BetaFunctionToolCall::class.java,
-    BetaFunctionCallOutputItemParam::class.java,
-    BetaAgentMessageItemParam::class.java,
-    BetaMultiAgentCallItemParam::class.java,
-    BetaMultiAgentCallOutputItemParam::class.java,
-    BetaToolSearchCallItemParam::class.java,
-    BetaToolSearchOutputItemParam::class.java,
-    BetaAdditionalToolsItemParam::class.java,
-    BetaResponseConfigurationUpdateItemParam::class.java,
-    BetaReasoningItem::class.java,
-    BetaReasoningDeadlineItemParam::class.java,
-    BetaCurrentTimeReminderItemParam::class.java,
-    BetaClockCallItemParam::class.java,
-    BetaClockCallOutputItemParam::class.java,
-    BetaCompactionSummaryItemParam::class.java,
-    BetaImageGenToolCall::class.java,
-    BetaCodeInterpreterToolCall::class.java,
-    BetaFunctionShellCallItemParam::class.java,
-    BetaFunctionShellCallOutputItemParam::class.java,
-    BetaApplyPatchToolCallItemParam::class.java,
-    BetaApplyPatchToolCallOutputItemParam::class.java,
-    BetaMCPListTools::class.java,
-    BetaMCPApprovalRequest::class.java,
-    BetaMCPApprovalResponse::class.java,
-    BetaMCPToolCall::class.java,
-    BetaCustomToolCallOutput::class.java,
-    BetaCustomToolCall::class.java,
-)
+internal val BetaItemObjectTypes: List<Class<out BetaItem>> =
+    listOf(
+        BetaInputMessage::class.java,
+        BetaOutputMessage::class.java,
+        BetaFileSearchToolCall::class.java,
+        BetaComputerToolCall::class.java,
+        BetaComputerCallOutputItemParam::class.java,
+        BetaWebSearchToolCall::class.java,
+        BetaFunctionToolCall::class.java,
+        BetaFunctionCallOutputItemParam::class.java,
+        BetaAgentMessageItemParam::class.java,
+        BetaMultiAgentCallItemParam::class.java,
+        BetaMultiAgentCallOutputItemParam::class.java,
+        BetaToolSearchCallItemParam::class.java,
+        BetaToolSearchOutputItemParam::class.java,
+        BetaAdditionalToolsItemParam::class.java,
+        BetaResponseConfigurationUpdateItemParam::class.java,
+        BetaReasoningItem::class.java,
+        BetaReasoningDeadlineItemParam::class.java,
+        BetaCurrentTimeReminderItemParam::class.java,
+        BetaClockCallItemParam::class.java,
+        BetaClockCallOutputItemParam::class.java,
+        BetaCompactionSummaryItemParam::class.java,
+        BetaImageGenToolCall::class.java,
+        BetaCodeInterpreterToolCall::class.java,
+        BetaFunctionShellCallItemParam::class.java,
+        BetaFunctionShellCallOutputItemParam::class.java,
+        BetaApplyPatchToolCallItemParam::class.java,
+        BetaApplyPatchToolCallOutputItemParam::class.java,
+        BetaMCPListTools::class.java,
+        BetaMCPApprovalRequest::class.java,
+        BetaMCPApprovalResponse::class.java,
+        BetaMCPToolCall::class.java,
+        BetaCustomToolCallOutput::class.java,
+        BetaCustomToolCall::class.java,
+    )
 
-/**
- * A request for human approval of a tool invocation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request for human approval of a tool invocation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPApprovalRequest(
-    /**
-     * The type of the item. Always `mcp_approval_request`.
-     */
+    /** The type of the item. Always `mcp_approval_request`. */
     val type: BetaMCPApprovalRequestTypeEnum,
-    /**
-     * The unique ID of the approval request.
-     */
+    /** The unique ID of the approval request. */
     val id: String,
-    /**
-     * The label of the MCP server making the request.
-     */
+    /** The label of the MCP server making the request. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The name of the tool to run.
-     */
+    /** The name of the tool to run. */
     val name: String,
-    /**
-     * A JSON string of arguments for the tool.
-     */
+    /** A JSON string of arguments for the tool. */
     val arguments: String,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    /** The fields to send as null, such as `BetaMCPApprovalRequest::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPApprovalRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMCPApprovalRequest::agent`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPApprovalRequest, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaItemField, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `mcp_approval_request`.
- */
+/** The type of the item. Always `mcp_approval_request`. */
 enum class BetaMCPApprovalRequestTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_REQUEST("mcp_approval_request");
 
@@ -299,45 +288,36 @@ enum class BetaMCPApprovalRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A response to an MCP approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A response to an MCP approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPApprovalResponse(
-    /**
-     * The type of the item. Always `mcp_approval_response`.
-     */
+    /** The type of the item. Always `mcp_approval_response`. */
     val type: BetaMCPApprovalResponseTypeEnum,
-    /**
-     * The ID of the approval request being answered.
-     */
+    /** The ID of the approval request being answered. */
     @JsonProperty("approval_request_id") val approvalRequestId: String,
-    /**
-     * Whether the request was approved.
-     */
+    /** Whether the request was approved. */
     val approve: Boolean,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     val id: String? = null,
     val reason: String? = null,
-    /** The fields to send as null, such as `BetaMCPApprovalResponse::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPApprovalResponse, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMCPApprovalResponse::agent`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPApprovalResponse, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `mcp_approval_response`.
- */
+/** The type of the item. Always `mcp_approval_response`. */
 enum class BetaMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_RESPONSE("mcp_approval_response");
 
@@ -346,42 +326,30 @@ enum class BetaMCPApprovalResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A response to an MCP approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A response to an MCP approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPApprovalResponseResource(
-    /**
-     * The type of the item. Always `mcp_approval_response`.
-     */
+    /** The type of the item. Always `mcp_approval_response`. */
     val type: BetaMCPApprovalResponseResourceTypeEnum,
-    /**
-     * The unique ID of the approval response
-     */
+    /** The unique ID of the approval response */
     val id: String,
-    /**
-     * The ID of the approval request being answered.
-     */
+    /** The ID of the approval request being answered. */
     @JsonProperty("approval_request_id") val approvalRequestId: String,
-    /**
-     * Whether the request was approved.
-     */
+    /** Whether the request was approved. */
     val approve: Boolean,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
-    val reason: String? = null
+    val reason: String? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the item. Always `mcp_approval_response`.
- */
+/** The type of the item. Always `mcp_approval_response`. */
 enum class BetaMCPApprovalResponseResourceTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_RESPONSE("mcp_approval_response");
 
@@ -390,48 +358,36 @@ enum class BetaMCPApprovalResponseResourceTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A list of tools available on an MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A list of tools available on an MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPListTools(
-    /**
-     * The type of the item. Always `mcp_list_tools`.
-     */
+    /** The type of the item. Always `mcp_list_tools`. */
     val type: BetaMCPListToolsTypeEnum,
-    /**
-     * The unique ID of the list.
-     */
+    /** The unique ID of the list. */
     val id: String,
-    /**
-     * The label of the MCP server.
-     */
+    /** The label of the MCP server. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The tools available on the server.
-     */
+    /** The tools available on the server. */
     val tools: List<BetaMCPListToolsTool>,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     val error: String? = null,
-    /** The fields to send as null, such as `BetaMCPListTools::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPListTools, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMCPListTools::agent`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPListTools, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaItemField, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `mcp_list_tools`.
- */
+/** The type of the item. Always `mcp_list_tools`. */
 enum class BetaMCPListToolsTypeEnum(@JsonValue val value: String) {
     MCP_LIST_TOOLS("mcp_list_tools");
 
@@ -440,61 +396,44 @@ enum class BetaMCPListToolsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An invocation of a tool on an MCP server.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An invocation of a tool on an MCP server. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPToolCall(
-    /**
-     * The type of the item. Always `mcp_call`.
-     */
+    /** The type of the item. Always `mcp_call`. */
     val type: BetaMCPToolCallTypeEnum,
-    /**
-     * The unique ID of the tool call.
-     */
+    /** The unique ID of the tool call. */
     val id: String,
-    /**
-     * The label of the MCP server running the tool.
-     */
+    /** The label of the MCP server running the tool. */
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The name of the tool that was run.
-     */
+    /** The name of the tool that was run. */
     val name: String,
-    /**
-     * A JSON string of the arguments passed to the tool.
-     */
+    /** A JSON string of the arguments passed to the tool. */
     val arguments: String,
-    /**
-     * The agent that produced this item.
-     */
+    /** The agent that produced this item. */
     val agent: BetaAgentTag? = null,
     val output: String? = null,
-    /**
-     * The error from the tool call, if any.
-     */
+    /** The error from the tool call, if any. */
     val error: BetaMCPToolCallError? = null,
     /**
-     * The status of the tool call. One of `in_progress`, `completed`, `incomplete`, `calling`, or `failed`.
+     * The status of the tool call. One of `in_progress`, `completed`, `incomplete`, `calling`, or
+     * `failed`.
      */
     val status: BetaMCPToolCallStatus? = null,
     @JsonProperty("approval_request_id") val approvalRequestId: String? = null,
     /** The fields to send as null, such as `BetaMCPToolCall::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPToolCall, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPToolCall, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemResource, BetaItemField, BetaOutputItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `mcp_call`.
- */
+/** The type of the item. Always `mcp_call`. */
 enum class BetaMCPToolCallTypeEnum(@JsonValue val value: String) {
     MCP_CALL("mcp_call");
 
@@ -503,16 +442,18 @@ enum class BetaMCPToolCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaMCPToolCallStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMCPToolCallStatus && value == other.value
+class BetaMCPToolCallStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMCPToolCallStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -524,41 +465,29 @@ class BetaMCPToolCallStatus private constructor(
         @JvmField val FAILED = BetaMCPToolCallStatus("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMCPToolCallStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMCPToolCallStatus(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMultiAgentCall(
-    /**
-     * The type of the multi-agent call. Always `multi_agent_call`.
-     */
+    /** The type of the multi-agent call. Always `multi_agent_call`. */
     val type: BetaMultiAgentCallTypeEnum,
-    /**
-     * The unique ID of the multi-agent call item.
-     */
+    /** The unique ID of the multi-agent call item. */
     val id: String,
-    /**
-     * The unique ID linking this call to its output.
-     */
+    /** The unique ID linking this call to its output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The multi-agent action to execute.
-     */
+    /** The multi-agent action to execute. */
     val action: BetaMultiAgentAction,
-    /**
-     * The JSON string of arguments generated for the action.
-     */
+    /** The JSON string of arguments generated for the action. */
     val arguments: String,
-    /**
-     * The agent that produced this item.
-     */
-    val agent: BetaAgentTag? = null
+    /** The agent that produced this item. */
+    val agent: BetaAgentTag? = null,
 ) : SdkResource(), BetaItemResource, BetaItemField, BetaOutputItem
 
-/**
- * The type of the multi-agent call. Always `multi_agent_call`.
- */
+/** The type of the multi-agent call. Always `multi_agent_call`. */
 enum class BetaMultiAgentCallTypeEnum(@JsonValue val value: String) {
     MULTI_AGENT_CALL("multi_agent_call");
 
@@ -567,16 +496,18 @@ enum class BetaMultiAgentCallTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaMultiAgentAction private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMultiAgentAction && value == other.value
+class BetaMultiAgentAction private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMultiAgentAction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -589,41 +520,34 @@ class BetaMultiAgentAction private constructor(
         @JvmField val WAIT_AGENT = BetaMultiAgentAction("wait_agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMultiAgentAction(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMultiAgentAction(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMultiAgentCallItemParam(
-    /**
-     * The unique ID linking this call to its output.
-     */
+    /** The unique ID linking this call to its output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The item type. Always `multi_agent_call`.
-     */
+    /** The item type. Always `multi_agent_call`. */
     val type: BetaMultiAgentCallItemParamTypeEnum,
-    /**
-     * The multi-agent action that was executed.
-     */
+    /** The multi-agent action that was executed. */
     val action: BetaMultiAgentAction1,
-    /**
-     * The action arguments as a JSON string.
-     */
+    /** The action arguments as a JSON string. */
     val arguments: String,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    /** The fields to send as null, such as `BetaMultiAgentCallItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMultiAgentCallItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMultiAgentCallItemParam::agent`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMultiAgentCallItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaItem, BetaItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `multi_agent_call`.
- */
+/** The item type. Always `multi_agent_call`. */
 enum class BetaMultiAgentCallItemParamTypeEnum(@JsonValue val value: String) {
     MULTI_AGENT_CALL("multi_agent_call");
 
@@ -632,7 +556,8 @@ enum class BetaMultiAgentCallItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

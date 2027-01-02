@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * A function result represented as text or supported model-input content.
- */
+/** A function result represented as text or supported model-input content. */
 @JsonDeserialize(using = FunctionCallOutputParam.Deserializer::class)
 sealed interface FunctionCallOutputParam {
     /** Chooses the branch this payload is shaped like. */
@@ -28,33 +26,42 @@ sealed interface FunctionCallOutputParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<InputContentParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FunctionCallOutputParam::class.java,
-                    "no FunctionCallOutputParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<InputContentParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FunctionCallOutputParam::class.java,
+                        "no FunctionCallOutputParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FunctionCallOutputParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<InputContentParam>) : FunctionCallOutputParam
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<InputContentParam>) :
+        FunctionCallOutputParam
 
     companion object {
         fun of(value: String): FunctionCallOutputParam = StringValue(value)
+
         fun of(value: List<InputContentParam>): FunctionCallOutputParam = ListValue(value)
     }
 }
 
-/**
- * The text or model-input content supplied as a function result.
- */
+/** The text or model-input content supplied as a function result. */
 @JsonDeserialize(using = FunctionCallOutputResource.Deserializer::class)
 sealed interface FunctionCallOutputResource {
     /** Chooses the branch this payload is shaped like. */
@@ -66,26 +73,37 @@ sealed interface FunctionCallOutputResource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<InputContentResource>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FunctionCallOutputResource::class.java,
-                    "no FunctionCallOutputResource branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<InputContentResource>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FunctionCallOutputResource::class.java,
+                        "no FunctionCallOutputResource branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FunctionCallOutputResource
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<InputContentResource>) : FunctionCallOutputResource
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<InputContentResource>) :
+        FunctionCallOutputResource
 
     companion object {
         fun of(value: String): FunctionCallOutputResource = StringValue(value)
+
         fun of(value: List<InputContentResource>): FunctionCallOutputResource = ListValue(value)
     }
 }

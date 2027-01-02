@@ -8,45 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookFineTuningJobSucceededData(
-    /**
-     * The unique ID of the fine-tuning job.
-     */
+    /** The unique ID of the fine-tuning job. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when a fine-tuning job has succeeded.
- */
+/** Sent when a fine-tuning job has succeeded. */
 data class WebhookFineTuningJobSucceeded(
-    /**
-     * The Unix timestamp (in seconds) of when the fine-tuning job succeeded.
-     */
+    /** The Unix timestamp (in seconds) of when the fine-tuning job succeeded. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookFineTuningJobSucceededData,
-    /**
-     * The type of the event. Always `fine_tuning.job.succeeded`.
-     */
+    /** The type of the event. Always `fine_tuning.job.succeeded`. */
     val type: WebhookFineTuningJobSucceededTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookFineTuningJobSucceededObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookFineTuningJobSucceededObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `fine_tuning.job.succeeded`.
- */
+/** The type of the event. Always `fine_tuning.job.succeeded`. */
 enum class WebhookFineTuningJobSucceededTypeEnum(@JsonValue val value: String) {
     FINE_TUNING_JOB_SUCCEEDED("fine_tuning.job.succeeded");
 
@@ -55,14 +37,13 @@ enum class WebhookFineTuningJobSucceededTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookFineTuningJobSucceededObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -71,7 +52,8 @@ enum class WebhookFineTuningJobSucceededObjectEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

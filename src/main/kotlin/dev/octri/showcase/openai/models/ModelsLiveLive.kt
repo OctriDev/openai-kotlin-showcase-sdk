@@ -14,28 +14,30 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate
- * their media format separately.
+ * Audio encoding and sample rate for audio sent and received over a Live WebSocket connection.
+ * WebRTC and SIP negotiate their media format separately.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveAudioFormat.Unknown::class
+    defaultImpl = LiveAudioFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveSessionAudioFormatPCMParam::class, name = "audio/pcm"),
     JsonSubTypes.Type(value = LiveSessionAudioFormatPCMUParam::class, name = "audio/pcmu"),
-    JsonSubTypes.Type(value = LiveSessionAudioFormatPCMAParam::class, name = "audio/pcma")
+    JsonSubTypes.Type(value = LiveSessionAudioFormatPCMAParam::class, name = "audio/pcma"),
 )
 sealed interface LiveAudioFormat {
     /** A [LiveAudioFormat] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveAudioFormat {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveAudioFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -44,62 +46,47 @@ typealias LiveConnectionApp = Map<String, Any>
 class LiveConnectParams : SdkResource()
 
 /**
- * The latest measured context-window usage of the Live model. This is separate from billing usage and delegated
- * Responses token usage.
+ * The latest measured context-window usage of the Live model. This is separate from billing usage
+ * and delegated Responses token usage.
  */
 data class LiveContextWindowUsage(
     /**
-     * The latest active context token count divided by the Live model context limit. Can decrease after compaction and
-     * may lag between measured audio frames.
+     * The latest active context token count divided by the Live model context limit. Can decrease
+     * after compaction and may lag between measured audio frames.
      */
     @JsonProperty("usage_ratio") val usageRatio: Double
 ) : SdkResource()
 
 /**
- * Details of an error encountered by the Live session, including the affected parameter or client command when
- * available.
+ * Details of an error encountered by the Live session, including the affected parameter or client
+ * command when available.
  */
 data class LiveLiveError(
     /**
      * The category of error, such as `invalid_request_error` for an invalid Live client command.
      */
     val type: String,
-    /**
-     * A machine-readable code identifying the Live error, such as `unknown_parameter`.
-     */
+    /** A machine-readable code identifying the Live error, such as `unknown_parameter`. */
     val code: String,
-    /**
-     * A human-readable explanation of the Live error.
-     */
+    /** A human-readable explanation of the Live error. */
     val message: String,
-    /**
-     * The parameter that caused the error, when applicable, such as `session.voice`.
-     */
+    /** The parameter that caused the error, when applicable, such as `session.voice`. */
     val param: String? = null,
-    /**
-     * The event_id of the client command that caused the error, when supplied.
-     */
-    @JsonProperty("client_event_id") val clientEventId: String? = null
+    /** The event_id of the client command that caused the error, when supplied. */
+    @JsonProperty("client_event_id") val clientEventId: String? = null,
 ) : SdkResource()
 
-/**
- * Raw, mono G.711 A-law audio for a Live WebSocket connection.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Raw, mono G.711 A-law audio for a Live WebSocket connection. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionAudioFormatPCMAParam(
-    /**
-     * The audio encoding. Always `audio/pcma`.
-     */
+    /** The audio encoding. Always `audio/pcma`. */
     val type: LiveSessionAudioFormatPCMAParamTypeEnum,
-    /**
-     * Audio sample rate in hertz. G.711 audio uses 8000 Hz.
-     */
-    val rate: Long
+    /** Audio sample rate in hertz. G.711 audio uses 8000 Hz. */
+    val rate: Long,
 ) : SdkResource(), LiveAudioFormat
 
-/**
- * The audio encoding. Always `audio/pcma`.
- */
+/** The audio encoding. Always `audio/pcma`. */
 enum class LiveSessionAudioFormatPCMAParamTypeEnum(@JsonValue val value: String) {
     AUDIO_PCMA("audio/pcma");
 
@@ -108,29 +95,23 @@ enum class LiveSessionAudioFormatPCMAParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionAudioFormatPCMParam(
-    /**
-     * The audio encoding. Always `audio/pcm`.
-     */
+    /** The audio encoding. Always `audio/pcm`. */
     val type: LiveSessionAudioFormatPCMParamTypeEnum,
-    /**
-     * Audio sample rate in hertz. Live WebSocket PCM audio supports 16000 or 24000 Hz.
-     */
-    val rate: Long
+    /** Audio sample rate in hertz. Live WebSocket PCM audio supports 16000 or 24000 Hz. */
+    val rate: Long,
 ) : SdkResource(), LiveAudioFormat
 
-/**
- * The audio encoding. Always `audio/pcm`.
- */
+/** The audio encoding. Always `audio/pcm`. */
 enum class LiveSessionAudioFormatPCMParamTypeEnum(@JsonValue val value: String) {
     AUDIO_PCM("audio/pcm");
 
@@ -139,29 +120,23 @@ enum class LiveSessionAudioFormatPCMParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Raw, mono G.711 μ-law audio for a Live WebSocket connection.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Raw, mono G.711 μ-law audio for a Live WebSocket connection. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionAudioFormatPCMUParam(
-    /**
-     * The audio encoding. Always `audio/pcmu`.
-     */
+    /** The audio encoding. Always `audio/pcmu`. */
     val type: LiveSessionAudioFormatPCMUParamTypeEnum,
-    /**
-     * Audio sample rate in hertz. G.711 audio uses 8000 Hz.
-     */
-    val rate: Long
+    /** Audio sample rate in hertz. G.711 audio uses 8000 Hz. */
+    val rate: Long,
 ) : SdkResource(), LiveAudioFormat
 
-/**
- * The audio encoding. Always `audio/pcmu`.
- */
+/** The audio encoding. Always `audio/pcmu`. */
 enum class LiveSessionAudioFormatPCMUParamTypeEnum(@JsonValue val value: String) {
     AUDIO_PCMU("audio/pcmu");
 
@@ -170,8 +145,9 @@ enum class LiveSessionAudioFormatPCMUParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 

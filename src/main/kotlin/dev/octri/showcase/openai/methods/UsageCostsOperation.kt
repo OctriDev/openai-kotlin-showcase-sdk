@@ -22,42 +22,40 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsageCostsOperation {
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      *
      * Get costs details for the organization.
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently only `1d`
-     *   is supported, default to `1d`.
+     * @param bucketWidth Width of each time bucket in response. Currently only `1d` is supported,
+     *   default to `1d`.
      * @param projectIds Return only costs for these projects.
      * @param apiKeyIds Return only costs for these API keys.
-     * @param lineItems Return only costs for these exact line item names. Each value
-     *   must match the complete `line_item` value, for example `gpt-6.3-astra,
-     *   input_tokens`.
-     * @param groupBy Group the costs by the specified fields. Supported fields
-     *   include `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`,
-     *   `api_source`, and `completion_window`. Support for combining `user_id` with
-     *   `project_id` grouping or the `project_ids` filter depends on the organization
-     *   and requested time range. Unsupported combinations return HTTP 400. When
-     *   grouped by `api_source`, results use `agents_api` for attributed Agents API
-     *   activity and `unlabeled` for all other…
-     * @param modelFamilies Filter by exact billing reporting-family names. Pass one
-     *   name or repeat model_families\[\] for multiple names; any listed name may match,
-     *   and other filters still apply. Unknown nonempty names match no records. Omit
-     *   for all families. Empty strings, empty arrays, and empty array entries are
-     *   invalid. Wildcards, aliases, and a selector for the null family are not
-     *   supported.
-     * @param apiSource Filter by product attribution. agents_api selects activity
-     *   attributed to Agents; unlabeled selects all other activity this endpoint
-     *   reports, including missing or unknown attribution. Unlabeled does not
-     *   necessarily mean Direct API usage. Omit to include all eligible sources.
-     * @param limit A limit on the number of buckets to be returned. Limit can range
-     *   between 1 and 180, and the default is 7.
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param lineItems Return only costs for these exact line item names. Each value must match the
+     *   complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
+     * @param groupBy Group the costs by the specified fields. Supported fields include
+     *   `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`, `api_source`, and
+     *   `completion_window`. Support for combining `user_id` with `project_id` grouping or the
+     *   `project_ids` filter depends on the organization and requested time range. Unsupported
+     *   combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for
+     *   attributed Agents API activity and `unlabeled` for all other…
+     * @param modelFamilies Filter by exact billing reporting-family names. Pass one name or repeat
+     *   model_families\[\] for multiple names; any listed name may match, and other filters still
+     *   apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty
+     *   arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the
+     *   null family are not supported.
+     * @param apiSource Filter by product attribution. agents_api selects activity attributed to
+     *   Agents; unlabeled selects all other activity this endpoint reports, including missing or
+     *   unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include
+     *   all eligible sources.
+     * @param limit A limit on the number of buckets to be returned. Limit can range between 1 and
+     *   180, and the default is 7.
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      */
     suspend fun usageCosts(
         clientConfig: ClientConfig,
@@ -72,26 +70,30 @@ internal object UsageCostsOperation {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicOrganizationCostsResource {
         return usageCostsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            apiKeyIds,
-            lineItems,
-            groupBy,
-            modelFamilies,
-            apiSource,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                apiKeyIds,
+                lineItems,
+                groupBy,
+                modelFamilies,
+                apiSource,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [usageCosts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usageCosts], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usageCostsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -105,74 +107,74 @@ internal object UsageCostsOperation {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicOrganizationCostsResource> {
         return SdkClient.request<PublicOrganizationCostsResource>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/costs",
                 config = clientConfig,
-                query = mapOf(
-                    "start_time" to SdkClient.queryValue(startTime),
-                    "end_time" to SdkClient.queryValue(endTime),
-                    "bucket_width" to SdkClient.queryValue(bucketWidth),
-                    "project_ids" to SdkClient.queryValue(projectIds),
-                    "api_key_ids" to SdkClient.queryValue(apiKeyIds),
-                    "line_items" to SdkClient.queryValue(lineItems),
-                    "group_by" to SdkClient.queryValue(groupBy),
-                    "model_families" to SdkClient.queryValue(modelFamilies),
-                    "api_source" to SdkClient.queryValue(apiSource),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "start_time" to SdkClient.queryValue(startTime),
+                        "end_time" to SdkClient.queryValue(endTime),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth),
+                        "project_ids" to SdkClient.queryValue(projectIds),
+                        "api_key_ids" to SdkClient.queryValue(apiKeyIds),
+                        "line_items" to SdkClient.queryValue(lineItems),
+                        "group_by" to SdkClient.queryValue(groupBy),
+                        "model_families" to SdkClient.queryValue(modelFamilies),
+                        "api_source" to SdkClient.queryValue(apiSource),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usageCosts",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      *
      * Get costs details for the organization.
      *
      * @param startTime Start time (Unix seconds) of the query time range, inclusive.
      * @param endTime End time (Unix seconds) of the query time range, exclusive.
-     * @param bucketWidth Width of each time bucket in response. Currently only `1d`
-     *   is supported, default to `1d`.
+     * @param bucketWidth Width of each time bucket in response. Currently only `1d` is supported,
+     *   default to `1d`.
      * @param projectIds Return only costs for these projects.
      * @param apiKeyIds Return only costs for these API keys.
-     * @param lineItems Return only costs for these exact line item names. Each value
-     *   must match the complete `line_item` value, for example `gpt-6.3-astra,
-     *   input_tokens`.
-     * @param groupBy Group the costs by the specified fields. Supported fields
-     *   include `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`,
-     *   `api_source`, and `completion_window`. Support for combining `user_id` with
-     *   `project_id` grouping or the `project_ids` filter depends on the organization
-     *   and requested time range. Unsupported combinations return HTTP 400. When
-     *   grouped by `api_source`, results use `agents_api` for attributed Agents API
-     *   activity and `unlabeled` for all other…
-     * @param modelFamilies Filter by exact billing reporting-family names. Pass one
-     *   name or repeat model_families\[\] for multiple names; any listed name may match,
-     *   and other filters still apply. Unknown nonempty names match no records. Omit
-     *   for all families. Empty strings, empty arrays, and empty array entries are
-     *   invalid. Wildcards, aliases, and a selector for the null family are not
-     *   supported.
-     * @param apiSource Filter by product attribution. agents_api selects activity
-     *   attributed to Agents; unlabeled selects all other activity this endpoint
-     *   reports, including missing or unknown attribution. Unlabeled does not
-     *   necessarily mean Direct API usage. Omit to include all eligible sources.
-     * @param limit A limit on the number of buckets to be returned. Limit can range
-     *   between 1 and 180, and the default is 7.
-     * @param page A cursor for use in pagination. Corresponding to the `next_page`
-     *   field from the previous response.
+     * @param lineItems Return only costs for these exact line item names. Each value must match the
+     *   complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
+     * @param groupBy Group the costs by the specified fields. Supported fields include
+     *   `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`, `api_source`, and
+     *   `completion_window`. Support for combining `user_id` with `project_id` grouping or the
+     *   `project_ids` filter depends on the organization and requested time range. Unsupported
+     *   combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for
+     *   attributed Agents API activity and `unlabeled` for all other…
+     * @param modelFamilies Filter by exact billing reporting-family names. Pass one name or repeat
+     *   model_families\[\] for multiple names; any listed name may match, and other filters still
+     *   apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty
+     *   arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the
+     *   null family are not supported.
+     * @param apiSource Filter by product attribution. agents_api selects activity attributed to
+     *   Agents; unlabeled selects all other activity this endpoint reports, including missing or
+     *   unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include
+     *   all eligible sources.
+     * @param limit A limit on the number of buckets to be returned. Limit can range between 1 and
+     *   180, and the default is 7.
+     * @param page A cursor for use in pagination. Corresponding to the `next_page` field from the
+     *   previous response.
      */
     fun usageCostsPaginated(
         clientConfig: ClientConfig,
@@ -187,7 +189,7 @@ internal object UsageCostsOperation {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PublicOrganizationCostBucketModel> =
         sdkItems(
             usageCostsPages(
@@ -203,7 +205,7 @@ internal object UsageCostsOperation {
                 apiSource,
                 limit,
                 page,
-                options
+                options,
             )
         )
 
@@ -221,26 +223,28 @@ internal object UsageCostsOperation {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PublicOrganizationCostsResource, PublicOrganizationCostBucketModel>> = sdkPages(page) { position ->
-        val answer = usageCosts(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            apiKeyIds,
-            lineItems,
-            groupBy,
-            modelFamilies,
-            apiSource,
-            limit,
-            position,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PublicOrganizationCostsResource, PublicOrganizationCostBucketModel>> =
+        sdkPages(page) { position ->
+            val answer =
+                usageCosts(
+                    clientConfig,
+                    startTime,
+                    endTime,
+                    bucketWidth,
+                    projectIds,
+                    apiKeyIds,
+                    lineItems,
+                    groupBy,
+                    modelFamilies,
+                    apiSource,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

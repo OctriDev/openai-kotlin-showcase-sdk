@@ -29,14 +29,12 @@ object Vaults {
     /**
      * Lists vaults using ID-based pagination. See vaults.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param metadata Exact string matches supplied as `metadata[key]=value`. All
-     *   supplied pairs must match. Up to 16 pairs, with keys from 1 to 64 characters
-     *   and values up to 512 characters. Filtering is eventually consistent; metadata
-     *   changes may take time to appear.
+     * @param metadata Exact string matches supplied as `metadata[key]=value`. All supplied pairs
+     *   must match. Up to 16 pairs, with keys from 1 to 64 characters and values up to 512
+     *   characters. Filtering is eventually consistent; metadata changes may take time to appear.
      * @param status Filter by one status or a list, such as `status=active` or
      *   `status[]=active&status[]=archived`. Both statuses are included by default.
      */
@@ -47,12 +45,24 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultListResource {
-        return listVaultsWithRawResponse(clientConfig, limit, order, after, metadata, status, options).data
+        return listVaultsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                metadata,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [listVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVaults], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listVaultsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -60,7 +70,7 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -75,25 +85,27 @@ object Vaults {
                 "GET",
                 "/vaults",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "metadata" to
-                            SdkClient.queryValue(metadata, style = "deepObject"),
-                            "status" to SdkClient.queryValue(status)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "metadata" to SdkClient.queryValue(metadata, style = "deepObject"),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "listVaults",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -101,14 +113,12 @@ object Vaults {
     /**
      * Lists vaults using ID-based pagination. See vaults.
      *
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param metadata Exact string matches supplied as `metadata[key]=value`. All
-     *   supplied pairs must match. Up to 16 pairs, with keys from 1 to 64 characters
-     *   and values up to 512 characters. Filtering is eventually consistent; metadata
-     *   changes may take time to appear.
+     * @param metadata Exact string matches supplied as `metadata[key]=value`. All supplied pairs
+     *   must match. Up to 16 pairs, with keys from 1 to 64 characters and values up to 512
+     *   characters. Filtering is eventually consistent; metadata changes may take time to appear.
      * @param status Filter by one status or a list, such as `status=active` or
      *   `status[]=active&status[]=archived`. Both statuses are included by default.
      */
@@ -119,7 +129,7 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VaultResource> =
         sdkItems(listVaultsPages(clientConfig, limit, order, after, metadata, status, options))
 
@@ -131,38 +141,42 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VaultListResource, VaultResource>> = sdkPages(after) { position ->
-        val answer = listVaults(clientConfig, limit, order, position, metadata, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VaultListResource, VaultResource>> =
+        sdkPages(after) { position ->
+            val answer = listVaults(clientConfig, limit, order, position, metadata, status, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Creates a vault for the current project. See vaults.
      *
-     * @param name The name is trimmed before storage. It must contain 1 to 256 UTF-8
-     *   bytes after trimming.
-     * @param metadata Key-value pairs to associate with the vault, such as an
-     *   application or team identifier.
+     * @param name The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after
+     *   trimming.
+     * @param metadata Key-value pairs to associate with the vault, such as an application or team
+     *   identifier.
      */
     suspend fun createVault(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultResource {
         return createVaultWithRawResponse(clientConfig, name, metadata, options).data
     }
 
-    /** [createVault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVault], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createVaultWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultResource> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 1048576))
@@ -173,22 +187,24 @@ object Vaults {
                 "POST",
                 "/vaults",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createVault",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -201,18 +217,25 @@ object Vaults {
     suspend fun retrieveVault(
         clientConfig: ClientConfig,
         vaultId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultResource {
         return retrieveVaultWithRawResponse(clientConfig, vaultId, options).data
     }
 
-    /** [retrieveVault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveVault], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveVaultWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<VaultResource>(
             SdkClient.RequestSpec(
@@ -221,16 +244,17 @@ object Vaults {
                 config = clientConfig,
                 operationId = "retrieveVault",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -239,32 +263,37 @@ object Vaults {
      * Updates the name or metadata of an active vault. Omitted fields remain unchanged. See vaults.
      *
      * @param vaultId The ID of the vault.
-     * @param metadata Replaces all metadata. Omit to leave unchanged, or pass {} to
-     *   clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to
-     *   512 characters.
-     * @param name A replacement name. Omit to leave unchanged, or pass null to clear
-     *   it. The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes
-     *   after trimming.
+     * @param metadata Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to
+     *   16 string key-value pairs, with keys up to 64 and values up to 512 characters.
+     * @param name A replacement name. Omit to leave unchanged, or pass null to clear it. The name
+     *   is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.
      */
     suspend fun updateVault(
         clientConfig: ClientConfig,
         vaultId: String,
         metadata: Map<String, String>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultResource {
         return updateVaultWithRawResponse(clientConfig, vaultId, metadata, name, options).data
     }
 
-    /** [updateVault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateVault], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateVaultWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
         metadata: Map<String, String>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 1048576))
@@ -275,22 +304,24 @@ object Vaults {
                 "POST",
                 "/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "updateVault",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -303,18 +334,25 @@ object Vaults {
     suspend fun deleteVault(
         clientConfig: ClientConfig,
         vaultId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedVaultResource {
         return deleteVaultWithRawResponse(clientConfig, vaultId, options).data
     }
 
-    /** [deleteVault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteVault], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteVaultWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedVaultResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedVaultResource>(
             SdkClient.RequestSpec(
@@ -323,32 +361,32 @@ object Vaults {
                 config = clientConfig,
                 operationId = "deleteVault",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+     * Lists a vault's credentials using ID-based pagination without returning secret values. See
+     * vaults.
      *
      * @param vaultId The ID of the vault.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param metadata Exact string matches supplied as `metadata[key]=value`. All
-     *   supplied pairs must match. Up to 16 pairs, with keys from 1 to 64 characters
-     *   and values up to 512 characters. Filtering is eventually consistent; metadata
-     *   changes may take time to appear.
+     * @param metadata Exact string matches supplied as `metadata[key]=value`. All supplied pairs
+     *   must match. Up to 16 pairs, with keys from 1 to 64 characters and values up to 512
+     *   characters. Filtering is eventually consistent; metadata changes may take time to appear.
      * @param status Filter by one status or a list, such as `status=active` or
      *   `status[]=active&status[]=archived`. Both statuses are included by default.
      */
@@ -360,21 +398,25 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialListResource {
         return listVaultCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            limit,
-            order,
-            after,
-            metadata,
-            status,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                limit,
+                order,
+                after,
+                metadata,
+                status,
+                options,
+            )
+            .data
     }
 
-    /** [listVaultCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listVaultCredentials], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listVaultCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
@@ -383,9 +425,13 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultCredentialListResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -400,41 +446,42 @@ object Vaults {
                 "GET",
                 "/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}/credentials",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "metadata" to
-                            SdkClient.queryValue(metadata, style = "deepObject"),
-                            "status" to SdkClient.queryValue(status)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "metadata" to SdkClient.queryValue(metadata, style = "deepObject"),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "listVaultCredentials",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists a vault's credentials using ID-based pagination without returning secret values. See vaults.
+     * Lists a vault's credentials using ID-based pagination without returning secret values. See
+     * vaults.
      *
      * @param vaultId The ID of the vault.
-     * @param limit The maximum number of resources to return, between 1 and 100.
-     *   Defaults to 20.
+     * @param limit The maximum number of resources to return, between 1 and 100. Defaults to 20.
      * @param order The order in which resources are returned. Defaults to `desc`.
      * @param after Return resources after this resource ID in the selected order.
-     * @param metadata Exact string matches supplied as `metadata[key]=value`. All
-     *   supplied pairs must match. Up to 16 pairs, with keys from 1 to 64 characters
-     *   and values up to 512 characters. Filtering is eventually consistent; metadata
-     *   changes may take time to appear.
+     * @param metadata Exact string matches supplied as `metadata[key]=value`. All supplied pairs
+     *   must match. Up to 16 pairs, with keys from 1 to 64 characters and values up to 512
+     *   characters. Filtering is eventually consistent; metadata changes may take time to appear.
      * @param status Filter by one status or a list, such as `status=active` or
      *   `status[]=active&status[]=archived`. Both statuses are included by default.
      */
@@ -446,9 +493,20 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VaultCredentialResource> =
-        sdkItems(listVaultCredentialsPages(clientConfig, vaultId, limit, order, after, metadata, status, options))
+        sdkItems(
+            listVaultCredentialsPages(
+                clientConfig,
+                vaultId,
+                limit,
+                order,
+                after,
+                metadata,
+                status,
+                options,
+            )
+        )
 
     /** The pages of [listVaultCredentialsPaginated], each with the answer it came in. */
     fun listVaultCredentialsPages(
@@ -459,24 +517,35 @@ object Vaults {
         after: String? = null,
         metadata: Map<String, String>? = null,
         status: VaultStatusFilterParam? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<VaultCredentialListResource, VaultCredentialResource>> = sdkPages(after) { position ->
-        val answer = listVaultCredentials(clientConfig, vaultId, limit, order, position, metadata, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<VaultCredentialListResource, VaultCredentialResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listVaultCredentials(
+                    clientConfig,
+                    vaultId,
+                    limit,
+                    order,
+                    position,
+                    metadata,
+                    status,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Creates a vault credential. Secret values are write-only and are never returned. See vaults.
      *
      * @param vaultId The ID of the vault.
-     * @param name The name is trimmed before storage. It must contain 1 to 256 UTF-8
-     *   bytes after trimming.
+     * @param name The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after
+     *   trimming.
      * @param auth The authentication method and write-only secret values to store.
-     * @param metadata Up to 16 string key-value pairs, with keys up to 64 and values
-     *   up to 512 characters. Defaults to an empty map.
+     * @param metadata Up to 16 string key-value pairs, with keys up to 64 and values up to 512
+     *   characters. Defaults to an empty map.
      */
     suspend fun createVaultCredential(
         clientConfig: ClientConfig,
@@ -484,21 +553,36 @@ object Vaults {
         name: String,
         auth: CreateVaultCredentialAuthParam,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
-        return createVaultCredentialWithRawResponse(clientConfig, vaultId, name, auth, metadata, options).data
+        return createVaultCredentialWithRawResponse(
+                clientConfig,
+                vaultId,
+                name,
+                auth,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createVaultCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createVaultCredential], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createVaultCredentialWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
         name: String,
         auth: CreateVaultCredentialAuthParam,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultCredentialResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 1048576))
 
@@ -507,19 +591,25 @@ object Vaults {
                 "POST",
                 "/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}/credentials",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "auth" to auth, "metadata" to SdkClient.omitIfNull(metadata)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "auth" to auth,
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createVaultCredential",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -534,23 +624,33 @@ object Vaults {
         clientConfig: ClientConfig,
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
-        return retrieveVaultCredentialWithRawResponse(clientConfig, vaultId, credentialId, options).data
+        return retrieveVaultCredentialWithRawResponse(clientConfig, vaultId, credentialId, options)
+            .data
     }
 
     /**
-     * [retrieveVaultCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveVaultCredential], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveVaultCredentialWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultCredentialResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("credential_id", credentialId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "credential_id",
+            credentialId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<VaultCredentialResource>(
             SdkClient.RequestSpec(
@@ -560,16 +660,17 @@ object Vaults {
                 config = clientConfig,
                 operationId = "retrieveVaultCredential",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -579,11 +680,9 @@ object Vaults {
      *
      * @param vaultId The ID of the vault.
      * @param credentialId The ID of the vault credential.
-     * @param auth Replacement values for the credential's existing authentication
-     *   method.
-     * @param metadata Replaces all metadata. Omit to preserve it, or pass {} to
-     *   clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to
-     *   512 characters.
+     * @param auth Replacement values for the credential's existing authentication method.
+     * @param metadata Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16
+     *   string key-value pairs, with keys up to 64 and values up to 512 characters.
      */
     suspend fun rotateVaultCredential(
         clientConfig: ClientConfig,
@@ -591,23 +690,42 @@ object Vaults {
         credentialId: String,
         auth: RotateVaultCredentialAuthParam? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VaultCredentialResource {
-        return rotateVaultCredentialWithRawResponse(clientConfig, vaultId, credentialId, auth, metadata, options).data
+        return rotateVaultCredentialWithRawResponse(
+                clientConfig,
+                vaultId,
+                credentialId,
+                auth,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [rotateVaultCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rotateVaultCredential], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun rotateVaultCredentialWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
         credentialId: String,
         auth: RotateVaultCredentialAuthParam? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VaultCredentialResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("credential_id", credentialId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "credential_id",
+            credentialId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<VaultCredentialResource>(
             SdkClient.RequestSpec(
@@ -615,22 +733,24 @@ object Vaults {
                 "/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}/credentials" +
                     "/${SdkClient.encodePathSegment(credentialId, name = "credential_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "auth" to SdkClient.omitIfNull(auth),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "auth" to SdkClient.omitIfNull(auth),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "rotateVaultCredential",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -645,21 +765,33 @@ object Vaults {
         clientConfig: ClientConfig,
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedVaultCredentialResource {
-        return deleteVaultCredentialWithRawResponse(clientConfig, vaultId, credentialId, options).data
+        return deleteVaultCredentialWithRawResponse(clientConfig, vaultId, credentialId, options)
+            .data
     }
 
-    /** [deleteVaultCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteVaultCredential], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteVaultCredentialWithRawResponse(
         clientConfig: ClientConfig,
         vaultId: String,
         credentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedVaultCredentialResource> {
-        Validation.validateLength("vault_id", vaultId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "vault_id",
+            vaultId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
-        Validation.validateLength("credential_id", credentialId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "credential_id",
+            credentialId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<DeletedVaultCredentialResource>(
             SdkClient.RequestSpec(
@@ -669,18 +801,18 @@ object Vaults {
                 config = clientConfig,
                 operationId = "deleteVaultCredential",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "403" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "403" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
-
 }

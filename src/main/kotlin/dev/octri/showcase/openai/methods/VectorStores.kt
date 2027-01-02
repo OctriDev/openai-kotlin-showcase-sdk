@@ -35,20 +35,17 @@ import dev.octri.showcase.openai.models.VectorStoreSearchResultsPage
 import kotlinx.coroutines.flow.Flow
 
 object VectorStores {
-    /**
-     * Ranking options for search.
-     */
+    /** Ranking options for search. */
     data class VectorStoreSearchRequestRankingOptions(
-        /**
-         * Enable re-ranking; set to `none` to disable, which can help reduce latency.
-         */
+        /** Enable re-ranking; set to `none` to disable, which can help reduce latency. */
         val ranker: VectorStoreSearchRequestRankingOptionsRankerEnum? = null,
-        @JsonProperty("score_threshold") val scoreThreshold: Double? = null
+        @JsonProperty("score_threshold") val scoreThreshold: Double? = null,
     ) : SdkResource()
 
     /**
-     * Lists vector stores, which are collections of processed files available to the `file_search` tool. Use `after` or
-     * `before` to navigate the list and `limit` and `order` to control the page size and sort direction.
+     * Lists vector stores, which are collections of processed files available to the `file_search`
+     * tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the
+     * page size and sort direction.
      */
     suspend fun listVectorStores(
         clientConfig: ClientConfig,
@@ -56,7 +53,7 @@ object VectorStores {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoresResponse =
         dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation.listVectorStores(
             clientConfig,
@@ -68,8 +65,9 @@ object VectorStores {
         )
 
     /**
-     * Lists vector stores, which are collections of processed files available to the `file_search` tool. Use `after` or
-     * `before` to navigate the list and `limit` and `order` to control the page size and sort direction.
+     * Lists vector stores, which are collections of processed files available to the `file_search`
+     * tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the
+     * page size and sort direction.
      */
     suspend fun listVectorStoresWithRawResponse(
         clientConfig: ClientConfig,
@@ -77,21 +75,22 @@ object VectorStores {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoresResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation.listVectorStoresWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation
+            .listVectorStoresWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists vector stores, which are collections of processed files available to the
-     * `file_search` tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the page size
-     * and sort direction.
+     * Iterates through all pages: Lists vector stores, which are collections of processed files
+     * available to the `file_search` tool. Use `after` or `before` to navigate the list and `limit`
+     * and `order` to control the page size and sort direction.
      */
     fun listVectorStoresPaginated(
         clientConfig: ClientConfig,
@@ -99,20 +98,22 @@ object VectorStores {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreObject> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation.listVectorStoresPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation
+            .listVectorStoresPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Lists vector stores, which are collections of processed files available to the `file_search` tool. Use `after` or
-     * `before` to navigate the list and `limit` and `order` to control the page size and sort direction.
+     * Lists vector stores, which are collections of processed files available to the `file_search`
+     * tool. Use `after` or `before` to navigate the list and `limit` and `order` to control the
+     * page size and sort direction.
      */
     fun listVectorStoresPages(
         clientConfig: ClientConfig,
@@ -120,21 +121,23 @@ object VectorStores {
         order: ListVectorStoresOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListVectorStoresResponse, VectorStoreObject>> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation.listVectorStoresPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            before,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoresOperation
+            .listVectorStoresPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
 
     /**
-     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply `file_ids` to add
-     * files during creation, and use `name`, `description`, `metadata`, or `expires_after` to configure the store. The
-     * response includes the new vector store and its processing status.
+     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply
+     * `file_ids` to add files during creation, and use `name`, `description`, `metadata`, or
+     * `expires_after` to configure the store. The response includes the new vector store and its
+     * processing status.
      */
     suspend fun createVectorStore(
         clientConfig: ClientConfig,
@@ -144,7 +147,7 @@ object VectorStores {
         expiresAfter: VectorStoreExpirationAfter? = null,
         chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject =
         dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreOperation.createVectorStore(
             clientConfig,
@@ -158,9 +161,10 @@ object VectorStores {
         )
 
     /**
-     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply `file_ids` to add
-     * files during creation, and use `name`, `description`, `metadata`, or `expires_after` to configure the store. The
-     * response includes the new vector store and its processing status.
+     * Creates a vector store for processed files that can be used by the `file_search` tool. Supply
+     * `file_ids` to add files during creation, and use `name`, `description`, `metadata`, or
+     * `expires_after` to configure the store. The response includes the new vector store and its
+     * processing status.
      */
     suspend fun createVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
@@ -170,27 +174,28 @@ object VectorStores {
         expiresAfter: VectorStoreExpirationAfter? = null,
         chunkingStrategy: CreateVectorStoreRequestChunkingStrategy? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> =
-        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreOperation.createVectorStoreWithRawResponse(
-            clientConfig,
-            fileIds,
-            name,
-            description,
-            expiresAfter,
-            chunkingStrategy,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreOperation
+            .createVectorStoreWithRawResponse(
+                clientConfig,
+                fileIds,
+                name,
+                description,
+                expiresAfter,
+                chunkingStrategy,
+                metadata,
+                options,
+            )
 
     /**
-     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the store whose status,
-     * file counts, and other details you need.
+     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the
+     * store whose status, file counts, and other details you need.
      */
     suspend fun getVectorStore(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject =
         dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreOperation.getVectorStore(
             clientConfig,
@@ -199,23 +204,25 @@ object VectorStores {
         )
 
     /**
-     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the store whose status,
-     * file counts, and other details you need.
+     * Retrieves a vector store by its ID. Use the `vector_store_id` path parameter to identify the
+     * store whose status, file counts, and other details you need.
      */
     suspend fun getVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> =
-        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreOperation.getVectorStoreWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreOperation
+            .getVectorStoreWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                options,
+            )
 
     /**
-     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you want to change, and
-     * use `vector_store_id` to select the store. The response contains the updated vector store object.
+     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you
+     * want to change, and use `vector_store_id` to select the store. The response contains the
+     * updated vector store object.
      */
     suspend fun modifyVectorStore(
         clientConfig: ClientConfig,
@@ -223,7 +230,7 @@ object VectorStores {
         name: String? = null,
         expiresAfter: VectorStoreExpirationAfter? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreObject =
         dev.octri.showcase.openai.methods.VectorStoresModifyVectorStoreOperation.modifyVectorStore(
             clientConfig,
@@ -235,8 +242,9 @@ object VectorStores {
         )
 
     /**
-     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you want to change, and
-     * use `vector_store_id` to select the store. The response contains the updated vector store object.
+     * Updates a vector store's name, metadata, or expiration policy. Send only the properties you
+     * want to change, and use `vector_store_id` to select the store. The response contains the
+     * updated vector store object.
      */
     suspend fun modifyVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
@@ -244,25 +252,26 @@ object VectorStores {
         name: String? = null,
         expiresAfter: VectorStoreExpirationAfter? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreObject> =
-        dev.octri.showcase.openai.methods.VectorStoresModifyVectorStoreOperation.modifyVectorStoreWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            name,
-            expiresAfter,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresModifyVectorStoreOperation
+            .modifyVectorStoreWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                name,
+                expiresAfter,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to remove. The response
-     * confirms whether the store was deleted.
+     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to
+     * remove. The response confirms whether the store was deleted.
      */
     suspend fun deleteVectorStore(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteVectorStoreResponse =
         dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreOperation.deleteVectorStore(
             clientConfig,
@@ -271,24 +280,25 @@ object VectorStores {
         )
 
     /**
-     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to remove. The response
-     * confirms whether the store was deleted.
+     * Deletes a vector store. Use the `vector_store_id` path parameter to identify the store to
+     * remove. The response confirms whether the store was deleted.
      */
     suspend fun deleteVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteVectorStoreResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreOperation.deleteVectorStoreWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreOperation
+            .deleteVectorStoreWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                options,
+            )
 
     /**
-     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a shared batch
-     * configuration or `files` to set attributes or chunking options for individual files. The response includes the
-     * batch status and file counts so you can track processing.
+     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a
+     * shared batch configuration or `files` to set attributes or chunking options for individual
+     * files. The response includes the batch status and file counts so you can track processing.
      */
     suspend fun createVectorStoreFileBatch(
         clientConfig: ClientConfig,
@@ -297,22 +307,23 @@ object VectorStores {
         files: List<CreateVectorStoreFileRequest>? = null,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject =
-        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileBatchOperation.createVectorStoreFileBatch(
-            clientConfig,
-            vectorStoreId,
-            fileIds,
-            files,
-            chunkingStrategy,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileBatchOperation
+            .createVectorStoreFileBatch(
+                clientConfig,
+                vectorStoreId,
+                fileIds,
+                files,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
 
     /**
-     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a shared batch
-     * configuration or `files` to set attributes or chunking options for individual files. The response includes the
-     * batch status and file counts so you can track processing.
+     * Creates a file batch to attach files to a vector store. Provide either `file_ids` for a
+     * shared batch configuration or `files` to set attributes or chunking options for individual
+     * files. The response includes the batch status and file counts so you can track processing.
      */
     suspend fun createVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
@@ -321,91 +332,101 @@ object VectorStores {
         files: List<CreateVectorStoreFileRequest>? = null,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> =
-        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileBatchOperation.createVectorStoreFileBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileIds,
-            files,
-            chunkingStrategy,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileBatchOperation
+            .createVectorStoreFileBatchWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileIds,
+                files,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
 
     /**
-     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and `batch_id` to identify the
-     * batch and its parent store. The response includes the batch status and counts for files in each processing state.
+     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and
+     * `batch_id` to identify the batch and its parent store. The response includes the batch status
+     * and counts for files in each processing state.
      */
     suspend fun getVectorStoreFileBatch(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject =
-        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileBatchOperation.getVectorStoreFileBatch(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileBatchOperation
+            .getVectorStoreFileBatch(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                options,
+            )
 
     /**
-     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and `batch_id` to identify the
-     * batch and its parent store. The response includes the batch status and counts for files in each processing state.
+     * Retrieves a file batch belonging to a vector store. Provide both `vector_store_id` and
+     * `batch_id` to identify the batch and its parent store. The response includes the batch status
+     * and counts for files in each processing state.
      */
     suspend fun getVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> =
-        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileBatchOperation.getVectorStoreFileBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileBatchOperation
+            .getVectorStoreFileBatchWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                options,
+            )
 
     /**
-     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch with
-     * `vector_store_id` and `batch_id`. The response returns the batch's current status and file counts; cancellation
-     * is an attempt to stop processing, not a guarantee that processing has not already finished.
+     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch
+     * with `vector_store_id` and `batch_id`. The response returns the batch's current status and
+     * file counts; cancellation is an attempt to stop processing, not a guarantee that processing
+     * has not already finished.
      */
     suspend fun cancelVectorStoreFileBatch(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileBatchObject =
-        dev.octri.showcase.openai.methods.VectorStoresCancelVectorStoreFileBatchOperation.cancelVectorStoreFileBatch(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCancelVectorStoreFileBatchOperation
+            .cancelVectorStoreFileBatch(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                options,
+            )
 
     /**
-     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch with
-     * `vector_store_id` and `batch_id`. The response returns the batch's current status and file counts; cancellation
-     * is an attempt to stop processing, not a guarantee that processing has not already finished.
+     * Cancels processing of a file batch in a vector store as soon as possible. Identify the batch
+     * with `vector_store_id` and `batch_id`. The response returns the batch's current status and
+     * file counts; cancellation is an attempt to stop processing, not a guarantee that processing
+     * has not already finished.
      */
     suspend fun cancelVectorStoreFileBatchWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileBatchObject> =
-        dev.octri.showcase.openai.methods.VectorStoresCancelVectorStoreFileBatchOperation.cancelVectorStoreFileBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCancelVectorStoreFileBatchOperation
+            .cancelVectorStoreFileBatchWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by file status and
-     * `after` or `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by
+     * file status and `after` or `before` to navigate the list; results are ordered by creation
+     * time.
      */
     suspend fun listFilesInVectorStoreBatch(
         clientConfig: ClientConfig,
@@ -416,23 +437,25 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoreFilesResponse =
-        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation.listFilesInVectorStoreBatch(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation
+            .listFilesInVectorStoreBatch(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by file status and
-     * `after` or `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by
+     * file status and `after` or `before` to navigate the list; results are ordered by creation
+     * time.
      */
     suspend fun listFilesInVectorStoreBatchWithRawResponse(
         clientConfig: ClientConfig,
@@ -443,23 +466,25 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoreFilesResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation.listFilesInVectorStoreBatchWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation
+            .listFilesInVectorStoreBatchWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists files attached to a specific vector store file batch. Use `filter` to narrow
-     * results by file status and `after` or `before` to navigate the list; results are ordered by creation time.
+     * Iterates through all pages: Lists files attached to a specific vector store file batch. Use
+     * `filter` to narrow results by file status and `after` or `before` to navigate the list;
+     * results are ordered by creation time.
      */
     fun listFilesInVectorStoreBatchPaginated(
         clientConfig: ClientConfig,
@@ -470,23 +495,25 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreFileObject> =
-        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation.listFilesInVectorStoreBatchPaginated(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation
+            .listFilesInVectorStoreBatchPaginated(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by file status and
-     * `after` or `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store file batch. Use `filter` to narrow results by
+     * file status and `after` or `before` to navigate the list; results are ordered by creation
+     * time.
      */
     fun listFilesInVectorStoreBatchPages(
         clientConfig: ClientConfig,
@@ -497,23 +524,24 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListFilesInVectorStoreBatchFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> =
-        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation.listFilesInVectorStoreBatchPages(
-            clientConfig,
-            vectorStoreId,
-            batchId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListFilesInVectorStoreBatchOperation
+            .listFilesInVectorStoreBatchPages(
+                clientConfig,
+                vectorStoreId,
+                batchId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store. Use `filter` to narrow results by file status and `after` or
-     * `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store. Use `filter` to narrow results by file
+     * status and `after` or `before` to navigate the list; results are ordered by creation time.
      */
     suspend fun listVectorStoreFiles(
         clientConfig: ClientConfig,
@@ -523,22 +551,23 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListVectorStoreFilesResponse =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation.listVectorStoreFiles(
-            clientConfig,
-            vectorStoreId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation
+            .listVectorStoreFiles(
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store. Use `filter` to narrow results by file status and `after` or
-     * `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store. Use `filter` to narrow results by file
+     * status and `after` or `before` to navigate the list; results are ordered by creation time.
      */
     suspend fun listVectorStoreFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -548,22 +577,24 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListVectorStoreFilesResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation.listVectorStoreFilesWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation
+            .listVectorStoreFilesWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists files attached to a specific vector store. Use `filter` to narrow results by
-     * file status and `after` or `before` to navigate the list; results are ordered by creation time.
+     * Iterates through all pages: Lists files attached to a specific vector store. Use `filter` to
+     * narrow results by file status and `after` or `before` to navigate the list; results are
+     * ordered by creation time.
      */
     fun listVectorStoreFilesPaginated(
         clientConfig: ClientConfig,
@@ -573,22 +604,23 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VectorStoreFileObject> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation.listVectorStoreFilesPaginated(
-            clientConfig,
-            vectorStoreId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation
+            .listVectorStoreFilesPaginated(
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Lists files attached to a specific vector store. Use `filter` to narrow results by file status and `after` or
-     * `before` to navigate the list; results are ordered by creation time.
+     * Lists files attached to a specific vector store. Use `filter` to narrow results by file
+     * status and `after` or `before` to navigate the list; results are ordered by creation time.
      */
     fun listVectorStoreFilesPages(
         clientConfig: ClientConfig,
@@ -598,23 +630,24 @@ object VectorStores {
         after: String? = null,
         before: String? = null,
         filter: ListVectorStoreFilesFilter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListVectorStoreFilesResponse, VectorStoreFileObject>> =
-        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation.listVectorStoreFilesPages(
-            clientConfig,
-            vectorStoreId,
-            limit,
-            order,
-            after,
-            before,
-            filter,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresListVectorStoreFilesOperation
+            .listVectorStoreFilesPages(
+                clientConfig,
+                vectorStoreId,
+                limit,
+                order,
+                after,
+                before,
+                filter,
+                options,
+            )
 
     /**
-     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id` and optionally
-     * configure `attributes` or a `chunking_strategy`. The response includes the file's processing status; a
-     * `completed` status indicates that the file is ready for use.
+     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id`
+     * and optionally configure `attributes` or a `chunking_strategy`. The response includes the
+     * file's processing status; a `completed` status indicates that the file is ready for use.
      */
     suspend fun createVectorStoreFile(
         clientConfig: ClientConfig,
@@ -622,21 +655,22 @@ object VectorStores {
         fileId: String,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject =
-        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileOperation.createVectorStoreFile(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            chunkingStrategy,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileOperation
+            .createVectorStoreFile(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
 
     /**
-     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id` and optionally
-     * configure `attributes` or a `chunking_strategy`. The response includes the file's processing status; a
-     * `completed` status indicates that the file is ready for use.
+     * Creates a vector store file by attaching an existing File to a vector store. Supply `file_id`
+     * and optionally configure `attributes` or a `chunking_strategy`. The response includes the
+     * file's processing status; a `completed` status indicates that the file is ready for use.
      */
     suspend fun createVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
@@ -644,163 +678,176 @@ object VectorStores {
         fileId: String,
         chunkingStrategy: ChunkingStrategyRequestParam? = null,
         attributes: VectorStoreFileAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> =
-        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileOperation.createVectorStoreFileWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            chunkingStrategy,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresCreateVectorStoreFileOperation
+            .createVectorStoreFileWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                chunkingStrategy,
+                attributes,
+                options,
+            )
 
     /**
-     * Retrieves a file association from a vector store. Use the returned status to check whether file processing is
-     * complete; a `completed` status means the file is ready for use.
+     * Retrieves a file association from a vector store. Use the returned status to check whether
+     * file processing is complete; a `completed` status means the file is ready for use.
      */
     suspend fun getVectorStoreFile(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject =
-        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileOperation.getVectorStoreFile(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileOperation
+            .getVectorStoreFile(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Retrieves a file association from a vector store. Use the returned status to check whether file processing is
-     * complete; a `completed` status means the file is ready for use.
+     * Retrieves a file association from a vector store. Use the returned status to check whether
+     * file processing is complete; a `completed` status means the file is ready for use.
      */
     suspend fun getVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> =
-        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileOperation.getVectorStoreFileWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresGetVectorStoreFileOperation
+            .getVectorStoreFileWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Removes a file association from a vector store without deleting the underlying File. Use this operation to detach
-     * a file while keeping it available through the Files API. To delete the File itself, use the file deletion
-     * operation.
+     * Removes a file association from a vector store without deleting the underlying File. Use this
+     * operation to detach a file while keeping it available through the Files API. To delete the
+     * File itself, use the file deletion operation.
      */
     suspend fun deleteVectorStoreFile(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteVectorStoreFileResponse =
-        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreFileOperation.deleteVectorStoreFile(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreFileOperation
+            .deleteVectorStoreFile(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Removes a file association from a vector store without deleting the underlying File. Use this operation to detach
-     * a file while keeping it available through the Files API. To delete the File itself, use the file deletion
-     * operation.
+     * Removes a file association from a vector store without deleting the underlying File. Use this
+     * operation to detach a file while keeping it available through the Files API. To delete the
+     * File itself, use the file deletion operation.
      */
     suspend fun deleteVectorStoreFileWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteVectorStoreFileResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreFileOperation.deleteVectorStoreFileWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresDeleteVectorStoreFileOperation
+            .deleteVectorStoreFileWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value object or null to
-     * specify the new attribute value. The response returns the updated vector store file object.
+     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value
+     * object or null to specify the new attribute value. The response returns the updated vector
+     * store file object.
      */
     suspend fun updateVectorStoreFileAttributes(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
         attributes: VectorStoreFileAttributes?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileObject =
-        dev.octri.showcase.openai.methods.VectorStoresUpdateVectorStoreFileAttributesOperation.updateVectorStoreFileAttributes(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresUpdateVectorStoreFileAttributesOperation
+            .updateVectorStoreFileAttributes(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                attributes,
+                options,
+            )
 
     /**
-     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value object or null to
-     * specify the new attribute value. The response returns the updated vector store file object.
+     * Updates the attributes of a file attached to a vector store. Send `attributes` as a key-value
+     * object or null to specify the new attribute value. The response returns the updated vector
+     * store file object.
      */
     suspend fun updateVectorStoreFileAttributesWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
         attributes: VectorStoreFileAttributes?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileObject> =
-        dev.octri.showcase.openai.methods.VectorStoresUpdateVectorStoreFileAttributesOperation.updateVectorStoreFileAttributesWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            attributes,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresUpdateVectorStoreFileAttributesOperation
+            .updateVectorStoreFileAttributesWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                attributes,
+                options,
+            )
 
     /**
-     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value to request
-     * subsequent content pages when `has_more` is true. The file content must be ready before you retrieve it.
+     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value
+     * to request subsequent content pages when `has_more` is true. The file content must be ready
+     * before you retrieve it.
      */
     suspend fun retrieveVectorStoreFileContent(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreFileContentResponse =
-        dev.octri.showcase.openai.methods.VectorStoresRetrieveVectorStoreFileContentOperation.retrieveVectorStoreFileContent(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresRetrieveVectorStoreFileContentOperation
+            .retrieveVectorStoreFileContent(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value to request
-     * subsequent content pages when `has_more` is true. The file content must be ready before you retrieve it.
+     * Retrieves the parsed content of a file attached to a vector store. Use the `next_page` value
+     * to request subsequent content pages when `has_more` is true. The file content must be ready
+     * before you retrieve it.
      */
     suspend fun retrieveVectorStoreFileContentWithRawResponse(
         clientConfig: ClientConfig,
         vectorStoreId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreFileContentResponse> =
-        dev.octri.showcase.openai.methods.VectorStoresRetrieveVectorStoreFileContentOperation.retrieveVectorStoreFileContentWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            fileId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresRetrieveVectorStoreFileContentOperation
+            .retrieveVectorStoreFileContentWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                fileId,
+                options,
+            )
 
     /**
-     * Searches a vector store for relevant file-content chunks using a text query and optional file-attribute filters.
-     * Supply `query` as a string or a non-empty array of strings, and use `max_num_results` or `ranking_options` to
-     * adjust the results.
+     * Searches a vector store for relevant file-content chunks using a text query and optional
+     * file-attribute filters. Supply `query` as a string or a non-empty array of strings, and use
+     * `max_num_results` or `ranking_options` to adjust the results.
      */
     suspend fun searchVectorStore(
         clientConfig: ClientConfig,
@@ -810,7 +857,7 @@ object VectorStores {
         maxNumResults: Long? = null,
         filters: VectorStoreSearchRequestFilters? = null,
         rankingOptions: VectorStoreSearchRequestRankingOptions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VectorStoreSearchResultsPage =
         dev.octri.showcase.openai.methods.VectorStoresSearchVectorStoreOperation.searchVectorStore(
             clientConfig,
@@ -824,9 +871,9 @@ object VectorStores {
         )
 
     /**
-     * Searches a vector store for relevant file-content chunks using a text query and optional file-attribute filters.
-     * Supply `query` as a string or a non-empty array of strings, and use `max_num_results` or `ranking_options` to
-     * adjust the results.
+     * Searches a vector store for relevant file-content chunks using a text query and optional
+     * file-attribute filters. Supply `query` as a string or a non-empty array of strings, and use
+     * `max_num_results` or `ranking_options` to adjust the results.
      */
     suspend fun searchVectorStoreWithRawResponse(
         clientConfig: ClientConfig,
@@ -836,16 +883,17 @@ object VectorStores {
         maxNumResults: Long? = null,
         filters: VectorStoreSearchRequestFilters? = null,
         rankingOptions: VectorStoreSearchRequestRankingOptions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VectorStoreSearchResultsPage> =
-        dev.octri.showcase.openai.methods.VectorStoresSearchVectorStoreOperation.searchVectorStoreWithRawResponse(
-            clientConfig,
-            vectorStoreId,
-            query,
-            rewriteQuery,
-            maxNumResults,
-            filters,
-            rankingOptions,
-            options,
-        )
+        dev.octri.showcase.openai.methods.VectorStoresSearchVectorStoreOperation
+            .searchVectorStoreWithRawResponse(
+                clientConfig,
+                vectorStoreId,
+                query,
+                rewriteQuery,
+                maxNumResults,
+                filters,
+                rankingOptions,
+                options,
+            )
 }

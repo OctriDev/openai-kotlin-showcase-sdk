@@ -14,13 +14,12 @@ import kotlin.reflect.KProperty1
 
 data class UpdateVectorStoreRequestExpiresAfter(
     /**
-     * Anchor timestamp after which the expiration policy applies. Supported anchors: `last_active_at`.
+     * Anchor timestamp after which the expiration policy applies. Supported anchors:
+     * `last_active_at`.
      */
     val anchor: VectorStoreExpirationAfterAnchorEnum,
-    /**
-     * The number of days after the anchor time that the vector store will expire.
-     */
-    val days: Long
+    /** The number of days after the anchor time that the vector store will expire. */
+    val days: Long,
 ) : SdkResource()
 
 /**
@@ -34,27 +33,27 @@ enum class VectorStoreExpirationAfterAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UpdateVectorStoreRequest(
-    /**
-     * The name of the vector store.
-     */
+    /** The name of the vector store. */
     val name: String? = null,
     @JsonProperty("expires_after") val expiresAfter: UpdateVectorStoreRequestExpiresAfter? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /** The fields to send as null, such as `UpdateVectorStoreRequest::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateVectorStoreRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UpdateVectorStoreRequest::name`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateVectorStoreRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

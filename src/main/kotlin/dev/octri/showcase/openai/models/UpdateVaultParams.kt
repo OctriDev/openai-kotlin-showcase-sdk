@@ -9,24 +9,22 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Fields to replace on an active vault.
- */
+/** Fields to replace on an active vault. */
 data class UpdateVaultParams(
     /**
-     * Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with
-     * keys up to 64 and values up to 512 characters.
+     * Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string
+     * key-value pairs, with keys up to 64 and values up to 512 characters.
      */
     val metadata: Map<String, String>? = null,
     /**
-     * A replacement name. Omit to leave unchanged, or pass null to clear it. The name is trimmed before storage. It
-     * must contain 1 to 256 UTF-8 bytes after trimming.
+     * A replacement name. Omit to leave unchanged, or pass null to clear it. The name is trimmed
+     * before storage. It must contain 1 to 256 UTF-8 bytes after trimming.
      */
     val name: String? = null,
-    /** The fields to send as null, such as `UpdateVaultParams::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateVaultParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UpdateVaultParams::name`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateVaultParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

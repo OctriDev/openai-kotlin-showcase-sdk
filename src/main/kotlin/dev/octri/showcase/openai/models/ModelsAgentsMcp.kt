@@ -18,50 +18,45 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Information for presenting an MCP approval.
- */
+/** Information for presenting an MCP approval. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = McpApprovalRequestResource.Unknown::class
+    defaultImpl = McpApprovalRequestResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = McpApprovalRequestResourceMcpToolCall::class, name = "mcp_tool_call")
 )
 sealed interface McpApprovalRequestResource {
-    /** A [McpApprovalRequestResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : McpApprovalRequestResource {
+    /**
+     * A [McpApprovalRequestResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : McpApprovalRequestResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpApprovalRequestResourceMcpToolCall(
-    /**
-     * The type of the object. Always `mcp_tool_call`.
-     */
+    /** The type of the object. Always `mcp_tool_call`. */
     val type: McpApprovalRequestResourceMcpToolCallTypeEnum,
     @JsonProperty("server_label") val serverLabel: String,
-    /**
-     * The tool name, or null when CCA does not provide it.
-     */
+    /** The tool name, or null when CCA does not provide it. */
     @get:JsonInclude val name: String?,
-    /**
-     * The tool arguments as JSON, or null when CCA does not provide them.
-     */
+    /** The tool arguments as JSON, or null when CCA does not provide them. */
     @get:JsonInclude val arguments: Any?,
-    val message: String
+    val message: String,
 ) : SdkResource(), McpApprovalRequestResource
 
-/**
- * The type of the object. Always `mcp_tool_call`.
- */
+/** The type of the object. Always `mcp_tool_call`. */
 enum class McpApprovalRequestResourceMcpToolCallTypeEnum(@JsonValue val value: String) {
     MCP_TOOL_CALL("mcp_tool_call");
 
@@ -70,49 +65,47 @@ enum class McpApprovalRequestResourceMcpToolCallTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The user's decision for a pending MCP tool call.
- */
+/** The user's decision for a pending MCP tool call. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = McpApprovalResponseParam.Unknown::class
+    defaultImpl = McpApprovalResponseParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = McpApprovalResponseParamMcpToolCall::class, name = "mcp_tool_call")
 )
 sealed interface McpApprovalResponseParam {
-    /** A [McpApprovalResponseParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : McpApprovalResponseParam {
+    /**
+     * A [McpApprovalResponseParam] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : McpApprovalResponseParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpApprovalResponseParamMcpToolCall(
-    /**
-     * The type of the object. Always `mcp_tool_call`.
-     */
+    /** The type of the object. Always `mcp_tool_call`. */
     val type: McpApprovalResponseParamMcpToolCallTypeEnum,
-    /**
-     * Cancel dismisses this request without cancelling the session or turn.
-     */
-    val decision: McpApprovalDecisionParam
+    /** Cancel dismisses this request without cancelling the session or turn. */
+    val decision: McpApprovalDecisionParam,
 ) : SdkResource(), McpApprovalResponseParam
 
-/**
- * The type of the object. Always `mcp_tool_call`.
- */
+/** The type of the object. Always `mcp_tool_call`. */
 enum class McpApprovalResponseParamMcpToolCallTypeEnum(@JsonValue val value: String) {
     MCP_TOOL_CALL("mcp_tool_call");
 
@@ -121,16 +114,18 @@ enum class McpApprovalResponseParamMcpToolCallTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class McpApprovalDecisionParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is McpApprovalDecisionParam && value == other.value
+class McpApprovalDecisionParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is McpApprovalDecisionParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,66 +135,59 @@ class McpApprovalDecisionParam private constructor(
         @JvmField val CANCEL = McpApprovalDecisionParam("cancel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = McpApprovalDecisionParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = McpApprovalDecisionParam(value)
     }
 }
 
-/**
- * The transport used to connect to an MCP server.
- */
+/** The transport used to connect to an MCP server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = McpTransportConfigParam.Unknown::class
+    defaultImpl = McpTransportConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = McpTransportConfigParamHttp::class, name = "http"),
-    JsonSubTypes.Type(value = McpTransportConfigParamStdio::class, name = "stdio")
+    JsonSubTypes.Type(value = McpTransportConfigParamStdio::class, name = "stdio"),
 )
 sealed interface McpTransportConfigParam {
-    /** A [McpTransportConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : McpTransportConfigParam {
+    /**
+     * A [McpTransportConfigParam] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : McpTransportConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Connects to an MCP server over HTTP.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Connects to an MCP server over HTTP. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpTransportConfigParamHttp(
-    /**
-     * The type of the object. Always `http`.
-     */
+    /** The type of the object. Always `http`. */
     val type: McpTransportConfigParamHttpTypeEnum,
-    /**
-     * The URL of the MCP server.
-     */
+    /** The URL of the MCP server. */
     @JsonProperty("server_url") val serverUrl: String,
-    /**
-     * The authorization value sent to the MCP server, if any.
-     */
+    /** The authorization value sent to the MCP server, if any. */
     val authorization: String? = null,
-    /**
-     * Additional HTTP headers sent to the MCP server.
-     */
+    /** Additional HTTP headers sent to the MCP server. */
     val headers: Map<String, String>? = null,
-    /** The fields to send as null, such as `McpTransportConfigParamHttp::authorization`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<McpTransportConfigParamHttp, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `McpTransportConfigParamHttp::authorization`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<McpTransportConfigParamHttp, Any?>> = emptySet(),
 ) : SdkResource(), McpTransportConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `http`.
- */
+/** The type of the object. Always `http`. */
 enum class McpTransportConfigParamHttpTypeEnum(@JsonValue val value: String) {
     HTTP("http");
 
@@ -208,51 +196,38 @@ enum class McpTransportConfigParamHttpTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Starts an MCP server as a local process.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Starts an MCP server as a local process. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpTransportConfigParamStdio(
-    /**
-     * The type of the object. Always `stdio`.
-     */
+    /** The type of the object. Always `stdio`. */
     val type: McpTransportConfigParamStdioTypeEnum,
-    /**
-     * The command used to start the MCP server.
-     */
+    /** The command used to start the MCP server. */
     val command: String,
-    /**
-     * The working directory used to start the MCP server.
-     */
+    /** The working directory used to start the MCP server. */
     val cwd: String,
-    /**
-     * Arguments passed to the MCP server command.
-     */
+    /** Arguments passed to the MCP server command. */
     val args: List<String>? = null,
-    /**
-     * Environment variables set for the MCP server process.
-     */
+    /** Environment variables set for the MCP server process. */
     val env: Map<String, String>? = null,
-    /**
-     * Environment variable names to inherit from the selected execution environment.
-     */
+    /** Environment variable names to inherit from the selected execution environment. */
     @JsonProperty("env_vars") val envVars: List<String>? = null,
-    /** The fields to send as null, such as `McpTransportConfigParamStdio::args`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<McpTransportConfigParamStdio, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `McpTransportConfigParamStdio::args`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<McpTransportConfigParamStdio, Any?>> = emptySet(),
 ) : SdkResource(), McpTransportConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `stdio`.
- */
+/** The type of the object. Always `stdio`. */
 enum class McpTransportConfigParamStdioTypeEnum(@JsonValue val value: String) {
     STDIO("stdio");
 
@@ -261,53 +236,47 @@ enum class McpTransportConfigParamStdioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The transport used to connect to an MCP server.
- */
+/** The transport used to connect to an MCP server. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = McpTransportResource.Unknown::class
+    defaultImpl = McpTransportResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = McpTransportResourceHttp::class, name = "http"),
-    JsonSubTypes.Type(value = McpTransportResourceStdio::class, name = "stdio")
+    JsonSubTypes.Type(value = McpTransportResourceStdio::class, name = "stdio"),
 )
 sealed interface McpTransportResource {
     /** A [McpTransportResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : McpTransportResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : McpTransportResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Connects to an MCP server over HTTP.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Connects to an MCP server over HTTP. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpTransportResourceHttp(
-    /**
-     * The type of the object. Always `http`.
-     */
+    /** The type of the object. Always `http`. */
     val type: McpTransportResourceHttpTypeEnum,
-    /**
-     * The URL of the MCP server.
-     */
-    @JsonProperty("server_url") val serverUrl: String
+    /** The URL of the MCP server. */
+    @JsonProperty("server_url") val serverUrl: String,
 ) : SdkResource(), McpTransportResource
 
-/**
- * The type of the object. Always `http`.
- */
+/** The type of the object. Always `http`. */
 enum class McpTransportResourceHttpTypeEnum(@JsonValue val value: String) {
     HTTP("http");
 
@@ -316,41 +285,29 @@ enum class McpTransportResourceHttpTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Starts an MCP server as a local process.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Starts an MCP server as a local process. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class McpTransportResourceStdio(
-    /**
-     * The type of the object. Always `stdio`.
-     */
+    /** The type of the object. Always `stdio`. */
     val type: McpTransportResourceStdioTypeEnum,
-    /**
-     * The command used to start the MCP server.
-     */
+    /** The command used to start the MCP server. */
     val command: String,
-    /**
-     * Arguments passed to the MCP server command.
-     */
+    /** Arguments passed to the MCP server command. */
     val args: List<String>,
-    /**
-     * The working directory used to start the MCP server.
-     */
+    /** The working directory used to start the MCP server. */
     val cwd: String,
-    /**
-     * Environment variable names inherited from the execution environment.
-     */
-    @JsonProperty("env_vars") val envVars: List<String>
+    /** Environment variable names inherited from the execution environment. */
+    @JsonProperty("env_vars") val envVars: List<String>,
 ) : SdkResource(), McpTransportResource
 
-/**
- * The type of the object. Always `stdio`.
- */
+/** The type of the object. Always `stdio`. */
 enum class McpTransportResourceStdioTypeEnum(@JsonValue val value: String) {
     STDIO("stdio");
 
@@ -359,7 +316,8 @@ enum class McpTransportResourceStdioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

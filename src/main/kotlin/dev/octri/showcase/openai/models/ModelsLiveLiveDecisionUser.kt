@@ -17,20 +17,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionUserMessageParam(
-    /**
-     * The message role. Always `user`.
-     */
+    /** The message role. Always `user`. */
     val role: LiveDecisionUserMessageParamRoleEnum,
     val content: LiveDecisionUserMessageParamContent,
     val id: String? = null,
-    val type: LiveDecisionUserMessageParamTypeEnum? = null
+    val type: LiveDecisionUserMessageParamTypeEnum? = null,
 ) : SdkResource(), LiveDecisionInputItemParam
 
-/**
- * The message role. Always `user`.
- */
+/** The message role. Always `user`. */
 enum class LiveDecisionUserMessageParamRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -39,8 +36,9 @@ enum class LiveDecisionUserMessageParamRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -52,8 +50,9 @@ enum class LiveDecisionUserMessageParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -68,31 +67,38 @@ sealed interface LiveDecisionUserMessageParamContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionUserMessageParamContentItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<List<LiveDecisionUserMessageParamContentItem>>() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionUserMessageParamContent::class.java,
-                    "no LiveDecisionUserMessageParamContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionUserMessageParamContent::class.java,
+                        "no LiveDecisionUserMessageParamContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : LiveDecisionUserMessageParamContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<LiveDecisionUserMessageParamContentItem>
-    ) : LiveDecisionUserMessageParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<LiveDecisionUserMessageParamContentItem>) :
+        LiveDecisionUserMessageParamContent
 
     companion object {
         fun of(value: String): LiveDecisionUserMessageParamContent = StringValue(value)
+
         fun of(
             value: List<LiveDecisionUserMessageParamContentItem>
         ): LiveDecisionUserMessageParamContent = ListValue(value)
@@ -103,20 +109,25 @@ sealed interface LiveDecisionUserMessageParamContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionUserMessageParamContentItem.Unknown::class
+    defaultImpl = LiveDecisionUserMessageParamContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionUserInputTextParam::class, name = "input_text"),
     JsonSubTypes.Type(value = LiveDecisionUserInputImageParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json")
+    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json"),
 )
 sealed interface LiveDecisionUserMessageParamContentItem {
-    /** A [LiveDecisionUserMessageParamContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionUserMessageParamContentItem {
+    /**
+     * A [LiveDecisionUserMessageParamContentItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveDecisionUserMessageParamContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -16,24 +16,18 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 data class ChoiceOptionParam(
-    /**
-     * Choice values are typed: a string and a boolean with the same text are distinct.
-     */
+    /** Choice values are typed: a string and a boolean with the same text are distinct. */
     val value: ChoiceValueParam,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
 data class ChoiceProbabilityResource(
-    /**
-     * Choice values are typed: a string and a boolean with the same text are distinct.
-     */
+    /** Choice values are typed: a string and a boolean with the same text are distinct. */
     val value: ChoiceValueResource,
-    val probability: Double
+    val probability: Double,
 ) : SdkResource()
 
-/**
- * Choice values are typed: a string and a boolean with the same text are distinct.
- */
+/** Choice values are typed: a string and a boolean with the same text are distinct. */
 @JsonDeserialize(using = ChoiceValueParam.Deserializer::class)
 sealed interface ChoiceValueParam {
     /** Chooses the branch this payload is shaped like. */
@@ -45,29 +39,36 @@ sealed interface ChoiceValueParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ChoiceValueParam::class.java, "no ChoiceValueParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChoiceValueParam::class.java,
+                        "no ChoiceValueParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ChoiceValueParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : ChoiceValueParam
 
     companion object {
         fun of(value: String): ChoiceValueParam = StringValue(value)
+
         fun of(value: Boolean): ChoiceValueParam = BooleanValue(value)
     }
 }
 
-/**
- * Choice values are typed: a string and a boolean with the same text are distinct.
- */
+/** Choice values are typed: a string and a boolean with the same text are distinct. */
 @JsonDeserialize(using = ChoiceValueResource.Deserializer::class)
 sealed interface ChoiceValueResource {
     /** Chooses the branch this payload is shaped like. */
@@ -79,22 +80,31 @@ sealed interface ChoiceValueResource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, ChoiceValueResource::class.java, "no ChoiceValueResource branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChoiceValueResource::class.java,
+                        "no ChoiceValueResource branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ChoiceValueResource
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : ChoiceValueResource
 
     companion object {
         fun of(value: String): ChoiceValueResource = StringValue(value)
+
         fun of(value: Boolean): ChoiceValueResource = BooleanValue(value)
     }
 }

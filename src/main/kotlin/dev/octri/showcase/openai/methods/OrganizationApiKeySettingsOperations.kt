@@ -11,23 +11,21 @@ import dev.octri.showcase.openai.models.ApiKeyCreationSettingsInputParam
 import dev.octri.showcase.openai.models.OrganizationApiKeySettingsResource
 
 internal object OrganizationRetrieveorganizationAPIkeysettingsOperation {
-    /**
-     * Retrieve the organization policy for creating new project-attached keys.
-     */
+    /** Retrieve the organization policy for creating new project-attached keys. */
     suspend fun retrieveorganizationApIkeysettings(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationApiKeySettingsResource {
         return retrieveorganizationApIkeysettingsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [retrieveorganizationApIkeysettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveorganizationApIkeysettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveorganizationApIkeysettingsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationApiKeySettingsResource> {
         return SdkClient.request<OrganizationApiKeySettingsResource>(
             SdkClient.RequestSpec(
@@ -35,7 +33,7 @@ internal object OrganizationRetrieveorganizationAPIkeysettingsOperation {
                 "/organization/api_key_settings",
                 config = clientConfig,
                 operationId = "retrieveorganizationApIkeysettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -43,29 +41,29 @@ internal object OrganizationRetrieveorganizationAPIkeysettingsOperation {
 
 internal object OrganizationUpdateorganizationAPIkeysettingsOperation {
     /**
-     * Updates the organization's policy for creating project-attached API keys. Provide `creation` with at least one
-     * key type to change; key types you omit retain their current policies. You need the `organization.read` and
-     * `organization.write` scopes.
+     * Updates the organization's policy for creating project-attached API keys. Provide `creation`
+     * with at least one key type to change; key types you omit retain their current policies. You
+     * need the `organization.read` and `organization.write` scopes.
      *
-     * Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted key
-     * types retain their current policy.
+     * Update which project-attached keys can be created. Requires organization.read and
+     * organization.write. Omitted key types retain their current policy.
      */
     suspend fun updateorganizationApIkeysettings(
         clientConfig: ClientConfig,
         creation: ApiKeyCreationSettingsInputParam,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationApiKeySettingsResource {
         return updateorganizationApIkeysettingsWithRawResponse(clientConfig, creation, options).data
     }
 
     /**
-     * [updateorganizationApIkeysettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateorganizationApIkeysettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateorganizationApIkeysettingsWithRawResponse(
         clientConfig: ClientConfig,
         creation: ApiKeyCreationSettingsInputParam,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationApiKeySettingsResource> {
         return SdkClient.request<OrganizationApiKeySettingsResource>(
             SdkClient.RequestSpec(
@@ -74,7 +72,7 @@ internal object OrganizationUpdateorganizationAPIkeysettingsOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("creation" to creation),
                 operationId = "updateorganizationApIkeysettings",
-                options = options
+                options = options,
             )
         )
     }

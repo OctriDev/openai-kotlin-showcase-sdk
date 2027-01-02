@@ -22,30 +22,25 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * A CustomDataSourceConfig object that defines the schema for the data source used for the evaluation runs. This schema
- * is used to define the shape of the data that will be: - Used to define your testing criteria and - What data is
- * required when creating a run
+ * A CustomDataSourceConfig object that defines the schema for the data source used for the
+ * evaluation runs. This schema is used to define the shape of the data that will be: - Used to
+ * define your testing criteria and - What data is required when creating a run
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalCustomDataSourceConfig(
-    /**
-     * The type of data source. Always `custom`.
-     */
+    /** The type of data source. Always `custom`. */
     val type: CreateEvalCustomDataSourceConfigTypeEnum,
-    /**
-     * The json schema for each row in the data source.
-     */
+    /** The json schema for each row in the data source. */
     @JsonProperty("item_schema") val itemSchema: Map<String, Any>,
     /**
-     * Whether the eval should expect you to populate the sample namespace (ie, by generating responses off of your data
-     * source)
+     * Whether the eval should expect you to populate the sample namespace (ie, by generating
+     * responses off of your data source)
      */
-    @JsonProperty("include_sample_schema") val includeSampleSchema: Boolean? = null
+    @JsonProperty("include_sample_schema") val includeSampleSchema: Boolean? = null,
 ) : SdkResource(), CreateEvalRequestDataSourceConfig
 
-/**
- * The type of data source. Always `custom`.
- */
+/** The type of data source. Always `custom`. */
 enum class CreateEvalCustomDataSourceConfigTypeEnum(@JsonValue val value: String) {
     CUSTOM("custom");
 
@@ -54,26 +49,24 @@ enum class CreateEvalCustomDataSourceConfigTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalItemSimpleInputMessage(
-    /**
-     * The role of the message (e.g. "system", "assistant", "user").
-     */
+    /** The role of the message (e.g. "system", "assistant", "user"). */
     val role: String,
-    /**
-     * The content of the message.
-     */
-    val content: String
+    /** The content of the message. */
+    val content: String,
 ) : SdkResource(), CreateEvalItem
 
 /**
- * A chat message that makes up the prompt or context. May include variable references to the `item` namespace, ie
- * {{item.name}}.
+ * A chat message that makes up the prompt or context. May include variable references to the `item`
+ * namespace, ie {{item.name}}.
  */
 @JsonDeserialize(using = CreateEvalItem.Deserializer::class)
 sealed interface CreateEvalItem {
@@ -85,63 +78,59 @@ sealed interface CreateEvalItem {
         ): CreateEvalItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateEvalItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CreateEvalItem>> = listOf(
-                CreateEvalItemSimpleInputMessage::class.java,
-                EvalItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateEvalItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out CreateEvalItem>> =
+                listOf(
+                    CreateEvalItemSimpleInputMessage::class.java,
+                    EvalItem::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, CreateEvalItem::class.java, "no CreateEvalItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateEvalItem::class.java,
+                        "no CreateEvalItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateEvalItemOwnedTypes: List<Pair<List<String>, Class<out CreateEvalItem>>> = listOf(
-    listOf("type") to EvalItem::class.java,
-)
+internal val CreateEvalItemOwnedTypes: List<Pair<List<String>, Class<out CreateEvalItem>>> =
+    listOf(listOf("type") to EvalItem::class.java)
 
-/**
- * A LabelModelGrader object which uses a model to assign labels to each item in the evaluation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A LabelModelGrader object which uses a model to assign labels to each item in the evaluation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalLabelModelGrader(
-    /**
-     * The object type, which is always `label_model`.
-     */
+    /** The object type, which is always `label_model`. */
     val type: CreateEvalLabelModelGraderTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The model to use for the evaluation. Must support structured outputs.
-     */
+    /** The model to use for the evaluation. Must support structured outputs. */
     val model: String,
     /**
-     * A list of chat messages forming the prompt or context. May include variable references to the `item` namespace,
-     * ie {{item.name}}.
+     * A list of chat messages forming the prompt or context. May include variable references to the
+     * `item` namespace, ie {{item.name}}.
      */
     val input: List<CreateEvalItem>,
-    /**
-     * The labels to classify to each item in the evaluation.
-     */
+    /** The labels to classify to each item in the evaluation. */
     val labels: List<String>,
-    /**
-     * The labels that indicate a passing result. Must be a subset of labels.
-     */
-    @JsonProperty("passing_labels") val passingLabels: List<String>
+    /** The labels that indicate a passing result. Must be a subset of labels. */
+    @JsonProperty("passing_labels") val passingLabels: List<String>,
 ) : SdkResource(), CreateEvalRequestTestingCriteriaItem
 
-/**
- * The object type, which is always `label_model`.
- */
+/** The object type, which is always `label_model`. */
 enum class CreateEvalLabelModelGraderTypeEnum(@JsonValue val value: String) {
     LABEL_MODEL("label_model");
 
@@ -150,30 +139,26 @@ enum class CreateEvalLabelModelGraderTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A data source config which specifies the metadata property of your logs query. This is usually metadata like
- * `usecase=chatbot` or `prompt-version=v2`, etc.
+ * A data source config which specifies the metadata property of your logs query. This is usually
+ * metadata like `usecase=chatbot` or `prompt-version=v2`, etc.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalLogsDataSourceConfig(
-    /**
-     * The type of data source. Always `logs`.
-     */
+    /** The type of data source. Always `logs`. */
     val type: CreateEvalLogsDataSourceConfigTypeEnum,
-    /**
-     * Metadata filters for the logs data source.
-     */
-    val metadata: Map<String, Any>? = null
+    /** Metadata filters for the logs data source. */
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), CreateEvalRequestDataSourceConfig
 
-/**
- * The type of data source. Always `logs`.
- */
+/** The type of data source. Always `logs`. */
 enum class CreateEvalLogsDataSourceConfigTypeEnum(@JsonValue val value: String) {
     LOGS("logs");
 
@@ -182,64 +167,73 @@ enum class CreateEvalLogsDataSourceConfigTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateEvalRequest(
     /**
-     * The configuration for the data source used for the evaluation runs. Dictates the schema of the data used in the
-     * evaluation.
+     * The configuration for the data source used for the evaluation runs. Dictates the schema of
+     * the data used in the evaluation.
      */
     @JsonProperty("data_source_config") val dataSourceConfig: CreateEvalRequestDataSourceConfig,
     /**
-     * A list of graders for all eval runs in this group. Graders can reference variables in the data source using
-     * double curly braces notation, like `{{item.variable_name}}`. To reference the model's output, use the `sample`
-     * namespace (ie, `{{sample.output_text}}`).
+     * A list of graders for all eval runs in this group. Graders can reference variables in the
+     * data source using double curly braces notation, like `{{item.variable_name}}`. To reference
+     * the model's output, use the `sample` namespace (ie, `{{sample.output_text}}`).
      */
-    @JsonProperty("testing_criteria") val testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
-    /**
-     * The name of the evaluation.
-     */
+    @JsonProperty("testing_criteria")
+    val testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
+    /** The name of the evaluation. */
     val name: String? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /** The fields to send as null, such as `CreateEvalRequest::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateEvalRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateEvalRequest::metadata`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateEvalRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The configuration for the data source used for the evaluation runs. Dictates the schema of the data used in the
- * evaluation.
+ * The configuration for the data source used for the evaluation runs. Dictates the schema of the
+ * data used in the evaluation.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalRequestDataSourceConfig.Unknown::class
+    defaultImpl = CreateEvalRequestDataSourceConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateEvalCustomDataSourceConfig::class, name = "custom"),
     JsonSubTypes.Type(value = CreateEvalLogsDataSourceConfig::class, name = "logs"),
-    JsonSubTypes.Type(value = CreateEvalStoredCompletionsDataSourceConfig::class, name = "stored_completions")
+    JsonSubTypes.Type(
+        value = CreateEvalStoredCompletionsDataSourceConfig::class,
+        name = "stored_completions",
+    ),
 )
 sealed interface CreateEvalRequestDataSourceConfig {
-    /** A [CreateEvalRequestDataSourceConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalRequestDataSourceConfig {
+    /**
+     * A [CreateEvalRequestDataSourceConfig] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalRequestDataSourceConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -247,44 +241,42 @@ sealed interface CreateEvalRequestDataSourceConfig {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalRequestTestingCriteriaItem.Unknown::class
+    defaultImpl = CreateEvalRequestTestingCriteriaItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateEvalLabelModelGrader::class, name = "label_model"),
     JsonSubTypes.Type(value = EvalGraderStringCheck::class, name = "string_check"),
     JsonSubTypes.Type(value = EvalGraderTextSimilarity::class, name = "text_similarity"),
     JsonSubTypes.Type(value = EvalGraderPython::class, name = "python"),
-    JsonSubTypes.Type(value = EvalGraderScoreModel::class, name = "score_model")
+    JsonSubTypes.Type(value = EvalGraderScoreModel::class, name = "score_model"),
 )
 sealed interface CreateEvalRequestTestingCriteriaItem {
-    /** A [CreateEvalRequestTestingCriteriaItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalRequestTestingCriteriaItem {
+    /**
+     * A [CreateEvalRequestTestingCriteriaItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalRequestTestingCriteriaItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Deprecated in favor of LogsDataSourceConfig.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Deprecated in favor of LogsDataSourceConfig. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalStoredCompletionsDataSourceConfig(
-    /**
-     * The type of data source. Always `stored_completions`.
-     */
+    /** The type of data source. Always `stored_completions`. */
     val type: CreateEvalStoredCompletionsDataSourceConfigTypeEnum,
-    /**
-     * Metadata filters for the stored completions data source.
-     */
-    val metadata: Map<String, Any>? = null
+    /** Metadata filters for the stored completions data source. */
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), CreateEvalRequestDataSourceConfig
 
-/**
- * The type of data source. Always `stored_completions`.
- */
+/** The type of data source. Always `stored_completions`. */
 enum class CreateEvalStoredCompletionsDataSourceConfigTypeEnum(@JsonValue val value: String) {
     STORED_COMPLETIONS("stored_completions");
 
@@ -293,7 +285,8 @@ enum class CreateEvalStoredCompletionsDataSourceConfigTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

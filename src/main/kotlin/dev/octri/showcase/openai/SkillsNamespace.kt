@@ -14,22 +14,28 @@ import kotlinx.coroutines.flow.Flow
 
 class SkillsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a skill by uploading its files as a directory or a single ZIP archive. Include `files` as a multipart
-     * upload or in the JSON request body; directory uploads can contain up to 500 files.
+     * Creates a skill by uploading its files as a directory or a single ZIP archive. Include
+     * `files` as a multipart upload or in the JSON request body; directory uploads can contain up
+     * to 500 files.
      *
      * Create a new skill.
      */
     suspend fun create(
         files: List<ByteArray>,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillResource {
-        return dev.octri.showcase.openai.methods.Skills.createSkill(clientConfig, files, contentType, options)
+        return dev.octri.showcase.openai.methods.Skills.createSkill(
+            clientConfig,
+            files,
+            contentType,
+            options,
+        )
     }
 
     /**
-     * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-     * `limit` and `order` to control the results.
+     * Lists skills available to the current project. Use `after` to continue from a skill in a
+     * previous page and `limit` and `order` to control the results.
      *
      * List all skills for the current project.
      */
@@ -37,14 +43,20 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillListResource {
-        return dev.octri.showcase.openai.methods.Skills.listSkills(clientConfig, limit, order, after, options)
+        return dev.octri.showcase.openai.methods.Skills.listSkills(
+            clientConfig,
+            limit,
+            order,
+            after,
+            options,
+        )
     }
 
     /**
-     * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-     * `limit` and `order` to control the results.
+     * Lists skills available to the current project. Use `after` to continue from a skill in a
+     * previous page and `limit` and `order` to control the results.
      *
      * List all skills for the current project.
      */
@@ -52,14 +64,20 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SkillResource> {
-        return dev.octri.showcase.openai.methods.Skills.listSkillsPaginated(clientConfig, limit, order, after, options)
+        return dev.octri.showcase.openai.methods.Skills.listSkillsPaginated(
+            clientConfig,
+            limit,
+            order,
+            after,
+            options,
+        )
     }
 
     /**
-     * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-     * `limit` and `order` to control the results.
+     * Lists skills available to the current project. Use `after` to continue from a skill in a
+     * previous page and `limit` and `order` to control the results.
      *
      * List all skills for the current project.
      */
@@ -67,13 +85,20 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SkillListResource, SkillResource>> {
-        return dev.octri.showcase.openai.methods.Skills.listSkillsPages(clientConfig, limit, order, after, options)
+        return dev.octri.showcase.openai.methods.Skills.listSkillsPages(
+            clientConfig,
+            limit,
+            order,
+            after,
+            options,
+        )
     }
 
     /**
-     * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from the project.
+     * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from the
+     * project.
      *
      * Delete a skill by its ID.
      */
@@ -82,7 +107,8 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you want to inspect.
+     * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you
+     * want to inspect.
      *
      * Get a skill by its ID.
      */
@@ -91,36 +117,42 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Updates the default version pointer for a skill. Provide `default_version` to select the version that should be
-     * used as the skill's default.
+     * Updates the default version pointer for a skill. Provide `default_version` to select the
+     * version that should be used as the skill's default.
      *
      * Update the default version pointer for a skill.
      */
     suspend fun updateDefaultVersion(
         skillId: String,
         defaultVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillResource {
         return dev.octri.showcase.openai.methods.Skills.updateSkillDefaultVersion(
             clientConfig,
             skillId,
             defaultVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you want to retrieve.
+     * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you want
+     * to retrieve.
      *
      * Download a skill zip bundle by its ID.
      */
     suspend fun getContent(skillId: String, options: RequestOptions? = null): ByteArray {
-        return dev.octri.showcase.openai.methods.Skills.getSkillContent(clientConfig, skillId, options)
+        return dev.octri.showcase.openai.methods.Skills.getSkillContent(
+            clientConfig,
+            skillId,
+            options,
+        )
     }
 
     /**
-     * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP archive. Include
-     * `files` and optionally set `default` to make the new version the skill's default.
+     * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP
+     * archive. Include `files` and optionally set `default` to make the new version the skill's
+     * default.
      *
      * Create a new immutable skill version.
      */
@@ -129,7 +161,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         files: List<ByteArray>,
         default: Boolean? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillVersionResource {
         return dev.octri.showcase.openai.methods.Skills.createSkillVersion(
             clientConfig,
@@ -137,13 +169,13 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             files,
             default,
             contentType,
-            options
+            options,
         )
     }
 
     /**
-     * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use `limit`
-     * and `order` to control the results.
+     * Lists versions created for a skill. Use `after` to continue from a version in a previous
+     * page, and use `limit` and `order` to control the results.
      *
      * List skill versions for a skill.
      */
@@ -152,7 +184,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillVersionListResource {
         return dev.octri.showcase.openai.methods.Skills.listSkillVersions(
             clientConfig,
@@ -160,13 +192,13 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use `limit`
-     * and `order` to control the results.
+     * Lists versions created for a skill. Use `after` to continue from a version in a previous
+     * page, and use `limit` and `order` to control the results.
      *
      * List skill versions for a skill.
      */
@@ -175,7 +207,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SkillVersionResource> {
         return dev.octri.showcase.openai.methods.Skills.listSkillVersionsPaginated(
             clientConfig,
@@ -183,13 +215,13 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use `limit`
-     * and `order` to control the results.
+     * Lists versions created for a skill. Use `after` to continue from a version in a previous
+     * page, and use `limit` and `order` to control the results.
      *
      * List skill versions for a skill.
      */
@@ -198,7 +230,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SkillVersionListResource, SkillVersionResource>> {
         return dev.octri.showcase.openai.methods.Skills.listSkillVersionsPages(
             clientConfig,
@@ -206,71 +238,100 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific version of a skill, including its name, description, and creation time. Use `skill_id` and
-     * `version` to select the skill version to inspect.
+     * Retrieves a specific version of a skill, including its name, description, and creation time.
+     * Use `skill_id` and `version` to select the skill version to inspect.
      *
      * Get a specific skill version.
      */
-    suspend fun getVersion(skillId: String, version: String, options: RequestOptions? = null): SkillVersionResource {
-        return dev.octri.showcase.openai.methods.Skills.getSkillVersion(clientConfig, skillId, version, options)
+    suspend fun getVersion(
+        skillId: String,
+        version: String,
+        options: RequestOptions? = null,
+    ): SkillVersionResource {
+        return dev.octri.showcase.openai.methods.Skills.getSkillVersion(
+            clientConfig,
+            skillId,
+            version,
+            options,
+        )
     }
 
     /**
-     * Deletes a specific version of a skill. Use `skill_id` and `version` to select the version; the default version
-     * cannot be deleted while other versions remain.
+     * Deletes a specific version of a skill. Use `skill_id` and `version` to select the version;
+     * the default version cannot be deleted while other versions remain.
      *
      * Delete a skill version.
      */
     suspend fun deleteVersion(
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSkillVersionResource {
-        return dev.octri.showcase.openai.methods.Skills.deleteSkillVersion(clientConfig, skillId, version, options)
+        return dev.octri.showcase.openai.methods.Skills.deleteSkillVersion(
+            clientConfig,
+            skillId,
+            version,
+            options,
+        )
     }
 
     /**
-     * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to select the bundle; the
-     * response provides the version content as a downloadable archive.
+     * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to select
+     * the bundle; the response provides the version content as a downloadable archive.
      *
      * Download a skill version zip bundle.
      */
-    suspend fun getVersionContent(skillId: String, version: String, options: RequestOptions? = null): ByteArray {
-        return dev.octri.showcase.openai.methods.Skills.getSkillVersionContent(clientConfig, skillId, version, options)
+    suspend fun getVersionContent(
+        skillId: String,
+        version: String,
+        options: RequestOptions? = null,
+    ): ByteArray {
+        return dev.octri.showcase.openai.methods.Skills.getSkillVersionContent(
+            clientConfig,
+            skillId,
+            version,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SkillsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SkillsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a skill by uploading its files as a directory or a single ZIP archive. Include `files` as a multipart
-         * upload or in the JSON request body; directory uploads can contain up to 500 files.
+         * Creates a skill by uploading its files as a directory or a single ZIP archive. Include
+         * `files` as a multipart upload or in the JSON request body; directory uploads can contain
+         * up to 500 files.
          *
          * Create a new skill.
          */
         suspend fun create(
             files: List<ByteArray>,
             contentType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillResource> {
             return dev.octri.showcase.openai.methods.Skills.createSkillWithRawResponse(
                 clientConfig,
                 files,
                 contentType,
-                options
+                options,
             )
         }
 
         /**
-         * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-         * `limit` and `order` to control the results.
+         * Lists skills available to the current project. Use `after` to continue from a skill in a
+         * previous page and `limit` and `order` to control the results.
          *
          * List all skills for the current project.
          */
@@ -278,70 +339,92 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: OrderEnum? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillListResource> {
             return dev.octri.showcase.openai.methods.Skills.listSkillsWithRawResponse(
                 clientConfig,
                 limit,
                 order,
                 after,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from the project.
+         * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from
+         * the project.
          *
          * Delete a skill by its ID.
          */
-        suspend fun delete(skillId: String, options: RequestOptions? = null): SdkResponse<DeletedSkillResource> {
-            return dev.octri.showcase.openai.methods.Skills.deleteSkillWithRawResponse(clientConfig, skillId, options)
+        suspend fun delete(
+            skillId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedSkillResource> {
+            return dev.octri.showcase.openai.methods.Skills.deleteSkillWithRawResponse(
+                clientConfig,
+                skillId,
+                options,
+            )
         }
 
         /**
-         * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you want to inspect.
+         * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you
+         * want to inspect.
          *
          * Get a skill by its ID.
          */
-        suspend fun get(skillId: String, options: RequestOptions? = null): SdkResponse<SkillResource> {
-            return dev.octri.showcase.openai.methods.Skills.getSkillWithRawResponse(clientConfig, skillId, options)
+        suspend fun get(
+            skillId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SkillResource> {
+            return dev.octri.showcase.openai.methods.Skills.getSkillWithRawResponse(
+                clientConfig,
+                skillId,
+                options,
+            )
         }
 
         /**
-         * Updates the default version pointer for a skill. Provide `default_version` to select the version that should
-         * be used as the skill's default.
+         * Updates the default version pointer for a skill. Provide `default_version` to select the
+         * version that should be used as the skill's default.
          *
          * Update the default version pointer for a skill.
          */
         suspend fun updateDefaultVersion(
             skillId: String,
             defaultVersion: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillResource> {
-            return dev.octri.showcase.openai.methods.Skills.updateSkillDefaultVersionWithRawResponse(
-                clientConfig,
-                skillId,
-                defaultVersion,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Skills
+                .updateSkillDefaultVersionWithRawResponse(
+                    clientConfig,
+                    skillId,
+                    defaultVersion,
+                    options,
+                )
         }
 
         /**
-         * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you want to retrieve.
+         * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you
+         * want to retrieve.
          *
          * Download a skill zip bundle by its ID.
          */
-        suspend fun getContent(skillId: String, options: RequestOptions? = null): SdkResponse<ByteArray> {
+        suspend fun getContent(
+            skillId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ByteArray> {
             return dev.octri.showcase.openai.methods.Skills.getSkillContentWithRawResponse(
                 clientConfig,
                 skillId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP archive. Include
-         * `files` and optionally set `default` to make the new version the skill's default.
+         * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP
+         * archive. Include `files` and optionally set `default` to make the new version the skill's
+         * default.
          *
          * Create a new immutable skill version.
          */
@@ -350,7 +433,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             files: List<ByteArray>,
             default: Boolean? = null,
             contentType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillVersionResource> {
             return dev.octri.showcase.openai.methods.Skills.createSkillVersionWithRawResponse(
                 clientConfig,
@@ -358,13 +441,13 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
                 files,
                 default,
                 contentType,
-                options
+                options,
             )
         }
 
         /**
-         * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use
-         * `limit` and `order` to control the results.
+         * Lists versions created for a skill. Use `after` to continue from a version in a previous
+         * page, and use `limit` and `order` to control the results.
          *
          * List skill versions for a skill.
          */
@@ -373,7 +456,7 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: OrderEnum? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillVersionListResource> {
             return dev.octri.showcase.openai.methods.Skills.listSkillVersionsWithRawResponse(
                 clientConfig,
@@ -381,66 +464,65 @@ class SkillsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 order,
                 after,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific version of a skill, including its name, description, and creation time. Use `skill_id`
-         * and `version` to select the skill version to inspect.
+         * Retrieves a specific version of a skill, including its name, description, and creation
+         * time. Use `skill_id` and `version` to select the skill version to inspect.
          *
          * Get a specific skill version.
          */
         suspend fun getVersion(
             skillId: String,
             version: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SkillVersionResource> {
             return dev.octri.showcase.openai.methods.Skills.getSkillVersionWithRawResponse(
                 clientConfig,
                 skillId,
                 version,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific version of a skill. Use `skill_id` and `version` to select the version; the default
-         * version cannot be deleted while other versions remain.
+         * Deletes a specific version of a skill. Use `skill_id` and `version` to select the
+         * version; the default version cannot be deleted while other versions remain.
          *
          * Delete a skill version.
          */
         suspend fun deleteVersion(
             skillId: String,
             version: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedSkillVersionResource> {
             return dev.octri.showcase.openai.methods.Skills.deleteSkillVersionWithRawResponse(
                 clientConfig,
                 skillId,
                 version,
-                options
+                options,
             )
         }
 
         /**
-         * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to select the bundle; the
-         * response provides the version content as a downloadable archive.
+         * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to
+         * select the bundle; the response provides the version content as a downloadable archive.
          *
          * Download a skill version zip bundle.
          */
         suspend fun getVersionContent(
             skillId: String,
             version: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
             return dev.octri.showcase.openai.methods.Skills.getSkillVersionContentWithRawResponse(
                 clientConfig,
                 skillId,
                 version,
-                options
+                options,
             )
         }
-
     }
 }

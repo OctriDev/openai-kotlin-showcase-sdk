@@ -17,89 +17,78 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Configuration for refreshing the access token of an MCP OAuth credential.
- */
+/** Configuration for refreshing the access token of an MCP OAuth credential. */
 data class CreateMcpOauthRefreshParam(
-    /**
-     * The HTTPS OAuth token endpoint used to exchange the refresh token for a new access token.
-     */
+    /** The HTTPS OAuth token endpoint used to exchange the refresh token for a new access token. */
     @JsonProperty("token_endpoint") val tokenEndpoint: String,
-    /**
-     * The OAuth client ID used when requesting a new access token.
-     */
+    /** The OAuth client ID used when requesting a new access token. */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * The refresh token to store. This secret is never returned in credential resources.
-     */
+    /** The refresh token to store. This secret is never returned in credential resources. */
     @JsonProperty("refresh_token") val refreshToken: String,
-    /**
-     * How the OAuth client authenticates to the token endpoint.
-     */
-    @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: CreateMcpOauthTokenEndpointAuthParam,
-    /**
-     * The resource URI to send to the OAuth token endpoint during refresh, if required.
-     */
+    /** How the OAuth client authenticates to the token endpoint. */
+    @JsonProperty("token_endpoint_auth")
+    val tokenEndpointAuth: CreateMcpOauthTokenEndpointAuthParam,
+    /** The resource URI to send to the OAuth token endpoint during refresh, if required. */
     val resource: String? = null,
-    /**
-     * Space-separated OAuth scopes to request during refresh, if required.
-     */
+    /** Space-separated OAuth scopes to request during refresh, if required. */
     val scope: String? = null,
-    /** The fields to send as null, such as `CreateMcpOauthRefreshParam::resource`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateMcpOauthRefreshParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateMcpOauthRefreshParam::resource`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateMcpOauthRefreshParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Client authentication credentials for OAuth token refresh.
- */
+/** Client authentication credentials for OAuth token refresh. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateMcpOauthTokenEndpointAuthParam.Unknown::class
+    defaultImpl = CreateMcpOauthTokenEndpointAuthParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateMcpOauthTokenEndpointAuthParamNone::class, name = "none"),
     JsonSubTypes.Type(
         value = CreateMcpOauthTokenEndpointAuthParamClientSecretBasic::class,
-        name = "client_secret_basic"
+        name = "client_secret_basic",
     ),
-    JsonSubTypes.Type(value = CreateMcpOauthTokenEndpointAuthParamClientSecretPost::class, name = "client_secret_post")
+    JsonSubTypes.Type(
+        value = CreateMcpOauthTokenEndpointAuthParamClientSecretPost::class,
+        name = "client_secret_post",
+    ),
 )
 sealed interface CreateMcpOauthTokenEndpointAuthParam {
-    /** A [CreateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateMcpOauthTokenEndpointAuthParam {
+    /**
+     * A [CreateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateMcpOauthTokenEndpointAuthParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Sends the client ID and secret using HTTP Basic authentication.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID and secret using HTTP Basic authentication. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    /**
-     * The type of the object. Always `client_secret_basic`.
-     */
+    /** The type of the object. Always `client_secret_basic`. */
     val type: CreateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum,
-    /**
-     * The OAuth client secret to store. Never returned in credential resources.
-     */
-    @JsonProperty("client_secret") val clientSecret: String
+    /** The OAuth client secret to store. Never returned in credential resources. */
+    @JsonProperty("client_secret") val clientSecret: String,
 ) : SdkResource(), CreateMcpOauthTokenEndpointAuthParam
 
-/**
- * The type of the object. Always `client_secret_basic`.
- */
-enum class CreateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `client_secret_basic`. */
+enum class CreateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(
+    @JsonValue val value: String
+) {
     CLIENT_SECRET_BASIC("client_secret_basic");
 
     override fun toString() = value
@@ -107,30 +96,26 @@ enum class CreateMcpOauthTokenEndpointAuthParamClientSecretBasicTypeEnum(@JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Sends the client ID and secret in the token request body.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID and secret in the token request body. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
-    /**
-     * The type of the object. Always `client_secret_post`.
-     */
+    /** The type of the object. Always `client_secret_post`. */
     val type: CreateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum,
-    /**
-     * The OAuth client secret to store. Never returned in credential resources.
-     */
-    @JsonProperty("client_secret") val clientSecret: String
+    /** The OAuth client secret to store. Never returned in credential resources. */
+    @JsonProperty("client_secret") val clientSecret: String,
 ) : SdkResource(), CreateMcpOauthTokenEndpointAuthParam
 
-/**
- * The type of the object. Always `client_secret_post`.
- */
-enum class CreateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `client_secret_post`. */
+enum class CreateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(
+    @JsonValue val value: String
+) {
     CLIENT_SECRET_POST("client_secret_post");
 
     override fun toString() = value
@@ -138,25 +123,21 @@ enum class CreateMcpOauthTokenEndpointAuthParamClientSecretPostTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Sends the client ID without a client secret.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sends the client ID without a client secret. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateMcpOauthTokenEndpointAuthParamNone(
-    /**
-     * The type of the object. Always `none`.
-     */
+    /** The type of the object. Always `none`. */
     val type: CreateMcpOauthTokenEndpointAuthParamNoneTypeEnum
 ) : SdkResource(), CreateMcpOauthTokenEndpointAuthParam
 
-/**
- * The type of the object. Always `none`.
- */
+/** The type of the object. Always `none`. */
 enum class CreateMcpOauthTokenEndpointAuthParamNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -165,68 +146,78 @@ enum class CreateMcpOauthTokenEndpointAuthParamNoneTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Authentication credentials for an MCP server or an OpenAI-hosted environment.
- */
+/** Authentication credentials for an MCP server or an OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateVaultCredentialAuthParam.Unknown::class
+    defaultImpl = CreateVaultCredentialAuthParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateVaultCredentialAuthParamMcpOauth::class, name = "mcp_oauth"),
-    JsonSubTypes.Type(value = CreateVaultCredentialAuthParamStaticBearer::class, name = "static_bearer"),
-    JsonSubTypes.Type(value = CreateVaultCredentialAuthParamEnvironmentVariable::class, name = "environment_variable")
+    JsonSubTypes.Type(
+        value = CreateVaultCredentialAuthParamStaticBearer::class,
+        name = "static_bearer",
+    ),
+    JsonSubTypes.Type(
+        value = CreateVaultCredentialAuthParamEnvironmentVariable::class,
+        name = "environment_variable",
+    ),
 )
 sealed interface CreateVaultCredentialAuthParam {
-    /** A [CreateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateVaultCredentialAuthParam {
+    /**
+     * A [CreateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateVaultCredentialAuthParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * An HTTP credential for OpenAI-hosted environments only. The sandbox receives an environment variable containing a
- * placeholder, not the secret. Use the placeholder unchanged in outgoing requests. The egress proxy replaces the
- * placeholder with the secret for allowed HTTPS destinations on ports 443 and 8443. Sandbox code cannot read the real
- * secret or use it for local computation, such as signing a request.
+ * An HTTP credential for OpenAI-hosted environments only. The sandbox receives an environment
+ * variable containing a placeholder, not the secret. Use the placeholder unchanged in outgoing
+ * requests. The egress proxy replaces the placeholder with the secret for allowed HTTPS
+ * destinations on ports 443 and 8443. Sandbox code cannot read the real secret or use it for local
+ * computation, such as signing a request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateVaultCredentialAuthParamEnvironmentVariable(
-    /**
-     * The type of the object. Always `environment_variable`.
-     */
+    /** The type of the object. Always `environment_variable`. */
     val type: CreateVaultCredentialAuthParamEnvironmentVariableTypeEnum,
     /**
-     * The environment variable name that receives the placeholder, such as `SERVICE_API_KEY`. Use ASCII letters,
-     * digits, and underscores, starting with a letter or underscore. Names starting with `CODEX_` and managed proxy or
-     * certificate variable names are reserved.
+     * The environment variable name that receives the placeholder, such as `SERVICE_API_KEY`. Use
+     * ASCII letters, digits, and underscores, starting with a letter or underscore. Names starting
+     * with `CODEX_` and managed proxy or certificate variable names are reserved.
      */
     @JsonProperty("secret_name") val secretName: String,
     /**
-     * The write-only secret to store. Never returned in credential resources or supplied directly to sandbox code. Must
-     * be nonempty and must not contain carriage returns, newlines, or NUL bytes.
+     * The write-only secret to store. Never returned in credential resources or supplied directly
+     * to sandbox code. Must be nonempty and must not contain carriage returns, newlines, or NUL
+     * bytes.
      */
     @JsonProperty("secret_value") val secretValue: String,
     /**
-     * The destinations where the proxy can substitute this secret. The environment network policy must also allow them.
+     * The destinations where the proxy can substitute this secret. The environment network policy
+     * must also allow them.
      */
-    val networking: VaultCredentialNetworkingParam
+    val networking: VaultCredentialNetworkingParam,
 ) : SdkResource(), CreateVaultCredentialAuthParam
 
-/**
- * The type of the object. Always `environment_variable`.
- */
+/** The type of the object. Always `environment_variable`. */
 enum class CreateVaultCredentialAuthParamEnvironmentVariableTypeEnum(@JsonValue val value: String) {
     ENVIRONMENT_VARIABLE("environment_variable");
 
@@ -235,50 +226,37 @@ enum class CreateVaultCredentialAuthParamEnvironmentVariableTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An OAuth credential for an HTTPS MCP destination.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An OAuth credential for an HTTPS MCP destination. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateVaultCredentialAuthParamMcpOauth(
-    /**
-     * The type of the object. Always `mcp_oauth`.
-     */
+    /** The type of the object. Always `mcp_oauth`. */
     val type: CreateVaultCredentialAuthParamMcpOauthTypeEnum,
-    /**
-     * The HTTPS MCP server URL authorized by this credential.
-     */
+    /** The HTTPS MCP server URL authorized by this credential. */
     @JsonProperty("mcp_server_url") val mcpServerUrl: String,
-    /**
-     * A write-only OAuth access token; never returned by credential resources.
-     */
+    /** A write-only OAuth access token; never returned by credential resources. */
     @JsonProperty("access_token") val accessToken: String,
-    /**
-     * When the OAuth access token expires, as an RFC 3339 timestamp, if known.
-     */
+    /** When the OAuth access token expires, as an RFC 3339 timestamp, if known. */
     @JsonProperty("expires_at") val expiresAt: String? = null,
-    /**
-     * Optional refresh configuration for an HTTPS OAuth token endpoint.
-     */
+    /** Optional refresh configuration for an HTTPS OAuth token endpoint. */
     val refresh: CreateMcpOauthRefreshParam? = null,
     /**
-     * The fields to send as null, such as `CreateVaultCredentialAuthParamMcpOauth::expiresAt`. Any other null is left
-     * out.
+     * The fields to send as null, such as `CreateVaultCredentialAuthParamMcpOauth::expiresAt`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateVaultCredentialAuthParamMcpOauth, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateVaultCredentialAuthParamMcpOauth, Any?>> = emptySet(),
 ) : SdkResource(), CreateVaultCredentialAuthParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `mcp_oauth`.
- */
+/** The type of the object. Always `mcp_oauth`. */
 enum class CreateVaultCredentialAuthParamMcpOauthTypeEnum(@JsonValue val value: String) {
     MCP_OAUTH("mcp_oauth");
 
@@ -287,33 +265,25 @@ enum class CreateVaultCredentialAuthParamMcpOauthTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A bearer token for an MCP server, without automatic OAuth refresh.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A bearer token for an MCP server, without automatic OAuth refresh. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateVaultCredentialAuthParamStaticBearer(
-    /**
-     * The type of the object. Always `static_bearer`.
-     */
+    /** The type of the object. Always `static_bearer`. */
     val type: CreateVaultCredentialAuthParamStaticBearerTypeEnum,
-    /**
-     * The HTTPS MCP server URL authorized by this credential.
-     */
+    /** The HTTPS MCP server URL authorized by this credential. */
     @JsonProperty("mcp_server_url") val mcpServerUrl: String,
-    /**
-     * The bearer token to store. This secret is never returned in credential resources.
-     */
-    val token: String
+    /** The bearer token to store. This secret is never returned in credential resources. */
+    val token: String,
 ) : SdkResource(), CreateVaultCredentialAuthParam
 
-/**
- * The type of the object. Always `static_bearer`.
- */
+/** The type of the object. Always `static_bearer`. */
 enum class CreateVaultCredentialAuthParamStaticBearerTypeEnum(@JsonValue val value: String) {
     STATIC_BEARER("static_bearer");
 
@@ -322,45 +292,36 @@ enum class CreateVaultCredentialAuthParamStaticBearerTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Parameters for storing a credential for an MCP server or an OpenAI-hosted environment.
- */
+/** Parameters for storing a credential for an MCP server or an OpenAI-hosted environment. */
 data class CreateVaultCredentialParams(
-    /**
-     * The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.
-     */
+    /** The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming. */
     val name: String,
-    /**
-     * The authentication method and write-only secret values to store.
-     */
+    /** The authentication method and write-only secret values to store. */
     val auth: CreateVaultCredentialAuthParam,
     /**
-     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.
-     */
-    val metadata: Map<String, String>? = null
-) : SdkResource()
-
-/**
- * Parameters for creating a vault to store credentials used by agent tools.
- */
-data class CreateVaultParams(
-    /**
-     * The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.
-     */
-    val name: String? = null,
-    /**
-     * Key-value pairs to associate with the vault, such as an application or team identifier.
+     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults
+     * to an empty map.
      */
     val metadata: Map<String, String>? = null,
-    /** The fields to send as null, such as `CreateVaultParams::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateVaultParams, Any?>> = emptySet()
+) : SdkResource()
+
+/** Parameters for creating a vault to store credentials used by agent tools. */
+data class CreateVaultParams(
+    /** The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming. */
+    val name: String? = null,
+    /** Key-value pairs to associate with the vault, such as an application or team identifier. */
+    val metadata: Map<String, String>? = null,
+    /**
+     * The fields to send as null, such as `CreateVaultParams::metadata`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateVaultParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

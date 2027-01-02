@@ -19,68 +19,75 @@ import kotlin.reflect.KProperty1
 
 data class CreateAssistantRequestToolResourcesCodeInterpreter(
     /**
-     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files associated
-     * with the tool.
+     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of
+     * 20 files associated with the tool.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null
 ) : SdkResource()
 
 data class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
     /**
-     * A list of file IDs to add to the vector store. For vector stores created before Nov 2025, there can be a maximum
-     * of 10,000 files in a vector store. For vector stores created starting in Nov 2025, the limit is 100,000,000
-     * files.
+     * A list of file IDs to add to the vector store. For vector stores created before Nov 2025,
+     * there can be a maximum of 10,000 files in a vector store. For vector stores created starting
+     * in Nov 2025, the limit is 100,000,000 files.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     /**
      * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
      */
     @JsonProperty("chunking_strategy")
-    val chunkingStrategy: CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? = null,
+    val chunkingStrategy:
+        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? =
+        null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     /**
-     * The fields to send as null, such as `CreateAssistantRequestToolResourcesFileSearchVectorStoresItem::metadata`.
-     * Any other null is left out.
+     * The fields to send as null, such as
+     * `CreateAssistantRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any other null is
+     * left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem, Any?>> = emptySet()
+    val clear:
+        Set<KProperty1<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem, Any?>> =
+        emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class CreateAssistantRequestToolResourcesFileSearch(
     /**
-     * The vector store attached to this assistant. There can be a maximum of 1 vector store attached to the assistant.
+     * The vector store attached to this assistant. There can be a maximum of 1 vector store
+     * attached to the assistant.
      */
     @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null,
     /**
-     * A helper to create a vector store with file_ids and attach it to this assistant. There can be a maximum of 1
-     * vector store attached to the assistant.
+     * A helper to create a vector store with file_ids and attach it to this assistant. There can be
+     * a maximum of 1 vector store attached to the assistant.
      */
     @JsonProperty("vector_stores")
-    val vectorStores: List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? = null
+    val vectorStores: List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? = null,
 ) : SdkResource()
 
 /**
- * A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
- * example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
- * vector store IDs.
+ * A set of resources that are used by the assistant's tools. The resources are specific to the type
+ * of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the
+ * `file_search` tool requires a list of vector store IDs.
  */
 data class CreateAssistantRequestToolResources(
-    @JsonProperty("code_interpreter") val codeInterpreter: CreateAssistantRequestToolResourcesCodeInterpreter? = null,
-    @JsonProperty("file_search") val fileSearch: CreateAssistantRequestToolResourcesFileSearch? = null
+    @JsonProperty("code_interpreter")
+    val codeInterpreter: CreateAssistantRequestToolResourcesCodeInterpreter? = null,
+    @JsonProperty("file_search")
+    val fileSearch: CreateAssistantRequestToolResourcesFileSearch? = null,
 ) : SdkResource()
 
 data class CreateAssistantRequest(
     /**
-     * ID of the model to use. You can use the List models API to see all of your available models, or see our Model
-     * overview for descriptions of them.
+     * ID of the model to use. You can use the List models API to see all of your available models,
+     * or see our Model overview for descriptions of them.
      */
     val model: CreateAssistantRequestModelEnum,
     val name: String? = null,
@@ -88,42 +95,44 @@ data class CreateAssistantRequest(
     val instructions: String? = null,
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
     /**
-     * A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant. Tools can be of types
-     * `code_interpreter`, `file_search`, or `function`.
+     * A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant.
+     * Tools can be of types `code_interpreter`, `file_search`, or `function`.
      */
     val tools: List<CreateAssistantRequestToolsItem>? = null,
     /**
-     * A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
-     * example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
-     * vector store IDs.
+     * A set of resources that are used by the assistant's tools. The resources are specific to the
+     * type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the
+     * `file_search` tool requires a list of vector store IDs.
      */
     @JsonProperty("tool_resources") val toolResources: CreateAssistantRequestToolResources? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     @JsonProperty("response_format") val responseFormat: AssistantsApiResponseFormatOption? = null,
-    /** The fields to send as null, such as `CreateAssistantRequest::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateAssistantRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateAssistantRequest::name`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateAssistantRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * ID of the model to use. You can use the List models API to see all of your available models, or see our Model
- * overview for descriptions of them.
+ * ID of the model to use. You can use the List models API to see all of your available models, or
+ * see our Model overview for descriptions of them.
  */
-class CreateAssistantRequestModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateAssistantRequestModelEnum && value == other.value
+class CreateAssistantRequestModelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateAssistantRequestModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -132,14 +141,18 @@ class CreateAssistantRequestModelEnum private constructor(
         @JvmField val GPT_5_MINI = CreateAssistantRequestModelEnum("gpt-5-mini")
         @JvmField val GPT_5_NANO = CreateAssistantRequestModelEnum("gpt-5-nano")
         @JvmField val GPT_5_2025_08_07 = CreateAssistantRequestModelEnum("gpt-5-2025-08-07")
-        @JvmField val GPT_5_MINI_2025_08_07 = CreateAssistantRequestModelEnum("gpt-5-mini-2025-08-07")
-        @JvmField val GPT_5_NANO_2025_08_07 = CreateAssistantRequestModelEnum("gpt-5-nano-2025-08-07")
+        @JvmField
+        val GPT_5_MINI_2025_08_07 = CreateAssistantRequestModelEnum("gpt-5-mini-2025-08-07")
+        @JvmField
+        val GPT_5_NANO_2025_08_07 = CreateAssistantRequestModelEnum("gpt-5-nano-2025-08-07")
         @JvmField val GPT_4_1 = CreateAssistantRequestModelEnum("gpt-4.1")
         @JvmField val GPT_4_1_MINI = CreateAssistantRequestModelEnum("gpt-4.1-mini")
         @JvmField val GPT_4_1_NANO = CreateAssistantRequestModelEnum("gpt-4.1-nano")
         @JvmField val GPT_4_1_2025_04_14 = CreateAssistantRequestModelEnum("gpt-4.1-2025-04-14")
-        @JvmField val GPT_4_1_MINI_2025_04_14 = CreateAssistantRequestModelEnum("gpt-4.1-mini-2025-04-14")
-        @JvmField val GPT_4_1_NANO_2025_04_14 = CreateAssistantRequestModelEnum("gpt-4.1-nano-2025-04-14")
+        @JvmField
+        val GPT_4_1_MINI_2025_04_14 = CreateAssistantRequestModelEnum("gpt-4.1-mini-2025-04-14")
+        @JvmField
+        val GPT_4_1_NANO_2025_04_14 = CreateAssistantRequestModelEnum("gpt-4.1-nano-2025-04-14")
         @JvmField val O3_MINI = CreateAssistantRequestModelEnum("o3-mini")
         @JvmField val O3_MINI_2025_01_31 = CreateAssistantRequestModelEnum("o3-mini-2025-01-31")
         @JvmField val O1 = CreateAssistantRequestModelEnum("o1")
@@ -149,11 +162,15 @@ class CreateAssistantRequestModelEnum private constructor(
         @JvmField val GPT_4O_2024_08_06 = CreateAssistantRequestModelEnum("gpt-4o-2024-08-06")
         @JvmField val GPT_4O_2024_05_13 = CreateAssistantRequestModelEnum("gpt-4o-2024-05-13")
         @JvmField val GPT_4O_MINI = CreateAssistantRequestModelEnum("gpt-4o-mini")
-        @JvmField val GPT_4O_MINI_2024_07_18 = CreateAssistantRequestModelEnum("gpt-4o-mini-2024-07-18")
+        @JvmField
+        val GPT_4O_MINI_2024_07_18 = CreateAssistantRequestModelEnum("gpt-4o-mini-2024-07-18")
         @JvmField val GPT_4_5_PREVIEW = CreateAssistantRequestModelEnum("gpt-4.5-preview")
-        @JvmField val GPT_4_5_PREVIEW_2025_02_27 = CreateAssistantRequestModelEnum("gpt-4.5-preview-2025-02-27")
+        @JvmField
+        val GPT_4_5_PREVIEW_2025_02_27 =
+            CreateAssistantRequestModelEnum("gpt-4.5-preview-2025-02-27")
         @JvmField val GPT_4_TURBO = CreateAssistantRequestModelEnum("gpt-4-turbo")
-        @JvmField val GPT_4_TURBO_2024_04_09 = CreateAssistantRequestModelEnum("gpt-4-turbo-2024-04-09")
+        @JvmField
+        val GPT_4_TURBO_2024_04_09 = CreateAssistantRequestModelEnum("gpt-4-turbo-2024-04-09")
         @JvmField val GPT_4_0125_PREVIEW = CreateAssistantRequestModelEnum("gpt-4-0125-preview")
         @JvmField val GPT_4_TURBO_PREVIEW = CreateAssistantRequestModelEnum("gpt-4-turbo-preview")
         @JvmField val GPT_4_1106_PREVIEW = CreateAssistantRequestModelEnum("gpt-4-1106-preview")
@@ -169,25 +186,27 @@ class CreateAssistantRequestModelEnum private constructor(
         @JvmField val GPT_3_5_TURBO_0613 = CreateAssistantRequestModelEnum("gpt-3.5-turbo-0613")
         @JvmField val GPT_3_5_TURBO_1106 = CreateAssistantRequestModelEnum("gpt-3.5-turbo-1106")
         @JvmField val GPT_3_5_TURBO_0125 = CreateAssistantRequestModelEnum("gpt-3.5-turbo-0125")
-        @JvmField val GPT_3_5_TURBO_16K_0613 = CreateAssistantRequestModelEnum("gpt-3.5-turbo-16k-0613")
+        @JvmField
+        val GPT_3_5_TURBO_16K_0613 = CreateAssistantRequestModelEnum("gpt-3.5-turbo-16k-0613")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateAssistantRequestModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateAssistantRequestModelEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
-    /**
-     * Always `auto`.
-     */
-    val type: CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum
+    /** Always `auto`. */
+    val type:
+        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum
 ) : SdkResource(), CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
-/**
- * Always `auto`.
- */
-enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum(@JsonValue val value: String) {
+/** Always `auto`. */
+enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum(
+    @JsonValue val value: String
+) {
     AUTO("auto");
 
     override fun toString() = value
@@ -195,37 +214,39 @@ enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunking
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
     /**
-     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is `100` and the
-     * maximum value is `4096`.
+     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is
+     * `100` and the maximum value is `4096`.
      */
     @JsonProperty("max_chunk_size_tokens") val maxChunkSizeTokens: Long,
     /**
-     * The number of tokens that overlap between chunks. The default value is `400`. Note that the overlap must not
-     * exceed half of `max_chunk_size_tokens`.
+     * The number of tokens that overlap between chunks. The default value is `400`. Note that the
+     * overlap must not exceed half of `max_chunk_size_tokens`.
      */
-    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long
+    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
-    /**
-     * Always `static`.
-     */
-    val type: CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum,
-    val static: CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+    /** Always `static`. */
+    val type:
+        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum,
+    val static:
+        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic,
 ) : SdkResource(), CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
-/**
- * Always `static`.
- */
-enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum(@JsonValue val value: String) {
+/** Always `static`. */
+enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum(
+    @JsonValue val value: String
+) {
     STATIC("static");
 
     override fun toString() = value
@@ -233,24 +254,25 @@ enum class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunking
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
- */
+/** The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy::class,
-        name = "auto"
+        value =
+            CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy::class,
+        name = "auto",
     ),
     JsonSubTypes.Type(
-        value = CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy::class,
-        name = "static"
-    )
+        value =
+            CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy::class,
+        name = "static",
+    ),
 )
 sealed interface CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
@@ -258,20 +280,25 @@ sealed interface CreateAssistantRequestToolResourcesFileSearchVectorStoresItemCh
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateAssistantRequestToolsItem.Unknown::class
+    defaultImpl = CreateAssistantRequestToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AssistantToolsCode::class, name = "code_interpreter"),
     JsonSubTypes.Type(value = AssistantToolsFileSearch::class, name = "file_search"),
-    JsonSubTypes.Type(value = AssistantToolsFunction::class, name = "function")
+    JsonSubTypes.Type(value = AssistantToolsFunction::class, name = "function"),
 )
 sealed interface CreateAssistantRequestToolsItem {
-    /** A [CreateAssistantRequestToolsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateAssistantRequestToolsItem {
+    /**
+     * A [CreateAssistantRequestToolsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateAssistantRequestToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

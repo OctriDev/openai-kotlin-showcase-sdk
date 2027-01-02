@@ -28,24 +28,27 @@ import kotlinx.coroutines.flow.Flow
 object Chatkit {
 
     /**
-     * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from using
-     * the issued client secret.
+     * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new
+     * requests from using the issued client secret.
      *
      * @param sessionId Unique identifier for the ChatKit session to cancel.
      */
     suspend fun cancelChatkitSession(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatSessionResource {
         return cancelChatkitSessionWithRawResponse(clientConfig, sessionId, options).data
     }
 
-    /** [cancelChatkitSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelChatkitSession], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun cancelChatkitSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChatSessionResource> {
         return SdkClient.request<ChatSessionResource>(
             SdkClient.RequestSpec(
@@ -55,31 +58,31 @@ object Chatkit {
                 config = clientConfig,
                 operationId = "cancelChatkitSession",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and `user`; optionally
-     * configure session expiration, request limits, or ChatKit features. The response includes an ephemeral client
-     * secret and the resolved session configuration.
+     * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and
+     * `user`; optionally configure session expiration, request limits, or ChatKit features. The
+     * response includes an ephemeral client secret and the resolved session configuration.
      *
      * Create a ChatKit session.
      *
      * @param workflow Workflow that powers the session.
-     * @param user A free-form string that identifies your end user; ensures this
-     *   Session can access other objects that have the same `user` scope.
-     * @param expiresAfter Optional override for session expiration timing in seconds
-     *   from creation. Defaults to 10 minutes.
-     * @param rateLimits Optional override for per-minute request limits. When
-     *   omitted, defaults to 10.
-     * @param chatkitConfiguration Optional overrides for ChatKit runtime
-     *   configuration features
+     * @param user A free-form string that identifies your end user; ensures this Session can access
+     *   other objects that have the same `user` scope.
+     * @param expiresAfter Optional override for session expiration timing in seconds from creation.
+     *   Defaults to 10 minutes.
+     * @param rateLimits Optional override for per-minute request limits. When omitted, defaults
+     *   to 10.
+     * @param chatkitConfiguration Optional overrides for ChatKit runtime configuration features
      */
     suspend fun createChatkitSession(
         clientConfig: ClientConfig,
@@ -88,20 +91,24 @@ object Chatkit {
         expiresAfter: ExpiresAfterParam? = null,
         rateLimits: RateLimitsParam? = null,
         chatkitConfiguration: ChatkitConfigurationParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatSessionResource {
         return createChatkitSessionWithRawResponse(
-            clientConfig,
-            workflow,
-            user,
-            expiresAfter,
-            rateLimits,
-            chatkitConfiguration,
-            options
-        ).data
+                clientConfig,
+                workflow,
+                user,
+                expiresAfter,
+                rateLimits,
+                chatkitConfiguration,
+                options,
+            )
+            .data
     }
 
-    /** [createChatkitSession], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createChatkitSession], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createChatkitSessionWithRawResponse(
         clientConfig: ClientConfig,
         workflow: WorkflowParam,
@@ -109,7 +116,7 @@ object Chatkit {
         expiresAfter: ExpiresAfterParam? = null,
         rateLimits: RateLimitsParam? = null,
         chatkitConfiguration: ChatkitConfigurationParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChatSessionResource> {
         Validation.validateLength("user", user, Validation.LengthOpts(min = 1))
 
@@ -118,38 +125,40 @@ object Chatkit {
                 "POST",
                 "/chatkit/sessions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "workflow" to workflow,
-                    "user" to user,
-                    "expires_after" to SdkClient.omitIfNull(expiresAfter),
-                    "rate_limits" to SdkClient.omitIfNull(rateLimits),
-                    "chatkit_configuration" to
-                            SdkClient.omitIfNull(chatkitConfiguration)),
+                body =
+                    SdkClient.bodyMap(
+                        "workflow" to workflow,
+                        "user" to user,
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                        "rate_limits" to SdkClient.omitIfNull(rateLimits),
+                        "chatkit_configuration" to SdkClient.omitIfNull(chatkitConfiguration),
+                    ),
                 operationId = "createChatkitSession",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the result
-     * set, and `limit` and `order` to control page size and sort direction. The response includes cursor item IDs and a
-     * `has_more` flag for continuing pagination.
+     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to
+     * navigate the result set, and `limit` and `order` to control page size and sort direction. The
+     * response includes cursor item IDs and a `has_more` flag for continuing pagination.
      *
      * List items that belong to a ChatKit thread.
      *
      * @param threadId Identifier of the ChatKit thread whose items are requested.
      * @param limit Maximum number of thread items to return. Defaults to 20.
      * @param order Sort order for results by creation time. Defaults to `desc`.
-     * @param after List items created after this thread item ID. Defaults to null
-     *   for the first page.
-     * @param before List items created before this thread item ID. Defaults to null
-     *   for the newest results.
+     * @param after List items created after this thread item ID. Defaults to null for the first
+     *   page.
+     * @param before List items created before this thread item ID. Defaults to null for the newest
+     *   results.
      */
     suspend fun listChatkitThreadItems(
         clientConfig: ClientConfig,
@@ -158,12 +167,24 @@ object Chatkit {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadItemListResource {
-        return listChatkitThreadItemsWithRawResponse(clientConfig, threadId, limit, order, after, before, options).data
+        return listChatkitThreadItemsWithRawResponse(
+                clientConfig,
+                threadId,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [listChatkitThreadItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listChatkitThreadItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listChatkitThreadItemsWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
@@ -171,7 +192,7 @@ object Chatkit {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadItemListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -183,37 +204,39 @@ object Chatkit {
                 "/chatkit/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
                     "/items",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listChatkitThreadItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the result
-     * set, and `limit` and `order` to control page size and sort direction. The response includes cursor item IDs and a
-     * `has_more` flag for continuing pagination.
+     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to
+     * navigate the result set, and `limit` and `order` to control page size and sort direction. The
+     * response includes cursor item IDs and a `has_more` flag for continuing pagination.
      *
      * List items that belong to a ChatKit thread.
      *
      * @param threadId Identifier of the ChatKit thread whose items are requested.
      * @param limit Maximum number of thread items to return. Defaults to 20.
      * @param order Sort order for results by creation time. Defaults to `desc`.
-     * @param after List items created after this thread item ID. Defaults to null
-     *   for the first page.
-     * @param before List items created before this thread item ID. Defaults to null
-     *   for the newest results.
+     * @param after List items created after this thread item ID. Defaults to null for the first
+     *   page.
+     * @param before List items created before this thread item ID. Defaults to null for the newest
+     *   results.
      */
     fun listChatkitThreadItemsPaginated(
         clientConfig: ClientConfig,
@@ -222,9 +245,19 @@ object Chatkit {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ThreadItem> =
-        sdkItems(listChatkitThreadItemsPages(clientConfig, threadId, limit, order, after, before, options))
+        sdkItems(
+            listChatkitThreadItemsPages(
+                clientConfig,
+                threadId,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
+        )
 
     /** The pages of [listChatkitThreadItemsPaginated], each with the answer it came in. */
     fun listChatkitThreadItemsPages(
@@ -234,18 +267,28 @@ object Chatkit {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ThreadItemListResource, ThreadItem>> = sdkPages(after) { position ->
-        val answer = listChatkitThreadItems(clientConfig, threadId, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ThreadItemListResource, ThreadItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                listChatkitThreadItems(
+                    clientConfig,
+                    threadId,
+                    limit,
+                    order,
+                    position,
+                    before,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a ChatKit thread by its identifier, including its creation time, current status, title, and user. Use
-     * `thread_id` to select the thread you want to inspect.
+     * Retrieves a ChatKit thread by its identifier, including its creation time, current status,
+     * title, and user. Use `thread_id` to select the thread you want to inspect.
      *
      * Retrieve a ChatKit thread by its identifier.
      *
@@ -254,16 +297,19 @@ object Chatkit {
     suspend fun retrieveChatkitThread(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadResource {
         return retrieveChatkitThreadWithRawResponse(clientConfig, threadId, options).data
     }
 
-    /** [retrieveChatkitThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveChatkitThread], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveChatkitThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadResource> {
         return SdkClient.request<ThreadResource>(
             SdkClient.RequestSpec(
@@ -272,11 +318,12 @@ object Chatkit {
                 config = clientConfig,
                 operationId = "retrieveChatkitThread",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -289,16 +336,19 @@ object Chatkit {
     suspend fun deleteChatkitThread(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedThreadResource {
         return deleteChatkitThreadWithRawResponse(clientConfig, threadId, options).data
     }
 
-    /** [deleteChatkitThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteChatkitThread], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteChatkitThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedThreadResource> {
         return SdkClient.request<DeletedThreadResource>(
             SdkClient.RequestSpec(
@@ -307,11 +357,12 @@ object Chatkit {
                 config = clientConfig,
                 operationId = "deleteChatkitThread",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -321,12 +372,12 @@ object Chatkit {
      *
      * @param limit Maximum number of thread items to return. Defaults to 20.
      * @param order Sort order for results by creation time. Defaults to `desc`.
-     * @param after List items created after this thread item ID. Defaults to null
-     *   for the first page.
-     * @param before List items created before this thread item ID. Defaults to null
-     *   for the newest results.
-     * @param user Filter threads that belong to this user identifier. Defaults to
-     *   null to return all users.
+     * @param after List items created after this thread item ID. Defaults to null for the first
+     *   page.
+     * @param before List items created before this thread item ID. Defaults to null for the newest
+     *   results.
+     * @param user Filter threads that belong to this user identifier. Defaults to null to return
+     *   all users.
      */
     suspend fun listChatkitThreads(
         clientConfig: ClientConfig,
@@ -335,12 +386,24 @@ object Chatkit {
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadListResource {
-        return listChatkitThreadsWithRawResponse(clientConfig, limit, order, after, before, user, options).data
+        return listChatkitThreadsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                user,
+                options,
+            )
+            .data
     }
 
-    /** [listChatkitThreads], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listChatkitThreads], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listChatkitThreadsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -348,7 +411,7 @@ object Chatkit {
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -363,20 +426,22 @@ object Chatkit {
                 "GET",
                 "/chatkit/threads",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before),
-                    "user" to SdkClient.queryValue(user)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                        "user" to SdkClient.queryValue(user),
+                    ),
                 operationId = "listChatkitThreads",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -386,12 +451,12 @@ object Chatkit {
      *
      * @param limit Maximum number of thread items to return. Defaults to 20.
      * @param order Sort order for results by creation time. Defaults to `desc`.
-     * @param after List items created after this thread item ID. Defaults to null
-     *   for the first page.
-     * @param before List items created before this thread item ID. Defaults to null
-     *   for the newest results.
-     * @param user Filter threads that belong to this user identifier. Defaults to
-     *   null to return all users.
+     * @param after List items created after this thread item ID. Defaults to null for the first
+     *   page.
+     * @param before List items created before this thread item ID. Defaults to null for the newest
+     *   results.
+     * @param user Filter threads that belong to this user identifier. Defaults to null to return
+     *   all users.
      */
     fun listChatkitThreadsPaginated(
         clientConfig: ClientConfig,
@@ -400,7 +465,7 @@ object Chatkit {
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ThreadResource> =
         sdkItems(listChatkitThreadsPages(clientConfig, limit, order, after, before, user, options))
 
@@ -412,13 +477,14 @@ object Chatkit {
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ThreadListResource, ThreadResource>> = sdkPages(after) { position ->
-        val answer = listChatkitThreads(clientConfig, limit, order, position, before, user, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ThreadListResource, ThreadResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listChatkitThreads(clientConfig, limit, order, position, before, user, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

@@ -18,8 +18,9 @@ import kotlinx.coroutines.flow.Flow
 
 class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order` to
-     * choose the sort direction. The response includes alert records and pagination cursors.
+     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+     * pages, and `order` to choose the sort direction. The response includes alert records and
+     * pagination cursors.
      *
      * Lists project spend alerts.
      */
@@ -29,7 +30,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlertListResource {
         return dev.octri.showcase.openai.methods.SpendAlerts.listProjectSpendAlerts(
             clientConfig,
@@ -38,13 +39,14 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order` to
-     * choose the sort direction. The response includes alert records and pagination cursors.
+     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+     * pages, and `order` to choose the sort direction. The response includes alert records and
+     * pagination cursors.
      *
      * Lists project spend alerts.
      */
@@ -54,7 +56,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectSpendAlert> {
         return dev.octri.showcase.openai.methods.SpendAlerts.listProjectSpendAlertsPaginated(
             clientConfig,
@@ -63,13 +65,14 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order` to
-     * choose the sort direction. The response includes alert records and pagination cursors.
+     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+     * pages, and `order` to choose the sort direction. The response includes alert records and
+     * pagination cursors.
      *
      * Lists project spend alerts.
      */
@@ -79,7 +82,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>> {
         return dev.octri.showcase.openai.methods.SpendAlerts.listProjectSpendAlertsPages(
             clientConfig,
@@ -88,14 +91,15 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a spend alert for a project to monitor spending against a threshold. Provide the threshold, currency,
-     * evaluation interval, and email notification settings; the supported currency is USD and the interval is monthly.
-     * The response contains the created alert and its identifier.
+     * Creates a spend alert for a project to monitor spending against a threshold. Provide the
+     * threshold, currency, evaluation interval, and email notification settings; the supported
+     * currency is USD and the interval is monthly. The response contains the created alert and its
+     * identifier.
      *
      * Creates a project spend alert.
      */
@@ -105,7 +109,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.createProjectSpendAlert(
             clientConfig,
@@ -114,28 +118,33 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a spend alert configured for a project. Use the project and alert identifiers to select the alert whose
-     * threshold and notification settings you need.
+     * Retrieves a spend alert configured for a project. Use the project and alert identifiers to
+     * select the alert whose threshold and notification settings you need.
      *
      * Retrieves a project spend alert.
      */
-    suspend fun retrieve(projectId: String, alertId: String, options: RequestOptions? = null): ProjectSpendAlert {
+    suspend fun retrieve(
+        projectId: String,
+        alertId: String,
+        options: RequestOptions? = null,
+    ): ProjectSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.retrieveProjectSpendAlert(
             clientConfig,
             projectId,
             alertId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval, and
-     * notification channel in the update request. The response contains the updated alert configuration.
+     * Updates a spend alert configured for a project. Provide the alert's threshold, currency,
+     * evaluation interval, and notification channel in the update request. The response contains
+     * the updated alert configuration.
      *
      * Updates a project spend alert.
      */
@@ -146,7 +155,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.updateProjectSpendAlert(
             clientConfig,
@@ -156,32 +165,33 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a spend alert from a project. Provide the project and alert identifiers to select the alert to remove.
-     * The response confirms deletion and identifies the deleted alert.
+     * Deletes a spend alert from a project. Provide the project and alert identifiers to select the
+     * alert to remove. The response confirms deletion and identifies the deleted alert.
      *
      * Deletes a project spend alert.
      */
     suspend fun delete(
         projectId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlertDeletedResource {
         return dev.octri.showcase.openai.methods.SpendAlerts.deleteProjectSpendAlert(
             clientConfig,
             projectId,
             alertId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or `before`
-     * to fetch the previous page, and use `limit` and `order` to control the results.
+     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the
+     * next page or `before` to fetch the previous page, and use `limit` and `order` to control the
+     * results.
      *
      * Lists organization spend alerts.
      */
@@ -190,7 +200,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlertListResource {
         return dev.octri.showcase.openai.methods.SpendAlerts.listOrganizationSpendAlerts(
             clientConfig,
@@ -198,13 +208,14 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or `before`
-     * to fetch the previous page, and use `limit` and `order` to control the results.
+     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the
+     * next page or `before` to fetch the previous page, and use `limit` and `order` to control the
+     * results.
      *
      * Lists organization spend alerts.
      */
@@ -213,7 +224,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSpendAlert> {
         return dev.octri.showcase.openai.methods.SpendAlerts.listOrganizationSpendAlertsPaginated(
             clientConfig,
@@ -221,13 +232,14 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or `before`
-     * to fetch the previous page, and use `limit` and `order` to control the results.
+     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the
+     * next page or `before` to fetch the previous page, and use `limit` and `order` to control the
+     * results.
      *
      * Lists organization spend alerts.
      */
@@ -236,7 +248,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>> {
         return dev.octri.showcase.openai.methods.SpendAlerts.listOrganizationSpendAlertsPages(
             clientConfig,
@@ -244,13 +256,13 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation interval, and email
-     * notification settings; the alert uses USD and a monthly interval.
+     * Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation
+     * interval, and email notification settings; the alert uses USD and a monthly interval.
      *
      * Creates an organization spend alert.
      */
@@ -259,7 +271,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.createOrganizationSpendAlert(
             clientConfig,
@@ -267,27 +279,30 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific spend alert configured at the organization level. Supply the alert's `alert_id` to fetch its
-     * threshold, currency, evaluation interval, and notification settings.
+     * Retrieves a specific spend alert configured at the organization level. Supply the alert's
+     * `alert_id` to fetch its threshold, currency, evaluation interval, and notification settings.
      *
      * Retrieves an organization spend alert.
      */
-    suspend fun retrieveOrganization(alertId: String, options: RequestOptions? = null): OrganizationSpendAlert {
+    suspend fun retrieveOrganization(
+        alertId: String,
+        options: RequestOptions? = null,
+    ): OrganizationSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.retrieveOrganizationSpendAlert(
             clientConfig,
             alertId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a spend alert configured at the organization level. Provide the alert's threshold amount, currency,
-     * evaluation interval, and notification settings in the request body.
+     * Updates a spend alert configured at the organization level. Provide the alert's threshold
+     * amount, currency, evaluation interval, and notification settings in the request body.
      *
      * Updates an organization spend alert.
      */
@@ -297,7 +312,7 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlert {
         return dev.octri.showcase.openai.methods.SpendAlerts.updateOrganizationSpendAlert(
             clientConfig,
@@ -306,35 +321,42 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency,
             interval,
             notificationChannel,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to identify which
-     * organization spend alert to remove.
+     * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to
+     * identify which organization spend alert to remove.
      *
      * Deletes an organization spend alert.
      */
     suspend fun deleteOrganization(
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlertDeletedResource {
         return dev.octri.showcase.openai.methods.SpendAlerts.deleteOrganizationSpendAlert(
             clientConfig,
             alertId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SpendAlertsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SpendAlertsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order`
-         * to choose the sort direction. The response includes alert records and pagination cursors.
+         * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+         * pages, and `order` to choose the sort direction. The response includes alert records and
+         * pagination cursors.
          *
          * Lists project spend alerts.
          */
@@ -344,23 +366,25 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order: ListProjectSpendAlertsOrder? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendAlertListResource> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.listProjectSpendAlertsWithRawResponse(
-                clientConfig,
-                projectId,
-                limit,
-                order,
-                after,
-                before,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .listProjectSpendAlertsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    order,
+                    after,
+                    before,
+                    options,
+                )
         }
 
         /**
-         * Creates a spend alert for a project to monitor spending against a threshold. Provide the threshold, currency,
-         * evaluation interval, and email notification settings; the supported currency is USD and the interval is
-         * monthly. The response contains the created alert and its identifier.
+         * Creates a spend alert for a project to monitor spending against a threshold. Provide the
+         * threshold, currency, evaluation interval, and email notification settings; the supported
+         * currency is USD and the interval is monthly. The response contains the created alert and
+         * its identifier.
          *
          * Creates a project spend alert.
          */
@@ -370,41 +394,44 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency: CreateSpendAlertBodyCurrencyEnum,
             interval: CreateSpendAlertBodyIntervalEnum,
             notificationChannel: SpendAlertNotificationChannel,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.createProjectSpendAlertWithRawResponse(
-                clientConfig,
-                projectId,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .createProjectSpendAlertWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a spend alert configured for a project. Use the project and alert identifiers to select the alert
-         * whose threshold and notification settings you need.
+         * Retrieves a spend alert configured for a project. Use the project and alert identifiers
+         * to select the alert whose threshold and notification settings you need.
          *
          * Retrieves a project spend alert.
          */
         suspend fun retrieve(
             projectId: String,
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.retrieveProjectSpendAlertWithRawResponse(
-                clientConfig,
-                projectId,
-                alertId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .retrieveProjectSpendAlertWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    alertId,
+                    options,
+                )
         }
 
         /**
-         * Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval,
-         * and notification channel in the update request. The response contains the updated alert configuration.
+         * Updates a spend alert configured for a project. Provide the alert's threshold, currency,
+         * evaluation interval, and notification channel in the update request. The response
+         * contains the updated alert configuration.
          *
          * Updates a project spend alert.
          */
@@ -415,42 +442,45 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency: CreateSpendAlertBodyCurrencyEnum,
             interval: CreateSpendAlertBodyIntervalEnum,
             notificationChannel: SpendAlertNotificationChannel,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.updateProjectSpendAlertWithRawResponse(
-                clientConfig,
-                projectId,
-                alertId,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .updateProjectSpendAlertWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    alertId,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
 
         /**
-         * Deletes a spend alert from a project. Provide the project and alert identifiers to select the alert to
-         * remove. The response confirms deletion and identifies the deleted alert.
+         * Deletes a spend alert from a project. Provide the project and alert identifiers to select
+         * the alert to remove. The response confirms deletion and identifies the deleted alert.
          *
          * Deletes a project spend alert.
          */
         suspend fun delete(
             projectId: String,
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectSpendAlertDeletedResource> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.deleteProjectSpendAlertWithRawResponse(
-                clientConfig,
-                projectId,
-                alertId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .deleteProjectSpendAlertWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    alertId,
+                    options,
+                )
         }
 
         /**
-         * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or
-         * `before` to fetch the previous page, and use `limit` and `order` to control the results.
+         * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch
+         * the next page or `before` to fetch the previous page, and use `limit` and `order` to
+         * control the results.
          *
          * Lists organization spend alerts.
          */
@@ -459,21 +489,23 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             order: ListOrganizationSpendAlertsOrder? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendAlertListResource> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.listOrganizationSpendAlertsWithRawResponse(
-                clientConfig,
-                limit,
-                order,
-                after,
-                before,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .listOrganizationSpendAlertsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    order,
+                    after,
+                    before,
+                    options,
+                )
         }
 
         /**
-         * Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation interval, and
-         * email notification settings; the alert uses USD and a monthly interval.
+         * Creates a spend alert for the organization. Supply the threshold amount, currency,
+         * evaluation interval, and email notification settings; the alert uses USD and a monthly
+         * interval.
          *
          * Creates an organization spend alert.
          */
@@ -482,38 +514,41 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency: CreateSpendAlertBodyCurrencyEnum,
             interval: CreateSpendAlertBodyIntervalEnum,
             notificationChannel: SpendAlertNotificationChannel,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.createOrganizationSpendAlertWithRawResponse(
-                clientConfig,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .createOrganizationSpendAlertWithRawResponse(
+                    clientConfig,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific spend alert configured at the organization level. Supply the alert's `alert_id` to fetch
-         * its threshold, currency, evaluation interval, and notification settings.
+         * Retrieves a specific spend alert configured at the organization level. Supply the alert's
+         * `alert_id` to fetch its threshold, currency, evaluation interval, and notification
+         * settings.
          *
          * Retrieves an organization spend alert.
          */
         suspend fun retrieveOrganization(
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.retrieveOrganizationSpendAlertWithRawResponse(
-                clientConfig,
-                alertId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .retrieveOrganizationSpendAlertWithRawResponse(
+                    clientConfig,
+                    alertId,
+                    options,
+                )
         }
 
         /**
-         * Updates a spend alert configured at the organization level. Provide the alert's threshold amount, currency,
-         * evaluation interval, and notification settings in the request body.
+         * Updates a spend alert configured at the organization level. Provide the alert's threshold
+         * amount, currency, evaluation interval, and notification settings in the request body.
          *
          * Updates an organization spend alert.
          */
@@ -523,35 +558,36 @@ class SpendAlertsNamespace(private val clientConfig: ClientConfig) {
             currency: CreateSpendAlertBodyCurrencyEnum,
             interval: CreateSpendAlertBodyIntervalEnum,
             notificationChannel: SpendAlertNotificationChannel,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendAlert> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.updateOrganizationSpendAlertWithRawResponse(
-                clientConfig,
-                alertId,
-                thresholdAmount,
-                currency,
-                interval,
-                notificationChannel,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .updateOrganizationSpendAlertWithRawResponse(
+                    clientConfig,
+                    alertId,
+                    thresholdAmount,
+                    currency,
+                    interval,
+                    notificationChannel,
+                    options,
+                )
         }
 
         /**
-         * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to identify which
-         * organization spend alert to remove.
+         * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to
+         * identify which organization spend alert to remove.
          *
          * Deletes an organization spend alert.
          */
         suspend fun deleteOrganization(
             alertId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSpendAlertDeletedResource> {
-            return dev.octri.showcase.openai.methods.SpendAlerts.deleteOrganizationSpendAlertWithRawResponse(
-                clientConfig,
-                alertId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.SpendAlerts
+                .deleteOrganizationSpendAlertWithRawResponse(
+                    clientConfig,
+                    alertId,
+                    options,
+                )
         }
-
     }
 }

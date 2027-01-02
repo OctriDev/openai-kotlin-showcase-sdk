@@ -11,14 +11,12 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * A content part that makes up an input or output item.
- */
+/** A content part that makes up an input or output item. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaMessageContentItem.Unknown::class
+    defaultImpl = BetaMessageContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInputTextContent::class, name = "input_text"),
@@ -30,15 +28,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     JsonSubTypes.Type(value = BetaInputImageContent::class, name = "input_image"),
     JsonSubTypes.Type(value = BetaComputerScreenshotContent::class, name = "computer_screenshot"),
     JsonSubTypes.Type(value = BetaInputFileContent::class, name = "input_file"),
-    JsonSubTypes.Type(value = BetaEncryptedContent::class, name = "encrypted_content")
+    JsonSubTypes.Type(value = BetaEncryptedContent::class, name = "encrypted_content"),
 )
 sealed interface BetaMessageContentItem {
     /** A [BetaMessageContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaMessageContentItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaMessageContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

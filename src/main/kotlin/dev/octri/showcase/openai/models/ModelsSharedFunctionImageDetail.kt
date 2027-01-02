@@ -15,11 +15,11 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-class ImageDetail private constructor(
-    @get:JsonValue val value: String,
-) {
+class ImageDetail private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ImageDetail && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -30,25 +30,21 @@ class ImageDetail private constructor(
         @JvmField val ORIGINAL = ImageDetail("original")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageDetail(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageDetail(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LocalEnvironmentParam(
-    /**
-     * Use a local computer environment.
-     */
+    /** Use a local computer environment. */
     val type: LocalEnvironmentParamTypeEnum,
-    /**
-     * An optional list of skills.
-     */
-    val skills: List<LocalSkillParam>? = null
+    /** An optional list of skills. */
+    val skills: List<LocalSkillParam>? = null,
 ) : SdkResource(), FunctionShellToolParamEnvironment, FunctionShellCallItemParamEnvironment
 
-/**
- * Use a local computer environment.
- */
+/** Use a local computer environment. */
 enum class LocalEnvironmentParamTypeEnum(@JsonValue val value: String) {
     LOCAL("local");
 
@@ -57,25 +53,21 @@ enum class LocalEnvironmentParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Represents the use of a local environment to perform shell actions.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Represents the use of a local environment to perform shell actions. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LocalEnvironmentResource(
-    /**
-     * The environment type. Always `local`.
-     */
+    /** The environment type. Always `local`. */
     val type: LocalEnvironmentResourceTypeEnum
 ) : SdkResource(), FunctionShellCallEnvironment
 
-/**
- * The environment type. Always `local`.
- */
+/** The environment type. Always `local`. */
 enum class LocalEnvironmentResourceTypeEnum(@JsonValue val value: String) {
     LOCAL("local");
 
@@ -84,43 +76,39 @@ enum class LocalEnvironmentResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over
- * HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct
- * Conversations writes do not support tool audio.
+ * Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when
+ * creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or
+ * compacting. `response.steer` and direct Conversations writes do not support tool audio.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolAudioContent(
-    /**
-     * The type of the input item. Always `input_audio`.
-     */
+    /** The type of the input item. Always `input_audio`. */
     val type: ToolAudioContentTypeEnum,
-    /**
-     * The base64-encoded audio data URL.
-     */
+    /** The base64-encoded audio data URL. */
     @JsonProperty("audio_url") val audioUrl: String? = null,
-    /**
-     * The ID of the uploaded audio file.
-     */
+    /** The ID of the uploaded audio file. */
     @JsonProperty("file_id") val fileId: String? = null,
     val format: ReturnedInputAudioFormat? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
-    /** The fields to send as null, such as `ToolAudioContent::promptCacheBreakpoint`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ToolAudioContent, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+    /**
+     * The fields to send as null, such as `ToolAudioContent::promptCacheBreakpoint`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ToolAudioContent, Any?>> = emptySet(),
 ) : SdkResource(), FunctionAndCustomToolCallOutput {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_audio`.
- */
+/** The type of the input item. Always `input_audio`. */
 enum class ToolAudioContentTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO("input_audio");
 
@@ -129,7 +117,8 @@ enum class ToolAudioContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

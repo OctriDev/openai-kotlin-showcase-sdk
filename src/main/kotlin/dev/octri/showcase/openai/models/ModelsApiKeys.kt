@@ -12,59 +12,40 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The service account API key create request payload.
- */
+/** The service account API key create request payload. */
 data class CreateProjectServiceAccountApiKeyBody(
-    /**
-     * API key name.
-     */
+    /** API key name. */
     val name: String? = null,
-    /**
-     * API key scopes.
-     */
+    /** API key scopes. */
     val scopes: List<String>? = null,
     @JsonProperty("expires_in_seconds") val expiresInSeconds: Long? = null,
     @JsonProperty("spend_limit") val spendLimit: CreateSpendLimitParams? = null,
     /**
-     * The fields to send as null, such as `CreateProjectServiceAccountApiKeyBody::expiresInSeconds`. Any other null is
-     * left out.
+     * The fields to send as null, such as
+     * `CreateProjectServiceAccountApiKeyBody::expiresInSeconds`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateProjectServiceAccountApiKeyBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateProjectServiceAccountApiKeyBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class ServiceAccountApiKeyBody(
-    /**
-     * The object type, which is always `organization.project.service_account.api_key`
-     */
+    /** The object type, which is always `organization.project.service_account.api_key` */
     @JsonProperty("object") val `object`: ServiceAccountApiKeyBodyObjectEnum,
-    /**
-     * The unredacted API key value.
-     */
+    /** The unredacted API key value. */
     val value: String,
-    /**
-     * The name of the API key.
-     */
+    /** The name of the API key. */
     val name: String,
-    /**
-     * The Unix timestamp (in seconds) when the API key was created.
-     */
+    /** The Unix timestamp (in seconds) when the API key was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The identifier of the API key.
-     */
+    /** The identifier of the API key. */
     val id: String,
     @JsonProperty("spend_limit") val spendLimit: ApiKeySpendLimitBody? = null,
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `organization.project.service_account.api_key`
- */
+/** The object type, which is always `organization.project.service_account.api_key` */
 enum class ServiceAccountApiKeyBodyObjectEnum(@JsonValue val value: String) {
     ORGANIZATION_PROJECT_SERVICE_ACCOUNT_API_KEY("organization.project.service_account.api_key");
 
@@ -73,7 +54,8 @@ enum class ServiceAccountApiKeyBodyObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

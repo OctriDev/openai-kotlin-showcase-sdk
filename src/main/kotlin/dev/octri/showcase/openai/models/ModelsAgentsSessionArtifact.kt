@@ -9,36 +9,24 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class SessionArtifactListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: SessionArtifactListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<SessionArtifactResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class SessionArtifactListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -47,52 +35,33 @@ enum class SessionArtifactListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An immutable file published by a completed hosted session turn.
- */
+/** An immutable file published by a completed hosted session turn. */
 data class SessionArtifactResource(
-    /**
-     * The immutable artifact ID.
-     */
+    /** The immutable artifact ID. */
     val id: String,
-    /**
-     * The object type. Always `agent.session.artifact`.
-     */
+    /** The object type. Always `agent.session.artifact`. */
     @JsonProperty("object") val `object`: SessionArtifactResourceObjectEnum,
-    /**
-     * The ID of the session that owns the artifact.
-     */
+    /** The ID of the session that owns the artifact. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the environment that produced the artifact.
-     */
+    /** The ID of the environment that produced the artifact. */
     @JsonProperty("environment_id") val environmentId: String,
-    /**
-     * The ID of the completed turn that published the artifact.
-     */
+    /** The ID of the completed turn that published the artifact. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The original absolute file path in the execution environment.
-     */
+    /** The original absolute file path in the execution environment. */
     val path: String,
-    /**
-     * The immutable artifact size in bytes.
-     */
+    /** The immutable artifact size in bytes. */
     @JsonProperty("size_bytes") val sizeBytes: Long,
-    /**
-     * The Unix timestamp, in seconds, when the artifact was published.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** The Unix timestamp, in seconds, when the artifact was published. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent.session.artifact`.
- */
+/** The object type. Always `agent.session.artifact`. */
 enum class SessionArtifactResourceObjectEnum(@JsonValue val value: String) {
     AGENT_SESSION_ARTIFACT("agent.session.artifact");
 
@@ -101,7 +70,8 @@ enum class SessionArtifactResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

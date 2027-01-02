@@ -15,7 +15,7 @@ import kotlin.reflect.KProperty1
 data class UserDeleteResponse(
     @JsonProperty("object") val `object`: UserDeleteResponseObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class UserDeleteResponseObjectEnum(@JsonValue val value: String) {
@@ -26,8 +26,9 @@ enum class UserDeleteResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -36,7 +37,7 @@ data class UserListResponse(
     val data: List<User>,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class UserListResponseObjectEnum(@JsonValue val value: String) {
@@ -47,32 +48,26 @@ enum class UserListResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UserRoleUpdateRequest(
-    /**
-     * `owner` or `reader`
-     */
+    /** `owner` or `reader` */
     val role: String? = null,
-    /**
-     * Role ID to assign to the user.
-     */
+    /** Role ID to assign to the user. */
     @JsonProperty("role_id") val roleId: String? = null,
-    /**
-     * Technical level metadata.
-     */
+    /** Technical level metadata. */
     @JsonProperty("technical_level") val technicalLevel: String? = null,
-    /**
-     * Developer persona metadata.
-     */
+    /** Developer persona metadata. */
     @JsonProperty("developer_persona") val developerPersona: String? = null,
-    /** The fields to send as null, such as `UserRoleUpdateRequest::role`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UserRoleUpdateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UserRoleUpdateRequest::role`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UserRoleUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

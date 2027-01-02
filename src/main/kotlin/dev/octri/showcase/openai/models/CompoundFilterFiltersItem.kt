@@ -15,19 +15,26 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CompoundFilterFiltersItem.Unknown::class
+    defaultImpl = CompoundFilterFiltersItem.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ComparisonFilter::class, names = ["eq", "ne", "gt", "gte", "lt", "lte", "in", "nin"]),
-    JsonSubTypes.Type(value = CompoundFilter::class, names = ["and", "or"])
+    JsonSubTypes.Type(
+        value = ComparisonFilter::class,
+        names = ["eq", "ne", "gt", "gte", "lt", "lte", "in", "nin"],
+    ),
+    JsonSubTypes.Type(value = CompoundFilter::class, names = ["and", "or"]),
 )
 sealed interface CompoundFilterFiltersItem {
-    /** A [CompoundFilterFiltersItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CompoundFilterFiltersItem {
+    /**
+     * A [CompoundFilterFiltersItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CompoundFilterFiltersItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

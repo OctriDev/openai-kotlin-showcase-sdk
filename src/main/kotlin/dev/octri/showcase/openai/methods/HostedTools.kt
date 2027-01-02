@@ -15,9 +15,9 @@ import dev.octri.showcase.openai.models.ProjectHostedToolPermissions
 object HostedTools {
 
     /**
-     * Retrieves the hosted tool permission settings for a project. Use the project identifier to inspect whether each
-     * supported hosted tool is enabled. The response includes settings for code interpreter, file search, image
-     * generation, MCP, and web search.
+     * Retrieves the hosted tool permission settings for a project. Use the project identifier to
+     * inspect whether each supported hosted tool is enabled. The response includes settings for
+     * code interpreter, file search, image generation, MCP, and web search.
      *
      * Returns hosted tool permissions for a project.
      *
@@ -26,19 +26,20 @@ object HostedTools {
     suspend fun retrieveProjectHostedToolPermissions(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectHostedToolPermissions {
-        return retrieveProjectHostedToolPermissionsWithRawResponse(clientConfig, projectId, options).data
+        return retrieveProjectHostedToolPermissionsWithRawResponse(clientConfig, projectId, options)
+            .data
     }
 
     /**
-     * [retrieveProjectHostedToolPermissions], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [retrieveProjectHostedToolPermissions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveProjectHostedToolPermissionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectHostedToolPermissions> {
         return SdkClient.request<ProjectHostedToolPermissions>(
             SdkClient.RequestSpec(
@@ -49,20 +50,21 @@ object HostedTools {
                 config = clientConfig,
                 operationId = "retrieveProjectHostedToolPermissions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates one or more hosted tool permission settings for a project. Include only the tools whose permissions you
-     * want to change, with an `enabled` value for each supplied tool. The response returns the project’s hosted tool
-     * permission settings.
+     * Updates one or more hosted tool permission settings for a project. Include only the tools
+     * whose permissions you want to change, with an `enabled` value for each supplied tool. The
+     * response returns the project’s hosted tool permission settings.
      *
      * Updates hosted tool permissions for a project.
      *
@@ -81,23 +83,24 @@ object HostedTools {
         imageGeneration: HostedToolPermissionUpdate? = null,
         mcp: HostedToolPermissionUpdate? = null,
         codeInterpreter: HostedToolPermissionUpdate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectHostedToolPermissions {
         return updateProjectHostedToolPermissionsWithRawResponse(
-            clientConfig,
-            projectId,
-            fileSearch,
-            webSearch,
-            imageGeneration,
-            mcp,
-            codeInterpreter,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                fileSearch,
+                webSearch,
+                imageGeneration,
+                mcp,
+                codeInterpreter,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectHostedToolPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateProjectHostedToolPermissions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateProjectHostedToolPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -107,7 +110,7 @@ object HostedTools {
         imageGeneration: HostedToolPermissionUpdate? = null,
         mcp: HostedToolPermissionUpdate? = null,
         codeInterpreter: HostedToolPermissionUpdate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectHostedToolPermissions> {
         return SdkClient.request<ProjectHostedToolPermissions>(
             SdkClient.RequestSpec(
@@ -116,24 +119,25 @@ object HostedTools {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/hosted_tool_permissions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file_search" to SdkClient.omitIfNull(fileSearch),
-                    "web_search" to SdkClient.omitIfNull(webSearch),
-                    "image_generation" to SdkClient.omitIfNull(imageGeneration),
-                    "mcp" to SdkClient.omitIfNull(mcp),
-                    "code_interpreter" to SdkClient.omitIfNull(codeInterpreter)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "file_search" to SdkClient.omitIfNull(fileSearch),
+                        "web_search" to SdkClient.omitIfNull(webSearch),
+                        "image_generation" to SdkClient.omitIfNull(imageGeneration),
+                        "mcp" to SdkClient.omitIfNull(mcp),
+                        "code_interpreter" to SdkClient.omitIfNull(codeInterpreter),
+                    ),
                 operationId = "updateProjectHostedToolPermissions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

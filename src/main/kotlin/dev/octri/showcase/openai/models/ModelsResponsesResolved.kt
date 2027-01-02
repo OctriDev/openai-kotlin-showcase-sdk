@@ -9,17 +9,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class ResolvedImageOptions(
-    /**
-     * Effective image context optimization policy.
-     */
+    /** Effective image context optimization policy. */
     @JsonProperty("context_compression") val contextCompression: ResolvedImageContextCompressionEnum
 ) : SdkResource()
 
-class ResolvedImageContextCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ResolvedImageContextCompressionEnum && value == other.value
+class ResolvedImageContextCompressionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ResolvedImageContextCompressionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,24 +27,19 @@ class ResolvedImageContextCompressionEnum private constructor(
         @JvmField val DISABLED = ResolvedImageContextCompressionEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResolvedImageContextCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ResolvedImageContextCompressionEnum(value)
     }
 }
 
-/**
- * The reasoning settings used for this response.
- */
+/** The reasoning settings used for this response. */
 data class ResolvedReasoning(
     val mode: ReasoningModeEnum? = null,
-    /**
-     * The reasoning effort that was requested for the model, if specified.
-     */
+    /** The reasoning effort that was requested for the model, if specified. */
     val effort: Effort? = null,
     val summary: Summary? = null,
     val context: Context? = null,
     @JsonProperty("generate_summary") val generateSummary: GenerateSummary? = null,
-    /**
-     * Experimental reasoning capabilities used for this response.
-     */
-    val experimental: ExperimentalReasoning? = null
+    /** Experimental reasoning capabilities used for this response. */
+    val experimental: ExperimentalReasoning? = null,
 ) : SdkResource()

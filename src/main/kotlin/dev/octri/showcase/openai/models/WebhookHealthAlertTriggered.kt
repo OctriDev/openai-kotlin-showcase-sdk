@@ -8,45 +8,30 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookHealthAlertTriggeredData(
-    /**
-     * The ID of the immutable health alert notification.
-     */
+    /** The ID of the immutable health alert notification. */
     val id: String
 ) : SdkResource()
 
 /**
- * Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.
+ * Sent when a health alert is triggered. Retrieve the notification using `data.id` and an
+ * organization Admin API key.
  */
 data class WebhookHealthAlertTriggered(
-    /**
-     * The Unix timestamp (in seconds) of when the event was created.
-     */
+    /** The Unix timestamp (in seconds) of when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookHealthAlertTriggeredData,
-    /**
-     * The object of the event. Always `event`.
-     */
+    /** The object of the event. Always `event`. */
     @JsonProperty("object") val `object`: WebhookHealthAlertTriggeredObjectEnum,
-    /**
-     * The type of the event. Always `health.alert.triggered`.
-     */
-    val type: WebhookHealthAlertTriggeredTypeEnum
+    /** The type of the event. Always `health.alert.triggered`. */
+    val type: WebhookHealthAlertTriggeredTypeEnum,
 ) : SdkResource()
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookHealthAlertTriggeredObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -55,14 +40,13 @@ enum class WebhookHealthAlertTriggeredObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The type of the event. Always `health.alert.triggered`.
- */
+/** The type of the event. Always `health.alert.triggered`. */
 enum class WebhookHealthAlertTriggeredTypeEnum(@JsonValue val value: String) {
     HEALTH_ALERT_TRIGGERED("health.alert.triggered");
 
@@ -71,7 +55,8 @@ enum class WebhookHealthAlertTriggeredTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -19,52 +19,49 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * An annotation that applies to a span of output text.
- */
+/** An annotation that applies to a span of output text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AnnotationModel.Unknown::class
+    defaultImpl = AnnotationModel.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FileCitationBody::class, name = "file_citation"),
     JsonSubTypes.Type(value = UrlCitationBody::class, name = "url_citation"),
     JsonSubTypes.Type(value = ContainerFileCitationBody::class, name = "container_file_citation"),
-    JsonSubTypes.Type(value = FilePath::class, name = "file_path")
+    JsonSubTypes.Type(value = FilePath::class, name = "file_path"),
 )
 sealed interface AnnotationModel {
     /** A [AnnotationModel] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AnnotationModel {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AnnotationModel {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class ApproximateLocation(
-    /**
-     * The type of location approximation. Always `approximate`.
-     */
+    /** The type of location approximation. Always `approximate`. */
     val type: ApproximateLocationTypeEnum,
     val country: String? = null,
     val region: String? = null,
     val city: String? = null,
     val timezone: String? = null,
-    /** The fields to send as null, such as `ApproximateLocation::country`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ApproximateLocation, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ApproximateLocation::country`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ApproximateLocation, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of location approximation. Always `approximate`.
- */
+/** The type of location approximation. Always `approximate`. */
 enum class ApproximateLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 
@@ -73,96 +70,72 @@ enum class ApproximateLocationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class AssignedRoleDetailsAssignmentSourcesItem(
     @JsonProperty("principal_id") val principalId: String,
-    @JsonProperty("principal_type") val principalType: String
+    @JsonProperty("principal_type") val principalType: String,
 ) : SdkResource()
 
-/**
- * Detailed information about a role assignment entry returned when listing assignments.
- */
+/** Detailed information about a role assignment entry returned when listing assignments. */
 data class AssignedRoleDetails(
-    /**
-     * Identifier for the role.
-     */
+    /** Identifier for the role. */
     val id: String,
-    /**
-     * Name of the role.
-     */
+    /** Name of the role. */
     val name: String,
-    /**
-     * Permissions associated with the role.
-     */
+    /** Permissions associated with the role. */
     val permissions: List<String>,
-    /**
-     * Resource type the role applies to.
-     */
+    /** Resource type the role applies to. */
     @JsonProperty("resource_type") val resourceType: String,
-    /**
-     * Whether the role is predefined by OpenAI.
-     */
+    /** Whether the role is predefined by OpenAI. */
     @JsonProperty("predefined_role") val predefinedRole: Boolean,
-    /**
-     * Description of the role.
-     */
+    /** Description of the role. */
     @get:JsonInclude val description: String?,
-    /**
-     * When the role was created.
-     */
+    /** When the role was created. */
     @get:JsonInclude @JsonProperty("created_at") val createdAt: Long?,
-    /**
-     * When the role was last updated.
-     */
+    /** When the role was last updated. */
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: Long?,
-    /**
-     * Identifier of the actor who created the role.
-     */
+    /** Identifier of the actor who created the role. */
     @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-    /**
-     * User details for the actor that created the role, when available.
-     */
+    /** User details for the actor that created the role, when available. */
     @get:JsonInclude @JsonProperty("created_by_user_obj") val createdByUserObj: Map<String, Any>?,
-    /**
-     * Arbitrary metadata stored on the role.
-     */
+    /** Arbitrary metadata stored on the role. */
     @get:JsonInclude val metadata: Map<String, Any>?,
-    /**
-     * Principals from which the role assignment is inherited, when available.
-     */
+    /** Principals from which the role assignment is inherited, when available. */
     @get:JsonInclude
-    @JsonProperty("assignment_sources") val assignmentSources: List<AssignedRoleDetailsAssignmentSourcesItem>?
+    @JsonProperty("assignment_sources")
+    val assignmentSources: List<AssignedRoleDetailsAssignmentSourcesItem>?,
 ) : SdkResource()
 
 /**
- * A filter used to compare a specified attribute key to a given value using a defined comparison operation.
+ * A filter used to compare a specified attribute key to a given value using a defined comparison
+ * operation.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComparisonFilter(
     /**
-     * Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`. - `eq`: equals - `ne`: not
-     * equal - `gt`: greater than - `gte`: greater than or equal - `lt`: less than - `lte`: less than or equal - `in`:
-     * in - `nin`: not in
+     * Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`. - `eq`:
+     * equals - `ne`: not equal - `gt`: greater than - `gte`: greater than or equal - `lt`: less
+     * than - `lte`: less than or equal - `in`: in - `nin`: not in
      */
     val type: ComparisonFilterTypeEnum,
-    /**
-     * The key to compare against the value.
-     */
+    /** The key to compare against the value. */
     val key: String,
     /**
      * The value to compare against the attribute key; supports string, number, or boolean types.
      */
-    val value: ComparisonFilterValue
+    val value: ComparisonFilterValue,
 ) : SdkResource(), Filters, CompoundFilterFiltersItem, VectorStoreSearchRequestFilters
 
 /**
- * Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`. - `eq`: equals - `ne`: not
- * equal - `gt`: greater than - `gte`: greater than or equal - `lt`: less than - `lte`: less than or equal - `in`: in -
- * `nin`: not in
+ * Specifies the comparison operator: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `nin`. - `eq`:
+ * equals - `ne`: not equal - `gt`: greater than - `gte`: greater than or equal - `lt`: less than -
+ * `lte`: less than or equal - `in`: in - `nin`: not in
  */
 enum class ComparisonFilterTypeEnum(@JsonValue val value: String) {
     EQ("eq"),
@@ -179,110 +152,74 @@ enum class ComparisonFilterTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Breakdown of tokens used in a completion.
- */
+/** Breakdown of tokens used in a completion. */
 data class CompletionUsageCompletionTokensDetails(
     /**
-     * When using Predicted Outputs, the number of tokens in the prediction that appeared in the completion.
+     * When using Predicted Outputs, the number of tokens in the prediction that appeared in the
+     * completion.
      */
     @JsonProperty("accepted_prediction_tokens") val acceptedPredictionTokens: Long? = null,
-    /**
-     * Audio input tokens generated by the model.
-     */
+    /** Audio input tokens generated by the model. */
     @JsonProperty("audio_tokens") val audioTokens: Long? = null,
-    /**
-     * Tokens generated by the model for reasoning.
-     */
+    /** Tokens generated by the model for reasoning. */
     @JsonProperty("reasoning_tokens") val reasoningTokens: Long? = null,
-    /**
-     * Text output tokens generated by the model.
-     */
+    /** Text output tokens generated by the model. */
     @JsonProperty("text_tokens") val textTokens: Long? = null,
     /**
-     * When using Predicted Outputs, the number of tokens in the prediction that did not appear in the completion.
-     * However, like reasoning tokens, these tokens are still counted in the total completion tokens for purposes of
-     * billing, output, and context window limits.
+     * When using Predicted Outputs, the number of tokens in the prediction that did not appear in
+     * the completion. However, like reasoning tokens, these tokens are still counted in the total
+     * completion tokens for purposes of billing, output, and context window limits.
      */
-    @JsonProperty("rejected_prediction_tokens") val rejectedPredictionTokens: Long? = null
+    @JsonProperty("rejected_prediction_tokens") val rejectedPredictionTokens: Long? = null,
 ) : SdkResource()
 
-/**
- * Breakdown of tokens used in the prompt.
- */
+/** Breakdown of tokens used in the prompt. */
 data class CompletionUsagePromptTokensDetails(
-    /**
-     * Audio input tokens present in the prompt.
-     */
+    /** Audio input tokens present in the prompt. */
     @JsonProperty("audio_tokens") val audioTokens: Long? = null,
-    /**
-     * Cached tokens present in the prompt.
-     */
+    /** Cached tokens present in the prompt. */
     @JsonProperty("cached_tokens") val cachedTokens: Long? = null,
-    /**
-     * Text input tokens present in the prompt.
-     */
+    /** Text input tokens present in the prompt. */
     @JsonProperty("text_tokens") val textTokens: Long? = null,
-    /**
-     * Image input tokens present in the prompt.
-     */
+    /** Image input tokens present in the prompt. */
     @JsonProperty("image_tokens") val imageTokens: Long? = null,
-    /**
-     * The unadjusted number of prompt tokens written to cache.
-     */
-    @JsonProperty("cache_write_tokens") val cacheWriteTokens: Long? = null
+    /** The unadjusted number of prompt tokens written to cache. */
+    @JsonProperty("cache_write_tokens") val cacheWriteTokens: Long? = null,
 ) : SdkResource()
 
-/**
- * Usage statistics for the completion request.
- */
+/** Usage statistics for the completion request. */
 data class CompletionUsage(
-    /**
-     * Number of tokens in the generated completion.
-     */
+    /** Number of tokens in the generated completion. */
     @JsonProperty("completion_tokens") val completionTokens: Long,
-    /**
-     * Number of tokens in the prompt.
-     */
+    /** Number of tokens in the prompt. */
     @JsonProperty("prompt_tokens") val promptTokens: Long,
-    /**
-     * Total number of tokens used in the request (prompt + completion).
-     */
+    /** Total number of tokens used in the request (prompt + completion). */
     @JsonProperty("total_tokens") val totalTokens: Long,
-    /**
-     * Breakdown of tokens used in a completion.
-     */
+    /** Breakdown of tokens used in a completion. */
     @JsonProperty("completion_tokens_details")
     val completionTokensDetails: CompletionUsageCompletionTokensDetails? = null,
-    /**
-     * Breakdown of tokens used in the prompt.
-     */
-    @JsonProperty("prompt_tokens_details") val promptTokensDetails: CompletionUsagePromptTokensDetails? = null
+    /** Breakdown of tokens used in the prompt. */
+    @JsonProperty("prompt_tokens_details")
+    val promptTokensDetails: CompletionUsagePromptTokensDetails? = null,
 ) : SdkResource()
 
-/**
- * Combine multiple filters using `and` or `or`.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Combine multiple filters using `and` or `or`. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CompoundFilter(
-    /**
-     * Type of operation: `and` or `or`.
-     */
+    /** Type of operation: `and` or `or`. */
     val type: CompoundFilterTypeEnum,
-    /**
-     * Array of filters to combine. Items can be `ComparisonFilter` or `CompoundFilter`.
-     */
-    val filters: List<CompoundFilterFiltersItem>
+    /** Array of filters to combine. Items can be `ComparisonFilter` or `CompoundFilter`. */
+    val filters: List<CompoundFilterFiltersItem>,
 ) : SdkResource(), Filters, CompoundFilterFiltersItem, VectorStoreSearchRequestFilters
 
-/**
- * Type of operation: `and` or `or`.
- */
+/** Type of operation: `and` or `or`. */
 enum class CompoundFilterTypeEnum(@JsonValue val value: String) {
     AND("and"),
     OR("or");
@@ -292,45 +229,31 @@ enum class CompoundFilterTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A citation for a container file used to generate a model response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A citation for a container file used to generate a model response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerFileCitationBody(
-    /**
-     * The type of the container file citation. Always `container_file_citation`.
-     */
+    /** The type of the container file citation. Always `container_file_citation`. */
     val type: ContainerFileCitationBodyTypeEnum,
-    /**
-     * The ID of the container file.
-     */
+    /** The ID of the container file. */
     @JsonProperty("container_id") val containerId: String,
-    /**
-     * The ID of the file.
-     */
+    /** The ID of the file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The index of the first character of the container file citation in the message.
-     */
+    /** The index of the first character of the container file citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The index of the last character of the container file citation in the message.
-     */
+    /** The index of the last character of the container file citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The filename of the container file cited.
-     */
-    val filename: String
+    /** The filename of the container file cited. */
+    val filename: String,
 ) : SdkResource(), AnnotationModel
 
-/**
- * The type of the container file citation. Always `container_file_citation`.
- */
+/** The type of the container file citation. Always `container_file_citation`. */
 enum class ContainerFileCitationBodyTypeEnum(@JsonValue val value: String) {
     CONTAINER_FILE_CITATION("container_file_citation");
 
@@ -339,37 +262,28 @@ enum class ContainerFileCitationBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An x/y coordinate pair, e.g. `{ x: 100, y: 200 }`.
- */
+/** An x/y coordinate pair, e.g. `{ x: 100, y: 200 }`. */
 data class CoordParam(
-    /**
-     * The x-coordinate.
-     */
+    /** The x-coordinate. */
     val x: Long,
-    /**
-     * The y-coordinate.
-     */
-    val y: Long
+    /** The y-coordinate. */
+    val y: Long,
 ) : SdkResource()
 
-/**
- * Confirmation payload returned after unassigning a role.
- */
+/** Confirmation payload returned after unassigning a role. */
 data class DeletedRoleAssignmentResource(
     /**
      * Identifier for the deleted assignment, such as `group.role.deleted` or `user.role.deleted`.
      */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Whether the assignment was removed.
-     */
-    val deleted: Boolean
+    /** Whether the assignment was removed. */
+    val deleted: Boolean,
 ) : SdkResource()
 
 class EmptyModelParam : SdkResource() {
@@ -380,38 +294,27 @@ class EmptyModelParam : SdkResource() {
 
 data class ExperimentalReasoning(
     /**
-     * The active deadline setting is `"24h"`. The latest `reasoning_deadline` item in the conversation gives the exact
-     * UTC cutoff.
+     * The active deadline setting is `"24h"`. The latest `reasoning_deadline` item in the
+     * conversation gives the exact UTC cutoff.
      */
     val persistent: PersistentReasoning
 ) : SdkResource()
 
-/**
- * A citation to a file.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A citation to a file. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileCitationBody(
-    /**
-     * The type of the file citation. Always `file_citation`.
-     */
+    /** The type of the file citation. Always `file_citation`. */
     val type: FileCitationBodyTypeEnum,
-    /**
-     * The ID of the file.
-     */
+    /** The ID of the file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The index in the output text at which to insert the file citation.
-     */
+    /** The index in the output text at which to insert the file citation. */
     val index: Long,
-    /**
-     * The filename of the file cited.
-     */
-    val filename: String
+    /** The filename of the file cited. */
+    val filename: String,
 ) : SdkResource(), AnnotationModel
 
-/**
- * The type of the file citation. Always `file_citation`.
- */
+/** The type of the file citation. Always `file_citation`. */
 enum class FileCitationBodyTypeEnum(@JsonValue val value: String) {
     FILE_CITATION("file_citation");
 
@@ -420,33 +323,25 @@ enum class FileCitationBodyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A path to a file.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A path to a file. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FilePath(
-    /**
-     * The type of the file path. Always `file_path`.
-     */
+    /** The type of the file path. Always `file_path`. */
     val type: FilePathTypeEnum,
-    /**
-     * The ID of the file.
-     */
+    /** The ID of the file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The index of the file in the list of files.
-     */
-    val index: Long
+    /** The index of the file in the list of files. */
+    val index: Long,
 ) : SdkResource(), AnnotationModel
 
-/**
- * The type of the file path. Always `file_path`.
- */
+/** The type of the file path. Always `file_path`. */
 enum class FilePathTypeEnum(@JsonValue val value: String) {
     FILE_PATH("file_path");
 
@@ -455,127 +350,124 @@ enum class FilePathTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = Filters.Unknown::class)
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = Filters.Unknown::class,
+)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ComparisonFilter::class, names = ["eq", "ne", "gt", "gte", "lt", "lte", "in", "nin"]),
-    JsonSubTypes.Type(value = CompoundFilter::class, names = ["and", "or"])
+    JsonSubTypes.Type(
+        value = ComparisonFilter::class,
+        names = ["eq", "ne", "gt", "gte", "lt", "lte", "in", "nin"],
+    ),
+    JsonSubTypes.Type(value = CompoundFilter::class, names = ["and", "or"]),
 )
 sealed interface Filters {
     /** A [Filters] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : Filters {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : Filters {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class HybridSearchOptions(
-    /**
-     * The weight of the embedding in the reciprocal ranking fusion.
-     */
+    /** The weight of the embedding in the reciprocal ranking fusion. */
     @JsonProperty("embedding_weight") val embeddingWeight: Double,
-    /**
-     * The weight of the text in the reciprocal ranking fusion.
-     */
-    @JsonProperty("text_weight") val textWeight: Double
+    /** The weight of the text in the reciprocal ranking fusion. */
+    @JsonProperty("text_weight") val textWeight: Double,
 ) : SdkResource()
 
-/**
- * The log probability of a token.
- */
+/** The log probability of a token. */
 data class LogProb(
     val token: String,
     val logprob: Double,
     val bytes: List<Long>,
-    @JsonProperty("top_logprobs") val topLogprobs: List<TopLogProb>
+    @JsonProperty("top_logprobs") val topLogprobs: List<TopLogProb>,
 ) : SdkResource()
 
 typealias Metadata = Map<String, String>
 
 data class ModelResponseProperties(
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     @JsonProperty("top_logprobs") val topLogprobs: Long? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     /**
-     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
-     * maintain caching optimizations. A stable identifier for your end-users. Used to boost cache hit rates by better
-     * bucketing similar requests and to help OpenAI detect and prevent abuse. Learn more.
+     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use
+     * `prompt_cache_key` instead to maintain caching optimizations. A stable identifier for your
+     * end-users. Used to boost cache hit rates by better bucketing similar requests and to help
+     * OpenAI detect and prevent abuse. Learn more.
      */
     val user: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     @JsonProperty("prompt_cache_key") val promptCacheKey: String? = null,
     @JsonProperty("prompt_cache_retention")
     val promptCacheRetention: ModelResponsePropertiesPromptCacheRetentionPresetEnum? = null,
-    /** The fields to send as null, such as `ModelResponseProperties::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ModelResponseProperties, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ModelResponseProperties::metadata`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ModelResponseProperties, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The `File` object represents a document that has been uploaded to OpenAI.
- */
+/** The `File` object represents a document that has been uploaded to OpenAI. */
 data class OpenAIFile(
-    /**
-     * The file identifier, which can be referenced in the API endpoints.
-     */
+    /** The file identifier, which can be referenced in the API endpoints. */
     val id: String,
     /**
-     * The size of the file, in bytes. In a completed file upload response, this can be null when the file size is not
-     * yet available.
+     * The size of the file, in bytes. In a completed file upload response, this can be null when
+     * the file size is not yet available.
      */
     @get:JsonInclude val bytes: Long?,
-    /**
-     * The Unix timestamp (in seconds) for when the file was created.
-     */
+    /** The Unix timestamp (in seconds) for when the file was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The name of the file.
-     */
+    /** The name of the file. */
     val filename: String,
-    /**
-     * The object type, which is always `file`.
-     */
+    /** The object type, which is always `file`. */
     @JsonProperty("object") val `object`: OpenAIFileObjectEnum,
     /**
-     * The intended purpose of the file. Supported values are `assistants`, `assistants_output`, `batch`,
-     * `batch_output`, `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
+     * The intended purpose of the file. Supported values are `assistants`, `assistants_output`,
+     * `batch`, `batch_output`, `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
      */
     val purpose: OpenAIFilePurposeEnum,
     /**
-     * Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or `error`.
+     * Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or
+     * `error`.
      */
     val status: OpenAIFileStatusEnum,
     /**
-     * The Unix timestamp (in seconds) for when the file will expire. In a completed file upload response, this can be
-     * null when no expiry is set.
+     * The Unix timestamp (in seconds) for when the file will expire. In a completed file upload
+     * response, this can be null when no expiry is set.
      */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
     /**
-     * Deprecated. For details on why a fine-tuning training file failed validation, see the `error` field on
-     * `fine_tuning.job`. Completed file upload responses can return null when these details are unset.
+     * Deprecated. For details on why a fine-tuning training file failed validation, see the `error`
+     * field on `fine_tuning.job`. Completed file upload responses can return null when these
+     * details are unset.
      */
-    @JsonProperty("status_details") val statusDetails: String? = null
+    @JsonProperty("status_details") val statusDetails: String? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `file`.
- */
+/** The object type, which is always `file`. */
 enum class OpenAIFileObjectEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -584,20 +476,22 @@ enum class OpenAIFileObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The intended purpose of the file. Supported values are `assistants`, `assistants_output`, `batch`, `batch_output`,
- * `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
+ * The intended purpose of the file. Supported values are `assistants`, `assistants_output`,
+ * `batch`, `batch_output`, `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
  */
-class OpenAIFilePurposeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OpenAIFilePurposeEnum && value == other.value
+class OpenAIFilePurposeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OpenAIFilePurposeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -612,18 +506,21 @@ class OpenAIFilePurposeEnum private constructor(
         @JvmField val USER_DATA = OpenAIFilePurposeEnum("user_data")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OpenAIFilePurposeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OpenAIFilePurposeEnum(value)
     }
 }
 
 /**
- * Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or `error`.
+ * Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or
+ * `error`.
  */
-class OpenAIFileStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OpenAIFileStatusEnum && value == other.value
+class OpenAIFileStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OpenAIFileStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -633,6 +530,7 @@ class OpenAIFileStatusEnum private constructor(
         @JvmField val ERROR = OpenAIFileStatusEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OpenAIFileStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OpenAIFileStatusEnum(value)
     }
 }

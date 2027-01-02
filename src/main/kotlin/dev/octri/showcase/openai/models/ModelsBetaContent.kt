@@ -16,9 +16,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Multi-modal input and output contents.
- */
+/** Multi-modal input and output contents. */
 @JsonDeserialize(using = BetaContent.Deserializer::class)
 sealed interface BetaContent {
     /** Chooses the branch this payload is shaped like. */
@@ -29,30 +27,39 @@ sealed interface BetaContent {
         ): BetaContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaContent>> = listOf(
-                BetaReturnedInputContent::class.java,
-                BetaOutputContent::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out BetaContent>> =
+                listOf(
+                    BetaReturnedInputContent::class.java,
+                    BetaOutputContent::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, BetaContent::class.java, "no BetaContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaContent::class.java,
+                        "no BetaContent branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 /**
- * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
- * valid file; raw chunks must concatenate into valid samples in the declared format.
+ * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+ * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+ * declared format.
  */
 data class BetaContentPartBufferAudio(
     val type: BetaContentPartBufferAudioTypeEnum,
     /**
-     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm` with an integer
-     * `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit little-endian.
+     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use
+     * `audio/pcm` with an integer `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono,
+     * signed 16-bit little-endian.
      */
-    val format: BetaInputAudioFormat
+    val format: BetaInputAudioFormat,
 ) : SdkResource()
 
 enum class BetaContentPartBufferAudioTypeEnum(@JsonValue val value: String) {
@@ -63,8 +70,9 @@ enum class BetaContentPartBufferAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -72,21 +80,23 @@ enum class BetaContentPartBufferAudioTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaOutputContent.Unknown::class
+    defaultImpl = BetaOutputContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaOutputTextContent::class, name = "output_text"),
     JsonSubTypes.Type(value = BetaRefusalContent::class, name = "refusal"),
-    JsonSubTypes.Type(value = BetaReasoningTextContent::class, name = "reasoning_text")
+    JsonSubTypes.Type(value = BetaReasoningTextContent::class, name = "reasoning_text"),
 )
 sealed interface BetaOutputContent : BetaContent {
     /** A [BetaOutputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaOutputContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaOutputContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -94,22 +104,26 @@ sealed interface BetaOutputContent : BetaContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaReturnedInputContent.Unknown::class
+    defaultImpl = BetaReturnedInputContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInputTextContent::class, name = "input_text"),
     JsonSubTypes.Type(value = BetaInputImageContent::class, name = "input_image"),
     JsonSubTypes.Type(value = BetaInputFileContent::class, name = "input_file"),
     JsonSubTypes.Type(value = BetaInputAudioContent::class, name = "input_audio"),
-    JsonSubTypes.Type(value = BetaInputVideoReference::class, name = "input_video_reference")
+    JsonSubTypes.Type(value = BetaInputVideoReference::class, name = "input_video_reference"),
 )
 sealed interface BetaReturnedInputContent : BetaContent {
-    /** A [BetaReturnedInputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaReturnedInputContent {
+    /**
+     * A [BetaReturnedInputContent] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaReturnedInputContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -15,20 +15,15 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Forces the model to call the apply_patch tool when executing a tool call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Forces the model to call the apply_patch tool when executing a tool call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SpecificApplyPatchParam(
-    /**
-     * The tool to call. Always `apply_patch`.
-     */
+    /** The tool to call. Always `apply_patch`. */
     val type: SpecificApplyPatchParamTypeEnum
 ) : SdkResource(), ToolChoiceParam
 
-/**
- * The tool to call. Always `apply_patch`.
- */
+/** The tool to call. Always `apply_patch`. */
 enum class SpecificApplyPatchParamTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH("apply_patch");
 
@@ -37,25 +32,21 @@ enum class SpecificApplyPatchParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Forces the model to call the shell tool when a tool call is required.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Forces the model to call the shell tool when a tool call is required. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SpecificFunctionShellParam(
-    /**
-     * The tool to call. Always `shell`.
-     */
+    /** The tool to call. Always `shell`. */
     val type: SpecificFunctionShellParamTypeEnum
 ) : SdkResource(), ToolChoiceParam
 
-/**
- * The tool to call. Always `shell`.
- */
+/** The tool to call. Always `shell`. */
 enum class SpecificFunctionShellParamTypeEnum(@JsonValue val value: String) {
     SHELL("shell");
 
@@ -64,22 +55,20 @@ enum class SpecificFunctionShellParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SpecificProgrammaticToolCallingParam(
-    /**
-     * The tool to call. Always `programmatic_tool_calling`.
-     */
+    /** The tool to call. Always `programmatic_tool_calling`. */
     val type: SpecificProgrammaticToolCallingParamTypeEnum
 ) : SdkResource(), ToolChoiceParam
 
-/**
- * The tool to call. Always `programmatic_tool_calling`.
- */
+/** The tool to call. Always `programmatic_tool_calling`. */
 enum class SpecificProgrammaticToolCallingParamTypeEnum(@JsonValue val value: String) {
     PROGRAMMATIC_TOOL_CALLING("programmatic_tool_calling");
 
@@ -88,36 +77,34 @@ enum class SpecificProgrammaticToolCallingParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Constrains the tools available to the model to a pre-defined set.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Constrains the tools available to the model to a pre-defined set. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceAllowed(
-    /**
-     * Allowed tool configuration type. Always `allowed_tools`.
-     */
+    /** Allowed tool configuration type. Always `allowed_tools`. */
     val type: ToolChoiceAllowedTypeEnum,
     /**
-     * Constrains the tools available to the model to a pre-defined set. `auto` allows the model to pick from among the
-     * allowed tools and generate a message. `required` requires the model to call one or more of the allowed tools.
+     * Constrains the tools available to the model to a pre-defined set. `auto` allows the model to
+     * pick from among the allowed tools and generate a message. `required` requires the model to
+     * call one or more of the allowed tools.
      */
     val mode: ToolChoiceAllowedModeEnum,
     /**
-     * A list of tool definitions that the model should be allowed to call. For the Responses API, the list of tool
-     * definitions might look like: ```json [ { "type": "function", "name": "get_weather" }, { "type": "mcp",
-     * "server_label": "deepwiki" }, { "type": "image_generation" } ] ```
+     * A list of tool definitions that the model should be allowed to call. For the Responses API,
+     * the list of tool definitions might look like: ```json [ { "type": "function", "name":
+     * "get_weather" }, { "type": "mcp", "server_label": "deepwiki" }, { "type": "image_generation"
+     * } ] ```
      */
-    val tools: List<Map<String, Any>>
+    val tools: List<Map<String, Any>>,
 ) : SdkResource(), ToolChoiceParam
 
-/**
- * Allowed tool configuration type. Always `allowed_tools`.
- */
+/** Allowed tool configuration type. Always `allowed_tools`. */
 enum class ToolChoiceAllowedTypeEnum(@JsonValue val value: String) {
     ALLOWED_TOOLS("allowed_tools");
 
@@ -126,20 +113,23 @@ enum class ToolChoiceAllowedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Constrains the tools available to the model to a pre-defined set. `auto` allows the model to pick from among the
- * allowed tools and generate a message. `required` requires the model to call one or more of the allowed tools.
+ * Constrains the tools available to the model to a pre-defined set. `auto` allows the model to pick
+ * from among the allowed tools and generate a message. `required` requires the model to call one or
+ * more of the allowed tools.
  */
-class ToolChoiceAllowedModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToolChoiceAllowedModeEnum && value == other.value
+class ToolChoiceAllowedModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToolChoiceAllowedModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -148,28 +138,22 @@ class ToolChoiceAllowedModeEnum private constructor(
         @JvmField val REQUIRED = ToolChoiceAllowedModeEnum("required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolChoiceAllowedModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolChoiceAllowedModeEnum(value)
     }
 }
 
-/**
- * Use this option to force the model to call a specific custom tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Use this option to force the model to call a specific custom tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceCustom(
-    /**
-     * For custom tool calling, the type is always `custom`.
-     */
+    /** For custom tool calling, the type is always `custom`. */
     val type: ToolChoiceCustomTypeEnum,
-    /**
-     * The name of the custom tool to call.
-     */
-    val name: String
+    /** The name of the custom tool to call. */
+    val name: String,
 ) : SdkResource(), ToolChoiceParam
 
-/**
- * For custom tool calling, the type is always `custom`.
- */
+/** For custom tool calling, the type is always `custom`. */
 enum class ToolChoiceCustomTypeEnum(@JsonValue val value: String) {
     CUSTOM("custom");
 
@@ -178,14 +162,15 @@ enum class ToolChoiceCustomTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * How the model should select which tool (or tools) to use when generating a response. See the `tools` parameter to see
- * how to specify which tools the model can call.
+ * How the model should select which tool (or tools) to use when generating a response. See the
+ * `tools` parameter to see how to specify which tools the model can call.
  */
 @JsonDeserialize(using = ToolChoiceParam.Deserializer::class)
 sealed interface ToolChoiceParam {
@@ -197,37 +182,41 @@ sealed interface ToolChoiceParam {
         ): ToolChoiceParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ToolChoiceParam>? = when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
-                "allowed_tools" -> ToolChoiceAllowed::class.java
-                "file_search",
-                "web_search_preview",
-                "computer",
-                "computer_use_preview",
-                "computer_use",
-                "web_search_preview_2025_03_11",
-                "image_generation",
-                "code_interpreter" -> ToolChoiceTypes::class.java
-                "function" -> ToolChoiceFunction::class.java
-                "mcp" -> ToolChoiceMCP::class.java
-                "custom" -> ToolChoiceCustom::class.java
-                "programmatic_tool_calling" -> SpecificProgrammaticToolCallingParam::class.java
-                "apply_patch" -> SpecificApplyPatchParam::class.java
-                "shell" -> SpecificFunctionShellParam::class.java
-                else -> null
-            }
+            val taggedType: Class<out ToolChoiceParam>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "allowed_tools" -> ToolChoiceAllowed::class.java
+                    "file_search",
+                    "web_search_preview",
+                    "computer",
+                    "computer_use_preview",
+                    "computer_use",
+                    "web_search_preview_2025_03_11",
+                    "image_generation",
+                    "code_interpreter" -> ToolChoiceTypes::class.java
+                    "function" -> ToolChoiceFunction::class.java
+                    "mcp" -> ToolChoiceMCP::class.java
+                    "custom" -> ToolChoiceCustom::class.java
+                    "programmatic_tool_calling" -> SpecificProgrammaticToolCallingParam::class.java
+                    "apply_patch" -> SpecificApplyPatchParam::class.java
+                    "shell" -> SpecificFunctionShellParam::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ToolChoiceParam>> = listOf(
-                ToolChoiceOptions::class.java,
-                ToolChoiceAllowed::class.java,
-                ToolChoiceTypes::class.java,
-                ToolChoiceFunction::class.java,
-                ToolChoiceMCP::class.java,
-                ToolChoiceCustom::class.java,
-                SpecificProgrammaticToolCallingParam::class.java,
-                SpecificApplyPatchParam::class.java,
-                SpecificFunctionShellParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ToolChoiceParam>> =
+                listOf(
+                    ToolChoiceOptions::class.java,
+                    ToolChoiceAllowed::class.java,
+                    ToolChoiceTypes::class.java,
+                    ToolChoiceFunction::class.java,
+                    ToolChoiceMCP::class.java,
+                    ToolChoiceCustom::class.java,
+                    SpecificProgrammaticToolCallingParam::class.java,
+                    SpecificApplyPatchParam::class.java,
+                    SpecificFunctionShellParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -235,31 +224,36 @@ sealed interface ToolChoiceParam {
     }
 
     /** A [ToolChoiceParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolChoiceParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolChoiceParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Indicates that the model should use a built-in tool to generate a response. Learn more about built-in tools.
+ * Indicates that the model should use a built-in tool to generate a response. Learn more about
+ * built-in tools.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceTypes(
     /**
-     * The type of hosted tool the model should to use. Learn more about built-in tools. Allowed values are: -
-     * `file_search` - `web_search_preview` - `computer` - `computer_use_preview` - `computer_use` - `code_interpreter` -
-     * `image_generation`
+     * The type of hosted tool the model should to use. Learn more about built-in tools. Allowed
+     * values are: - `file_search` - `web_search_preview` - `computer` - `computer_use_preview` -
+     * `computer_use` - `code_interpreter` - `image_generation`
      */
     val type: ToolChoiceTypesTypeEnum
 ) : SdkResource(), ToolChoiceParam
 
 /**
- * The type of hosted tool the model should to use. Learn more about built-in tools. Allowed values are: - `file_search` -
- * `web_search_preview` - `computer` - `computer_use_preview` - `computer_use` - `code_interpreter` - `image_generation`
+ * The type of hosted tool the model should to use. Learn more about built-in tools. Allowed values
+ * are: - `file_search` - `web_search_preview` - `computer` - `computer_use_preview` -
+ * `computer_use` - `code_interpreter` - `image_generation`
  */
 enum class ToolChoiceTypesTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search"),
@@ -276,37 +270,27 @@ enum class ToolChoiceTypesTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Groups function/custom tools under a shared namespace.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Groups function/custom tools under a shared namespace. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolSearchOutputNamespaceToolParam(
-    /**
-     * The type of the tool. Always `namespace`.
-     */
+    /** The type of the tool. Always `namespace`. */
     val type: ToolSearchOutputNamespaceToolParamTypeEnum,
-    /**
-     * The namespace name used in tool calls (for example, `crm`).
-     */
+    /** The namespace name used in tool calls (for example, `crm`). */
     val name: String,
-    /**
-     * A description of the namespace shown to the model.
-     */
+    /** A description of the namespace shown to the model. */
     val description: String,
-    /**
-     * The function/custom tools loaded inside this namespace.
-     */
-    val tools: List<ToolSearchOutputNamespaceToolParamToolsItem>
+    /** The function/custom tools loaded inside this namespace. */
+    val tools: List<ToolSearchOutputNamespaceToolParamToolsItem>,
 ) : SdkResource(), ToolSearchOutputTool, ToolSearchOutputToolRequest
 
-/**
- * The type of the tool. Always `namespace`.
- */
+/** The type of the tool. Always `namespace`. */
 enum class ToolSearchOutputNamespaceToolParamTypeEnum(@JsonValue val value: String) {
     NAMESPACE("namespace");
 
@@ -315,29 +299,34 @@ enum class ToolSearchOutputNamespaceToolParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tool definition returned by a tool search output.
- */
+/** A tool definition returned by a tool search output. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ToolSearchOutputTool.Unknown::class
+    defaultImpl = ToolSearchOutputTool.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = FunctionTool::class, name = "function"),
     JsonSubTypes.Type(value = FileSearchTool::class, name = "file_search"),
     JsonSubTypes.Type(value = ComputerTool::class, name = "computer"),
     JsonSubTypes.Type(value = ComputerUsePreviewTool::class, name = "computer_use_preview"),
-    JsonSubTypes.Type(value = WebSearchTool::class, names = ["web_search", "web_search_2025_08_26"]),
+    JsonSubTypes.Type(
+        value = WebSearchTool::class,
+        names = ["web_search", "web_search_2025_08_26"],
+    ),
     JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
     JsonSubTypes.Type(value = CodeInterpreterTool::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = ProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = ProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = ImageGenTool::class, name = "image_generation"),
     JsonSubTypes.Type(value = FunctionShellToolParam::class, name = "shell"),
     JsonSubTypes.Type(value = CustomToolParam::class, name = "custom"),
@@ -345,17 +334,19 @@ enum class ToolSearchOutputNamespaceToolParamTypeEnum(@JsonValue val value: Stri
     JsonSubTypes.Type(value = ToolSearchToolParam::class, name = "tool_search"),
     JsonSubTypes.Type(
         value = WebSearchPreviewTool::class,
-        names = ["web_search_preview", "web_search_preview_2025_03_11"]
+        names = ["web_search_preview", "web_search_preview_2025_03_11"],
     ),
-    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = ApplyPatchToolParam::class, name = "apply_patch"),
 )
 sealed interface ToolSearchOutputTool {
     /** A [ToolSearchOutputTool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolSearchOutputTool {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolSearchOutputTool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -11,20 +11,21 @@ import dev.octri.showcase.openai.Validation
 import dev.octri.showcase.openai.models.TypedOrganizationResource
 
 internal object OrganizationGetOrganizationProfileOperation {
-    /**
-     * Retrieve the organization bound to the Admin API key. Requires organization.read.
-     */
+    /** Retrieve the organization bound to the Admin API key. Requires organization.read. */
     suspend fun getOrganizationProfile(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TypedOrganizationResource {
         return getOrganizationProfileWithRawResponse(clientConfig, options).data
     }
 
-    /** [getOrganizationProfile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOrganizationProfile], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getOrganizationProfileWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TypedOrganizationResource> {
         return SdkClient.request<TypedOrganizationResource>(
             SdkClient.RequestSpec(
@@ -32,7 +33,7 @@ internal object OrganizationGetOrganizationProfileOperation {
                 "/organization",
                 config = clientConfig,
                 operationId = "getOrganizationProfile",
-                options = options
+                options = options,
             )
         )
     }
@@ -42,27 +43,28 @@ internal object OrganizationUpdateOrganizationProfileOperation {
     /**
      * Update the organization bound to the Admin API key. Requires organization.write.
      *
-     * @param title Organization display name, with at least one non-whitespace
-     *   character.
+     * @param title Organization display name, with at least one non-whitespace character.
      * @param description Organization description. Send an empty string to clear it.
      */
     suspend fun updateOrganizationProfile(
         clientConfig: ClientConfig,
         title: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TypedOrganizationResource {
-        return updateOrganizationProfileWithRawResponse(clientConfig, title, description, options).data
+        return updateOrganizationProfileWithRawResponse(clientConfig, title, description, options)
+            .data
     }
 
     /**
-     * [updateOrganizationProfile], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateOrganizationProfile], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOrganizationProfileWithRawResponse(
         clientConfig: ClientConfig,
         title: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TypedOrganizationResource> {
         if (title != null) {
             Validation.validateLength("title", title, Validation.LengthOpts(min = 1, max = 96))
@@ -74,12 +76,13 @@ internal object OrganizationUpdateOrganizationProfileOperation {
                 "POST",
                 "/organization",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "updateOrganizationProfile",
-                options = options
+                options = options,
             )
         )
     }

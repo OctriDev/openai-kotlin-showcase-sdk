@@ -25,15 +25,17 @@ import kotlinx.coroutines.flow.Flow
 
 class AudioNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Generates audio from input text using a selected voice and speech model. Provide `model`, `input`, and `voice`,
-     * then choose an output format or streaming mode if needed. The listed Speech API models are scheduled to shut down
-     * on January 6, 2027; use the Realtime API for new integrations.
+     * Generates audio from input text using a selected voice and speech model. Provide `model`,
+     * `input`, and `voice`, then choose an output format or streaming mode if needed. The listed
+     * Speech API models are scheduled to shut down on January 6, 2027; use the Realtime API for new
+     * integrations.
      *
-     * Generates audio from the input text. Returns the audio file content, or a stream of audio events. The `tts-1`,
-     * `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and `gpt-4o-mini-tts-2025-12-15` models are
-     * deprecated and scheduled to shut down on January 6, 2027. These examples use the existing Speech API; for new
-     * integrations, migrate to `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule for
-     * migration details.
+     * Generates audio from the input text. Returns the audio file content, or a stream of audio
+     * events. The `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and
+     * `gpt-4o-mini-tts-2025-12-15` models are deprecated and scheduled to shut down on January
+     * 6, 2027. These examples use the existing Speech API; for new integrations, migrate to
+     * `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule for migration
+     * details.
      */
     suspend fun createSpeech(
         model: String,
@@ -43,7 +45,7 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         responseFormat: CreateSpeechRequestResponseFormatEnum? = null,
         speed: Double? = null,
         streamFormat: CreateSpeechRequestStreamFormatEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return dev.octri.showcase.openai.methods.Audio.createSpeech(
             clientConfig,
@@ -54,20 +56,22 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             responseFormat,
             speed,
             streamFormat,
-            options
+            options,
         )
     }
 
     /**
-     * Generates audio from input text using a selected voice and speech model. Provide `model`, `input`, and `voice`,
-     * then choose an output format or streaming mode if needed. The listed Speech API models are scheduled to shut down
-     * on January 6, 2027; use the Realtime API for new integrations.
+     * Generates audio from input text using a selected voice and speech model. Provide `model`,
+     * `input`, and `voice`, then choose an output format or streaming mode if needed. The listed
+     * Speech API models are scheduled to shut down on January 6, 2027; use the Realtime API for new
+     * integrations.
      *
-     * Generates audio from the input text. Returns the audio file content, or a stream of audio events. The `tts-1`,
-     * `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and `gpt-4o-mini-tts-2025-12-15` models are
-     * deprecated and scheduled to shut down on January 6, 2027. These examples use the existing Speech API; for new
-     * integrations, migrate to `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule for
-     * migration details.
+     * Generates audio from the input text. Returns the audio file content, or a stream of audio
+     * events. The `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and
+     * `gpt-4o-mini-tts-2025-12-15` models are deprecated and scheduled to shut down on January
+     * 6, 2027. These examples use the existing Speech API; for new integrations, migrate to
+     * `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule for migration
+     * details.
      */
     fun createSpeechStream(
         model: String,
@@ -77,7 +81,7 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         responseFormat: CreateSpeechRequestResponseFormatEnum? = null,
         speed: Double? = null,
         streamFormat: CreateSpeechRequestStreamFormatEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<CreateSpeechResponseStreamEvent> {
         return dev.octri.showcase.openai.methods.Audio.createSpeechStream(
             clientConfig,
@@ -88,20 +92,21 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             responseFormat,
             speed,
             streamFormat,
-            options
+            options,
         )
     }
 
     /**
-     * Transcribes an audio file into text in the input language. Provide the audio `file` and transcription `model`,
-     * then select a response format and optional language, speaker, or timestamp settings. Use `gpt-transcribe` for
-     * file transcription; the legacy models used for diarization and timestamp examples are scheduled to shut down on
-     * February 26, 2027.
+     * Transcribes an audio file into text in the input language. Provide the audio `file` and
+     * transcription `model`, then select a response format and optional language, speaker, or
+     * timestamp settings. Use `gpt-transcribe` for file transcription; the legacy models used for
+     * diarization and timestamp examples are scheduled to shut down on February 26, 2027.
      *
-     * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization
-     * and timestamp examples are scheduled to shut down on February 26, 2027. These formats require the indicated
-     * legacy models. Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in
-     * `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+     * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models
+     * used for diarization and timestamp examples are scheduled to shut down on February 26, 2027.
+     * These formats require the indicated legacy models. Returns a transcription object in `json`,
+     * `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a
+     * stream of transcript events. Supported formats depend on the model.
      */
     suspend fun createTranscription(
         file: SdkClient.UploadFile,
@@ -113,12 +118,13 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         responseFormat: AudioResponseFormat? = null,
         temperature: Double? = null,
         include: List<TranscriptionInclude>? = null,
-        timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? = null,
+        timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? =
+            null,
         stream: Boolean? = null,
         chunkingStrategy: CreateTranscriptionRequestChunkingStrategy? = null,
         knownSpeakerNames: List<String>? = null,
         knownSpeakerReferences: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTranscriptionResponse {
         return dev.octri.showcase.openai.methods.Audio.createTranscription(
             clientConfig,
@@ -136,20 +142,21 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             chunkingStrategy,
             knownSpeakerNames,
             knownSpeakerReferences,
-            options
+            options,
         )
     }
 
     /**
-     * Transcribes an audio file into text in the input language. Provide the audio `file` and transcription `model`,
-     * then select a response format and optional language, speaker, or timestamp settings. Use `gpt-transcribe` for
-     * file transcription; the legacy models used for diarization and timestamp examples are scheduled to shut down on
-     * February 26, 2027.
+     * Transcribes an audio file into text in the input language. Provide the audio `file` and
+     * transcription `model`, then select a response format and optional language, speaker, or
+     * timestamp settings. Use `gpt-transcribe` for file transcription; the legacy models used for
+     * diarization and timestamp examples are scheduled to shut down on February 26, 2027.
      *
-     * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization
-     * and timestamp examples are scheduled to shut down on February 26, 2027. These formats require the indicated
-     * legacy models. Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in
-     * `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+     * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models
+     * used for diarization and timestamp examples are scheduled to shut down on February 26, 2027.
+     * These formats require the indicated legacy models. Returns a transcription object in `json`,
+     * `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a
+     * stream of transcript events. Supported formats depend on the model.
      */
     fun createTranscriptionStream(
         file: SdkClient.UploadFile,
@@ -161,11 +168,12 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         responseFormat: AudioResponseFormat? = null,
         temperature: Double? = null,
         include: List<TranscriptionInclude>? = null,
-        timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? = null,
+        timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? =
+            null,
         chunkingStrategy: CreateTranscriptionRequestChunkingStrategy? = null,
         knownSpeakerNames: List<String>? = null,
         knownSpeakerReferences: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<CreateTranscriptionResponseStreamEvent> {
         return dev.octri.showcase.openai.methods.Audio.createTranscriptionStream(
             clientConfig,
@@ -182,22 +190,22 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             chunkingStrategy,
             knownSpeakerNames,
             knownSpeakerReferences,
-            options
+            options,
         )
     }
 
     /**
-     * Translates an audio file into English using the legacy translation model. Provide the `file` and set `model` to
-     * `whisper-1`; you can also choose an output format and add an English prompt. This operation is closing down and
-     * will be removed on February 26, 2027; use `/v1/realtime/translations` with `gpt-realtime-translate` for streaming
-     * translation.
+     * Translates an audio file into English using the legacy translation model. Provide the `file`
+     * and set `model` to `whisper-1`; you can also choose an output format and add an English
+     * prompt. This operation is closing down and will be removed on February 26, 2027; use
+     * `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation.
      *
-     * Translates audio into English. This endpoint supports only `whisper-1`. The endpoint and model are deprecated and
-     * scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate`
-     * for streaming translation. This requires a separate integration. See the deprecation schedule for details.
+     * Translates audio into English. This endpoint supports only `whisper-1`. The endpoint and
+     * model are deprecated and scheduled to shut down on February 26, 2027. Migrate to
+     * `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This
+     * requires a separate integration. See the deprecation schedule for details.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -207,7 +215,7 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         prompt: String? = null,
         responseFormat: CreateTranslationRequestResponseFormatEnum? = null,
         temperature: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateTranslationResponse {
         return dev.octri.showcase.openai.methods.Audio.createTranslation(
             clientConfig,
@@ -216,14 +224,14 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             prompt,
             responseFormat,
             temperature,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a voice consent recording by uploading an audio file and its consent phrase details. Provide `name`,
-     * `recording`, and `language` as multipart form data; the recording must be no larger than 10 MiB and use a
-     * supported audio MIME type.
+     * Creates a voice consent recording by uploading an audio file and its consent phrase details.
+     * Provide `name`, `recording`, and `language` as multipart form data; the recording must be no
+     * larger than 10 MiB and use a supported audio MIME type.
      *
      * Upload a voice consent recording.
      */
@@ -231,142 +239,194 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
         name: String,
         recording: SdkClient.UploadFile,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VoiceConsentResource {
         return dev.octri.showcase.openai.methods.Audio.createVoiceConsent(
             clientConfig,
             name,
             recording,
             language,
-            options
+            options,
         )
     }
 
     /**
-     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to continue from a cursor
-     * and `limit` to control the number of recordings returned.
+     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to
+     * continue from a cursor and `limit` to control the number of recordings returned.
      *
      * Returns a list of voice consent recordings.
      */
     suspend fun listVoiceConsents(
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VoiceConsentListResource {
-        return dev.octri.showcase.openai.methods.Audio.listVoiceConsents(clientConfig, after, limit, options)
+        return dev.octri.showcase.openai.methods.Audio.listVoiceConsents(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to continue from a cursor
-     * and `limit` to control the number of recordings returned.
+     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to
+     * continue from a cursor and `limit` to control the number of recordings returned.
      *
      * Returns a list of voice consent recordings.
      */
     fun listVoiceConsentsPaginated(
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<VoiceConsentResource> {
-        return dev.octri.showcase.openai.methods.Audio.listVoiceConsentsPaginated(clientConfig, after, limit, options)
+        return dev.octri.showcase.openai.methods.Audio.listVoiceConsentsPaginated(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to continue from a cursor
-     * and `limit` to control the number of recordings returned.
+     * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to
+     * continue from a cursor and `limit` to control the number of recordings returned.
      *
      * Returns a list of voice consent recordings.
      */
     fun listVoiceConsentsPages(
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<VoiceConsentListResource, VoiceConsentResource>> {
-        return dev.octri.showcase.openai.methods.Audio.listVoiceConsentsPages(clientConfig, after, limit, options)
+        return dev.octri.showcase.openai.methods.Audio.listVoiceConsentsPages(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Retrieves a voice consent recording used to authorize creation of a custom voice. Use `consent_id` to identify
-     * the recording whose metadata you need.
+     * Retrieves a voice consent recording used to authorize creation of a custom voice. Use
+     * `consent_id` to identify the recording whose metadata you need.
      *
      * Retrieves a voice consent recording.
      */
-    suspend fun getVoiceConsent(consentId: String, options: RequestOptions? = null): VoiceConsentResource {
-        return dev.octri.showcase.openai.methods.Audio.getVoiceConsent(clientConfig, consentId, options)
+    suspend fun getVoiceConsent(
+        consentId: String,
+        options: RequestOptions? = null,
+    ): VoiceConsentResource {
+        return dev.octri.showcase.openai.methods.Audio.getVoiceConsent(
+            clientConfig,
+            consentId,
+            options,
+        )
     }
 
     /**
-     * Updates the metadata label of a voice consent recording. Supply the new `name` in the request body; the recording
-     * itself is not replaced.
+     * Updates the metadata label of a voice consent recording. Supply the new `name` in the request
+     * body; the recording itself is not replaced.
      *
      * Updates a voice consent recording (metadata only).
      */
     suspend fun updateVoiceConsent(
         consentId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VoiceConsentResource {
-        return dev.octri.showcase.openai.methods.Audio.updateVoiceConsent(clientConfig, consentId, name, options)
+        return dev.octri.showcase.openai.methods.Audio.updateVoiceConsent(
+            clientConfig,
+            consentId,
+            name,
+            options,
+        )
     }
 
     /**
-     * Deletes a voice consent recording used to authorize creation of a custom voice. Use `consent_id` to identify the
-     * recording to remove. The response confirms whether the recording was deleted.
+     * Deletes a voice consent recording used to authorize creation of a custom voice. Use
+     * `consent_id` to identify the recording to remove. The response confirms whether the recording
+     * was deleted.
      *
      * Deletes a voice consent recording.
      */
-    suspend fun deleteVoiceConsent(consentId: String, options: RequestOptions? = null): VoiceConsentDeletedResource {
-        return dev.octri.showcase.openai.methods.Audio.deleteVoiceConsent(clientConfig, consentId, options)
+    suspend fun deleteVoiceConsent(
+        consentId: String,
+        options: RequestOptions? = null,
+    ): VoiceConsentDeletedResource {
+        return dev.octri.showcase.openai.methods.Audio.deleteVoiceConsent(
+            clientConfig,
+            consentId,
+            options,
+        )
     }
 
     /**
-     * Creates a custom voice from a text prompt or from a consent recording and an audio sample. Choose `type:
-     * "prompt"` for prompt-based creation or `type: "audio_sample"` to provide an audio file and consent recording ID;
-     * the latter type defaults to `audio_sample` when omitted. Prompt-created voices are supported only in Live, and
-     * the response does not include preview audio.
+     * Creates a custom voice from a text prompt or from a consent recording and an audio sample.
+     * Choose `type: "prompt"` for prompt-based creation or `type: "audio_sample"` to provide an
+     * audio file and consent recording ID; the latter type defaults to `audio_sample` when omitted.
+     * Prompt-created voices are supported only in Live, and the response does not include preview
+     * audio.
      *
-     * Creates a voice from a text prompt or from a consent recording and an audio sample. For prompt-based creation,
-     * send `type: "prompt"` with a `name` and `prompt` as JSON or multipart form data. For creation from an audio
-     * sample, send `type: "audio_sample"` with a `name`, `audio_sample`, and `consent` recording ID as multipart form
-     * data. The type defaults to `audio_sample` when omitted. Returns the saved voice's metadata. Voices created from
-     * text prompts are supported only in…
+     * Creates a voice from a text prompt or from a consent recording and an audio sample. For
+     * prompt-based creation, send `type: "prompt"` with a `name` and `prompt` as JSON or multipart
+     * form data. For creation from an audio sample, send `type: "audio_sample"` with a `name`,
+     * `audio_sample`, and `consent` recording ID as multipart form data. The type defaults to
+     * `audio_sample` when omitted. Returns the saved voice's metadata. Voices created from text
+     * prompts are supported only in…
      */
     suspend fun createVoice(
         body: dev.octri.showcase.openai.methods.Audio.CreateVoiceBody,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VoiceResource {
-        return dev.octri.showcase.openai.methods.Audio.createVoice(clientConfig, body, contentType, options)
+        return dev.octri.showcase.openai.methods.Audio.createVoice(
+            clientConfig,
+            body,
+            contentType,
+            options,
+        )
     }
 
     /**
-     * Deletes a voice created from a text prompt or an audio sample. Use `voice_id` to identify the voice, and ensure
-     * you have voice write permission and access to its project. Deleting a voice does not delete its consent
-     * recording; deleting an already deleted voice returns a 404.
+     * Deletes a voice created from a text prompt or an audio sample. Use `voice_id` to identify the
+     * voice, and ensure you have voice write permission and access to its project. Deleting a voice
+     * does not delete its consent recording; deleting an already deleted voice returns a 404.
      *
-     * Deletes a voice created from a text prompt or an audio sample. Requires voice write permission and access to the
-     * voice's project. Access to voices created from recordings is limited to eligible customers. See the custom voices
-     * guide. Deleting a voice does not delete its consent recording. Deleting an already deleted voice returns a 404
-     * error.
+     * Deletes a voice created from a text prompt or an audio sample. Requires voice write
+     * permission and access to the voice's project. Access to voices created from recordings is
+     * limited to eligible customers. See the custom voices guide. Deleting a voice does not delete
+     * its consent recording. Deleting an already deleted voice returns a 404 error.
      */
-    suspend fun deleteVoice(voiceId: String, options: RequestOptions? = null): VoiceDeletedResource {
+    suspend fun deleteVoice(
+        voiceId: String,
+        options: RequestOptions? = null,
+    ): VoiceDeletedResource {
         return dev.octri.showcase.openai.methods.Audio.deleteVoice(clientConfig, voiceId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AudioNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AudioNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Generates audio from input text using a selected voice and speech model. Provide `model`, `input`, and
-         * `voice`, then choose an output format or streaming mode if needed. The listed Speech API models are scheduled
-         * to shut down on January 6, 2027; use the Realtime API for new integrations.
+         * Generates audio from input text using a selected voice and speech model. Provide `model`,
+         * `input`, and `voice`, then choose an output format or streaming mode if needed. The
+         * listed Speech API models are scheduled to shut down on January 6, 2027; use the Realtime
+         * API for new integrations.
          *
-         * Generates audio from the input text. Returns the audio file content, or a stream of audio events. The
-         * `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and `gpt-4o-mini-tts-2025-12-15` models
-         * are deprecated and scheduled to shut down on January 6, 2027. These examples use the existing Speech API; for
-         * new integrations, migrate to `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule
-         * for migration details.
+         * Generates audio from the input text. Returns the audio file content, or a stream of audio
+         * events. The `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and
+         * `gpt-4o-mini-tts-2025-12-15` models are deprecated and scheduled to shut down on January
+         * 6, 2027. These examples use the existing Speech API; for new integrations, migrate to
+         * `gpt-realtime-2.1-mini` through the Realtime API. See the deprecation schedule for
+         * migration details.
          */
         suspend fun createSpeech(
             model: String,
@@ -376,7 +436,7 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             responseFormat: CreateSpeechRequestResponseFormatEnum? = null,
             speed: Double? = null,
             streamFormat: CreateSpeechRequestStreamFormatEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
             return dev.octri.showcase.openai.methods.Audio.createSpeechWithRawResponse(
                 clientConfig,
@@ -387,21 +447,21 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
                 responseFormat,
                 speed,
                 streamFormat,
-                options
+                options,
             )
         }
 
         /**
-         * Transcribes an audio file into text in the input language. Provide the audio `file` and transcription
-         * `model`, then select a response format and optional language, speaker, or timestamp settings. Use
-         * `gpt-transcribe` for file transcription; the legacy models used for diarization and timestamp examples are
-         * scheduled to shut down on February 26, 2027.
+         * Transcribes an audio file into text in the input language. Provide the audio `file` and
+         * transcription `model`, then select a response format and optional language, speaker, or
+         * timestamp settings. Use `gpt-transcribe` for file transcription; the legacy models used
+         * for diarization and timestamp examples are scheduled to shut down on February 26, 2027.
          *
-         * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for
-         * diarization and timestamp examples are scheduled to shut down on February 26, 2027. These formats require the
-         * indicated legacy models. Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format,
-         * plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on
-         * the model.
+         * Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy
+         * models used for diarization and timestamp examples are scheduled to shut down on February
+         * 26, 2027. These formats require the indicated legacy models. Returns a transcription
+         * object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`,
+         * or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
          */
         suspend fun createTranscription(
             file: SdkClient.UploadFile,
@@ -413,12 +473,14 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             responseFormat: AudioResponseFormat? = null,
             temperature: Double? = null,
             include: List<TranscriptionInclude>? = null,
-            timestampGranularities: List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? = null,
+            timestampGranularities:
+                List<CreateTranscriptionRequestTimestampGranularitiesItemEnum>? =
+                null,
             stream: Boolean? = null,
             chunkingStrategy: CreateTranscriptionRequestChunkingStrategy? = null,
             knownSpeakerNames: List<String>? = null,
             knownSpeakerReferences: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateTranscriptionResponse> {
             return dev.octri.showcase.openai.methods.Audio.createTranscriptionWithRawResponse(
                 clientConfig,
@@ -436,23 +498,22 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
                 chunkingStrategy,
                 knownSpeakerNames,
                 knownSpeakerReferences,
-                options
+                options,
             )
         }
 
         /**
-         * Translates an audio file into English using the legacy translation model. Provide the `file` and set `model`
-         * to `whisper-1`; you can also choose an output format and add an English prompt. This operation is closing
-         * down and will be removed on February 26, 2027; use `/v1/realtime/translations` with `gpt-realtime-translate`
-         * for streaming translation.
+         * Translates an audio file into English using the legacy translation model. Provide the
+         * `file` and set `model` to `whisper-1`; you can also choose an output format and add an
+         * English prompt. This operation is closing down and will be removed on February 26, 2027;
+         * use `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation.
          *
-         * Translates audio into English. This endpoint supports only `whisper-1`. The endpoint and model are deprecated
-         * and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with
-         * `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the deprecation
-         * schedule for details.
+         * Translates audio into English. This endpoint supports only `whisper-1`. The endpoint and
+         * model are deprecated and scheduled to shut down on February 26, 2027. Migrate to
+         * `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This
+         * requires a separate integration. See the deprecation schedule for details.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -462,7 +523,7 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             prompt: String? = null,
             responseFormat: CreateTranslationRequestResponseFormatEnum? = null,
             temperature: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateTranslationResponse> {
             return dev.octri.showcase.openai.methods.Audio.createTranslationWithRawResponse(
                 clientConfig,
@@ -471,14 +532,14 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
                 prompt,
                 responseFormat,
                 temperature,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a voice consent recording by uploading an audio file and its consent phrase details. Provide `name`,
-         * `recording`, and `language` as multipart form data; the recording must be no larger than 10 MiB and use a
-         * supported audio MIME type.
+         * Creates a voice consent recording by uploading an audio file and its consent phrase
+         * details. Provide `name`, `recording`, and `language` as multipart form data; the
+         * recording must be no larger than 10 MiB and use a supported audio MIME type.
          *
          * Upload a voice consent recording.
          */
@@ -486,127 +547,137 @@ class AudioNamespace(private val clientConfig: ClientConfig) {
             name: String,
             recording: SdkClient.UploadFile,
             language: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceConsentResource> {
             return dev.octri.showcase.openai.methods.Audio.createVoiceConsentWithRawResponse(
                 clientConfig,
                 name,
                 recording,
                 language,
-                options
+                options,
             )
         }
 
         /**
-         * Lists voice consent recordings used to authorize creation of custom voices. Use `after` to continue from a
-         * cursor and `limit` to control the number of recordings returned.
+         * Lists voice consent recordings used to authorize creation of custom voices. Use `after`
+         * to continue from a cursor and `limit` to control the number of recordings returned.
          *
          * Returns a list of voice consent recordings.
          */
         suspend fun listVoiceConsents(
             after: String? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceConsentListResource> {
             return dev.octri.showcase.openai.methods.Audio.listVoiceConsentsWithRawResponse(
                 clientConfig,
                 after,
                 limit,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a voice consent recording used to authorize creation of a custom voice. Use `consent_id` to
-         * identify the recording whose metadata you need.
+         * Retrieves a voice consent recording used to authorize creation of a custom voice. Use
+         * `consent_id` to identify the recording whose metadata you need.
          *
          * Retrieves a voice consent recording.
          */
         suspend fun getVoiceConsent(
             consentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceConsentResource> {
             return dev.octri.showcase.openai.methods.Audio.getVoiceConsentWithRawResponse(
                 clientConfig,
                 consentId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the metadata label of a voice consent recording. Supply the new `name` in the request body; the
-         * recording itself is not replaced.
+         * Updates the metadata label of a voice consent recording. Supply the new `name` in the
+         * request body; the recording itself is not replaced.
          *
          * Updates a voice consent recording (metadata only).
          */
         suspend fun updateVoiceConsent(
             consentId: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceConsentResource> {
             return dev.octri.showcase.openai.methods.Audio.updateVoiceConsentWithRawResponse(
                 clientConfig,
                 consentId,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a voice consent recording used to authorize creation of a custom voice. Use `consent_id` to identify
-         * the recording to remove. The response confirms whether the recording was deleted.
+         * Deletes a voice consent recording used to authorize creation of a custom voice. Use
+         * `consent_id` to identify the recording to remove. The response confirms whether the
+         * recording was deleted.
          *
          * Deletes a voice consent recording.
          */
         suspend fun deleteVoiceConsent(
             consentId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceConsentDeletedResource> {
             return dev.octri.showcase.openai.methods.Audio.deleteVoiceConsentWithRawResponse(
                 clientConfig,
                 consentId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a custom voice from a text prompt or from a consent recording and an audio sample. Choose `type:
-         * "prompt"` for prompt-based creation or `type: "audio_sample"` to provide an audio file and consent recording
-         * ID; the latter type defaults to `audio_sample` when omitted. Prompt-created voices are supported only in
-         * Live, and the response does not include preview audio.
+         * Creates a custom voice from a text prompt or from a consent recording and an audio
+         * sample. Choose `type: "prompt"` for prompt-based creation or `type: "audio_sample"` to
+         * provide an audio file and consent recording ID; the latter type defaults to
+         * `audio_sample` when omitted. Prompt-created voices are supported only in Live, and the
+         * response does not include preview audio.
          *
-         * Creates a voice from a text prompt or from a consent recording and an audio sample. For prompt-based
-         * creation, send `type: "prompt"` with a `name` and `prompt` as JSON or multipart form data. For creation from
-         * an audio sample, send `type: "audio_sample"` with a `name`, `audio_sample`, and `consent` recording ID as
-         * multipart form data. The type defaults to `audio_sample` when omitted. Returns the saved voice's metadata.
-         * Voices created from text prompts are supported only in…
+         * Creates a voice from a text prompt or from a consent recording and an audio sample. For
+         * prompt-based creation, send `type: "prompt"` with a `name` and `prompt` as JSON or
+         * multipart form data. For creation from an audio sample, send `type: "audio_sample"` with
+         * a `name`, `audio_sample`, and `consent` recording ID as multipart form data. The type
+         * defaults to `audio_sample` when omitted. Returns the saved voice's metadata. Voices
+         * created from text prompts are supported only in…
          */
         suspend fun createVoice(
             body: dev.octri.showcase.openai.methods.Audio.CreateVoiceBody,
             contentType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VoiceResource> {
             return dev.octri.showcase.openai.methods.Audio.createVoiceWithRawResponse(
                 clientConfig,
                 body,
                 contentType,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a voice created from a text prompt or an audio sample. Use `voice_id` to identify the voice, and
-         * ensure you have voice write permission and access to its project. Deleting a voice does not delete its
-         * consent recording; deleting an already deleted voice returns a 404.
+         * Deletes a voice created from a text prompt or an audio sample. Use `voice_id` to identify
+         * the voice, and ensure you have voice write permission and access to its project. Deleting
+         * a voice does not delete its consent recording; deleting an already deleted voice returns
+         * a 404.
          *
-         * Deletes a voice created from a text prompt or an audio sample. Requires voice write permission and access to
-         * the voice's project. Access to voices created from recordings is limited to eligible customers. See the
-         * custom voices guide. Deleting a voice does not delete its consent recording. Deleting an already deleted
-         * voice returns a 404 error.
+         * Deletes a voice created from a text prompt or an audio sample. Requires voice write
+         * permission and access to the voice's project. Access to voices created from recordings is
+         * limited to eligible customers. See the custom voices guide. Deleting a voice does not
+         * delete its consent recording. Deleting an already deleted voice returns a 404 error.
          */
-        suspend fun deleteVoice(voiceId: String, options: RequestOptions? = null): SdkResponse<VoiceDeletedResource> {
-            return dev.octri.showcase.openai.methods.Audio.deleteVoiceWithRawResponse(clientConfig, voiceId, options)
+        suspend fun deleteVoice(
+            voiceId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<VoiceDeletedResource> {
+            return dev.octri.showcase.openai.methods.Audio.deleteVoiceWithRawResponse(
+                clientConfig,
+                voiceId,
+                options,
+            )
         }
-
     }
 }

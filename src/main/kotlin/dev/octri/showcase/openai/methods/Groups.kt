@@ -23,18 +23,18 @@ import kotlinx.coroutines.flow.Flow
 object Groups {
 
     /**
-     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set the
-     * page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as `after` to
-     * fetch the next page.
+     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use
+     * `limit` to set the page size and `order` to sort groups in ascending or descending order.
+     * Pass the last group's ID as `after` to fetch the next page.
      *
      * Lists all groups in the organization.
      *
-     * @param limit A limit on the number of groups to be returned. Limit can range
-     *   between 0 and 1000, and the default is 100.
-     * @param after A cursor for use in pagination. `after` is a group ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with group_abc, your subsequent call can include
-     *   `after=group_abc` in order to fetch the next page of the list.
+     * @param limit A limit on the number of groups to be returned. Limit can range between 0 and
+     *   1000, and the default is 100.
+     * @param after A cursor for use in pagination. `after` is a group ID that defines your place in
+     *   the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   group_abc, your subsequent call can include `after=group_abc` in order to fetch the next
+     *   page of the list.
      * @param order Specifies the sort order of the returned groups.
      */
     suspend fun listGroups(
@@ -42,18 +42,21 @@ object Groups {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupListResource {
         return listGroupsWithRawResponse(clientConfig, limit, after, order, options).data
     }
 
-    /** [listGroups], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listGroupsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -64,36 +67,38 @@ object Groups {
                 "GET",
                 "/organization/groups",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listGroups",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use `limit` to set the
-     * page size and `order` to sort groups in ascending or descending order. Pass the last group's ID as `after` to
-     * fetch the next page.
+     * Lists groups in the organization, with cursor-based pagination and configurable sorting. Use
+     * `limit` to set the page size and `order` to sort groups in ascending or descending order.
+     * Pass the last group's ID as `after` to fetch the next page.
      *
      * Lists all groups in the organization.
      *
-     * @param limit A limit on the number of groups to be returned. Limit can range
-     *   between 0 and 1000, and the default is 100.
-     * @param after A cursor for use in pagination. `after` is a group ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with group_abc, your subsequent call can include
-     *   `after=group_abc` in order to fetch the next page of the list.
+     * @param limit A limit on the number of groups to be returned. Limit can range between 0 and
+     *   1000, and the default is 100.
+     * @param after A cursor for use in pagination. `after` is a group ID that defines your place in
+     *   the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   group_abc, your subsequent call can include `after=group_abc` in order to fetch the next
+     *   page of the list.
      * @param order Specifies the sort order of the returned groups.
      */
     fun listGroupsPaginated(
@@ -101,9 +106,8 @@ object Groups {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<GroupResponse> =
-        sdkItems(listGroupsPages(clientConfig, limit, after, order, options))
+        options: RequestOptions? = null,
+    ): Flow<GroupResponse> = sdkItems(listGroupsPages(clientConfig, limit, after, order, options))
 
     /** The pages of [listGroupsPaginated], each with the answer it came in. */
     fun listGroupsPages(
@@ -111,32 +115,41 @@ object Groups {
         limit: Long? = null,
         after: String? = null,
         order: ListGroupsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GroupListResource, GroupResponse>> = sdkPages(after) { position ->
-        val answer = listGroups(clientConfig, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<GroupListResource, GroupResponse>> =
+        sdkPages(after) { position ->
+            val answer = listGroups(clientConfig, limit, position, order, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new group in the organization. Supply `name` as the group's human-readable display name, using between
-     * 1 and 255 characters. The response returns the created group with its identifier and creation details.
+     * Creates a new group in the organization. Supply `name` as the group's human-readable display
+     * name, using between 1 and 255 characters. The response returns the created group with its
+     * identifier and creation details.
      *
      * Creates a new group in the organization.
      *
      * @param name Human readable name for the group.
      */
-    suspend fun createGroup(clientConfig: ClientConfig, name: String, options: RequestOptions? = null): GroupResponse {
+    suspend fun createGroup(
+        clientConfig: ClientConfig,
+        name: String,
+        options: RequestOptions? = null,
+    ): GroupResponse {
         return createGroupWithRawResponse(clientConfig, name, options).data
     }
 
-    /** [createGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createGroupWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
@@ -148,21 +161,22 @@ object Groups {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "createGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "422" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "422" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves details about a group in the organization. Use `group_id` to identify the group whose details you need,
-     * including its name, type, creation time, and SCIM management status.
+     * Retrieves details about a group in the organization. Use `group_id` to identify the group
+     * whose details you need, including its name, type, creation time, and SCIM management status.
      *
      * Retrieves a group.
      *
@@ -171,16 +185,19 @@ object Groups {
     suspend fun retrieveGroup(
         clientConfig: ClientConfig,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupResponse {
         return retrieveGroupWithRawResponse(clientConfig, groupId, options).data
     }
 
-    /** [retrieveGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupResponse> {
         return SdkClient.request<GroupResponse>(
             SdkClient.RequestSpec(
@@ -189,20 +206,21 @@ object Groups {
                 config = clientConfig,
                 operationId = "retrieveGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a group’s display name in the organization. Supply `name` as the new name; it must contain 1 to 255
-     * characters. A 200 response returns the updated group details.
+     * Updates a group’s display name in the organization. Supply `name` as the new name; it must
+     * contain 1 to 255 characters. A 200 response returns the updated group details.
      *
      * Updates a group's information.
      *
@@ -213,17 +231,20 @@ object Groups {
         clientConfig: ClientConfig,
         groupId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupResourceWithSuccess {
         return updateGroupWithRawResponse(clientConfig, groupId, name, options).data
     }
 
-    /** [updateGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupResourceWithSuccess> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
@@ -235,20 +256,21 @@ object Groups {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "updateGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a group from the organization. Use `group_id` to identify the group to remove. A 200 response confirms
-     * deletion and returns the deleted group’s identifier.
+     * Deletes a group from the organization. Use `group_id` to identify the group to remove. A 200
+     * response confirms deletion and returns the deleted group’s identifier.
      *
      * Deletes a group from the organization.
      *
@@ -257,16 +279,19 @@ object Groups {
     suspend fun deleteGroup(
         clientConfig: ClientConfig,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GroupDeletedResource {
         return deleteGroupWithRawResponse(clientConfig, groupId, options).data
     }
 
-    /** [deleteGroup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteGroup], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteGroupWithRawResponse(
         clientConfig: ClientConfig,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GroupDeletedResource> {
         return SdkClient.request<GroupDeletedResource>(
             SdkClient.RequestSpec(
@@ -275,14 +300,14 @@ object Groups {
                 config = clientConfig,
                 operationId = "deleteGroup",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

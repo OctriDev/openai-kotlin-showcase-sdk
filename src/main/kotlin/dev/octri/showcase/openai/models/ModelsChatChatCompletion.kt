@@ -17,24 +17,17 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Constrains the tools available to the model to a pre-defined set.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Constrains the tools available to the model to a pre-defined set. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionAllowedToolsChoice(
-    /**
-     * Allowed tool configuration type. Always `allowed_tools`.
-     */
+    /** Allowed tool configuration type. Always `allowed_tools`. */
     val type: ChatCompletionAllowedToolsChoiceTypeEnum,
-    /**
-     * Constrains the tools available to the model to a pre-defined set.
-     */
-    @JsonProperty("allowed_tools") val allowedTools: ChatCompletionAllowedTools
+    /** Constrains the tools available to the model to a pre-defined set. */
+    @JsonProperty("allowed_tools") val allowedTools: ChatCompletionAllowedTools,
 ) : SdkResource(), ChatCompletionToolChoiceOption
 
-/**
- * Allowed tool configuration type. Always `allowed_tools`.
- */
+/** Allowed tool configuration type. Always `allowed_tools`. */
 enum class ChatCompletionAllowedToolsChoiceTypeEnum(@JsonValue val value: String) {
     ALLOWED_TOOLS("allowed_tools");
 
@@ -43,29 +36,22 @@ enum class ChatCompletionAllowedToolsChoiceTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ChatCompletionDeleted(
-    /**
-     * The type of object being deleted.
-     */
+    /** The type of object being deleted. */
     @JsonProperty("object") val `object`: ChatCompletionDeletedObjectEnum,
-    /**
-     * The ID of the chat completion that was deleted.
-     */
+    /** The ID of the chat completion that was deleted. */
     val id: String,
-    /**
-     * Whether the chat completion was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the chat completion was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The type of object being deleted.
- */
+/** The type of object being deleted. */
 enum class ChatCompletionDeletedObjectEnum(@JsonValue val value: String) {
     CHAT_COMPLETION_DELETED("chat.completion.deleted");
 
@@ -74,58 +60,46 @@ enum class ChatCompletionDeletedObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ChatCompletionFunctions(
     /**
-     * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum
-     * length of 64.
+     * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and
+     * dashes, with a maximum length of 64.
      */
     val name: String,
     /**
-     * A description of what the function does, used by the model to choose when and how to call the function.
+     * A description of what the function does, used by the model to choose when and how to call the
+     * function.
      */
     val description: String? = null,
     /**
-     * The parameters the functions accepts, described as a JSON Schema object. See the guide for examples, and the JSON
-     * Schema reference for documentation about the format. Omitting `parameters` defines a function with an empty
-     * parameter list.
+     * The parameters the functions accepts, described as a JSON Schema object. See the guide for
+     * examples, and the JSON Schema reference for documentation about the format. Omitting
+     * `parameters` defines a function with an empty parameter list.
      */
-    val parameters: FunctionParameters? = null
+    val parameters: FunctionParameters? = null,
 ) : SdkResource()
 
-/**
- * An object representing a list of Chat Completions.
- */
+/** An object representing a list of Chat Completions. */
 data class ChatCompletionList(
-    /**
-     * The type of this object. It is always set to "list".
-     */
+    /** The type of this object. It is always set to "list". */
     @JsonProperty("object") val `object`: ChatCompletionListObjectEnum,
-    /**
-     * An array of chat completion objects.
-     */
+    /** An array of chat completion objects. */
     val data: List<CreateChatCompletionResponse>,
-    /**
-     * The identifier of the first chat completion in the data array.
-     */
+    /** The identifier of the first chat completion in the data array. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * The identifier of the last chat completion in the data array.
-     */
+    /** The identifier of the last chat completion in the data array. */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Indicates whether there are more Chat Completions available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Indicates whether there are more Chat Completions available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of this object. It is always set to "list".
- */
+/** The type of this object. It is always set to "list". */
 enum class ChatCompletionListObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -134,35 +108,29 @@ enum class ChatCompletionListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 typealias ChatCompletionModalities = List<String>
 
 data class ChatCompletionNamedToolChoiceFunction(
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String
 ) : SdkResource()
 
-/**
- * Specifies a tool the model should use. Use to force the model to call a specific function.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Specifies a tool the model should use. Use to force the model to call a specific function. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionNamedToolChoice(
-    /**
-     * For function calling, the type is always `function`.
-     */
+    /** For function calling, the type is always `function`. */
     val type: ChatCompletionNamedToolChoiceTypeEnum,
-    val function: ChatCompletionNamedToolChoiceFunction
+    val function: ChatCompletionNamedToolChoiceFunction,
 ) : SdkResource(), ChatCompletionToolChoiceOption
 
-/**
- * For function calling, the type is always `function`.
- */
+/** For function calling, the type is always `function`. */
 enum class ChatCompletionNamedToolChoiceTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -171,33 +139,27 @@ enum class ChatCompletionNamedToolChoiceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ChatCompletionNamedToolChoiceCustomCustom(
-    /**
-     * The name of the custom tool to call.
-     */
+    /** The name of the custom tool to call. */
     val name: String
 ) : SdkResource()
 
-/**
- * Specifies a tool the model should use. Use to force the model to call a specific custom tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Specifies a tool the model should use. Use to force the model to call a specific custom tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChatCompletionNamedToolChoiceCustom(
-    /**
-     * For custom tool calling, the type is always `custom`.
-     */
+    /** For custom tool calling, the type is always `custom`. */
     val type: ChatCompletionNamedToolChoiceCustomTypeEnum,
-    val custom: ChatCompletionNamedToolChoiceCustomCustom
+    val custom: ChatCompletionNamedToolChoiceCustomCustom,
 ) : SdkResource(), ChatCompletionToolChoiceOption
 
-/**
- * For custom tool calling, the type is always `custom`.
- */
+/** For custom tool calling, the type is always `custom`. */
 enum class ChatCompletionNamedToolChoiceCustomTypeEnum(@JsonValue val value: String) {
     CUSTOM("custom");
 
@@ -206,50 +168,34 @@ enum class ChatCompletionNamedToolChoiceCustomTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A URL citation when using web search.
- */
+/** A URL citation when using web search. */
 data class ChatCompletionResponseMessageAnnotationsItemUrlCitation(
-    /**
-     * The index of the last character of the URL citation in the message.
-     */
+    /** The index of the last character of the URL citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The index of the first character of the URL citation in the message.
-     */
+    /** The index of the first character of the URL citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The URL of the web resource.
-     */
+    /** The URL of the web resource. */
     val url: String,
-    /**
-     * The title of the web resource.
-     */
-    val title: String
+    /** The title of the web resource. */
+    val title: String,
 ) : SdkResource()
 
-/**
- * A URL citation when using web search.
- */
+/** A URL citation when using web search. */
 data class ChatCompletionResponseMessageAnnotationsItem(
-    /**
-     * The type of the URL citation. Always `url_citation`.
-     */
+    /** The type of the URL citation. Always `url_citation`. */
     val type: ChatCompletionResponseMessageAnnotationsItemTypeEnum,
-    /**
-     * A URL citation when using web search.
-     */
-    @JsonProperty("url_citation") val urlCitation: ChatCompletionResponseMessageAnnotationsItemUrlCitation
+    /** A URL citation when using web search. */
+    @JsonProperty("url_citation")
+    val urlCitation: ChatCompletionResponseMessageAnnotationsItemUrlCitation,
 ) : SdkResource()
 
-/**
- * The type of the URL citation. Always `url_citation`.
- */
+/** The type of the URL citation. Always `url_citation`. */
 enum class ChatCompletionResponseMessageAnnotationsItemTypeEnum(@JsonValue val value: String) {
     URL_CITATION("url_citation");
 
@@ -258,82 +204,70 @@ enum class ChatCompletionResponseMessageAnnotationsItemTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated by
- * the model.
+ * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be
+ * called, as generated by the model.
  */
 data class ChatCompletionResponseMessageFunctionCall(
     /**
-     * The arguments to call the function with, as generated by the model in JSON format. Note that the model does not
-     * always generate valid JSON, and may hallucinate parameters not defined by your function schema. Validate the
-     * arguments in your code before calling your function.
+     * The arguments to call the function with, as generated by the model in JSON format. Note that
+     * the model does not always generate valid JSON, and may hallucinate parameters not defined by
+     * your function schema. Validate the arguments in your code before calling your function.
      */
     val arguments: String,
-    /**
-     * The name of the function to call.
-     */
-    val name: String
+    /** The name of the function to call. */
+    val name: String,
 ) : SdkResource()
 
 /**
- * If the audio output modality is requested, this object contains data about the audio response from the model. Learn
- * more.
+ * If the audio output modality is requested, this object contains data about the audio response
+ * from the model. Learn more.
  */
 data class ChatCompletionResponseMessageAudio(
-    /**
-     * Unique identifier for this audio response.
-     */
+    /** Unique identifier for this audio response. */
     val id: String,
     /**
-     * The Unix timestamp (in seconds) for when this audio response will no longer be accessible on the server for use
-     * in multi-turn conversations.
+     * The Unix timestamp (in seconds) for when this audio response will no longer be accessible on
+     * the server for use in multi-turn conversations.
      */
     @JsonProperty("expires_at") val expiresAt: Long,
     /**
      * Base64 encoded audio bytes generated by the model, in the format specified in the request.
      */
     val data: String,
-    /**
-     * Transcript of the audio generated by the model.
-     */
-    val transcript: String
+    /** Transcript of the audio generated by the model. */
+    val transcript: String,
 ) : SdkResource()
 
-/**
- * A chat completion message generated by the model.
- */
+/** A chat completion message generated by the model. */
 data class ChatCompletionResponseMessage(
     @get:JsonInclude val content: String?,
-    /**
-     * The role of the author of this message.
-     */
+    /** The role of the author of this message. */
     val role: ChatCompletionResponseMessageRoleEnum,
     val refusal: String? = null,
     @JsonProperty("tool_calls") val toolCalls: ChatCompletionMessageToolCalls? = null,
-    /**
-     * Annotations for the message, when applicable, as when using the web search tool.
-     */
+    /** Annotations for the message, when applicable, as when using the web search tool. */
     val annotations: List<ChatCompletionResponseMessageAnnotationsItem>? = null,
     /**
-     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated
-     * by the model.
+     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be
+     * called, as generated by the model.
      */
-    @JsonProperty("function_call") val functionCall: ChatCompletionResponseMessageFunctionCall? = null,
+    @JsonProperty("function_call")
+    val functionCall: ChatCompletionResponseMessageFunctionCall? = null,
     /**
-     * If the audio output modality is requested, this object contains data about the audio response from the model.
-     * Learn more.
+     * If the audio output modality is requested, this object contains data about the audio response
+     * from the model. Learn more.
      */
-    val audio: ChatCompletionResponseMessageAudio? = null
+    val audio: ChatCompletionResponseMessageAudio? = null,
 ) : SdkResource()
 
-/**
- * The role of the author of this message.
- */
+/** The role of the author of this message. */
 enum class ChatCompletionResponseMessageRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -342,85 +276,79 @@ enum class ChatCompletionResponseMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A partial audio response. Audio chunks may carry an ID, base64 data, or transcript text; the final audio update
- * contains only its expiry timestamp.
+ * A partial audio response. Audio chunks may carry an ID, base64 data, or transcript text; the
+ * final audio update contains only its expiry timestamp.
  */
 data class ChatCompletionStreamResponseDeltaAudio(
-    /**
-     * Unique identifier for this audio response.
-     */
+    /** Unique identifier for this audio response. */
     val id: String? = null,
     /**
-     * The Unix timestamp (in seconds) for when this audio response will no longer be accessible on the server for use
-     * in multi-turn conversations.
+     * The Unix timestamp (in seconds) for when this audio response will no longer be accessible on
+     * the server for use in multi-turn conversations.
      */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
     /**
      * Base64 encoded audio bytes generated by the model, in the format specified in the request.
      */
     val data: String? = null,
-    /**
-     * Transcript text from this audio chunk.
-     */
-    val transcript: String? = null
+    /** Transcript text from this audio chunk. */
+    val transcript: String? = null,
 ) : SdkResource()
 
 /**
- * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated by
- * the model.
+ * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be
+ * called, as generated by the model.
  */
 data class ChatCompletionStreamResponseDeltaFunctionCall(
     /**
-     * The arguments to call the function with, as generated by the model in JSON format. Note that the model does not
-     * always generate valid JSON, and may hallucinate parameters not defined by your function schema. Validate the
-     * arguments in your code before calling your function.
+     * The arguments to call the function with, as generated by the model in JSON format. Note that
+     * the model does not always generate valid JSON, and may hallucinate parameters not defined by
+     * your function schema. Validate the arguments in your code before calling your function.
      */
     val arguments: String? = null,
-    /**
-     * The name of the function to call.
-     */
-    val name: String? = null
+    /** The name of the function to call. */
+    val name: String? = null,
 ) : SdkResource()
 
 /**
- * A chat completion delta generated by streamed model responses. Streamed audio can arrive in partial updates with an
- * ID, base64 data, or transcript text. The final audio update contains only its expiry timestamp.
+ * A chat completion delta generated by streamed model responses. Streamed audio can arrive in
+ * partial updates with an ID, base64 data, or transcript text. The final audio update contains only
+ * its expiry timestamp.
  */
 data class ChatCompletionStreamResponseDelta(
     /**
-     * A partial audio response. Audio chunks may carry an ID, base64 data, or transcript text; the final audio update
-     * contains only its expiry timestamp.
+     * A partial audio response. Audio chunks may carry an ID, base64 data, or transcript text; the
+     * final audio update contains only its expiry timestamp.
      */
     val audio: ChatCompletionStreamResponseDeltaAudio? = null,
     val content: String? = null,
     /**
-     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated
-     * by the model.
+     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be
+     * called, as generated by the model.
      */
-    @JsonProperty("function_call") val functionCall: ChatCompletionStreamResponseDeltaFunctionCall? = null,
+    @JsonProperty("function_call")
+    val functionCall: ChatCompletionStreamResponseDeltaFunctionCall? = null,
     @JsonProperty("tool_calls") val toolCalls: List<ChatCompletionMessageToolCallChunk>? = null,
-    /**
-     * The role of the author of this message.
-     */
+    /** The role of the author of this message. */
     val role: ChatCompletionStreamResponseDeltaRoleEnum? = null,
-    val refusal: String? = null
+    val refusal: String? = null,
 ) : SdkResource()
 
-/**
- * The role of the author of this message.
- */
-class ChatCompletionStreamResponseDeltaRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role of the author of this message. */
+class ChatCompletionStreamResponseDeltaRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ChatCompletionStreamResponseDeltaRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -432,57 +360,57 @@ class ChatCompletionStreamResponseDeltaRoleEnum private constructor(
         @JvmField val TOOL = ChatCompletionStreamResponseDeltaRoleEnum("tool")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChatCompletionStreamResponseDeltaRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChatCompletionStreamResponseDeltaRoleEnum(value)
     }
 }
 
 data class ChatCompletionTokenLogprobTopLogprobsItem(
-    /**
-     * The token.
-     */
+    /** The token. */
     val token: String,
     /**
-     * The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0`
-     * is used to signify that the token is very unlikely.
+     * The log probability of this token, if it is within the top 20 most likely tokens. Otherwise,
+     * the value `-9999.0` is used to signify that the token is very unlikely.
      */
     val logprob: Double,
     /**
-     * A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters
-     * are represented by multiple tokens and their byte representations must be combined to generate the correct text
-     * representation. Can be `null` if there is no bytes representation for the token.
+     * A list of integers representing the UTF-8 bytes representation of the token. Useful in
+     * instances where characters are represented by multiple tokens and their byte representations
+     * must be combined to generate the correct text representation. Can be `null` if there is no
+     * bytes representation for the token.
      */
-    @get:JsonInclude val bytes: List<Long>?
+    @get:JsonInclude val bytes: List<Long>?,
 ) : SdkResource()
 
 data class ChatCompletionTokenLogprob(
-    /**
-     * The token.
-     */
+    /** The token. */
     val token: String,
     /**
-     * The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0`
-     * is used to signify that the token is very unlikely.
+     * The log probability of this token, if it is within the top 20 most likely tokens. Otherwise,
+     * the value `-9999.0` is used to signify that the token is very unlikely.
      */
     val logprob: Double,
     /**
-     * A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters
-     * are represented by multiple tokens and their byte representations must be combined to generate the correct text
-     * representation. Can be `null` if there is no bytes representation for the token.
+     * A list of integers representing the UTF-8 bytes representation of the token. Useful in
+     * instances where characters are represented by multiple tokens and their byte representations
+     * must be combined to generate the correct text representation. Can be `null` if there is no
+     * bytes representation for the token.
      */
     @get:JsonInclude val bytes: List<Long>?,
     /**
-     * List of the most likely tokens and their log probability, at this token position. The number of entries may be
-     * fewer than the requested `top_logprobs`.
+     * List of the most likely tokens and their log probability, at this token position. The number
+     * of entries may be fewer than the requested `top_logprobs`.
      */
-    @JsonProperty("top_logprobs") val topLogprobs: List<ChatCompletionTokenLogprobTopLogprobsItem>
+    @JsonProperty("top_logprobs") val topLogprobs: List<ChatCompletionTokenLogprobTopLogprobsItem>,
 ) : SdkResource()
 
 /**
- * Controls which (if any) tool is called by the model. `none` means the model will not call any tool and instead
- * generates a message. `auto` means the model can pick between generating a message or calling one or more tools.
- * `required` means the model must call one or more tools. Specifying a particular tool via `{"type": "function",
- * "function": {"name": "my_function"}}` forces the model to call that tool. `none` is the default when no tools are
- * present. `auto` is the default…
+ * Controls which (if any) tool is called by the model. `none` means the model will not call any
+ * tool and instead generates a message. `auto` means the model can pick between generating a
+ * message or calling one or more tools. `required` means the model must call one or more tools.
+ * Specifying a particular tool via `{"type": "function", "function": {"name": "my_function"}}`
+ * forces the model to call that tool. `none` is the default when no tools are present. `auto` is
+ * the default…
  */
 @JsonDeserialize(using = ChatCompletionToolChoiceOption.Deserializer::class)
 sealed interface ChatCompletionToolChoiceOption {
@@ -494,42 +422,51 @@ sealed interface ChatCompletionToolChoiceOption {
         ): ChatCompletionToolChoiceOption {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ChatCompletionToolChoiceOption>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "allowed_tools" -> ChatCompletionAllowedToolsChoice::class.java
-                "function" -> ChatCompletionNamedToolChoice::class.java
-                "custom" -> ChatCompletionNamedToolChoiceCustom::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out ChatCompletionToolChoiceOption>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "allowed_tools" -> ChatCompletionAllowedToolsChoice::class.java
+                    "function" -> ChatCompletionNamedToolChoice::class.java
+                    "custom" -> ChatCompletionNamedToolChoiceCustom::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ChatCompletionToolChoiceOption>> = listOf(
-                ChatCompletionAllowedToolsChoice::class.java,
-                ChatCompletionNamedToolChoice::class.java,
-                ChatCompletionNamedToolChoiceCustom::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ChatCompletionToolChoiceOption>> =
+                listOf(
+                    ChatCompletionAllowedToolsChoice::class.java,
+                    ChatCompletionNamedToolChoice::class.java,
+                    ChatCompletionNamedToolChoiceCustom::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
                 else -> Unknown(node)
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ChatCompletionToolChoiceOption
 
     companion object {
         fun of(value: String): ChatCompletionToolChoiceOption = StringValue(value)
     }
 
-    /** A [ChatCompletionToolChoiceOption] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ChatCompletionToolChoiceOption {
+    /**
+     * A [ChatCompletionToolChoiceOption] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ChatCompletionToolChoiceOption {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

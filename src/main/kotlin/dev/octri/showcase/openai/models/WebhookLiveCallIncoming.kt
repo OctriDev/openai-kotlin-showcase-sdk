@@ -8,74 +8,56 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A header from the SIP Invite.
- */
+/** A header from the SIP Invite. */
 data class WebhookLiveCallIncomingDataSipHeadersItem(
-    /**
-     * Name of the SIP Header.
-     */
+    /** Name of the SIP Header. */
     val name: String,
-    /**
-     * Value of the SIP Header.
-     */
-    val value: String
+    /** Value of the SIP Header. */
+    val value: String,
 ) : SdkResource()
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookLiveCallIncomingData(
     /**
-     * The `live_...` ID of the pending SIP session. Pass this value unchanged to Live call controls and sideband
-     * connections. The corresponding `realtime.call.incoming` event uses a separate `rtc_...` call ID.
+     * The `live_...` ID of the pending SIP session. Pass this value unchanged to Live call controls
+     * and sideband connections. The corresponding `realtime.call.incoming` event uses a separate
+     * `rtc_...` call ID.
      */
     @JsonProperty("session_id") val sessionId: String,
     /**
-     * Headers from the SIP INVITE, excluding SIP authorization headers. Retained names, values, repeated entries, and
-     * order are preserved. Treat these values as untrusted call metadata.
+     * Headers from the SIP INVITE, excluding SIP authorization headers. Retained names, values,
+     * repeated entries, and order are preserved. Treat these values as untrusted call metadata.
      */
     @JsonProperty("sip_headers") val sipHeaders: List<WebhookLiveCallIncomingDataSipHeadersItem>,
     /**
-     * Media protection selected on the SIP leg during SDP negotiation. `srtp` indicates SRTP; `rtp` indicates
-     * unencrypted RTP. Omitted when unknown. This does not describe SIP signaling security or confirm that media has
-     * flowed. Clients should handle unrecognized values as unknown.
+     * Media protection selected on the SIP leg during SDP negotiation. `srtp` indicates SRTP; `rtp`
+     * indicates unencrypted RTP. Omitted when unknown. This does not describe SIP signaling
+     * security or confirm that media has flowed. Clients should handle unrecognized values as
+     * unknown.
      */
-    @JsonProperty("sip_media_security") val sipMediaSecurity: String? = null
+    @JsonProperty("sip_media_security") val sipMediaSecurity: String? = null,
 ) : SdkResource()
 
 /**
- * Deprecated: use `live.transport.incoming`. Retained for existing subscriptions during migration; new subscriptions to
- * this event are not allowed. Sent when an incoming API SIP session is available for Live acceptance. The same pending
- * session can also emit `realtime.call.incoming`; the first successful Realtime or Live accept endpoint selects the
- * runtime surface.
+ * Deprecated: use `live.transport.incoming`. Retained for existing subscriptions during migration;
+ * new subscriptions to this event are not allowed. Sent when an incoming API SIP session is
+ * available for Live acceptance. The same pending session can also emit `realtime.call.incoming`;
+ * the first successful Realtime or Live accept endpoint selects the runtime surface.
  */
 data class WebhookLiveCallIncoming(
-    /**
-     * The Unix timestamp (in seconds) of when the event was created.
-     */
+    /** The Unix timestamp (in seconds) of when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookLiveCallIncomingData,
-    /**
-     * The type of the event. Always `live.call.incoming`.
-     */
+    /** The type of the event. Always `live.call.incoming`. */
     val type: WebhookLiveCallIncomingTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookLiveCallIncomingObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookLiveCallIncomingObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `live.call.incoming`.
- */
+/** The type of the event. Always `live.call.incoming`. */
 enum class WebhookLiveCallIncomingTypeEnum(@JsonValue val value: String) {
     LIVE_CALL_INCOMING("live.call.incoming");
 
@@ -84,14 +66,13 @@ enum class WebhookLiveCallIncomingTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookLiveCallIncomingObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -100,7 +81,8 @@ enum class WebhookLiveCallIncomingObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

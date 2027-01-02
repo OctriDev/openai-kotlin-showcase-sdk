@@ -17,17 +17,14 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveContainerNetworkPolicyDisabledParam(
-    /**
-     * Disable outbound network access. Always `disabled`.
-     */
+    /** Disable outbound network access. Always `disabled`. */
     val type: LiveContainerNetworkPolicyDisabledParamTypeEnum
 ) : SdkResource(), LiveHostedShellContainerAutoParamNetworkPolicy
 
-/**
- * Disable outbound network access. Always `disabled`.
- */
+/** Disable outbound network access. Always `disabled`. */
 enum class LiveContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -36,26 +33,22 @@ enum class LiveContainerNetworkPolicyDisabledParamTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveContainerReferenceParam(
-    /**
-     * References a container created with the /v1/containers endpoint
-     */
+    /** References a container created with the /v1/containers endpoint */
     val type: LiveContainerReferenceParamTypeEnum,
-    /**
-     * The ID of the referenced container.
-     */
-    @JsonProperty("container_id") val containerId: String
+    /** The ID of the referenced container. */
+    @JsonProperty("container_id") val containerId: String,
 ) : SdkResource(), LiveHostedShellToolInputParamEnvironment
 
-/**
- * References a container created with the /v1/containers endpoint
- */
+/** References a container created with the /v1/containers endpoint */
 enum class LiveContainerReferenceParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_REFERENCE("container_reference");
 
@@ -64,43 +57,41 @@ enum class LiveContainerReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveHostedShellContainerAutoParam(
-    /**
-     * Automatically creates a container for this request
-     */
+    /** Automatically creates a container for this request */
     val type: LiveHostedShellContainerAutoParamTypeEnum,
-    /**
-     * An optional list of uploaded files to make available to your code.
-     */
+    /** An optional list of uploaded files to make available to your code. */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     @JsonProperty("memory_limit") val memoryLimit: LiveContainerMemoryLimit? = null,
+    /** Network access policy for the container. */
+    @JsonProperty("network_policy")
+    val networkPolicy: LiveHostedShellContainerAutoParamNetworkPolicy? = null,
     /**
-     * Network access policy for the container.
-     */
-    @JsonProperty("network_policy") val networkPolicy: LiveHostedShellContainerAutoParamNetworkPolicy? = null,
-    /**
-     * An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP
-     * data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks.
-     * Skill references do not count toward these limits.
+     * An optional list of skills referenced by id or inline data. Across all inline skills in this
+     * list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most
+     * 70,254,592 characters, including line breaks. Skill references do not count toward these
+     * limits.
      */
     val skills: List<LiveHostedShellContainerAutoParamSkillsItem>? = null,
-    /** The fields to send as null, such as `LiveHostedShellContainerAutoParam::fileIds`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `LiveHostedShellContainerAutoParam::fileIds`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveHostedShellContainerAutoParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveHostedShellContainerAutoParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveHostedShellToolInputParamEnvironment {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Automatically creates a container for this request
- */
+/** Automatically creates a container for this request */
 enum class LiveHostedShellContainerAutoParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_AUTO("container_auto");
 
@@ -109,16 +100,18 @@ enum class LiveHostedShellContainerAutoParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveContainerMemoryLimit private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveContainerMemoryLimit && value == other.value
+class LiveContainerMemoryLimit private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveContainerMemoryLimit && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -129,33 +122,38 @@ class LiveContainerMemoryLimit private constructor(
         @JvmField val V64G = LiveContainerMemoryLimit("64g")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveContainerMemoryLimit(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveContainerMemoryLimit(value)
     }
 }
 
-/**
- * Network access policy for the container.
- */
+/** Network access policy for the container. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveHostedShellContainerAutoParamNetworkPolicy.Unknown::class
+    defaultImpl = LiveHostedShellContainerAutoParamNetworkPolicy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveContainerNetworkPolicyDisabledParam::class, name = "disabled"),
-    JsonSubTypes.Type(value = LiveHostedShellNetworkPolicyAllowlistParam::class, name = "allowlist")
+    JsonSubTypes.Type(
+        value = LiveHostedShellNetworkPolicyAllowlistParam::class,
+        name = "allowlist",
+    ),
 )
 sealed interface LiveHostedShellContainerAutoParamNetworkPolicy {
     /**
-     * A [LiveHostedShellContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received.
+     * A [LiveHostedShellContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveHostedShellContainerAutoParamNetworkPolicy {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveHostedShellContainerAutoParamNetworkPolicy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -163,40 +161,38 @@ sealed interface LiveHostedShellContainerAutoParamNetworkPolicy {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveHostedShellContainerAutoParamSkillsItem.Unknown::class
+    defaultImpl = LiveHostedShellContainerAutoParamSkillsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveSkillReferenceParam::class, name = "skill_reference"),
-    JsonSubTypes.Type(value = LiveInlineSkillParam::class, name = "inline")
+    JsonSubTypes.Type(value = LiveInlineSkillParam::class, name = "inline"),
 )
 sealed interface LiveHostedShellContainerAutoParamSkillsItem {
     /**
-     * A [LiveHostedShellContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [LiveHostedShellContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveHostedShellContainerAutoParamSkillsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveHostedShellContainerAutoParamSkillsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveHostedShellNetworkPolicyAllowlistParam(
-    /**
-     * Allow outbound network access only to specified domains. Always `allowlist`.
-     */
+    /** Allow outbound network access only to specified domains. Always `allowlist`. */
     val type: LiveHostedShellNetworkPolicyAllowlistParamTypeEnum,
-    /**
-     * A list of allowed domains when type is `allowlist`.
-     */
-    @JsonProperty("allowed_domains") val allowedDomains: List<String>
+    /** A list of allowed domains when type is `allowlist`. */
+    @JsonProperty("allowed_domains") val allowedDomains: List<String>,
 ) : SdkResource(), LiveHostedShellContainerAutoParamNetworkPolicy
 
-/**
- * Allow outbound network access only to specified domains. Always `allowlist`.
- */
+/** Allow outbound network access only to specified domains. Always `allowlist`. */
 enum class LiveHostedShellNetworkPolicyAllowlistParamTypeEnum(@JsonValue val value: String) {
     ALLOWLIST("allowlist");
 
@@ -205,8 +201,9 @@ enum class LiveHostedShellNetworkPolicyAllowlistParamTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -214,47 +211,43 @@ enum class LiveHostedShellNetworkPolicyAllowlistParamTypeEnum(@JsonValue val val
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveHostedShellToolInputParamEnvironment.Unknown::class
+    defaultImpl = LiveHostedShellToolInputParamEnvironment.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveHostedShellContainerAutoParam::class, name = "container_auto"),
     JsonSubTypes.Type(value = LiveContainerReferenceParam::class, name = "container_reference"),
-    JsonSubTypes.Type(value = LiveLocalEnvironmentParam::class, name = "local")
+    JsonSubTypes.Type(value = LiveLocalEnvironmentParam::class, name = "local"),
 )
 sealed interface LiveHostedShellToolInputParamEnvironment {
-    /** A [LiveHostedShellToolInputParamEnvironment] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveHostedShellToolInputParamEnvironment {
+    /**
+     * A [LiveHostedShellToolInputParamEnvironment] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveHostedShellToolInputParamEnvironment {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInlineSkillParam(
-    /**
-     * Defines an inline skill for this request.
-     */
+    /** Defines an inline skill for this request. */
     val type: LiveInlineSkillParamTypeEnum,
-    /**
-     * The name of the skill.
-     */
+    /** The name of the skill. */
     val name: String,
-    /**
-     * The description of the skill.
-     */
+    /** The description of the skill. */
     val description: String,
-    /**
-     * Inline skill payload
-     */
-    val source: LiveInlineSkillSourceParam
+    /** Inline skill payload */
+    val source: LiveInlineSkillSourceParam,
 ) : SdkResource(), LiveHostedShellContainerAutoParamSkillsItem
 
-/**
- * Defines an inline skill for this request.
- */
+/** Defines an inline skill for this request. */
 enum class LiveInlineSkillParamTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -263,32 +256,29 @@ enum class LiveInlineSkillParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveLocalEnvironmentParam(
-    /**
-     * Use a local computer environment.
-     */
+    /** Use a local computer environment. */
     val type: LiveLocalEnvironmentParamTypeEnum,
-    /**
-     * An optional list of skills.
-     */
+    /** An optional list of skills. */
     val skills: List<LiveLocalSkillParam>? = null,
-    /** The fields to send as null, such as `LiveLocalEnvironmentParam::skills`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveLocalEnvironmentParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `LiveLocalEnvironmentParam::skills`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveLocalEnvironmentParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveHostedShellToolInputParamEnvironment {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Use a local computer environment.
- */
+/** Use a local computer environment. */
 enum class LiveLocalEnvironmentParamTypeEnum(@JsonValue val value: String) {
     LOCAL("local");
 
@@ -297,33 +287,30 @@ enum class LiveLocalEnvironmentParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSkillReferenceParam(
-    /**
-     * References a skill created with the /v1/skills endpoint.
-     */
+    /** References a skill created with the /v1/skills endpoint. */
     val type: LiveSkillReferenceParamTypeEnum,
-    /**
-     * The ID of the referenced skill.
-     */
+    /** The ID of the referenced skill. */
     @JsonProperty("skill_id") val skillId: String,
     val version: String? = null,
-    /** The fields to send as null, such as `LiveSkillReferenceParam::version`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveSkillReferenceParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `LiveSkillReferenceParam::version`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveSkillReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveHostedShellContainerAutoParamSkillsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * References a skill created with the /v1/skills endpoint.
- */
+/** References a skill created with the /v1/skills endpoint. */
 enum class LiveSkillReferenceParamTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -332,7 +319,8 @@ enum class LiveSkillReferenceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

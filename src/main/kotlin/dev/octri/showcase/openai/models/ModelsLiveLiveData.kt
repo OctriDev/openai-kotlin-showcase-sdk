@@ -17,28 +17,28 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Control which Live events an untrusted WebRTC frontend can send and receive over its data channel. These restrictions
- * do not apply to trusted sideband connections.
+ * Control which Live events an untrusted WebRTC frontend can send and receive over its data
+ * channel. These restrictions do not apply to trusted sideband connections.
  */
 data class LiveDataChannelConfigParam(
     /**
-     * Client event types that the frontend data channel may send. Use 'all' to allow every client event; an empty array
-     * allows none. Omission preserves the existing allow-all behavior.
+     * Client event types that the frontend data channel may send. Use 'all' to allow every client
+     * event; an empty array allows none. Omission preserves the existing allow-all behavior.
      */
     @JsonProperty("allowed_client_events") val allowedClientEvents: List<String>? = null,
     /**
-     * Server events that may be sent to the frontend data channel. Use 'all' to allow every server event; an empty
-     * array allows none. Omission preserves the existing allow-all behavior. Responses events use an object with type
-     * 'response.event' and a response_event selector.
+     * Server events that may be sent to the frontend data channel. Use 'all' to allow every server
+     * event; an empty array allows none. Omission preserves the existing allow-all behavior.
+     * Responses events use an object with type 'response.event' and a response_event selector.
      */
     @JsonProperty("allowed_server_events")
-    val allowedServerEvents: LiveDataChannelConfigParamAllowedServerEvents? = null
+    val allowedServerEvents: LiveDataChannelConfigParamAllowedServerEvents? = null,
 ) : SdkResource()
 
 /**
- * Server events that may be sent to the frontend data channel. Use 'all' to allow every server event; an empty array
- * allows none. Omission preserves the existing allow-all behavior. Responses events use an object with type
- * 'response.event' and a response_event selector.
+ * Server events that may be sent to the frontend data channel. Use 'all' to allow every server
+ * event; an empty array allows none. Omission preserves the existing allow-all behavior. Responses
+ * events use an object with type 'response.event' and a response_event selector.
  */
 @JsonDeserialize(using = LiveDataChannelConfigParamAllowedServerEvents.Deserializer::class)
 sealed interface LiveDataChannelConfigParamAllowedServerEvents {
@@ -51,28 +51,38 @@ sealed interface LiveDataChannelConfigParamAllowedServerEvents {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<LiveAllowedServerEventParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDataChannelConfigParamAllowedServerEvents::class.java,
-                    "no LiveDataChannelConfigParamAllowedServerEvents branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<LiveAllowedServerEventParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDataChannelConfigParamAllowedServerEvents::class.java,
+                        "no LiveDataChannelConfigParamAllowedServerEvents branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDataChannelConfigParamAllowedServerEvents
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDataChannelConfigParamAllowedServerEvents
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<LiveAllowedServerEventParam>
-    ) : LiveDataChannelConfigParamAllowedServerEvents
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<LiveAllowedServerEventParam>) :
+        LiveDataChannelConfigParamAllowedServerEvents
 
     companion object {
         fun of(value: String): LiveDataChannelConfigParamAllowedServerEvents = StringValue(value)
+
         fun of(
             value: List<LiveAllowedServerEventParam>
         ): LiveDataChannelConfigParamAllowedServerEvents = ListValue(value)

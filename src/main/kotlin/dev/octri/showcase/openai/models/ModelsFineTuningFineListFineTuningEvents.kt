@@ -8,43 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Fine-tuning job event object
- */
+/** Fine-tuning job event object */
 data class FineTuningJobEvent(
-    /**
-     * The object type, which is always "fine_tuning.job.event".
-     */
+    /** The object type, which is always "fine_tuning.job.event". */
     @JsonProperty("object") val `object`: FineTuningJobEventObjectEnum,
-    /**
-     * The object identifier.
-     */
+    /** The object identifier. */
     val id: String,
-    /**
-     * The Unix timestamp (in seconds) for when the fine-tuning job was created.
-     */
+    /** The Unix timestamp (in seconds) for when the fine-tuning job was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The log level of the event.
-     */
+    /** The log level of the event. */
     val level: FineTuningJobEventLevelEnum,
-    /**
-     * The message of the event.
-     */
+    /** The message of the event. */
     val message: String,
-    /**
-     * The type of event.
-     */
+    /** The type of event. */
     val type: FineTuningJobEventTypeEnum? = null,
-    /**
-     * The data associated with the event.
-     */
-    val data: Map<String, Any>? = null
+    /** The data associated with the event. */
+    val data: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always "fine_tuning.job.event".
- */
+/** The object type, which is always "fine_tuning.job.event". */
 enum class FineTuningJobEventObjectEnum(@JsonValue val value: String) {
     FINE_TUNING_JOB_EVENT("fine_tuning.job.event");
 
@@ -53,19 +35,19 @@ enum class FineTuningJobEventObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The log level of the event.
- */
-class FineTuningJobEventLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FineTuningJobEventLevelEnum && value == other.value
+/** The log level of the event. */
+class FineTuningJobEventLevelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FineTuningJobEventLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,18 +57,18 @@ class FineTuningJobEventLevelEnum private constructor(
         @JvmField val ERROR = FineTuningJobEventLevelEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FineTuningJobEventLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FineTuningJobEventLevelEnum(value)
     }
 }
 
-/**
- * The type of event.
- */
-class FineTuningJobEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FineTuningJobEventTypeEnum && value == other.value
+/** The type of event. */
+class FineTuningJobEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FineTuningJobEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,6 +77,7 @@ class FineTuningJobEventTypeEnum private constructor(
         @JvmField val METRICS = FineTuningJobEventTypeEnum("metrics")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FineTuningJobEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FineTuningJobEventTypeEnum(value)
     }
 }

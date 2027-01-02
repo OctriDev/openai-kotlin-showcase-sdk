@@ -24,14 +24,15 @@ import kotlinx.coroutines.flow.Flow
 
 class FineTuningNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Runs a grader against a model sample and dataset item. Supply a grader definition and `model_sample` to evaluate
-     * the sample. This operation is closing down and will be removed on December 15, 2026.
+     * Runs a grader against a model sample and dataset item. Supply a grader definition and
+     * `model_sample` to evaluate the sample. This operation is closing down and will be removed on
+     * December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Run a grader.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Run a grader.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -39,42 +40,52 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         grader: RunGraderRequestGrader,
         modelSample: String,
         item: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunGraderResponse {
-        return dev.octri.showcase.openai.methods.FineTuning.runGrader(clientConfig, grader, modelSample, item, options)
+        return dev.octri.showcase.openai.methods.FineTuning.runGrader(
+            clientConfig,
+            grader,
+            modelSample,
+            item,
+            options,
+        )
     }
 
     /**
-     * Validates a grader definition before you use it in a fine-tuning workflow. Supply the grader configuration to
-     * check that it is valid. This operation is closing down and will be removed on December 15, 2026.
+     * Validates a grader definition before you use it in a fine-tuning workflow. Supply the grader
+     * configuration to check that it is valid. This operation is closing down and will be removed
+     * on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Validate a grader.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Validate a grader.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun validateGrader(
         grader: ValidateGraderRequestGrader,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ValidateGraderResponse {
-        return dev.octri.showcase.openai.methods.FineTuning.validateGrader(clientConfig, grader, options)
+        return dev.octri.showcase.openai.methods.FineTuning.validateGrader(
+            clientConfig,
+            grader,
+            options,
+        )
     }
 
     /**
-     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
-     * pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
-     * down and will be removed on December 15, 2026.
+     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the
+     * checkpoint ID and pagination parameters to retrieve permission records; an admin API key is
+     * required. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This endpoint
-     * requires an admin API key. Organization owners can use this endpoint to view all permissions for a fine-tuned
-     * model checkpoint.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. **NOTE:** This endpoint requires an admin API key. Organization owners can use this
+     * endpoint to view all permissions for a fine-tuned model checkpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -84,7 +95,7 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListFineTuningCheckpointPermissionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFineTuningCheckpointPermissionResponse {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningCheckpointPermissions(
             clientConfig,
@@ -93,22 +104,21 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             after,
             limit,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
-     * pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
-     * down and will be removed on December 15, 2026.
+     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the
+     * checkpoint ID and pagination parameters to retrieve permission records; an admin API key is
+     * required. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This endpoint
-     * requires an admin API key. Organization owners can use this endpoint to view all permissions for a fine-tuned
-     * model checkpoint.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. **NOTE:** This endpoint requires an admin API key. Organization owners can use this
+     * endpoint to view all permissions for a fine-tuned model checkpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -118,31 +128,31 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListFineTuningCheckpointPermissionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<FineTuningCheckpointPermission> {
-        return dev.octri.showcase.openai.methods.FineTuning.listFineTuningCheckpointPermissionsPaginated(
-            clientConfig,
-            fineTunedModelCheckpoint,
-            projectId,
-            after,
-            limit,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.FineTuning
+            .listFineTuningCheckpointPermissionsPaginated(
+                clientConfig,
+                fineTunedModelCheckpoint,
+                projectId,
+                after,
+                limit,
+                order,
+                options,
+            )
     }
 
     /**
-     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
-     * pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
-     * down and will be removed on December 15, 2026.
+     * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the
+     * checkpoint ID and pagination parameters to retrieve permission records; an admin API key is
+     * required. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This endpoint
-     * requires an admin API key. Organization owners can use this endpoint to view all permissions for a fine-tuned
-     * model checkpoint.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. **NOTE:** This endpoint requires an admin API key. Organization owners can use this
+     * endpoint to view all permissions for a fine-tuned model checkpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -152,101 +162,104 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         order: ListFineTuningCheckpointPermissionsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListFineTuningCheckpointPermissionResponse, FineTuningCheckpointPermission>> {
-        return dev.octri.showcase.openai.methods.FineTuning.listFineTuningCheckpointPermissionsPages(
-            clientConfig,
-            fineTunedModelCheckpoint,
-            projectId,
-            after,
-            limit,
-            order,
-            options
-        )
+        return dev.octri.showcase.openai.methods.FineTuning
+            .listFineTuningCheckpointPermissionsPages(
+                clientConfig,
+                fineTunedModelCheckpoint,
+                projectId,
+                after,
+                limit,
+                order,
+                options,
+            )
     }
 
     /**
-     * Creates checkpoint permissions that let organization owners share a fine-tuned model with other projects. Supply
-     * `project_ids` for the projects to grant access to, and authenticate with an admin API key. This operation is
-     * closing down and will be removed on December 15, 2026.
+     * Creates checkpoint permissions that let organization owners share a fine-tuned model with
+     * other projects. Supply `project_ids` for the projects to grant access to, and authenticate
+     * with an admin API key. This operation is closing down and will be removed on December
+     * 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** Calling this
-     * endpoint requires an admin API key. This enables organization owners to share fine-tuned models with other
-     * projects in their organization.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. **NOTE:** Calling this endpoint requires an admin API key. This enables organization
+     * owners to share fine-tuned models with other projects in their organization.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun createCheckpointPermission(
         fineTunedModelCheckpoint: String,
         projectIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFineTuningCheckpointPermissionResponse {
         return dev.octri.showcase.openai.methods.FineTuning.createFineTuningCheckpointPermission(
             clientConfig,
             fineTunedModelCheckpoint,
             projectIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a permission for a fine-tuned model checkpoint. Identify the checkpoint and the permission with
-     * `fine_tuned_model_checkpoint` and `permission_id`, and authenticate with an admin API key. This operation is
-     * closing down and will be removed on December 15, 2026.
+     * Deletes a permission for a fine-tuned model checkpoint. Identify the checkpoint and the
+     * permission with `fine_tuned_model_checkpoint` and `permission_id`, and authenticate with an
+     * admin API key. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This endpoint
-     * requires an admin API key. Organization owners can use this endpoint to delete a permission for a fine-tuned
-     * model checkpoint.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. **NOTE:** This endpoint requires an admin API key. Organization owners can use this
+     * endpoint to delete a permission for a fine-tuned model checkpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteCheckpointPermission(
         fineTunedModelCheckpoint: String,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteFineTuningCheckpointPermissionResponse {
         return dev.octri.showcase.openai.methods.FineTuning.deleteFineTuningCheckpointPermission(
             clientConfig,
             fineTunedModelCheckpoint,
             permissionId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates and queues a fine-tuning job to train a model on a dataset. Provide `model` and `training_file`, and
-     * configure the training method with `method` or the deprecated `hyperparameters` field. This operation is closing
-     * down and will be removed on December 15, 2026.
+     * Creates and queues a fine-tuning job to train a model on a dataset. Provide `model` and
+     * `training_file`, and configure the training method with `method` or the deprecated
+     * `hyperparameters` field. This operation is closing down and will be removed on December
+     * 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Creates a fine-tuning job
-     * which begins the process of creating a new model from a given dataset. Response includes details of the enqueued
-     * job including job status and the name of the fine-tuned models once complete. Learn more about fine-tuning
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Creates a fine-tuning job which begins the process of creating a new model from a
+     * given dataset. Response includes details of the enqueued job including job status and the
+     * name of the fine-tuned models once complete. Learn more about fine-tuning
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun createJob(
         model: String,
         trainingFile: String,
-        hyperparameters: dev.octri.showcase.openai.methods.FineTuning.CreateFineTuningJobRequestHyperparameters? = null,
+        hyperparameters:
+            dev.octri.showcase.openai.methods.FineTuning.CreateFineTuningJobRequestHyperparameters? =
+            null,
         suffix: String? = null,
         validationFile: String? = null,
         integrations: List<Map<String, Any>>? = null,
         seed: Long? = null,
         method: FineTuneMethod? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FineTuningJob {
         return dev.octri.showcase.openai.methods.FineTuning.createFineTuningJob(
             clientConfig,
@@ -259,21 +272,20 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             seed,
             method,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a previous result, `limit` to
-     * control the number of jobs, and `metadata` to filter by metadata values. This operation is closing down and will
-     * be removed on December 15, 2026.
+     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a
+     * previous result, `limit` to control the number of jobs, and `metadata` to filter by metadata
+     * values. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List your organization's
-     * fine-tuning jobs
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List your organization's fine-tuning jobs
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -281,28 +293,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListPaginatedFineTuningJobsResponse {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobs(
             clientConfig,
             after,
             limit,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a previous result, `limit` to
-     * control the number of jobs, and `metadata` to filter by metadata values. This operation is closing down and will
-     * be removed on December 15, 2026.
+     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a
+     * previous result, `limit` to control the number of jobs, and `metadata` to filter by metadata
+     * values. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List your organization's
-     * fine-tuning jobs
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List your organization's fine-tuning jobs
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -310,28 +321,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<FineTuningJob> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobsPaginated(
             clientConfig,
             after,
             limit,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a previous result, `limit` to
-     * control the number of jobs, and `metadata` to filter by metadata values. This operation is closing down and will
-     * be removed on December 15, 2026.
+     * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a
+     * previous result, `limit` to control the number of jobs, and `metadata` to filter by metadata
+     * values. This operation is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List your organization's
-     * fine-tuning jobs
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List your organization's fine-tuning jobs
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -339,66 +349,72 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         after: String? = null,
         limit: Long? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListPaginatedFineTuningJobsResponse, FineTuningJob>> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobsPages(
             clientConfig,
             after,
             limit,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details and current status of a fine-tuning job. Supply `fine_tuning_job_id` to identify the job
-     * whose configuration and results you need. This operation is closing down and will be removed on December 15, 2026.
+     * Retrieves the details and current status of a fine-tuning job. Supply `fine_tuning_job_id` to
+     * identify the job whose configuration and results you need. This operation is closing down and
+     * will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Get info about a fine-tuning
-     * job. Learn more about fine-tuning
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Get info about a fine-tuning job. Learn more about fine-tuning
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun retrieveJob(fineTuningJobId: String, options: RequestOptions? = null): FineTuningJob {
+    suspend fun retrieveJob(
+        fineTuningJobId: String,
+        options: RequestOptions? = null,
+    ): FineTuningJob {
         return dev.octri.showcase.openai.methods.FineTuning.retrieveFineTuningJob(
             clientConfig,
             fineTuningJobId,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a fine-tuning job immediately. Supply `fine_tuning_job_id` to identify the job to cancel; the job must be
-     * in a state that allows cancellation. This operation is closing down and will be removed on December 15, 2026.
+     * Cancels a fine-tuning job immediately. Supply `fine_tuning_job_id` to identify the job to
+     * cancel; the job must be in a state that allows cancellation. This operation is closing down
+     * and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Immediately cancel a
-     * fine-tune job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Immediately cancel a fine-tune job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun cancelJob(fineTuningJobId: String, options: RequestOptions? = null): FineTuningJob {
-        return dev.octri.showcase.openai.methods.FineTuning.cancelFineTuningJob(clientConfig, fineTuningJobId, options)
+        return dev.octri.showcase.openai.methods.FineTuning.cancelFineTuningJob(
+            clientConfig,
+            fineTuningJobId,
+            options,
+        )
     }
 
     /**
-     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to page through its checkpoints. This operation is closing down and will be removed on
-     * December 15, 2026.
+     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to
+     * select the job, and use `after` and `limit` to page through its checkpoints. This operation
+     * is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List checkpoints for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List checkpoints for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -406,28 +422,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFineTuningJobCheckpointsResponse {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobCheckpoints(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to page through its checkpoints. This operation is closing down and will be removed on
-     * December 15, 2026.
+     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to
+     * select the job, and use `after` and `limit` to page through its checkpoints. This operation
+     * is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List checkpoints for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List checkpoints for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -435,28 +450,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<FineTuningJobCheckpoint> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobCheckpointsPaginated(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to page through its checkpoints. This operation is closing down and will be removed on
-     * December 15, 2026.
+     * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to
+     * select the job, and use `after` and `limit` to page through its checkpoints. This operation
+     * is closing down and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. List checkpoints for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. List checkpoints for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -464,28 +478,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobCheckpointsPages(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to retrieve events in pages. This operation is closing down and will be removed on December
-     * 15, 2026.
+     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the
+     * job, and use `after` and `limit` to retrieve events in pages. This operation is closing down
+     * and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Get status updates for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Get status updates for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -493,28 +506,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFineTuningJobEventsResponse {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningEvents(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to retrieve events in pages. This operation is closing down and will be removed on December
-     * 15, 2026.
+     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the
+     * job, and use `after` and `limit` to retrieve events in pages. This operation is closing down
+     * and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Get status updates for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Get status updates for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -522,28 +534,27 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<FineTuningJobEvent> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningEventsPaginated(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-     * `after` and `limit` to retrieve events in pages. This operation is closing down and will be removed on December
-     * 15, 2026.
+     * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the
+     * job, and use `after` and `limit` to retrieve events in pages. This operation is closing down
+     * and will be removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Get status updates for a
-     * fine-tuning job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Get status updates for a fine-tuning job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -551,63 +562,80 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
         fineTuningJobId: String,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListFineTuningJobEventsResponse, FineTuningJobEvent>> {
         return dev.octri.showcase.openai.methods.FineTuning.listFineTuningEventsPages(
             clientConfig,
             fineTuningJobId,
             after,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Pauses a fine-tuning job that supports pausing and is in a state that permits it. Supply `fine_tuning_job_id` to
-     * select the job to pause. This operation is closing down and will be removed on December 15, 2026.
+     * Pauses a fine-tuning job that supports pausing and is in a state that permits it. Supply
+     * `fine_tuning_job_id` to select the job to pause. This operation is closing down and will be
+     * removed on December 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Pause a fine-tune job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Pause a fine-tune job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun pauseJob(fineTuningJobId: String, options: RequestOptions? = null): FineTuningJob {
-        return dev.octri.showcase.openai.methods.FineTuning.pauseFineTuningJob(clientConfig, fineTuningJobId, options)
+        return dev.octri.showcase.openai.methods.FineTuning.pauseFineTuningJob(
+            clientConfig,
+            fineTuningJobId,
+            options,
+        )
     }
 
     /**
-     * Resumes a paused fine-tuning job that supports resuming. Supply `fine_tuning_job_id` to identify the job to
-     * resume. This operation is closing down and will be removed on December 15, 2026.
+     * Resumes a paused fine-tuning job that supports resuming. Supply `fine_tuning_job_id` to
+     * identify the job to resume. This operation is closing down and will be removed on December
+     * 15, 2026.
      *
-     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
-     * requests until their base model shuts down. See the fine-tuning deprecation notice. Resume a fine-tune job.
+     * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned
+     * models can serve requests until their base model shuts down. See the fine-tuning deprecation
+     * notice. Resume a fine-tune job.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun resumeJob(fineTuningJobId: String, options: RequestOptions? = null): FineTuningJob {
-        return dev.octri.showcase.openai.methods.FineTuning.resumeFineTuningJob(clientConfig, fineTuningJobId, options)
+        return dev.octri.showcase.openai.methods.FineTuning.resumeFineTuningJob(
+            clientConfig,
+            fineTuningJobId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FineTuningNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FineTuningNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Runs a grader against a model sample and dataset item. Supply a grader definition and `model_sample` to
-         * evaluate the sample. This operation is closing down and will be removed on December 15, 2026.
+         * Runs a grader against a model sample and dataset item. Supply a grader definition and
+         * `model_sample` to evaluate the sample. This operation is closing down and will be removed
+         * on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Run a grader.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Run a grader.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -615,52 +643,53 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             grader: RunGraderRequestGrader,
             modelSample: String,
             item: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RunGraderResponse> {
             return dev.octri.showcase.openai.methods.FineTuning.runGraderWithRawResponse(
                 clientConfig,
                 grader,
                 modelSample,
                 item,
-                options
+                options,
             )
         }
 
         /**
-         * Validates a grader definition before you use it in a fine-tuning workflow. Supply the grader configuration to
-         * check that it is valid. This operation is closing down and will be removed on December 15, 2026.
+         * Validates a grader definition before you use it in a fine-tuning workflow. Supply the
+         * grader configuration to check that it is valid. This operation is closing down and will
+         * be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Validate a grader.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Validate a grader.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun validateGrader(
             grader: ValidateGraderRequestGrader,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ValidateGraderResponse> {
             return dev.octri.showcase.openai.methods.FineTuning.validateGraderWithRawResponse(
                 clientConfig,
                 grader,
-                options
+                options,
             )
         }
 
         /**
-         * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID
-         * and pagination parameters to retrieve permission records; an admin API key is required. This operation is
-         * closing down and will be removed on December 15, 2026.
+         * Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use
+         * the checkpoint ID and pagination parameters to retrieve permission records; an admin API
+         * key is required. This operation is closing down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This
-         * endpoint requires an admin API key. Organization owners can use this endpoint to view all permissions for a
-         * fine-tuned model checkpoint.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. **NOTE:** This endpoint requires an admin API key.
+         * Organization owners can use this endpoint to view all permissions for a fine-tuned model
+         * checkpoint.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -670,95 +699,102 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             limit: Long? = null,
             order: ListFineTuningCheckpointPermissionsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListFineTuningCheckpointPermissionResponse> {
-            return dev.octri.showcase.openai.methods.FineTuning.listFineTuningCheckpointPermissionsWithRawResponse(
-                clientConfig,
-                fineTunedModelCheckpoint,
-                projectId,
-                after,
-                limit,
-                order,
-                options
-            )
+            return dev.octri.showcase.openai.methods.FineTuning
+                .listFineTuningCheckpointPermissionsWithRawResponse(
+                    clientConfig,
+                    fineTunedModelCheckpoint,
+                    projectId,
+                    after,
+                    limit,
+                    order,
+                    options,
+                )
         }
 
         /**
-         * Creates checkpoint permissions that let organization owners share a fine-tuned model with other projects.
-         * Supply `project_ids` for the projects to grant access to, and authenticate with an admin API key. This
-         * operation is closing down and will be removed on December 15, 2026.
+         * Creates checkpoint permissions that let organization owners share a fine-tuned model with
+         * other projects. Supply `project_ids` for the projects to grant access to, and
+         * authenticate with an admin API key. This operation is closing down and will be removed on
+         * December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** Calling
-         * this endpoint requires an admin API key. This enables organization owners to share fine-tuned models with
-         * other projects in their organization.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. **NOTE:** Calling this endpoint requires an admin API
+         * key. This enables organization owners to share fine-tuned models with other projects in
+         * their organization.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun createCheckpointPermission(
             fineTunedModelCheckpoint: String,
             projectIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListFineTuningCheckpointPermissionResponse> {
-            return dev.octri.showcase.openai.methods.FineTuning.createFineTuningCheckpointPermissionWithRawResponse(
-                clientConfig,
-                fineTunedModelCheckpoint,
-                projectIds,
-                options
-            )
+            return dev.octri.showcase.openai.methods.FineTuning
+                .createFineTuningCheckpointPermissionWithRawResponse(
+                    clientConfig,
+                    fineTunedModelCheckpoint,
+                    projectIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a permission for a fine-tuned model checkpoint. Identify the checkpoint and the permission with
-         * `fine_tuned_model_checkpoint` and `permission_id`, and authenticate with an admin API key. This operation is
-         * closing down and will be removed on December 15, 2026.
+         * Deletes a permission for a fine-tuned model checkpoint. Identify the checkpoint and the
+         * permission with `fine_tuned_model_checkpoint` and `permission_id`, and authenticate with
+         * an admin API key. This operation is closing down and will be removed on December
+         * 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. **NOTE:** This
-         * endpoint requires an admin API key. Organization owners can use this endpoint to delete a permission for a
-         * fine-tuned model checkpoint.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. **NOTE:** This endpoint requires an admin API key.
+         * Organization owners can use this endpoint to delete a permission for a fine-tuned model
+         * checkpoint.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun deleteCheckpointPermission(
             fineTunedModelCheckpoint: String,
             permissionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeleteFineTuningCheckpointPermissionResponse> {
-            return dev.octri.showcase.openai.methods.FineTuning.deleteFineTuningCheckpointPermissionWithRawResponse(
-                clientConfig,
-                fineTunedModelCheckpoint,
-                permissionId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.FineTuning
+                .deleteFineTuningCheckpointPermissionWithRawResponse(
+                    clientConfig,
+                    fineTunedModelCheckpoint,
+                    permissionId,
+                    options,
+                )
         }
 
         /**
-         * Creates and queues a fine-tuning job to train a model on a dataset. Provide `model` and `training_file`, and
-         * configure the training method with `method` or the deprecated `hyperparameters` field. This operation is
-         * closing down and will be removed on December 15, 2026.
+         * Creates and queues a fine-tuning job to train a model on a dataset. Provide `model` and
+         * `training_file`, and configure the training method with `method` or the deprecated
+         * `hyperparameters` field. This operation is closing down and will be removed on December
+         * 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Creates a
-         * fine-tuning job which begins the process of creating a new model from a given dataset. Response includes
-         * details of the enqueued job including job status and the name of the fine-tuned models once complete. Learn
-         * more about fine-tuning
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Creates a fine-tuning job which begins the process of
+         * creating a new model from a given dataset. Response includes details of the enqueued job
+         * including job status and the name of the fine-tuned models once complete. Learn more
+         * about fine-tuning
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun createJob(
             model: String,
             trainingFile: String,
-            hyperparameters: dev.octri.showcase.openai.methods.FineTuning.CreateFineTuningJobRequestHyperparameters? =
+            hyperparameters:
+                dev.octri.showcase.openai.methods.FineTuning.CreateFineTuningJobRequestHyperparameters? =
                 null,
             suffix: String? = null,
             validationFile: String? = null,
@@ -766,7 +802,7 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             seed: Long? = null,
             method: FineTuneMethod? = null,
             metadata: Metadata? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FineTuningJob> {
             return dev.octri.showcase.openai.methods.FineTuning.createFineTuningJobWithRawResponse(
                 clientConfig,
@@ -779,21 +815,20 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
                 seed,
                 method,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a previous result,
-         * `limit` to control the number of jobs, and `metadata` to filter by metadata values. This operation is closing
-         * down and will be removed on December 15, 2026.
+         * Lists fine-tuning jobs belonging to your organization. Use `after` to continue from a
+         * previous result, `limit` to control the number of jobs, and `metadata` to filter by
+         * metadata values. This operation is closing down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. List your
-         * organization's fine-tuning jobs
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. List your organization's fine-tuning jobs
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -801,72 +836,77 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             after: String? = null,
             limit: Long? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListPaginatedFineTuningJobsResponse> {
             return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobsWithRawResponse(
                 clientConfig,
                 after,
                 limit,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details and current status of a fine-tuning job. Supply `fine_tuning_job_id` to identify the
-         * job whose configuration and results you need. This operation is closing down and will be removed on December
-         * 15, 2026.
+         * Retrieves the details and current status of a fine-tuning job. Supply
+         * `fine_tuning_job_id` to identify the job whose configuration and results you need. This
+         * operation is closing down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Get info about a
-         * fine-tuning job. Learn more about fine-tuning
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Get info about a fine-tuning job. Learn more about
+         * fine-tuning
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun retrieveJob(fineTuningJobId: String, options: RequestOptions? = null): SdkResponse<FineTuningJob> {
-            return dev.octri.showcase.openai.methods.FineTuning.retrieveFineTuningJobWithRawResponse(
-                clientConfig,
-                fineTuningJobId,
-                options
-            )
+        suspend fun retrieveJob(
+            fineTuningJobId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<FineTuningJob> {
+            return dev.octri.showcase.openai.methods.FineTuning
+                .retrieveFineTuningJobWithRawResponse(
+                    clientConfig,
+                    fineTuningJobId,
+                    options,
+                )
         }
 
         /**
-         * Cancels a fine-tuning job immediately. Supply `fine_tuning_job_id` to identify the job to cancel; the job
-         * must be in a state that allows cancellation. This operation is closing down and will be removed on December
-         * 15, 2026.
+         * Cancels a fine-tuning job immediately. Supply `fine_tuning_job_id` to identify the job to
+         * cancel; the job must be in a state that allows cancellation. This operation is closing
+         * down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Immediately cancel
-         * a fine-tune job.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Immediately cancel a fine-tune job.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun cancelJob(fineTuningJobId: String, options: RequestOptions? = null): SdkResponse<FineTuningJob> {
+        suspend fun cancelJob(
+            fineTuningJobId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<FineTuningJob> {
             return dev.octri.showcase.openai.methods.FineTuning.cancelFineTuningJobWithRawResponse(
                 clientConfig,
                 fineTuningJobId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and
-         * use `after` and `limit` to page through its checkpoints. This operation is closing down and will be removed
-         * on December 15, 2026.
+         * Lists the model checkpoints produced by a fine-tuning job. Supply `fine_tuning_job_id` to
+         * select the job, and use `after` and `limit` to page through its checkpoints. This
+         * operation is closing down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. List checkpoints
-         * for a fine-tuning job.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. List checkpoints for a fine-tuning job.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -874,28 +914,28 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             fineTuningJobId: String,
             after: String? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListFineTuningJobCheckpointsResponse> {
-            return dev.octri.showcase.openai.methods.FineTuning.listFineTuningJobCheckpointsWithRawResponse(
-                clientConfig,
-                fineTuningJobId,
-                after,
-                limit,
-                options
-            )
+            return dev.octri.showcase.openai.methods.FineTuning
+                .listFineTuningJobCheckpointsWithRawResponse(
+                    clientConfig,
+                    fineTuningJobId,
+                    after,
+                    limit,
+                    options,
+                )
         }
 
         /**
-         * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select the job, and use
-         * `after` and `limit` to retrieve events in pages. This operation is closing down and will be removed on
-         * December 15, 2026.
+         * Lists status events recorded for a fine-tuning job. Supply `fine_tuning_job_id` to select
+         * the job, and use `after` and `limit` to retrieve events in pages. This operation is
+         * closing down and will be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Get status updates
-         * for a fine-tuning job.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Get status updates for a fine-tuning job.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -903,58 +943,63 @@ class FineTuningNamespace(private val clientConfig: ClientConfig) {
             fineTuningJobId: String,
             after: String? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListFineTuningJobEventsResponse> {
             return dev.octri.showcase.openai.methods.FineTuning.listFineTuningEventsWithRawResponse(
                 clientConfig,
                 fineTuningJobId,
                 after,
                 limit,
-                options
+                options,
             )
         }
 
         /**
-         * Pauses a fine-tuning job that supports pausing and is in a state that permits it. Supply `fine_tuning_job_id`
-         * to select the job to pause. This operation is closing down and will be removed on December 15, 2026.
+         * Pauses a fine-tuning job that supports pausing and is in a state that permits it. Supply
+         * `fine_tuning_job_id` to select the job to pause. This operation is closing down and will
+         * be removed on December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Pause a fine-tune
-         * job.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Pause a fine-tune job.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun pauseJob(fineTuningJobId: String, options: RequestOptions? = null): SdkResponse<FineTuningJob> {
+        suspend fun pauseJob(
+            fineTuningJobId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<FineTuningJob> {
             return dev.octri.showcase.openai.methods.FineTuning.pauseFineTuningJobWithRawResponse(
                 clientConfig,
                 fineTuningJobId,
-                options
+                options,
             )
         }
 
         /**
-         * Resumes a paused fine-tuning job that supports resuming. Supply `fine_tuning_job_id` to identify the job to
-         * resume. This operation is closing down and will be removed on December 15, 2026.
+         * Resumes a paused fine-tuning job that supports resuming. Supply `fine_tuning_job_id` to
+         * identify the job to resume. This operation is closing down and will be removed on
+         * December 15, 2026.
          *
-         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can
-         * serve requests until their base model shuts down. See the fine-tuning deprecation notice. Resume a fine-tune
-         * job.
+         * This operation shut down for self-serve fine-tuning on December 15, 2026. Existing
+         * fine-tuned models can serve requests until their base model shuts down. See the
+         * fine-tuning deprecation notice. Resume a fine-tune job.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun resumeJob(fineTuningJobId: String, options: RequestOptions? = null): SdkResponse<FineTuningJob> {
+        suspend fun resumeJob(
+            fineTuningJobId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<FineTuningJob> {
             return dev.octri.showcase.openai.methods.FineTuning.resumeFineTuningJobWithRawResponse(
                 clientConfig,
                 fineTuningJobId,
-                options
+                options,
             )
         }
-
     }
 }

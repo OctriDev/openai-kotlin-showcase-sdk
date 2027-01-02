@@ -32,17 +32,20 @@ object WebhookEndpoints {
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointListResource {
         return listWebhookEndpointsWithRawResponse(clientConfig, limit, after, options).data
     }
 
-    /** [listWebhookEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listWebhookEndpoints], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listWebhookEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -53,10 +56,15 @@ object WebhookEndpoints {
                 "GET",
                 "/webhook_endpoints",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listWebhookEndpoints",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -71,7 +79,7 @@ object WebhookEndpoints {
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WebhookEndpointBody> =
         sdkItems(listWebhookEndpointsPages(clientConfig, limit, after, options))
 
@@ -80,14 +88,15 @@ object WebhookEndpoints {
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>> = sdkPages(after) { position ->
-        val answer = listWebhookEndpoints(clientConfig, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>> =
+        sdkPages(after) { position ->
+            val answer = listWebhookEndpoints(clientConfig, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Creates a webhook endpoint for the authenticated project.
@@ -101,18 +110,22 @@ object WebhookEndpoints {
         name: String,
         url: String,
         eventTypes: List<ProjectEventTypeEnum>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointWithSecretResource {
-        return createWebhookEndpointWithRawResponse(clientConfig, name, url, eventTypes, options).data
+        return createWebhookEndpointWithRawResponse(clientConfig, name, url, eventTypes, options)
+            .data
     }
 
-    /** [createWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         url: String,
         eventTypes: List<ProjectEventTypeEnum>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointWithSecretResource> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -129,7 +142,7 @@ object WebhookEndpoints {
                 body = SdkClient.bodyMap("name" to name, "url" to url, "event_types" to eventTypes),
                 operationId = "createWebhookEndpoint",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java)
+                errors = mapOf("400" to ErrorResponse::class.java),
             )
         )
     }
@@ -142,18 +155,19 @@ object WebhookEndpoints {
     suspend fun retrieveWebhookEndpoint(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointBody {
         return retrieveWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, options).data
     }
 
     /**
-     * [retrieveWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointBody> {
         return SdkClient.request<WebhookEndpointBody>(
             SdkClient.RequestSpec(
@@ -163,7 +177,8 @@ object WebhookEndpoints {
                 config = clientConfig,
                 operationId = "retrieveWebhookEndpoint",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -174,8 +189,7 @@ object WebhookEndpoints {
      * @param webhookEndpointId The ID of the webhook endpoint to update.
      * @param name A new human-readable name for the webhook endpoint.
      * @param url A new HTTPS URL that receives webhook deliveries.
-     * @param eventTypes The complete set of event types that should trigger
-     *   deliveries.
+     * @param eventTypes The complete set of event types that should trigger deliveries.
      */
     suspend fun updateWebhookEndpoint(
         clientConfig: ClientConfig,
@@ -183,26 +197,30 @@ object WebhookEndpoints {
         name: String? = null,
         url: String? = null,
         eventTypes: List<ProjectEventTypeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointBody {
         return updateWebhookEndpointWithRawResponse(
-            clientConfig,
-            webhookEndpointId,
-            name,
-            url,
-            eventTypes,
-            options
-        ).data
+                clientConfig,
+                webhookEndpointId,
+                name,
+                url,
+                eventTypes,
+                options,
+            )
+            .data
     }
 
-    /** [updateWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         name: String? = null,
         url: String? = null,
         eventTypes: List<ProjectEventTypeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointBody> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
@@ -223,14 +241,16 @@ object WebhookEndpoints {
                 "/webhook_endpoints" +
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "url" to SdkClient.omitIfNull(url),
-                    "event_types" to SdkClient.omitIfNull(eventTypes)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "url" to SdkClient.omitIfNull(url),
+                        "event_types" to SdkClient.omitIfNull(eventTypes),
+                    ),
                 operationId = "updateWebhookEndpoint",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -243,16 +263,19 @@ object WebhookEndpoints {
     suspend fun deleteWebhookEndpoint(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedWebhookEndpointResource {
         return deleteWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, options).data
     }
 
-    /** [deleteWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedWebhookEndpointResource> {
         return SdkClient.request<DeletedWebhookEndpointResource>(
             SdkClient.RequestSpec(
@@ -262,7 +285,8 @@ object WebhookEndpoints {
                 config = clientConfig,
                 operationId = "deleteWebhookEndpoint",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -270,35 +294,34 @@ object WebhookEndpoints {
     /**
      * Rotates the signing secret for a webhook endpoint in the authenticated project.
      *
-     * @param webhookEndpointId The ID of the webhook endpoint whose signing secret
-     *   will be rotated.
-     * @param keepOldSecretActiveFor24Hours Whether to keep the previous signing
-     *   secret valid for 24 hours after rotation. Defaults to false, which invalidates
-     *   the previous secret immediately.
+     * @param webhookEndpointId The ID of the webhook endpoint whose signing secret will be rotated.
+     * @param keepOldSecretActiveFor24Hours Whether to keep the previous signing secret valid for 24
+     *   hours after rotation. Defaults to false, which invalidates the previous secret immediately.
      */
     suspend fun rotateWebhookEndpointSigningSecret(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointWithSecretResource {
         return rotateWebhookEndpointSigningSecretWithRawResponse(
-            clientConfig,
-            webhookEndpointId,
-            keepOldSecretActiveFor24Hours,
-            options
-        ).data
+                clientConfig,
+                webhookEndpointId,
+                keepOldSecretActiveFor24Hours,
+                options,
+            )
+            .data
     }
 
     /**
-     * [rotateWebhookEndpointSigningSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [rotateWebhookEndpointSigningSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun rotateWebhookEndpointSigningSecretWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointWithSecretResource> {
         return SdkClient.request<WebhookEndpointWithSecretResource>(
             SdkClient.RequestSpec(
@@ -307,11 +330,15 @@ object WebhookEndpoints {
                     "/${SdkClient.encodePathSegment(webhookEndpointId, name = "webhook_endpoint_id")}" +
                     "/rotate_secret",
                 config = clientConfig,
-                body = SdkClient.bodyMap("keep_old_secret_active_for_24_hours" to
-                        SdkClient.omitIfNull(keepOldSecretActiveFor24Hours)),
+                body =
+                    SdkClient.bodyMap(
+                        "keep_old_secret_active_for_24_hours" to
+                            SdkClient.omitIfNull(keepOldSecretActiveFor24Hours)
+                    ),
                 operationId = "rotateWebhookEndpointSigningSecret",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "404" to ErrorResponse::class.java),
             )
         )
     }
@@ -326,17 +353,26 @@ object WebhookEndpoints {
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         eventType: ProjectEventTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookEndpointTestResultResource {
-        return testWebhookEndpointWithRawResponse(clientConfig, webhookEndpointId, eventType, options).data
+        return testWebhookEndpointWithRawResponse(
+                clientConfig,
+                webhookEndpointId,
+                eventType,
+                options,
+            )
+            .data
     }
 
-    /** [testWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [testWebhookEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun testWebhookEndpointWithRawResponse(
         clientConfig: ClientConfig,
         webhookEndpointId: String,
         eventType: ProjectEventTypeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookEndpointTestResultResource> {
         return SdkClient.request<WebhookEndpointTestResultResource>(
             SdkClient.RequestSpec(
@@ -348,13 +384,13 @@ object WebhookEndpoints {
                 body = SdkClient.bodyMap("event_type" to eventType),
                 operationId = "testWebhookEndpoint",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

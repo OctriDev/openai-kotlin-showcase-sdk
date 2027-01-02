@@ -9,9 +9,7 @@ import dev.octri.showcase.openai.models.ListAuditLogsResponse
 import kotlinx.coroutines.flow.Flow
 
 class AuditLogsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * List user actions and configuration changes within this organization.
-     */
+    /** List user actions and configuration changes within this organization. */
     suspend fun list(
         effectiveAt: dev.octri.showcase.openai.methods.AuditLogs.ListAuditLogsEffectiveAt? = null,
         projectIds: List<String>? = null,
@@ -23,7 +21,7 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAuditLogsResponse {
         return dev.octri.showcase.openai.methods.AuditLogs.listAuditLogs(
             clientConfig,
@@ -37,13 +35,11 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
-    /**
-     * List user actions and configuration changes within this organization.
-     */
+    /** List user actions and configuration changes within this organization. */
     fun listPaginated(
         effectiveAt: dev.octri.showcase.openai.methods.AuditLogs.ListAuditLogsEffectiveAt? = null,
         projectIds: List<String>? = null,
@@ -55,7 +51,7 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AuditLog> {
         return dev.octri.showcase.openai.methods.AuditLogs.listAuditLogsPaginated(
             clientConfig,
@@ -69,13 +65,11 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
-    /**
-     * List user actions and configuration changes within this organization.
-     */
+    /** List user actions and configuration changes within this organization. */
     fun listPages(
         effectiveAt: dev.octri.showcase.openai.methods.AuditLogs.ListAuditLogsEffectiveAt? = null,
         projectIds: List<String>? = null,
@@ -87,7 +81,7 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAuditLogsResponse, AuditLog>> {
         return dev.octri.showcase.openai.methods.AuditLogs.listAuditLogsPages(
             clientConfig,
@@ -101,20 +95,25 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             before,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AuditLogsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AuditLogsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * List user actions and configuration changes within this organization.
-         */
+        /** List user actions and configuration changes within this organization. */
         suspend fun list(
-            effectiveAt: dev.octri.showcase.openai.methods.AuditLogs.ListAuditLogsEffectiveAt? = null,
+            effectiveAt: dev.octri.showcase.openai.methods.AuditLogs.ListAuditLogsEffectiveAt? =
+                null,
             projectIds: List<String>? = null,
             eventTypes: List<AuditLogEventType>? = null,
             actorIds: List<String>? = null,
@@ -124,7 +123,7 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListAuditLogsResponse> {
             return dev.octri.showcase.openai.methods.AuditLogs.listAuditLogsWithRawResponse(
                 clientConfig,
@@ -138,9 +137,8 @@ class AuditLogsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 before,
-                options
+                options,
             )
         }
-
     }
 }

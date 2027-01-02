@@ -9,57 +9,52 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The creation response does not
- * return this configuration.
+ * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The
+ * creation response does not return this configuration.
  */
 data class LiveSIPTrunk(
     /**
-     * Provider endpoint in the form `sips:host[:port][;transport=tcp]`. The default port is 5061. IPv6 addresses must
-     * be bracketed. TLS signaling is required; plaintext SIP is not supported. Do not include userinfo, a path, URI
-     * headers, or other URI parameters. Local hostnames and literal private, loopback, link-local, unspecified,
-     * multicast, and broadcast IP addresses are rejected.
+     * Provider endpoint in the form `sips:host[:port][;transport=tcp]`. The default port is 5061.
+     * IPv6 addresses must be bracketed. TLS signaling is required; plaintext SIP is not supported.
+     * Do not include userinfo, a path, URI headers, or other URI parameters. Local hostnames and
+     * literal private, loopback, link-local, unspecified, multicast, and broadcast IP addresses are
+     * rejected.
      */
     @JsonProperty("provider_url") val providerUrl: String,
-    /**
-     * Credentials for SIP Digest authentication with your trunk provider.
-     */
+    /** Credentials for SIP Digest authentication with your trunk provider. */
     val auth: LiveSIPTrunkAuth,
-    /**
-     * Caller phone number in E.164 format to use in the SIP From header.
-     */
+    /** Caller phone number in E.164 format to use in the SIP From header. */
     @JsonProperty("caller_number") val callerNumber: String,
     /**
-     * Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each
-     * profile may appear only once. Omit this field to offer all profiles in the order shown. - `opus` offers Opus as
-     * `opus/48000/2` (48 kHz RTP clock, 2 channels). - `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1
-     * channel). - `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel). - `AMR-WB` offers
-     * octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as…
+     * Audio codec profiles to offer to the SIP provider, most preferred first. Names are
+     * case-insensitive and each profile may appear only once. Omit this field to offer all profiles
+     * in the order shown. - `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels). -
+     * `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel). - `PCMA` offers G.711
+     * A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel). - `AMR-WB` offers octet-aligned AMR-WB,
+     * mode 2 at 12.65 kbit/s as…
      */
-    @JsonProperty("audio_codec_preferences") val audioCodecPreferences: LiveSIPAudioCodecPreferences? = null
+    @JsonProperty("audio_codec_preferences")
+    val audioCodecPreferences: LiveSIPAudioCodecPreferences? = null,
 ) : SdkResource()
 
-/**
- * Credentials for SIP Digest authentication with your trunk provider.
- */
+/** Credentials for SIP Digest authentication with your trunk provider. */
 data class LiveSIPTrunkAuth(
-    /**
-     * Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
-     */
+    /** Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges. */
     val type: LiveSIPTrunkAuthTypeEnum,
     /**
-     * Provider username. Must contain a non-whitespace character, be at most 256 bytes, and contain no CR, LF, or NUL.
+     * Provider username. Must contain a non-whitespace character, be at most 256 bytes, and contain
+     * no CR, LF, or NUL.
      */
-    val username: String
+    val username: String,
 ) : SdkResource()
 
-/**
- * Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
- */
-class LiveSIPTrunkAuthTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveSIPTrunkAuthTypeEnum && value == other.value
+/** Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges. */
+class LiveSIPTrunkAuthTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveSIPTrunkAuthTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,36 +62,31 @@ class LiveSIPTrunkAuthTypeEnum private constructor(
         @JvmField val DIGEST = LiveSIPTrunkAuthTypeEnum("digest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveSIPTrunkAuthTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveSIPTrunkAuthTypeEnum(value)
     }
 }
 
-/**
- * Credentials for SIP Digest authentication with your trunk provider.
- */
+/** Credentials for SIP Digest authentication with your trunk provider. */
 data class LiveSIPTrunkAuthRequest(
-    /**
-     * Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
-     */
+    /** Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges. */
     val type: LiveSIPTrunkAuthRequestTypeEnum,
     /**
-     * Provider username. Must contain a non-whitespace character, be at most 256 bytes, and contain no CR, LF, or NUL.
+     * Provider username. Must contain a non-whitespace character, be at most 256 bytes, and contain
+     * no CR, LF, or NUL.
      */
     val username: String,
-    /**
-     * Provider password. Must be at most 4096 bytes and contain no CR, LF, or NUL.
-     */
-    val password: String
+    /** Provider password. Must be at most 4096 bytes and contain no CR, LF, or NUL. */
+    val password: String,
 ) : SdkResource()
 
-/**
- * Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
- */
-class LiveSIPTrunkAuthRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveSIPTrunkAuthRequestTypeEnum && value == other.value
+/** Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges. */
+class LiveSIPTrunkAuthRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveSIPTrunkAuthRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,36 +94,36 @@ class LiveSIPTrunkAuthRequestTypeEnum private constructor(
         @JvmField val DIGEST = LiveSIPTrunkAuthRequestTypeEnum("digest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveSIPTrunkAuthRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveSIPTrunkAuthRequestTypeEnum(value)
     }
 }
 
 /**
- * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The creation response does not
- * return this configuration.
+ * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The
+ * creation response does not return this configuration.
  */
 data class LiveSIPTrunkRequest(
     /**
-     * Provider endpoint in the form `sips:host[:port][;transport=tcp]`. The default port is 5061. IPv6 addresses must
-     * be bracketed. TLS signaling is required; plaintext SIP is not supported. Do not include userinfo, a path, URI
-     * headers, or other URI parameters. Local hostnames and literal private, loopback, link-local, unspecified,
-     * multicast, and broadcast IP addresses are rejected.
+     * Provider endpoint in the form `sips:host[:port][;transport=tcp]`. The default port is 5061.
+     * IPv6 addresses must be bracketed. TLS signaling is required; plaintext SIP is not supported.
+     * Do not include userinfo, a path, URI headers, or other URI parameters. Local hostnames and
+     * literal private, loopback, link-local, unspecified, multicast, and broadcast IP addresses are
+     * rejected.
      */
     @JsonProperty("provider_url") val providerUrl: String,
-    /**
-     * Credentials for SIP Digest authentication with your trunk provider.
-     */
+    /** Credentials for SIP Digest authentication with your trunk provider. */
     val auth: LiveSIPTrunkAuthRequest,
-    /**
-     * Caller phone number in E.164 format to use in the SIP From header.
-     */
+    /** Caller phone number in E.164 format to use in the SIP From header. */
     @JsonProperty("caller_number") val callerNumber: String,
     /**
-     * Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each
-     * profile may appear only once. Omit this field to offer all profiles in the order shown. - `opus` offers Opus as
-     * `opus/48000/2` (48 kHz RTP clock, 2 channels). - `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1
-     * channel). - `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel). - `AMR-WB` offers
-     * octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as…
+     * Audio codec profiles to offer to the SIP provider, most preferred first. Names are
+     * case-insensitive and each profile may appear only once. Omit this field to offer all profiles
+     * in the order shown. - `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels). -
+     * `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel). - `PCMA` offers G.711
+     * A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel). - `AMR-WB` offers octet-aligned AMR-WB,
+     * mode 2 at 12.65 kbit/s as…
      */
-    @JsonProperty("audio_codec_preferences") val audioCodecPreferences: LiveSIPAudioCodecPreferences? = null
+    @JsonProperty("audio_codec_preferences")
+    val audioCodecPreferences: LiveSIPAudioCodecPreferences? = null,
 ) : SdkResource()

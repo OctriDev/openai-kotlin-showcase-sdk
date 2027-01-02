@@ -11,22 +11,17 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class ProjectUserCreateRequest(
-    /**
-     * `owner` or `member`
-     */
+    /** `owner` or `member` */
     val role: String,
-    /**
-     * The ID of the user.
-     */
+    /** The ID of the user. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * Email of the user to add.
-     */
+    /** Email of the user to add. */
     val email: String? = null,
-    /** The fields to send as null, such as `ProjectUserCreateRequest::userId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ProjectUserCreateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ProjectUserCreateRequest::userId`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ProjectUserCreateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

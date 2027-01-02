@@ -9,37 +9,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Request payload for creating a new group in the organization.
- */
+/** Request payload for creating a new group in the organization. */
 data class CreateGroupBody(
-    /**
-     * Human readable name for the group.
-     */
+    /** Human readable name for the group. */
     val name: String
 ) : SdkResource()
 
-/**
- * Confirmation payload returned after deleting a group.
- */
+/** Confirmation payload returned after deleting a group. */
 data class GroupDeletedResource(
-    /**
-     * Always `group.deleted`.
-     */
+    /** Always `group.deleted`. */
     @JsonProperty("object") val `object`: GroupDeletedResourceObjectEnum,
-    /**
-     * Identifier of the deleted group.
-     */
+    /** Identifier of the deleted group. */
     val id: String,
-    /**
-     * Whether the group was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the group was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `group.deleted`.
- */
+/** Always `group.deleted`. */
 enum class GroupDeletedResourceObjectEnum(@JsonValue val value: String) {
     GROUP_DELETED("group.deleted");
 
@@ -48,36 +34,25 @@ enum class GroupDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of organization groups.
- */
+/** Paginated list of organization groups. */
 data class GroupListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: GroupListResourceObjectEnum,
-    /**
-     * Groups returned in the current page.
-     */
+    /** Groups returned in the current page. */
     val data: List<GroupResponse>,
-    /**
-     * Whether additional groups are available when paginating.
-     */
+    /** Whether additional groups are available when paginating. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Cursor to fetch the next page of results, or `null` if there are no more results.
-     */
-    @get:JsonInclude val next: String?
+    /** Cursor to fetch the next page of results, or `null` if there are no more results. */
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class GroupListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -86,67 +61,45 @@ enum class GroupListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Response returned after updating a group.
- */
+/** Response returned after updating a group. */
 data class GroupResourceWithSuccess(
-    /**
-     * Identifier for the group.
-     */
+    /** Identifier for the group. */
     val id: String,
-    /**
-     * Updated display name for the group.
-     */
+    /** Updated display name for the group. */
     val name: String,
-    /**
-     * Unix timestamp (in seconds) when the group was created.
-     */
+    /** Unix timestamp (in seconds) when the group was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Whether the group is managed through SCIM and controlled by your identity provider.
-     */
-    @JsonProperty("is_scim_managed") val isScimManaged: Boolean
-) : SdkResource()
-
-/**
- * Details about an organization group.
- */
-data class GroupResponse(
-    /**
-     * Identifier for the group.
-     */
-    val id: String,
-    /**
-     * Display name of the group.
-     */
-    val name: String,
-    /**
-     * Unix timestamp (in seconds) when the group was created.
-     */
-    @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Whether the group is managed through SCIM and controlled by your identity provider.
-     */
+    /** Whether the group is managed through SCIM and controlled by your identity provider. */
     @JsonProperty("is_scim_managed") val isScimManaged: Boolean,
-    /**
-     * The type of the group.
-     */
-    @JsonProperty("group_type") val groupType: GroupResponseGroupTypeEnum
 ) : SdkResource()
 
-/**
- * The type of the group.
- */
-class GroupResponseGroupTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GroupResponseGroupTypeEnum && value == other.value
+/** Details about an organization group. */
+data class GroupResponse(
+    /** Identifier for the group. */
+    val id: String,
+    /** Display name of the group. */
+    val name: String,
+    /** Unix timestamp (in seconds) when the group was created. */
+    @JsonProperty("created_at") val createdAt: Long,
+    /** Whether the group is managed through SCIM and controlled by your identity provider. */
+    @JsonProperty("is_scim_managed") val isScimManaged: Boolean,
+    /** The type of the group. */
+    @JsonProperty("group_type") val groupType: GroupResponseGroupTypeEnum,
+) : SdkResource()
+
+/** The type of the group. */
+class GroupResponseGroupTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GroupResponseGroupTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,16 +108,13 @@ class GroupResponseGroupTypeEnum private constructor(
         @JvmField val TENANT_GROUP = GroupResponseGroupTypeEnum("tenant_group")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GroupResponseGroupTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GroupResponseGroupTypeEnum(value)
     }
 }
 
-/**
- * Request payload for updating the details of an existing group.
- */
+/** Request payload for updating the details of an existing group. */
 data class UpdateGroupBody(
-    /**
-     * New display name for the group.
-     */
+    /** New display name for the group. */
     val name: String
 ) : SdkResource()

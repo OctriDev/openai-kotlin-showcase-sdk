@@ -14,61 +14,43 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Represents a message within a thread.
- */
+/** Represents a message within a thread. */
 data class MessageObject(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `thread.message`.
-     */
+    /** The object type, which is always `thread.message`. */
     @JsonProperty("object") val `object`: MessageObjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the message was created.
-     */
+    /** The Unix timestamp (in seconds) for when the message was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The thread ID that this message belongs to.
-     */
+    /** The thread ID that this message belongs to. */
     @JsonProperty("thread_id") val threadId: String,
     /**
      * The status of the message, which can be either `in_progress`, `incomplete`, or `completed`.
      */
     val status: MessageObjectStatusEnum,
-    /**
-     * On an incomplete message, details about why the message is incomplete.
-     */
-    @get:JsonInclude @JsonProperty("incomplete_details") val incompleteDetails: MessageObjectIncompleteDetails?,
+    /** On an incomplete message, details about why the message is incomplete. */
+    @get:JsonInclude
+    @JsonProperty("incomplete_details")
+    val incompleteDetails: MessageObjectIncompleteDetails?,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: Long?,
     @get:JsonInclude @JsonProperty("incomplete_at") val incompleteAt: Long?,
-    /**
-     * The entity that produced the message. One of `user` or `assistant`.
-     */
+    /** The entity that produced the message. One of `user` or `assistant`. */
     val role: MessageObjectRoleEnum,
-    /**
-     * The content of the message in array of text and/or images.
-     */
+    /** The content of the message in array of text and/or images. */
     val content: List<MessageObjectContentItem>,
     @get:JsonInclude @JsonProperty("assistant_id") val assistantId: String?,
     @get:JsonInclude @JsonProperty("run_id") val runId: String?,
-    /**
-     * A list of files attached to the message, and the tools they were added to.
-     */
+    /** A list of files attached to the message, and the tools they were added to. */
     @get:JsonInclude val attachments: List<MessageObjectAttachmentsItem>?,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
-    @get:JsonInclude val metadata: Metadata?
+    @get:JsonInclude val metadata: Metadata?,
 ) : SdkResource()
 
-/**
- * The object type, which is always `thread.message`.
- */
+/** The object type, which is always `thread.message`. */
 enum class MessageObjectObjectEnum(@JsonValue val value: String) {
     THREAD_MESSAGE("thread.message");
 
@@ -77,19 +59,19 @@ enum class MessageObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the message, which can be either `in_progress`, `incomplete`, or `completed`.
- */
-class MessageObjectStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageObjectStatusEnum && value == other.value
+/** The status of the message, which can be either `in_progress`, `incomplete`, or `completed`. */
+class MessageObjectStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageObjectStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,18 +81,18 @@ class MessageObjectStatusEnum private constructor(
         @JvmField val COMPLETED = MessageObjectStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageObjectStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageObjectStatusEnum(value)
     }
 }
 
-/**
- * The entity that produced the message. One of `user` or `assistant`.
- */
-class MessageObjectRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageObjectRoleEnum && value == other.value
+/** The entity that produced the message. One of `user` or `assistant`. */
+class MessageObjectRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageObjectRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,7 +101,8 @@ class MessageObjectRoleEnum private constructor(
         @JvmField val ASSISTANT = MessageObjectRoleEnum("assistant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageObjectRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageObjectRoleEnum(value)
     }
 }
 
@@ -127,20 +110,25 @@ class MessageObjectRoleEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageObjectAttachmentsItemToolsItem.Unknown::class
+    defaultImpl = MessageObjectAttachmentsItemToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AssistantToolsCode::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = AssistantToolsFileSearchTypeOnly::class, name = "file_search")
+    JsonSubTypes.Type(value = AssistantToolsFileSearchTypeOnly::class, name = "file_search"),
 )
 sealed interface MessageObjectAttachmentsItemToolsItem {
-    /** A [MessageObjectAttachmentsItemToolsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageObjectAttachmentsItemToolsItem {
+    /**
+     * A [MessageObjectAttachmentsItemToolsItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageObjectAttachmentsItemToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -148,21 +136,25 @@ sealed interface MessageObjectAttachmentsItemToolsItem {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageObjectContentItem.Unknown::class
+    defaultImpl = MessageObjectContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MessageContentImageFileObject::class, name = "image_file"),
     JsonSubTypes.Type(value = MessageContentImageUrlObject::class, name = "image_url"),
     JsonSubTypes.Type(value = MessageContentTextObject::class, name = "text"),
-    JsonSubTypes.Type(value = MessageContentRefusalObject::class, name = "refusal")
+    JsonSubTypes.Type(value = MessageContentRefusalObject::class, name = "refusal"),
 )
 sealed interface MessageObjectContentItem {
-    /** A [MessageObjectContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageObjectContentItem {
+    /**
+     * A [MessageObjectContentItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageObjectContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

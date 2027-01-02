@@ -8,22 +8,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * A custom grammar for the model to follow when generating text. Learn more in the custom grammars guide.
+ * A custom grammar for the model to follow when generating text. Learn more in the custom grammars
+ * guide.
  */
 data class ResponseFormatTextGrammar(
-    /**
-     * The type of response format being defined. Always `grammar`.
-     */
+    /** The type of response format being defined. Always `grammar`. */
     val type: ResponseFormatTextGrammarTypeEnum,
-    /**
-     * The custom grammar for the model to follow.
-     */
-    val grammar: String
+    /** The custom grammar for the model to follow. */
+    val grammar: String,
 ) : SdkResource()
 
-/**
- * The type of response format being defined. Always `grammar`.
- */
+/** The type of response format being defined. Always `grammar`. */
 enum class ResponseFormatTextGrammarTypeEnum(@JsonValue val value: String) {
     GRAMMAR("grammar");
 
@@ -32,24 +27,22 @@ enum class ResponseFormatTextGrammarTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Configure the model to generate valid Python code. See the custom grammars guide for more details.
+ * Configure the model to generate valid Python code. See the custom grammars guide for more
+ * details.
  */
 data class ResponseFormatTextPython(
-    /**
-     * The type of response format being defined. Always `python`.
-     */
+    /** The type of response format being defined. Always `python`. */
     val type: ResponseFormatTextPythonTypeEnum
 ) : SdkResource()
 
-/**
- * The type of response format being defined. Always `python`.
- */
+/** The type of response format being defined. Always `python`. */
 enum class ResponseFormatTextPythonTypeEnum(@JsonValue val value: String) {
     PYTHON("python");
 
@@ -58,7 +51,8 @@ enum class ResponseFormatTextPythonTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -18,34 +18,36 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The hyperparameters used for the DPO fine-tuning job.
- */
+/** The hyperparameters used for the DPO fine-tuning job. */
 data class FineTuneDPOHyperparameters(
     /**
-     * The beta value for the DPO method. A higher beta value will increase the weight of the penalty between the policy
-     * and reference model.
+     * The beta value for the DPO method. A higher beta value will increase the weight of the
+     * penalty between the policy and reference model.
      */
     val beta: FineTuneDPOHyperparametersBeta? = null,
     /**
-     * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently,
-     * but with lower variance.
+     * Number of examples in each batch. A larger batch size means that model parameters are updated
+     * less frequently, but with lower variance.
      */
     @JsonProperty("batch_size") val batchSize: FineTuneDPOHyperparametersBatchSize? = null,
     /**
-     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
+     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid
+     * overfitting.
      */
     @JsonProperty("learning_rate_multiplier")
     val learningRateMultiplier: FineTuneDPOHyperparametersLearningRateMultiplier? = null,
     /**
-     * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+     * The number of epochs to train the model for. An epoch refers to one full cycle through the
+     * training dataset.
      */
-    @JsonProperty("n_epochs") @get:JsonProperty("n_epochs") val nEpochs: FineTuneDPOHyperparametersNEpochs? = null
+    @JsonProperty("n_epochs")
+    @get:JsonProperty("n_epochs")
+    val nEpochs: FineTuneDPOHyperparametersNEpochs? = null,
 ) : SdkResource()
 
 /**
- * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
- * with lower variance.
+ * Number of examples in each batch. A larger batch size means that model parameters are updated
+ * less frequently, but with lower variance.
  */
 @JsonDeserialize(using = FineTuneDPOHyperparametersBatchSize.Deserializer::class)
 sealed interface FineTuneDPOHyperparametersBatchSize {
@@ -58,31 +60,38 @@ sealed interface FineTuneDPOHyperparametersBatchSize {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneDPOHyperparametersBatchSize::class.java,
-                    "no FineTuneDPOHyperparametersBatchSize branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneDPOHyperparametersBatchSize::class.java,
+                        "no FineTuneDPOHyperparametersBatchSize branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FineTuneDPOHyperparametersBatchSize
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : FineTuneDPOHyperparametersBatchSize
 
     companion object {
         fun of(value: String): FineTuneDPOHyperparametersBatchSize = StringValue(value)
+
         fun of(value: Long): FineTuneDPOHyperparametersBatchSize = LongValue(value)
     }
 }
 
 /**
- * The beta value for the DPO method. A higher beta value will increase the weight of the penalty between the policy and
- * reference model.
+ * The beta value for the DPO method. A higher beta value will increase the weight of the penalty
+ * between the policy and reference model.
  */
 @JsonDeserialize(using = FineTuneDPOHyperparametersBeta.Deserializer::class)
 sealed interface FineTuneDPOHyperparametersBeta {
@@ -95,24 +104,31 @@ sealed interface FineTuneDPOHyperparametersBeta {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneDPOHyperparametersBeta::class.java,
-                    "no FineTuneDPOHyperparametersBeta branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneDPOHyperparametersBeta::class.java,
+                        "no FineTuneDPOHyperparametersBeta branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FineTuneDPOHyperparametersBeta
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : FineTuneDPOHyperparametersBeta
 
     companion object {
         fun of(value: String): FineTuneDPOHyperparametersBeta = StringValue(value)
+
         fun of(value: Double): FineTuneDPOHyperparametersBeta = DoubleValue(value)
     }
 }
@@ -131,30 +147,40 @@ sealed interface FineTuneDPOHyperparametersLearningRateMultiplier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneDPOHyperparametersLearningRateMultiplier::class.java,
-                    "no FineTuneDPOHyperparametersLearningRateMultiplier branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneDPOHyperparametersLearningRateMultiplier::class.java,
+                        "no FineTuneDPOHyperparametersLearningRateMultiplier branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneDPOHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneDPOHyperparametersLearningRateMultiplier
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : FineTuneDPOHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        FineTuneDPOHyperparametersLearningRateMultiplier
 
     companion object {
         fun of(value: String): FineTuneDPOHyperparametersLearningRateMultiplier = StringValue(value)
+
         fun of(value: Double): FineTuneDPOHyperparametersLearningRateMultiplier = DoubleValue(value)
     }
 }
 
 /**
- * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+ * The number of epochs to train the model for. An epoch refers to one full cycle through the
+ * training dataset.
  */
 @JsonDeserialize(using = FineTuneDPOHyperparametersNEpochs.Deserializer::class)
 sealed interface FineTuneDPOHyperparametersNEpochs {
@@ -167,68 +193,60 @@ sealed interface FineTuneDPOHyperparametersNEpochs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneDPOHyperparametersNEpochs::class.java,
-                    "no FineTuneDPOHyperparametersNEpochs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneDPOHyperparametersNEpochs::class.java,
+                        "no FineTuneDPOHyperparametersNEpochs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : FineTuneDPOHyperparametersNEpochs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : FineTuneDPOHyperparametersNEpochs
 
     companion object {
         fun of(value: String): FineTuneDPOHyperparametersNEpochs = StringValue(value)
+
         fun of(value: Long): FineTuneDPOHyperparametersNEpochs = LongValue(value)
     }
 }
 
-/**
- * Configuration for the DPO fine-tuning method.
- */
+/** Configuration for the DPO fine-tuning method. */
 data class FineTuneDPOMethod(
-    /**
-     * The hyperparameters used for the DPO fine-tuning job.
-     */
+    /** The hyperparameters used for the DPO fine-tuning job. */
     val hyperparameters: FineTuneDPOHyperparameters? = null
 ) : SdkResource()
 
-/**
- * The method used for fine-tuning.
- */
+/** The method used for fine-tuning. */
 data class FineTuneMethod(
-    /**
-     * The type of method. Is either `supervised`, `dpo`, or `reinforcement`.
-     */
+    /** The type of method. Is either `supervised`, `dpo`, or `reinforcement`. */
     val type: FineTuneMethodTypeEnum,
-    /**
-     * Configuration for the supervised fine-tuning method.
-     */
+    /** Configuration for the supervised fine-tuning method. */
     val supervised: FineTuneSupervisedMethod? = null,
-    /**
-     * Configuration for the DPO fine-tuning method.
-     */
+    /** Configuration for the DPO fine-tuning method. */
     val dpo: FineTuneDPOMethod? = null,
-    /**
-     * Configuration for the reinforcement fine-tuning method.
-     */
-    val reinforcement: FineTuneReinforcementMethod? = null
+    /** Configuration for the reinforcement fine-tuning method. */
+    val reinforcement: FineTuneReinforcementMethod? = null,
 ) : SdkResource()
 
-/**
- * The type of method. Is either `supervised`, `dpo`, or `reinforcement`.
- */
-class FineTuneMethodTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FineTuneMethodTypeEnum && value == other.value
+/** The type of method. Is either `supervised`, `dpo`, or `reinforcement`. */
+class FineTuneMethodTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FineTuneMethodTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -238,58 +256,54 @@ class FineTuneMethodTypeEnum private constructor(
         @JvmField val REINFORCEMENT = FineTuneMethodTypeEnum("reinforcement")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FineTuneMethodTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FineTuneMethodTypeEnum(value)
     }
 }
 
-/**
- * The hyperparameters used for the reinforcement fine-tuning job.
- */
+/** The hyperparameters used for the reinforcement fine-tuning job. */
 data class FineTuneReinforcementHyperparameters(
     /**
-     * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently,
-     * but with lower variance.
+     * Number of examples in each batch. A larger batch size means that model parameters are updated
+     * less frequently, but with lower variance.
      */
-    @JsonProperty("batch_size") val batchSize: FineTuneReinforcementHyperparametersBatchSize? = null,
+    @JsonProperty("batch_size")
+    val batchSize: FineTuneReinforcementHyperparametersBatchSize? = null,
     /**
-     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
+     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid
+     * overfitting.
      */
     @JsonProperty("learning_rate_multiplier")
     val learningRateMultiplier: FineTuneReinforcementHyperparametersLearningRateMultiplier? = null,
     /**
-     * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+     * The number of epochs to train the model for. An epoch refers to one full cycle through the
+     * training dataset.
      */
     @JsonProperty("n_epochs")
-    @get:JsonProperty("n_epochs") val nEpochs: FineTuneReinforcementHyperparametersNEpochs? = null,
-    /**
-     * Level of reasoning effort.
-     */
+    @get:JsonProperty("n_epochs")
+    val nEpochs: FineTuneReinforcementHyperparametersNEpochs? = null,
+    /** Level of reasoning effort. */
     @JsonProperty("reasoning_effort")
     val reasoningEffort: FineTuneReinforcementHyperparametersReasoningEffortEnum? = null,
-    /**
-     * Multiplier on amount of compute used for exploring search space during training.
-     */
+    /** Multiplier on amount of compute used for exploring search space during training. */
     @JsonProperty("compute_multiplier")
     val computeMultiplier: FineTuneReinforcementHyperparametersComputeMultiplier? = null,
-    /**
-     * The number of training steps between evaluation runs.
-     */
-    @JsonProperty("eval_interval") val evalInterval: FineTuneReinforcementHyperparametersEvalInterval? = null,
-    /**
-     * Number of evaluation samples to generate per training step.
-     */
-    @JsonProperty("eval_samples") val evalSamples: FineTuneReinforcementHyperparametersEvalSamples? = null
+    /** The number of training steps between evaluation runs. */
+    @JsonProperty("eval_interval")
+    val evalInterval: FineTuneReinforcementHyperparametersEvalInterval? = null,
+    /** Number of evaluation samples to generate per training step. */
+    @JsonProperty("eval_samples")
+    val evalSamples: FineTuneReinforcementHyperparametersEvalSamples? = null,
 ) : SdkResource()
 
-/**
- * Level of reasoning effort.
- */
-class FineTuneReinforcementHyperparametersReasoningEffortEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Level of reasoning effort. */
+class FineTuneReinforcementHyperparametersReasoningEffortEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FineTuneReinforcementHyperparametersReasoningEffortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,13 +314,15 @@ class FineTuneReinforcementHyperparametersReasoningEffortEnum private constructo
         @JvmField val HIGH = FineTuneReinforcementHyperparametersReasoningEffortEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FineTuneReinforcementHyperparametersReasoningEffortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            FineTuneReinforcementHyperparametersReasoningEffortEnum(value)
     }
 }
 
 /**
- * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
- * with lower variance.
+ * Number of examples in each batch. A larger batch size means that model parameters are updated
+ * less frequently, but with lower variance.
  */
 @JsonDeserialize(using = FineTuneReinforcementHyperparametersBatchSize.Deserializer::class)
 sealed interface FineTuneReinforcementHyperparametersBatchSize {
@@ -319,31 +335,38 @@ sealed interface FineTuneReinforcementHyperparametersBatchSize {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersBatchSize::class.java,
-                    "no FineTuneReinforcementHyperparametersBatchSize branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersBatchSize::class.java,
+                        "no FineTuneReinforcementHyperparametersBatchSize branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersBatchSize
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersBatchSize
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : FineTuneReinforcementHyperparametersBatchSize
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        FineTuneReinforcementHyperparametersBatchSize
 
     companion object {
         fun of(value: String): FineTuneReinforcementHyperparametersBatchSize = StringValue(value)
+
         fun of(value: Long): FineTuneReinforcementHyperparametersBatchSize = LongValue(value)
     }
 }
 
-/**
- * Multiplier on amount of compute used for exploring search space during training.
- */
+/** Multiplier on amount of compute used for exploring search space during training. */
 @JsonDeserialize(using = FineTuneReinforcementHyperparametersComputeMultiplier.Deserializer::class)
 sealed interface FineTuneReinforcementHyperparametersComputeMultiplier {
     /** Chooses the branch this payload is shaped like. */
@@ -355,31 +378,40 @@ sealed interface FineTuneReinforcementHyperparametersComputeMultiplier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersComputeMultiplier::class.java,
-                    "no FineTuneReinforcementHyperparametersComputeMultiplier branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersComputeMultiplier::class.java,
+                        "no FineTuneReinforcementHyperparametersComputeMultiplier branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersComputeMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersComputeMultiplier
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : FineTuneReinforcementHyperparametersComputeMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        FineTuneReinforcementHyperparametersComputeMultiplier
 
     companion object {
-        fun of(value: String): FineTuneReinforcementHyperparametersComputeMultiplier = StringValue(value)
-        fun of(value: Double): FineTuneReinforcementHyperparametersComputeMultiplier = DoubleValue(value)
+        fun of(value: String): FineTuneReinforcementHyperparametersComputeMultiplier =
+            StringValue(value)
+
+        fun of(value: Double): FineTuneReinforcementHyperparametersComputeMultiplier =
+            DoubleValue(value)
     }
 }
 
-/**
- * The number of training steps between evaluation runs.
- */
+/** The number of training steps between evaluation runs. */
 @JsonDeserialize(using = FineTuneReinforcementHyperparametersEvalInterval.Deserializer::class)
 sealed interface FineTuneReinforcementHyperparametersEvalInterval {
     /** Chooses the branch this payload is shaped like. */
@@ -391,31 +423,38 @@ sealed interface FineTuneReinforcementHyperparametersEvalInterval {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersEvalInterval::class.java,
-                    "no FineTuneReinforcementHyperparametersEvalInterval branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersEvalInterval::class.java,
+                        "no FineTuneReinforcementHyperparametersEvalInterval branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersEvalInterval
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersEvalInterval
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : FineTuneReinforcementHyperparametersEvalInterval
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        FineTuneReinforcementHyperparametersEvalInterval
 
     companion object {
         fun of(value: String): FineTuneReinforcementHyperparametersEvalInterval = StringValue(value)
+
         fun of(value: Long): FineTuneReinforcementHyperparametersEvalInterval = LongValue(value)
     }
 }
 
-/**
- * Number of evaluation samples to generate per training step.
- */
+/** Number of evaluation samples to generate per training step. */
 @JsonDeserialize(using = FineTuneReinforcementHyperparametersEvalSamples.Deserializer::class)
 sealed interface FineTuneReinforcementHyperparametersEvalSamples {
     /** Chooses the branch this payload is shaped like. */
@@ -427,24 +466,33 @@ sealed interface FineTuneReinforcementHyperparametersEvalSamples {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersEvalSamples::class.java,
-                    "no FineTuneReinforcementHyperparametersEvalSamples branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersEvalSamples::class.java,
+                        "no FineTuneReinforcementHyperparametersEvalSamples branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersEvalSamples
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersEvalSamples
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : FineTuneReinforcementHyperparametersEvalSamples
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        FineTuneReinforcementHyperparametersEvalSamples
 
     companion object {
         fun of(value: String): FineTuneReinforcementHyperparametersEvalSamples = StringValue(value)
+
         fun of(value: Long): FineTuneReinforcementHyperparametersEvalSamples = LongValue(value)
     }
 }
@@ -452,10 +500,13 @@ sealed interface FineTuneReinforcementHyperparametersEvalSamples {
 /**
  * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
  */
-@JsonDeserialize(using = FineTuneReinforcementHyperparametersLearningRateMultiplier.Deserializer::class)
+@JsonDeserialize(
+    using = FineTuneReinforcementHyperparametersLearningRateMultiplier.Deserializer::class
+)
 sealed interface FineTuneReinforcementHyperparametersLearningRateMultiplier {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<FineTuneReinforcementHyperparametersLearningRateMultiplier>() {
+    class Deserializer :
+        JsonDeserializer<FineTuneReinforcementHyperparametersLearningRateMultiplier>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -463,30 +514,42 @@ sealed interface FineTuneReinforcementHyperparametersLearningRateMultiplier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersLearningRateMultiplier::class.java,
-                    "no FineTuneReinforcementHyperparametersLearningRateMultiplier branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersLearningRateMultiplier::class.java,
+                        "no FineTuneReinforcementHyperparametersLearningRateMultiplier branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersLearningRateMultiplier
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : FineTuneReinforcementHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        FineTuneReinforcementHyperparametersLearningRateMultiplier
 
     companion object {
-        fun of(value: String): FineTuneReinforcementHyperparametersLearningRateMultiplier = StringValue(value)
-        fun of(value: Double): FineTuneReinforcementHyperparametersLearningRateMultiplier = DoubleValue(value)
+        fun of(value: String): FineTuneReinforcementHyperparametersLearningRateMultiplier =
+            StringValue(value)
+
+        fun of(value: Double): FineTuneReinforcementHyperparametersLearningRateMultiplier =
+            DoubleValue(value)
     }
 }
 
 /**
- * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+ * The number of epochs to train the model for. An epoch refers to one full cycle through the
+ * training dataset.
  */
 @JsonDeserialize(using = FineTuneReinforcementHyperparametersNEpochs.Deserializer::class)
 sealed interface FineTuneReinforcementHyperparametersNEpochs {
@@ -499,93 +562,100 @@ sealed interface FineTuneReinforcementHyperparametersNEpochs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneReinforcementHyperparametersNEpochs::class.java,
-                    "no FineTuneReinforcementHyperparametersNEpochs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneReinforcementHyperparametersNEpochs::class.java,
+                        "no FineTuneReinforcementHyperparametersNEpochs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneReinforcementHyperparametersNEpochs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneReinforcementHyperparametersNEpochs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : FineTuneReinforcementHyperparametersNEpochs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        FineTuneReinforcementHyperparametersNEpochs
 
     companion object {
         fun of(value: String): FineTuneReinforcementHyperparametersNEpochs = StringValue(value)
+
         fun of(value: Long): FineTuneReinforcementHyperparametersNEpochs = LongValue(value)
     }
 }
 
-/**
- * Configuration for the reinforcement fine-tuning method.
- */
+/** Configuration for the reinforcement fine-tuning method. */
 data class FineTuneReinforcementMethod(
-    /**
-     * The grader used for the fine-tuning job.
-     */
+    /** The grader used for the fine-tuning job. */
     val grader: FineTuneReinforcementMethodGrader,
-    /**
-     * The hyperparameters used for the reinforcement fine-tuning job.
-     */
-    val hyperparameters: FineTuneReinforcementHyperparameters? = null
+    /** The hyperparameters used for the reinforcement fine-tuning job. */
+    val hyperparameters: FineTuneReinforcementHyperparameters? = null,
 ) : SdkResource()
 
-/**
- * The grader used for the fine-tuning job.
- */
+/** The grader used for the fine-tuning job. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = FineTuneReinforcementMethodGrader.Unknown::class
+    defaultImpl = FineTuneReinforcementMethodGrader.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = GraderStringCheck::class, name = "string_check"),
     JsonSubTypes.Type(value = GraderTextSimilarity::class, name = "text_similarity"),
     JsonSubTypes.Type(value = GraderPython::class, name = "python"),
     JsonSubTypes.Type(value = GraderScoreModel::class, name = "score_model"),
-    JsonSubTypes.Type(value = GraderMulti::class, name = "multi")
+    JsonSubTypes.Type(value = GraderMulti::class, name = "multi"),
 )
 sealed interface FineTuneReinforcementMethodGrader {
-    /** A [FineTuneReinforcementMethodGrader] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : FineTuneReinforcementMethodGrader {
+    /**
+     * A [FineTuneReinforcementMethodGrader] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : FineTuneReinforcementMethodGrader {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The hyperparameters used for the fine-tuning job.
- */
+/** The hyperparameters used for the fine-tuning job. */
 data class FineTuneSupervisedHyperparameters(
     /**
-     * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently,
-     * but with lower variance.
+     * Number of examples in each batch. A larger batch size means that model parameters are updated
+     * less frequently, but with lower variance.
      */
     @JsonProperty("batch_size") val batchSize: FineTuneSupervisedHyperparametersBatchSize? = null,
     /**
-     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
+     * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid
+     * overfitting.
      */
     @JsonProperty("learning_rate_multiplier")
     val learningRateMultiplier: FineTuneSupervisedHyperparametersLearningRateMultiplier? = null,
     /**
-     * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+     * The number of epochs to train the model for. An epoch refers to one full cycle through the
+     * training dataset.
      */
     @JsonProperty("n_epochs")
-    @get:JsonProperty("n_epochs") val nEpochs: FineTuneSupervisedHyperparametersNEpochs? = null
+    @get:JsonProperty("n_epochs")
+    val nEpochs: FineTuneSupervisedHyperparametersNEpochs? = null,
 ) : SdkResource()
 
 /**
- * Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
- * with lower variance.
+ * Number of examples in each batch. A larger batch size means that model parameters are updated
+ * less frequently, but with lower variance.
  */
 @JsonDeserialize(using = FineTuneSupervisedHyperparametersBatchSize.Deserializer::class)
 sealed interface FineTuneSupervisedHyperparametersBatchSize {
@@ -598,24 +668,33 @@ sealed interface FineTuneSupervisedHyperparametersBatchSize {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneSupervisedHyperparametersBatchSize::class.java,
-                    "no FineTuneSupervisedHyperparametersBatchSize branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneSupervisedHyperparametersBatchSize::class.java,
+                        "no FineTuneSupervisedHyperparametersBatchSize branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneSupervisedHyperparametersBatchSize
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneSupervisedHyperparametersBatchSize
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : FineTuneSupervisedHyperparametersBatchSize
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        FineTuneSupervisedHyperparametersBatchSize
 
     companion object {
         fun of(value: String): FineTuneSupervisedHyperparametersBatchSize = StringValue(value)
+
         fun of(value: Long): FineTuneSupervisedHyperparametersBatchSize = LongValue(value)
     }
 }
@@ -623,10 +702,13 @@ sealed interface FineTuneSupervisedHyperparametersBatchSize {
 /**
  * Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
  */
-@JsonDeserialize(using = FineTuneSupervisedHyperparametersLearningRateMultiplier.Deserializer::class)
+@JsonDeserialize(
+    using = FineTuneSupervisedHyperparametersLearningRateMultiplier.Deserializer::class
+)
 sealed interface FineTuneSupervisedHyperparametersLearningRateMultiplier {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<FineTuneSupervisedHyperparametersLearningRateMultiplier>() {
+    class Deserializer :
+        JsonDeserializer<FineTuneSupervisedHyperparametersLearningRateMultiplier>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -634,30 +716,42 @@ sealed interface FineTuneSupervisedHyperparametersLearningRateMultiplier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneSupervisedHyperparametersLearningRateMultiplier::class.java,
-                    "no FineTuneSupervisedHyperparametersLearningRateMultiplier branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneSupervisedHyperparametersLearningRateMultiplier::class.java,
+                        "no FineTuneSupervisedHyperparametersLearningRateMultiplier branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneSupervisedHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneSupervisedHyperparametersLearningRateMultiplier
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : FineTuneSupervisedHyperparametersLearningRateMultiplier
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        FineTuneSupervisedHyperparametersLearningRateMultiplier
 
     companion object {
-        fun of(value: String): FineTuneSupervisedHyperparametersLearningRateMultiplier = StringValue(value)
-        fun of(value: Double): FineTuneSupervisedHyperparametersLearningRateMultiplier = DoubleValue(value)
+        fun of(value: String): FineTuneSupervisedHyperparametersLearningRateMultiplier =
+            StringValue(value)
+
+        fun of(value: Double): FineTuneSupervisedHyperparametersLearningRateMultiplier =
+            DoubleValue(value)
     }
 }
 
 /**
- * The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
+ * The number of epochs to train the model for. An epoch refers to one full cycle through the
+ * training dataset.
  */
 @JsonDeserialize(using = FineTuneSupervisedHyperparametersNEpochs.Deserializer::class)
 sealed interface FineTuneSupervisedHyperparametersNEpochs {
@@ -670,24 +764,32 @@ sealed interface FineTuneSupervisedHyperparametersNEpochs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    FineTuneSupervisedHyperparametersNEpochs::class.java,
-                    "no FineTuneSupervisedHyperparametersNEpochs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        FineTuneSupervisedHyperparametersNEpochs::class.java,
+                        "no FineTuneSupervisedHyperparametersNEpochs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : FineTuneSupervisedHyperparametersNEpochs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        FineTuneSupervisedHyperparametersNEpochs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : FineTuneSupervisedHyperparametersNEpochs
 
     companion object {
         fun of(value: String): FineTuneSupervisedHyperparametersNEpochs = StringValue(value)
+
         fun of(value: Long): FineTuneSupervisedHyperparametersNEpochs = LongValue(value)
     }
 }

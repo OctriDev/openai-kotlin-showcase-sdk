@@ -13,18 +13,19 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionsDelegationUpdateParam(
     val type: LiveDecisionsDelegationUpdateParamTypeEnum,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
     @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
-    val decisions: LiveDecisionsSettingsUpdateParam? = null
+    val decisions: LiveDecisionsSettingsUpdateParam? = null,
 ) : SdkResource(), LiveSessionUpdateParamsDelegation
 
 enum class LiveDecisionsDelegationUpdateParamTypeEnum(@JsonValue val value: String) {
@@ -35,37 +36,33 @@ enum class LiveDecisionsDelegationUpdateParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Delegate tasks to a Responses model managed by the Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Delegate tasks to a Responses model managed by the Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveResponsesDelegationParam(
-    /**
-     * The delegation owner. Always `responses` for tasks handled by the Responses API.
-     */
+    /** The delegation owner. Always `responses` for tasks handled by the Responses API. */
     val type: LiveResponsesDelegationParamTypeEnum,
     /**
      * Backend model, prompt, and tools used when the Live session delegates a task to Responses.
      */
     val responses: LiveResponsesDelegationSettingsInputParam,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
-    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null
+    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
 ) : SdkResource(), Delegation, LiveSessionCreateParamsDelegation, LiveSessionResourceParamDelegation
 
-/**
- * The delegation owner. Always `responses` for tasks handled by the Responses API.
- */
+/** The delegation owner. Always `responses` for tasks handled by the Responses API. */
 enum class LiveResponsesDelegationParamTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -74,37 +71,33 @@ enum class LiveResponsesDelegationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
  * Update the Responses backend for an existing Live session without changing delegation ownership.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveResponsesDelegationUpdateParam(
-    /**
-     * The delegation owner. Always `responses` for tasks handled by the Responses API.
-     */
+    /** The delegation owner. Always `responses` for tasks handled by the Responses API. */
     val type: LiveResponsesDelegationUpdateParamTypeEnum,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
     @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
-    /**
-     * Responses backend settings to update. Omitted settings keep their existing values.
-     */
-    val responses: LiveResponsesDelegationSettingsUpdateInputParam? = null
+    /** Responses backend settings to update. Omitted settings keep their existing values. */
+    val responses: LiveResponsesDelegationSettingsUpdateInputParam? = null,
 ) : SdkResource(), LiveSessionUpdateParamsDelegation
 
-/**
- * The delegation owner. Always `responses` for tasks handled by the Responses API.
- */
+/** The delegation owner. Always `responses` for tasks handled by the Responses API. */
 enum class LiveResponsesDelegationUpdateParamTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -113,195 +106,209 @@ enum class LiveResponsesDelegationUpdateParamTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Initial configuration for a Live session, including its model, conversation instructions, audio, and delegated task
- * handling.
+ * Initial configuration for a Live session, including its model, conversation instructions, audio,
+ * and delegated task handling.
  */
 data class LiveSessionCreateParams(
     /**
-     * The Live model. Required in the session configuration for every transport; do not pass it as a URL query
-     * parameter.
+     * The Live model. Required in the session configuration for every transport; do not pass it as
+     * a URL query parameter.
      */
     val model: ModelIdsLive,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     val instructions: String? = null,
     /**
-     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the
-     * caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses
-     * to think. Immutable after startup.
+     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the
+     * model gives the caller more time to continue speaking. With `high`, the model may reply
+     * sooner or interrupt a caller who pauses to think. Immutable after startup.
      */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
     val input: List<LiveInitialItem>? = null,
     /**
-     * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media
-     * format. Voice, gain, and format are immutable after startup.
+     * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP
+     * negotiate their media format. Voice, gain, and format are immutable after startup.
      */
     val audio: LiveInitialSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: LiveSessionCreateParamsDelegation? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: List<LiveDecisionTriggerInputParam>? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Boolean? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
-    val client: LiveClientConfigParam? = null
+    val client: LiveClientConfigParam? = null,
 ) : SdkResource()
 
 /**
- * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
- * `decisions` to delegate to the corresponding API.
+ * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+ * `responses` or `decisions` to delegate to the corresponding API.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSessionCreateParamsDelegation.Unknown::class
+    defaultImpl = LiveSessionCreateParamsDelegation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveClientDelegationParam::class, name = "client"),
     JsonSubTypes.Type(value = LiveResponsesDelegationParam::class, name = "responses"),
-    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions")
+    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions"),
 )
 sealed interface LiveSessionCreateParamsDelegation {
-    /** A [LiveSessionCreateParamsDelegation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionCreateParamsDelegation {
+    /**
+     * A [LiveSessionCreateParamsDelegation] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionCreateParamsDelegation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Create a Live session with a WebRTC SDP offer or place an outbound SIP call. Follow the Live prompting guide before
- * choosing frontend and backend instructions. The request starts the session; do not send session.start again on the
- * data channel or sideband.
+ * Create a Live session with a WebRTC SDP offer or place an outbound SIP call. Follow the Live
+ * prompting guide before choosing frontend and backend instructions. The request starts the
+ * session; do not send session.start again on the data channel or sideband.
  */
 data class LiveSessionCreateRequest(
-    /**
-     * Startup configuration for the Live session.
-     */
+    /** Startup configuration for the Live session. */
     val session: LiveMediaSessionCreateParams,
     /**
-     * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
+     * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk
+     * credentials.
      */
-    val transport: LiveSessionCreateRequestTransport
+    val transport: LiveSessionCreateRequestTransport,
 ) : SdkResource()
 
 /**
- * Create a Live session with a WebRTC SDP offer or place an outbound SIP call. Follow the Live prompting guide before
- * choosing frontend and backend instructions. The request starts the session; do not send session.start again on the
- * data channel or sideband.
+ * Create a Live session with a WebRTC SDP offer or place an outbound SIP call. Follow the Live
+ * prompting guide before choosing frontend and backend instructions. The request starts the
+ * session; do not send session.start again on the data channel or sideband.
  */
 data class LiveSessionCreateRequestRequest(
-    /**
-     * Startup configuration for the Live session.
-     */
+    /** Startup configuration for the Live session. */
     val session: LiveMediaSessionCreateParamsRequest,
     /**
-     * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
+     * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk
+     * credentials.
      */
-    val transport: LiveSessionCreateRequestTransportRequest
+    val transport: LiveSessionCreateRequestTransportRequest,
 ) : SdkResource()
 
 /**
- * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
- */
-@JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    property = "type",
-    visible = true,
-    defaultImpl = LiveSessionCreateRequestTransport.Unknown::class
-)
-@JsonSubTypes(
-    JsonSubTypes.Type(value = LiveWebRTCTransport::class, name = "webrtc"),
-    JsonSubTypes.Type(value = LiveSIPTransport::class, name = "sip")
-)
-sealed interface LiveSessionCreateRequestTransport {
-    /** A [LiveSessionCreateRequestTransport] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionCreateRequestTransport {
-        /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
-    }
-}
-
-/**
- * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
- */
-@JsonTypeInfo(
-    use = JsonTypeInfo.Id.NAME,
-    property = "type",
-    visible = true,
-    defaultImpl = LiveSessionCreateRequestTransportRequest.Unknown::class
-)
-@JsonSubTypes(
-    JsonSubTypes.Type(value = LiveWebRTCTransport::class, name = "webrtc"),
-    JsonSubTypes.Type(value = LiveSIPTransportRequest::class, name = "sip")
-)
-sealed interface LiveSessionCreateRequestTransportRequest {
-    /** A [LiveSessionCreateRequestTransportRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionCreateRequestTransportRequest {
-        /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
-    }
-}
-
-/**
- * The created Live session and its transport. WebRTC creation returns 201 Created with an SDP answer. Outbound SIP
- * creation returns 201 Created after initialization, before the callee necessarily answers, without SDP or trunk
+ * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk
  * credentials.
  */
-data class LiveSessionCreateResponse(
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = LiveSessionCreateRequestTransport.Unknown::class,
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = LiveWebRTCTransport::class, name = "webrtc"),
+    JsonSubTypes.Type(value = LiveSIPTransport::class, name = "sip"),
+)
+sealed interface LiveSessionCreateRequestTransport {
     /**
-     * The newly created Live session. Use its ID for session controls and sideband connections.
+     * A [LiveSessionCreateRequestTransport] whose `type` names no branch this SDK knows, kept as
+     * received.
      */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionCreateRequestTransport {
+        /** The tag the server sent. */
+        val tag: String
+            get() = raw.path("type").asText()
+    }
+}
+
+/**
+ * WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk
+ * credentials.
+ */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = LiveSessionCreateRequestTransportRequest.Unknown::class,
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = LiveWebRTCTransport::class, name = "webrtc"),
+    JsonSubTypes.Type(value = LiveSIPTransportRequest::class, name = "sip"),
+)
+sealed interface LiveSessionCreateRequestTransportRequest {
+    /**
+     * A [LiveSessionCreateRequestTransportRequest] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionCreateRequestTransportRequest {
+        /** The tag the server sent. */
+        val tag: String
+            get() = raw.path("type").asText()
+    }
+}
+
+/**
+ * The created Live session and its transport. WebRTC creation returns 201 Created with an SDP
+ * answer. Outbound SIP creation returns 201 Created after initialization, before the callee
+ * necessarily answers, without SDP or trunk credentials.
+ */
+data class LiveSessionCreateResponse(
+    /** The newly created Live session. Use its ID for session controls and sideband connections. */
     val session: Session,
     /**
-     * WebRTC transport with an SDP answer, or SIP transport without SDP or trunk credentials. For SIP, attach a
-     * sideband using session.id to receive transport.ringing, transport.answered, and transport.failed notifications.
+     * WebRTC transport with an SDP answer, or SIP transport without SDP or trunk credentials. For
+     * SIP, attach a sideband using session.id to receive transport.ringing, transport.answered, and
+     * transport.failed notifications.
      */
-    val transport: LiveSessionCreateResponseTransport
+    val transport: LiveSessionCreateResponseTransport,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionCreateResponseTransportSip(
-    /**
-     * The transport used for the Live session. Always `sip`.
-     */
+    /** The transport used for the Live session. Always `sip`. */
     val type: LiveSessionCreateResponseTransportSipTypeEnum
 ) : SdkResource(), LiveSessionCreateResponseTransport
 
-/**
- * The transport used for the Live session. Always `sip`.
- */
+/** The transport used for the Live session. Always `sip`. */
 enum class LiveSessionCreateResponseTransportSipTypeEnum(@JsonValue val value: String) {
     SIP("sip");
 
@@ -310,99 +317,103 @@ enum class LiveSessionCreateResponseTransportSipTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * WebRTC transport with an SDP answer, or SIP transport without SDP or trunk credentials. For SIP, attach a sideband
- * using session.id to receive transport.ringing, transport.answered, and transport.failed notifications.
+ * WebRTC transport with an SDP answer, or SIP transport without SDP or trunk credentials. For SIP,
+ * attach a sideband using session.id to receive transport.ringing, transport.answered, and
+ * transport.failed notifications.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSessionCreateResponseTransport.Unknown::class
+    defaultImpl = LiveSessionCreateResponseTransport.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveWebRTCTransport::class, name = "webrtc"),
-    JsonSubTypes.Type(value = LiveSessionCreateResponseTransportSip::class, name = "sip")
+    JsonSubTypes.Type(value = LiveSessionCreateResponseTransportSip::class, name = "sip"),
 )
 sealed interface LiveSessionCreateResponseTransport {
-    /** A [LiveSessionCreateResponseTransport] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionCreateResponseTransport {
+    /**
+     * A [LiveSessionCreateResponseTransport] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionCreateResponseTransport {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The resolved Live session configuration and server-assigned session metadata.
- */
+/** The resolved Live session configuration and server-assigned session metadata. */
 data class LiveSessionResourceParam(
     /**
-     * The Live model. Required in the session configuration for every transport; do not pass it as a URL query
-     * parameter.
+     * The Live model. Required in the session configuration for every transport; do not pass it as
+     * a URL query parameter.
      */
     val model: ModelIdsLive,
-    /**
-     * The speech eagerness resolved at session startup.
-     */
+    /** The speech eagerness resolved at session startup. */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness,
     /**
-     * The unique ID of the Live session. Use this ID for sideband connections, forking, and recording download.
+     * The unique ID of the Live session. Use this ID for sideband connections, forking, and
+     * recording download.
      */
     val id: String,
-    /**
-     * The Unix timestamp, in seconds, at which the Live session expires.
-     */
+    /** The Unix timestamp, in seconds, at which the Live session expires. */
     @JsonProperty("expires_at") val expiresAt: Long,
     /**
-     * The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the
-     * event type to determine that the session has closed.
+     * The status of the session snapshot. Always `active`, including the final snapshot in
+     * session.closed; use the event type to determine that the session has closed.
      */
     val status: LiveSessionResourceParamStatusEnum,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     val instructions: String? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
     val input: List<LiveInitialItem>? = null,
     /**
-     * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media
-     * format. Voice, gain, and format are immutable after startup.
+     * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP
+     * negotiate their media format. Voice, gain, and format are immutable after startup.
      */
     val audio: LiveInitialSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: LiveSessionResourceParamDelegation? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: List<LiveDecisionTriggerInputParam>? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Boolean? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
-    val client: LiveClientConfigParam? = null
+    val client: LiveClientConfigParam? = null,
 ) : SdkResource()
 
 /**
- * The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the event
- * type to determine that the session has closed.
+ * The status of the session snapshot. Always `active`, including the final snapshot in
+ * session.closed; use the event type to determine that the session has closed.
  */
 enum class LiveSessionResourceParamStatusEnum(@JsonValue val value: String) {
     ACTIVE("active");
@@ -412,93 +423,102 @@ enum class LiveSessionResourceParamStatusEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
- * `decisions` to delegate to the corresponding API.
+ * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+ * `responses` or `decisions` to delegate to the corresponding API.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSessionResourceParamDelegation.Unknown::class
+    defaultImpl = LiveSessionResourceParamDelegation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveClientDelegationParam::class, name = "client"),
     JsonSubTypes.Type(value = LiveResponsesDelegationParam::class, name = "responses"),
-    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions")
+    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions"),
 )
 sealed interface LiveSessionResourceParamDelegation {
-    /** A [LiveSessionResourceParamDelegation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionResourceParamDelegation {
+    /**
+     * A [LiveSessionResourceParamDelegation] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionResourceParamDelegation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Changes to an active Live session's delegation settings and transcript triggers.
- */
+/** Changes to an active Live session's delegation settings and transcript triggers. */
 data class LiveSessionUpdateParams(
     /**
-     * Delegation settings to update. The delegation type must match the current session; omitted settings retain their
-     * values.
+     * Delegation settings to update. The delegation type must match the current session; omitted
+     * settings retain their values.
      */
     val delegation: LiveSessionUpdateParamsDelegation? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
-    val triggers: List<LiveDecisionTriggerInputParam>? = null
+    val triggers: List<LiveDecisionTriggerInputParam>? = null,
 ) : SdkResource()
 
 /**
- * Delegation settings to update. The delegation type must match the current session; omitted settings retain their
- * values.
+ * Delegation settings to update. The delegation type must match the current session; omitted
+ * settings retain their values.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveSessionUpdateParamsDelegation.Unknown::class
+    defaultImpl = LiveSessionUpdateParamsDelegation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveClientDelegationParam::class, name = "client"),
     JsonSubTypes.Type(value = LiveResponsesDelegationUpdateParam::class, name = "responses"),
-    JsonSubTypes.Type(value = LiveDecisionsDelegationUpdateParam::class, name = "decisions")
+    JsonSubTypes.Type(value = LiveDecisionsDelegationUpdateParam::class, name = "decisions"),
 )
 sealed interface LiveSessionUpdateParamsDelegation {
-    /** A [LiveSessionUpdateParamsDelegation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveSessionUpdateParamsDelegation {
+    /**
+     * A [LiveSessionUpdateParamsDelegation] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveSessionUpdateParamsDelegation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused
- * breakdown. Do not sum values across usage events.
+ * Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active
+ * and paused breakdown. Do not sum values across usage events.
  */
 data class LiveSessionUsage(
     /**
-     * The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this
-     * total.
+     * The cumulative billable duration in whole seconds. When present, the active and paused
+     * breakdown adds up to this total.
      */
     val seconds: Long,
     /**
-     * Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged separately. Omitted
-     * when video metering does not apply.
+     * Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged
+     * separately. Omitted when video metering does not apply.
      */
     @JsonProperty("video_seconds") val videoSeconds: Long? = null,
     /**
@@ -506,35 +526,31 @@ data class LiveSessionUsage(
      */
     @JsonProperty("active_seconds") val activeSeconds: Long? = null,
     /**
-     * Billable time attributed to paused inference at the configured rate, rounded down to whole seconds.
+     * Billable time attributed to paused inference at the configured rate, rounded down to whole
+     * seconds.
      */
-    @JsonProperty("paused_seconds") val pausedSeconds: Long? = null
+    @JsonProperty("paused_seconds") val pausedSeconds: Long? = null,
 ) : SdkResource()
 
 /**
- * Place an outbound SIP call using your provider's trunk. The trunk must support TLS signaling, Opus audio, and
- * SDES-SRTP media. See Telephony and SIP.
+ * Place an outbound SIP call using your provider's trunk. The trunk must support TLS signaling,
+ * Opus audio, and SDES-SRTP media. See Telephony and SIP.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSIPTransport(
-    /**
-     * The transport used for the Live session. Always `sip`.
-     */
+    /** The transport used for the Live session. Always `sip`. */
     val type: LiveSIPTransportTypeEnum,
-    /**
-     * Phone number to call in E.164 format. SIP URI destinations are not supported.
-     */
+    /** Phone number to call in E.164 format. SIP URI destinations are not supported. */
     val destination: String,
     /**
-     * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The creation response does
-     * not return this configuration.
+     * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The
+     * creation response does not return this configuration.
      */
-    val trunk: LiveSIPTrunk
+    val trunk: LiveSIPTrunk,
 ) : SdkResource(), LiveSessionCreateRequestTransport
 
-/**
- * The transport used for the Live session. Always `sip`.
- */
+/** The transport used for the Live session. Always `sip`. */
 enum class LiveSIPTransportTypeEnum(@JsonValue val value: String) {
     SIP("sip");
 
@@ -543,35 +559,31 @@ enum class LiveSIPTransportTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Place an outbound SIP call using your provider's trunk. The trunk must support TLS signaling, Opus audio, and
- * SDES-SRTP media. See Telephony and SIP.
+ * Place an outbound SIP call using your provider's trunk. The trunk must support TLS signaling,
+ * Opus audio, and SDES-SRTP media. See Telephony and SIP.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSIPTransportRequest(
-    /**
-     * The transport used for the Live session. Always `sip`.
-     */
+    /** The transport used for the Live session. Always `sip`. */
     val type: LiveSIPTransportRequestTypeEnum,
-    /**
-     * Phone number to call in E.164 format. SIP URI destinations are not supported.
-     */
+    /** Phone number to call in E.164 format. SIP URI destinations are not supported. */
     val destination: String,
     /**
-     * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The creation response does
-     * not return this configuration.
+     * SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The
+     * creation response does not return this configuration.
      */
-    val trunk: LiveSIPTrunkRequest
+    val trunk: LiveSIPTrunkRequest,
 ) : SdkResource(), LiveSessionCreateRequestTransportRequest
 
-/**
- * The transport used for the Live session. Always `sip`.
- */
+/** The transport used for the Live session. Always `sip`. */
 enum class LiveSIPTransportRequestTypeEnum(@JsonValue val value: String) {
     SIP("sip");
 
@@ -580,33 +592,30 @@ enum class LiveSIPTransportRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * WebRTC transport carrying the offer SDP in a creation request or answer SDP in its response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** WebRTC transport carrying the offer SDP in a creation request or answer SDP in its response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveWebRTCTransport(
-    /**
-     * The transport used for the Live session. Always `webrtc`.
-     */
+    /** The transport used for the Live session. Always `webrtc`. */
     val type: LiveWebRTCTransportTypeEnum,
     /**
-     * SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include a
-     * video media section with H.264 enabled in the initial offer.
+     * SDP offer in the request or SDP answer in the response. The offer must include audio. For
+     * video input, include a video media section with H.264 enabled in the initial offer.
      */
-    val sdp: String
-) : SdkResource(),
-LiveSessionCreateRequestTransport,
-LiveSessionCreateResponseTransport,
-LiveSessionCreateRequestTransportRequest
+    val sdp: String,
+) :
+    SdkResource(),
+    LiveSessionCreateRequestTransport,
+    LiveSessionCreateResponseTransport,
+    LiveSessionCreateRequestTransportRequest
 
-/**
- * The transport used for the Live session. Always `webrtc`.
- */
+/** The transport used for the Live session. Always `webrtc`. */
 enum class LiveWebRTCTransportTypeEnum(@JsonValue val value: String) {
     WEBRTC("webrtc");
 
@@ -615,7 +624,8 @@ enum class LiveWebRTCTransportTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

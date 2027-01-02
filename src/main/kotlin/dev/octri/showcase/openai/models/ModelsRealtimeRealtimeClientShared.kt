@@ -17,72 +17,90 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A realtime client event.
- */
+/** A realtime client event. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeClientEvent.Unknown::class
+    defaultImpl = RealtimeClientEvent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RealtimeClientEventConversationItemCreate::class, name = "conversation.item.create"),
-    JsonSubTypes.Type(value = RealtimeClientEventConversationItemDelete::class, name = "conversation.item.delete"),
-    JsonSubTypes.Type(value = RealtimeClientEventConversationItemRetrieve::class, name = "conversation.item.retrieve"),
-    JsonSubTypes.Type(value = RealtimeClientEventConversationItemTruncate::class, name = "conversation.item.truncate"),
-    JsonSubTypes.Type(value = RealtimeClientEventInputAudioBufferAppend::class, name = "input_audio_buffer.append"),
-    JsonSubTypes.Type(value = RealtimeClientEventInputAudioBufferClear::class, name = "input_audio_buffer.clear"),
-    JsonSubTypes.Type(value = RealtimeClientEventOutputAudioBufferClear::class, name = "output_audio_buffer.clear"),
-    JsonSubTypes.Type(value = RealtimeClientEventInputAudioBufferCommit::class, name = "input_audio_buffer.commit"),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventConversationItemCreate::class,
+        name = "conversation.item.create",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventConversationItemDelete::class,
+        name = "conversation.item.delete",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventConversationItemRetrieve::class,
+        name = "conversation.item.retrieve",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventConversationItemTruncate::class,
+        name = "conversation.item.truncate",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventInputAudioBufferAppend::class,
+        name = "input_audio_buffer.append",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventInputAudioBufferClear::class,
+        name = "input_audio_buffer.clear",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventOutputAudioBufferClear::class,
+        name = "output_audio_buffer.clear",
+    ),
+    JsonSubTypes.Type(
+        value = RealtimeClientEventInputAudioBufferCommit::class,
+        name = "input_audio_buffer.commit",
+    ),
     JsonSubTypes.Type(value = RealtimeClientEventResponseCancel::class, name = "response.cancel"),
     JsonSubTypes.Type(value = RealtimeClientEventResponseCreate::class, name = "response.create"),
-    JsonSubTypes.Type(value = RealtimeClientEventSessionUpdate::class, name = "session.update")
+    JsonSubTypes.Type(value = RealtimeClientEventSessionUpdate::class, name = "session.update"),
 )
 sealed interface RealtimeClientEvent {
     /** A [RealtimeClientEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeClientEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeClientEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Add a new Item to the Conversation's context, including messages, function calls, and function call responses. This
- * event can be used both to populate a "history" of the conversation and to add new items mid-stream, but has the
- * current limitation that it cannot populate assistant audio messages. If successful, the server will emit a
- * `conversation.item.added` event and, when the item is finalized, a `conversation.item.done` event. Otherwise, an
- * `error` event will be sent.
+ * Add a new Item to the Conversation's context, including messages, function calls, and function
+ * call responses. This event can be used both to populate a "history" of the conversation and to
+ * add new items mid-stream, but has the current limitation that it cannot populate assistant audio
+ * messages. If successful, the server will emit a `conversation.item.added` event and, when the
+ * item is finalized, a `conversation.item.done` event. Otherwise, an `error` event will be sent.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventConversationItemCreate(
-    /**
-     * The event type, must be `conversation.item.create`.
-     */
+    /** The event type, must be `conversation.item.create`. */
     val type: RealtimeClientEventConversationItemCreateTypeEnum,
-    /**
-     * A single item within a Realtime conversation.
-     */
+    /** A single item within a Realtime conversation. */
     val item: RealtimeConversationItem,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
+    /** Optional client-generated ID used to identify this event. */
     @JsonProperty("event_id") val eventId: String? = null,
     /**
-     * The ID of the preceding item after which the new item will be inserted. If not set, the new item will be appended
-     * to the end of the conversation. If set to `root`, the new item will be added to the beginning of the
-     * conversation. If set to an existing ID, it allows an item to be inserted mid-conversation. If the ID cannot be
-     * found, an error will be returned and the item will not be added.
+     * The ID of the preceding item after which the new item will be inserted. If not set, the new
+     * item will be appended to the end of the conversation. If set to `root`, the new item will be
+     * added to the beginning of the conversation. If set to an existing ID, it allows an item to be
+     * inserted mid-conversation. If the ID cannot be found, an error will be returned and the item
+     * will not be added.
      */
-    @JsonProperty("previous_item_id") val previousItemId: String? = null
+    @JsonProperty("previous_item_id") val previousItemId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `conversation.item.create`.
- */
+/** The event type, must be `conversation.item.create`. */
 enum class RealtimeClientEventConversationItemCreateTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_CREATE("conversation.item.create");
 
@@ -91,35 +109,29 @@ enum class RealtimeClientEventConversationItemCreateTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event when you want to remove any item from the conversation history. The server will respond with a
- * `conversation.item.deleted` event, unless the item does not exist in the conversation history, in which case the
- * server will respond with an error.
+ * Send this event when you want to remove any item from the conversation history. The server will
+ * respond with a `conversation.item.deleted` event, unless the item does not exist in the
+ * conversation history, in which case the server will respond with an error.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventConversationItemDelete(
-    /**
-     * The event type, must be `conversation.item.delete`.
-     */
+    /** The event type, must be `conversation.item.delete`. */
     val type: RealtimeClientEventConversationItemDeleteTypeEnum,
-    /**
-     * The ID of the item to delete.
-     */
+    /** The ID of the item to delete. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `conversation.item.delete`.
- */
+/** The event type, must be `conversation.item.delete`. */
 enum class RealtimeClientEventConversationItemDeleteTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_DELETE("conversation.item.delete");
 
@@ -128,36 +140,30 @@ enum class RealtimeClientEventConversationItemDeleteTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event when you want to retrieve the server's representation of a specific item in the conversation history.
- * This is useful, for example, to inspect user audio after noise cancellation and VAD. The server will respond with a
- * `conversation.item.retrieved` event, unless the item does not exist in the conversation history, in which case the
- * server will respond with an error.
+ * Send this event when you want to retrieve the server's representation of a specific item in the
+ * conversation history. This is useful, for example, to inspect user audio after noise cancellation
+ * and VAD. The server will respond with a `conversation.item.retrieved` event, unless the item does
+ * not exist in the conversation history, in which case the server will respond with an error.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventConversationItemRetrieve(
-    /**
-     * The event type, must be `conversation.item.retrieve`.
-     */
+    /** The event type, must be `conversation.item.retrieve`. */
     val type: RealtimeClientEventConversationItemRetrieveTypeEnum,
-    /**
-     * The ID of the item to retrieve.
-     */
+    /** The ID of the item to retrieve. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `conversation.item.retrieve`.
- */
+/** The event type, must be `conversation.item.retrieve`. */
 enum class RealtimeClientEventConversationItemRetrieveTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_RETRIEVE("conversation.item.retrieve");
 
@@ -166,46 +172,42 @@ enum class RealtimeClientEventConversationItemRetrieveTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to truncate a previous assistant message’s audio. The server will produce audio faster than realtime,
- * so this event is useful when the user interrupts to truncate audio that has already been sent to the client but not
- * yet played. This will synchronize the server's understanding of the audio with the client's playback. Truncating
- * audio will delete the server-side text transcript to ensure there is not text in the context that hasn't been heard
- * by the user. If…
+ * Send this event to truncate a previous assistant message’s audio. The server will produce audio
+ * faster than realtime, so this event is useful when the user interrupts to truncate audio that has
+ * already been sent to the client but not yet played. This will synchronize the server's
+ * understanding of the audio with the client's playback. Truncating audio will delete the
+ * server-side text transcript to ensure there is not text in the context that hasn't been heard by
+ * the user. If…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventConversationItemTruncate(
-    /**
-     * The event type, must be `conversation.item.truncate`.
-     */
+    /** The event type, must be `conversation.item.truncate`. */
     val type: RealtimeClientEventConversationItemTruncateTypeEnum,
     /**
-     * The ID of the assistant message item to truncate. Only assistant message items can be truncated.
+     * The ID of the assistant message item to truncate. Only assistant message items can be
+     * truncated.
      */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the content part to truncate. Set this to `0`.
-     */
+    /** The index of the content part to truncate. Set this to `0`. */
     @JsonProperty("content_index") val contentIndex: Long,
     /**
-     * Inclusive duration up to which audio is truncated, in milliseconds. If the audio_end_ms is greater than the
-     * actual audio duration, the server will respond with an error.
+     * Inclusive duration up to which audio is truncated, in milliseconds. If the audio_end_ms is
+     * greater than the actual audio duration, the server will respond with an error.
      */
     @JsonProperty("audio_end_ms") val audioEndMs: Long,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `conversation.item.truncate`.
- */
+/** The event type, must be `conversation.item.truncate`. */
 enum class RealtimeClientEventConversationItemTruncateTypeEnum(@JsonValue val value: String) {
     CONVERSATION_ITEM_TRUNCATE("conversation.item.truncate");
 
@@ -214,38 +216,34 @@ enum class RealtimeClientEventConversationItemTruncateTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to append audio bytes to the input audio buffer. The audio buffer is temporary storage you can write
- * to and later commit. A "commit" will create a new user message item in the conversation history from the buffer
- * content and clear the buffer. Input audio transcription (if enabled) will be generated when the buffer is committed.
- * If VAD is enabled the audio buffer is used to detect speech and the server will decide when to commit. When Server
- * VAD is disabled,…
+ * Send this event to append audio bytes to the input audio buffer. The audio buffer is temporary
+ * storage you can write to and later commit. A "commit" will create a new user message item in the
+ * conversation history from the buffer content and clear the buffer. Input audio transcription (if
+ * enabled) will be generated when the buffer is committed. If VAD is enabled the audio buffer is
+ * used to detect speech and the server will decide when to commit. When Server VAD is disabled,…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventInputAudioBufferAppend(
-    /**
-     * The event type, must be `input_audio_buffer.append`.
-     */
+    /** The event type, must be `input_audio_buffer.append`. */
     val type: RealtimeClientEventInputAudioBufferAppendTypeEnum,
     /**
-     * Base64-encoded audio bytes. This must be in the format specified by the `input_audio_format` field in the session
-     * configuration.
+     * Base64-encoded audio bytes. This must be in the format specified by the `input_audio_format`
+     * field in the session configuration.
      */
     val audio: String,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `input_audio_buffer.append`.
- */
+/** The event type, must be `input_audio_buffer.append`. */
 enum class RealtimeClientEventInputAudioBufferAppendTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO_BUFFER_APPEND("input_audio_buffer.append");
 
@@ -254,30 +252,26 @@ enum class RealtimeClientEventInputAudioBufferAppendTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to clear the audio bytes in the buffer. The server will respond with an `input_audio_buffer.cleared`
- * event.
+ * Send this event to clear the audio bytes in the buffer. The server will respond with an
+ * `input_audio_buffer.cleared` event.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventInputAudioBufferClear(
-    /**
-     * The event type, must be `input_audio_buffer.clear`.
-     */
+    /** The event type, must be `input_audio_buffer.clear`. */
     val type: RealtimeClientEventInputAudioBufferClearTypeEnum,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `input_audio_buffer.clear`.
- */
+/** The event type, must be `input_audio_buffer.clear`. */
 enum class RealtimeClientEventInputAudioBufferClearTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO_BUFFER_CLEAR("input_audio_buffer.clear");
 
@@ -286,33 +280,29 @@ enum class RealtimeClientEventInputAudioBufferClearTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to commit the user input audio buffer, which will create a new user message item in the conversation.
- * This event will produce an error if the input audio buffer is empty. When in Server VAD mode, the client does not
- * need to send this event, the server will commit the audio buffer automatically. Committing the input audio buffer
- * will trigger input audio transcription (if enabled in session configuration), but it will not create a response from
- * the model. The…
+ * Send this event to commit the user input audio buffer, which will create a new user message item
+ * in the conversation. This event will produce an error if the input audio buffer is empty. When in
+ * Server VAD mode, the client does not need to send this event, the server will commit the audio
+ * buffer automatically. Committing the input audio buffer will trigger input audio transcription
+ * (if enabled in session configuration), but it will not create a response from the model. The…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventInputAudioBufferCommit(
-    /**
-     * The event type, must be `input_audio_buffer.commit`.
-     */
+    /** The event type, must be `input_audio_buffer.commit`. */
     val type: RealtimeClientEventInputAudioBufferCommitTypeEnum,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `input_audio_buffer.commit`.
- */
+/** The event type, must be `input_audio_buffer.commit`. */
 enum class RealtimeClientEventInputAudioBufferCommitTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO_BUFFER_COMMIT("input_audio_buffer.commit");
 
@@ -321,31 +311,28 @@ enum class RealtimeClientEventInputAudioBufferCommitTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * **WebRTC/SIP Only:** Emit to cut off the current audio response. This will trigger the server to stop generating
- * audio and emit a `output_audio_buffer.cleared` event. This event should be preceded by a `response.cancel` client
- * event to stop the generation of the current response. Learn more.
+ * **WebRTC/SIP Only:** Emit to cut off the current audio response. This will trigger the server to
+ * stop generating audio and emit a `output_audio_buffer.cleared` event. This event should be
+ * preceded by a `response.cancel` client event to stop the generation of the current response.
+ * Learn more.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventOutputAudioBufferClear(
-    /**
-     * The event type, must be `output_audio_buffer.clear`.
-     */
+    /** The event type, must be `output_audio_buffer.clear`. */
     val type: RealtimeClientEventOutputAudioBufferClearTypeEnum,
-    /**
-     * The unique ID of the client event used for error handling.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** The unique ID of the client event used for error handling. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `output_audio_buffer.clear`.
- */
+/** The event type, must be `output_audio_buffer.clear`. */
 enum class RealtimeClientEventOutputAudioBufferClearTypeEnum(@JsonValue val value: String) {
     OUTPUT_AUDIO_BUFFER_CLEAR("output_audio_buffer.clear");
 
@@ -354,37 +341,33 @@ enum class RealtimeClientEventOutputAudioBufferClearTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to cancel an in-progress response. The server will respond with a `response.done` event with a status
- * of `response.status=cancelled`. If there is no response to cancel, the server will respond with an error. It's safe
- * to call `response.cancel` even if no response is in progress, an error will be returned the session will remain
- * unaffected.
+ * Send this event to cancel an in-progress response. The server will respond with a `response.done`
+ * event with a status of `response.status=cancelled`. If there is no response to cancel, the server
+ * will respond with an error. It's safe to call `response.cancel` even if no response is in
+ * progress, an error will be returned the session will remain unaffected.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventResponseCancel(
-    /**
-     * The event type, must be `response.cancel`.
-     */
+    /** The event type, must be `response.cancel`. */
     val type: RealtimeClientEventResponseCancelTypeEnum,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
+    /** Optional client-generated ID used to identify this event. */
     @JsonProperty("event_id") val eventId: String? = null,
     /**
-     * A specific response ID to cancel - if not provided, will cancel an in-progress response in the default
-     * conversation.
+     * A specific response ID to cancel - if not provided, will cancel an in-progress response in
+     * the default conversation.
      */
-    @JsonProperty("response_id") val responseId: String? = null
+    @JsonProperty("response_id") val responseId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `response.cancel`.
- */
+/** The event type, must be `response.cancel`. */
 enum class RealtimeClientEventResponseCancelTypeEnum(@JsonValue val value: String) {
     RESPONSE_CANCEL("response.cancel");
 
@@ -393,37 +376,32 @@ enum class RealtimeClientEventResponseCancelTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * This event instructs the server to create a Response, which means triggering model inference. When in Server VAD
- * mode, the server will create Responses automatically. A Response will include at least one Item, and may have two, in
- * which case the second will be a function call. These Items will be appended to the conversation history by default.
- * The server will respond with a `response.created` event, events for Items and content created, and finally a
- * `response.done` event…
+ * This event instructs the server to create a Response, which means triggering model inference.
+ * When in Server VAD mode, the server will create Responses automatically. A Response will include
+ * at least one Item, and may have two, in which case the second will be a function call. These
+ * Items will be appended to the conversation history by default. The server will respond with a
+ * `response.created` event, events for Items and content created, and finally a `response.done`
+ * event…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventResponseCreate(
-    /**
-     * The event type, must be `response.create`.
-     */
+    /** The event type, must be `response.create`. */
     val type: RealtimeClientEventResponseCreateTypeEnum,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
+    /** Optional client-generated ID used to identify this event. */
     @JsonProperty("event_id") val eventId: String? = null,
-    /**
-     * Create a new Realtime response with these parameters
-     */
-    val response: RealtimeResponseCreateParams? = null
+    /** Create a new Realtime response with these parameters */
+    val response: RealtimeResponseCreateParams? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `response.create`.
- */
+/** The event type, must be `response.create`. */
 enum class RealtimeClientEventResponseCreateTypeEnum(@JsonValue val value: String) {
     RESPONSE_CREATE("response.create");
 
@@ -432,39 +410,36 @@ enum class RealtimeClientEventResponseCreateTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send this event to update the session’s configuration. The client may send this event at any time to update any field
- * except for `voice` and `model`. `voice` can be updated only if there have been no other audio outputs yet. When the
- * server receives a `session.update`, it will respond with a `session.updated` event showing the full, effective
- * configuration. Omitted fields generally keep their current values. Switching a transcription session to
- * `gpt-live-transcribe` disables…
+ * Send this event to update the session’s configuration. The client may send this event at any time
+ * to update any field except for `voice` and `model`. `voice` can be updated only if there have
+ * been no other audio outputs yet. When the server receives a `session.update`, it will respond
+ * with a `session.updated` event showing the full, effective configuration. Omitted fields
+ * generally keep their current values. Switching a transcription session to `gpt-live-transcribe`
+ * disables…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeClientEventSessionUpdate(
-    /**
-     * The event type, must be `session.update`.
-     */
+    /** The event type, must be `session.update`. */
     val type: RealtimeClientEventSessionUpdateTypeEnum,
-    /**
-     * Update the Realtime session. Choose either a realtime session or a transcription session.
-     */
+    /** Update the Realtime session. Choose either a realtime session or a transcription session. */
     val session: RealtimeClientEventSessionUpdateSession,
     /**
-     * Optional client-generated ID used to identify this event. This is an arbitrary string that a client may assign.
-     * It will be passed back if there is an error with the event, but the corresponding `session.updated` event will
-     * not include it.
+     * Optional client-generated ID used to identify this event. This is an arbitrary string that a
+     * client may assign. It will be passed back if there is an error with the event, but the
+     * corresponding `session.updated` event will not include it.
      */
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), RealtimeClientEvent
 
-/**
- * The event type, must be `session.update`.
- */
+/** The event type, must be `session.update`. */
 enum class RealtimeClientEventSessionUpdateTypeEnum(@JsonValue val value: String) {
     SESSION_UPDATE("session.update");
 
@@ -473,59 +448,58 @@ enum class RealtimeClientEventSessionUpdateTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Update the Realtime session. Choose either a realtime session or a transcription session.
- */
+/** Update the Realtime session. Choose either a realtime session or a transcription session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeClientEventSessionUpdateSession.Unknown::class
+    defaultImpl = RealtimeClientEventSessionUpdateSession.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeSessionCreateRequestGA::class, name = "realtime"),
-    JsonSubTypes.Type(value = RealtimeTranscriptionSessionCreateRequestGA::class, name = "transcription")
+    JsonSubTypes.Type(
+        value = RealtimeTranscriptionSessionCreateRequestGA::class,
+        name = "transcription",
+    ),
 )
 sealed interface RealtimeClientEventSessionUpdateSession {
-    /** A [RealtimeClientEventSessionUpdateSession] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeClientEventSessionUpdateSession {
+    /**
+     * A [RealtimeClientEventSessionUpdateSession] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeClientEventSessionUpdateSession {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * The flat event below is shown for historical reference. The current Realtime WebSocket API rejects
- * `transcription_session.update`. Send `session.update` with `session.type` set to `transcription`. Place
- * `transcription` and `turn_detection` under `session.audio.input`. For live transcription with `gpt-live-transcribe`,
- * set `turn_detection` to `null`.
+ * The flat event below is shown for historical reference. The current Realtime WebSocket API
+ * rejects `transcription_session.update`. Send `session.update` with `session.type` set to
+ * `transcription`. Place `transcription` and `turn_detection` under `session.audio.input`. For live
+ * transcription with `gpt-live-transcribe`, set `turn_detection` to `null`.
  */
 data class RealtimeClientEventTranscriptionSessionUpdate(
-    /**
-     * The event type, must be `transcription_session.update`.
-     */
+    /** The event type, must be `transcription_session.update`. */
     val type: RealtimeClientEventTranscriptionSessionUpdateTypeEnum,
-    /**
-     * Realtime transcription session object configuration.
-     */
+    /** Realtime transcription session object configuration. */
     val session: RealtimeTranscriptionSessionCreateRequest,
-    /**
-     * Optional client-generated ID used to identify this event.
-     */
-    @JsonProperty("event_id") val eventId: String? = null
+    /** Optional client-generated ID used to identify this event. */
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource()
 
-/**
- * The event type, must be `transcription_session.update`.
- */
+/** The event type, must be `transcription_session.update`. */
 enum class RealtimeClientEventTranscriptionSessionUpdateTypeEnum(@JsonValue val value: String) {
     TRANSCRIPTION_SESSION_UPDATE("transcription_session.update");
 
@@ -534,39 +508,42 @@ enum class RealtimeClientEventTranscriptionSessionUpdateTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`. Set `noise_reduction`
- * to `null` to turn off input audio noise reduction. Noise reduction filters audio added to the input audio buffer
- * before it is sent to VAD and the model. Filtering the audio can improve VAD and turn detection accuracy (reducing
- * false positives) and model performance by improving perception of the input audio.
+ * When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
+ * Set `noise_reduction` to `null` to turn off input audio noise reduction. Noise reduction filters
+ * audio added to the input audio buffer before it is sent to VAD and the model. Filtering the audio
+ * can improve VAD and turn detection accuracy (reducing false positives) and model performance by
+ * improving perception of the input audio.
  */
 data class RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
     /**
-     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
-     * far-field microphones such as laptop or conference room microphones.
+     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones,
+     * `far_field` is for far-field microphones such as laptop or conference room microphones.
      */
     val type: NoiseReductionType? = null,
     /**
-     * Input noise suppression strength. Higher values apply more suppression. Defaults to 1 when noise reduction is
-     * first enabled. Omitting strength from a session update preserves the current strength.
+     * Input noise suppression strength. Higher values apply more suppression. Defaults to 1 when
+     * noise reduction is first enabled. Omitting strength from a session update preserves the
+     * current strength.
      */
-    val strength: RealtimeNoiseReductionStrength? = null
+    val strength: RealtimeNoiseReductionStrength? = null,
 ) : SdkResource()
 
 /**
- * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
- * far-field microphones such as laptop or conference room microphones.
+ * Type of noise reduction. `near_field` is for close-talking microphones such as headphones,
+ * `far_field` is for far-field microphones such as laptop or conference room microphones.
  */
-class NoiseReductionType private constructor(
-    @get:JsonValue val value: String,
-) {
+class NoiseReductionType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is NoiseReductionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -575,81 +552,82 @@ class NoiseReductionType private constructor(
         @JvmField val FAR_FIELD = NoiseReductionType("far_field")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NoiseReductionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = NoiseReductionType(value)
     }
 }
 
 /**
- * Leave turn detection at its default for automatic replies. The example uses manual turns for live transcription. Send
- * `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
+ * Leave turn detection at its default for automatic replies. The example uses manual turns for live
+ * transcription. Send `input_audio_buffer.commit` after each turn, then `response.create` to
+ * trigger a reply.
  */
 data class RealtimeSessionCreateRequestGAAudioInput(
-    /**
-     * The format of the input audio.
-     */
+    /** The format of the input audio. */
     val format: RealtimeAudioFormats? = null,
     /**
-     * Optional input transcription runs separately from the voice model. The transcript may differ from what the model
-     * heard. Set this field to `null` to turn transcription off. See Realtime transcription for model and language
-     * options.
+     * Optional input transcription runs separately from the voice model. The transcript may differ
+     * from what the model heard. Set this field to `null` to turn transcription off. See Realtime
+     * transcription for model and language options.
      */
     val transcription: AudioTranscription? = null,
     /**
-     * When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`. Set
-     * `noise_reduction` to `null` to turn off input audio noise reduction. Noise reduction filters audio added to the
-     * input audio buffer before it is sent to VAD and the model. Filtering the audio can improve VAD and turn detection
-     * accuracy (reducing false positives) and model performance by improving perception of the input audio.
+     * When you supply a `noise_reduction` object, you must set `type` to `near_field` or
+     * `far_field`. Set `noise_reduction` to `null` to turn off input audio noise reduction. Noise
+     * reduction filters audio added to the input audio buffer before it is sent to VAD and the
+     * model. Filtering the audio can improve VAD and turn detection accuracy (reducing false
+     * positives) and model performance by improving perception of the input audio.
      */
-    @JsonProperty("noise_reduction") val noiseReduction: RealtimeSessionCreateRequestGAAudioInputNoiseReduction? = null,
+    @JsonProperty("noise_reduction")
+    val noiseReduction: RealtimeSessionCreateRequestGAAudioInputNoiseReduction? = null,
     /**
-     * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to `null` to turn off, in
-     * which case the client must manually trigger model response. Server VAD means that the model will detect the start
-     * and end of speech based on audio volume and respond at the end of user speech. Semantic VAD is more advanced and
-     * uses a turn detection model (in conjunction with VAD) to semantically estimate whether the user has finished
+     * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to
+     * `null` to turn off, in which case the client must manually trigger model response. Server VAD
+     * means that the model will detect the start and end of speech based on audio volume and
+     * respond at the end of user speech. Semantic VAD is more advanced and uses a turn detection
+     * model (in conjunction with VAD) to semantically estimate whether the user has finished
      * speaking, then dynamically sets…
      */
     @JsonProperty("turn_detection") val turnDetection: RealtimeTurnDetection? = null,
     /**
-     * The fields to send as null, such as `RealtimeSessionCreateRequestGAAudioInput::noiseReduction`. Any other null is
-     * left out.
+     * The fields to send as null, such as
+     * `RealtimeSessionCreateRequestGAAudioInput::noiseReduction`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<RealtimeSessionCreateRequestGAAudioInput, Any?>> = emptySet()
+    val clear: Set<KProperty1<RealtimeSessionCreateRequestGAAudioInput, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class RealtimeSessionCreateRequestGAAudioOutput(
-    /**
-     * The format of the output audio.
-     */
+    /** The format of the output audio. */
     val format: RealtimeAudioFormats? = null,
     /**
-     * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`, `echo`,
-     * `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom voice object with an `id`, for
-     * example `{ "id": "voice_1234" }`. Voice cannot be changed during the session once the model has responded with
-     * audio at least once. Custom voices must be created from audio samples. Voices created from text prompts are
-     * supported only in Live. We recommend…
+     * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`, `ballad`,
+     * `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a
+     * custom voice object with an `id`, for example `{ "id": "voice_1234" }`. Voice cannot be
+     * changed during the session once the model has responded with audio at least once. Custom
+     * voices must be created from audio samples. Voices created from text prompts are supported
+     * only in Live. We recommend…
      */
     val voice: VoiceIdsOrCustomVoice? = null,
     /**
-     * The speed of the model's spoken response as a multiple of the original speed. 1.0 is the default speed. 0.25 is
-     * the minimum speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not while a
-     * response is in progress. This parameter is a post-processing adjustment to the audio after it is generated, it's
-     * also possible to prompt the model to speak faster or slower.
+     * The speed of the model's spoken response as a multiple of the original speed. 1.0 is the
+     * default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only be
+     * changed in between model turns, not while a response is in progress. This parameter is a
+     * post-processing adjustment to the audio after it is generated, it's also possible to prompt
+     * the model to speak faster or slower.
      */
-    val speed: Double? = null
+    val speed: Double? = null,
 ) : SdkResource()
 
-/**
- * Configuration for input and output audio.
- */
+/** Configuration for input and output audio. */
 data class RealtimeSessionCreateRequestGAAudio(
     /**
-     * Leave turn detection at its default for automatic replies. The example uses manual turns for live transcription.
-     * Send `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
+     * Leave turn detection at its default for automatic replies. The example uses manual turns for
+     * live transcription. Send `input_audio_buffer.commit` after each turn, then `response.create`
+     * to trigger a reply.
      */
     val input: RealtimeSessionCreateRequestGAAudioInput? = null,
-    val output: RealtimeSessionCreateRequestGAAudioOutput? = null
+    val output: RealtimeSessionCreateRequestGAAudioOutput? = null,
 ) : SdkResource()

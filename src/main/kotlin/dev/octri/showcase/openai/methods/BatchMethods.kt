@@ -22,30 +22,30 @@ import kotlinx.coroutines.flow.Flow
 object BatchMethods {
 
     /**
-     * Creates and executes a batch of requests from an uploaded input file. Provide the uploaded `input_file_id`, the
-     * shared `endpoint`, and the supported `completion_window`; the input file must use JSONL format. Processing is
-     * asynchronous, so use the returned batch ID to retrieve its status and results.
+     * Creates and executes a batch of requests from an uploaded input file. Provide the uploaded
+     * `input_file_id`, the shared `endpoint`, and the supported `completion_window`; the input file
+     * must use JSONL format. Processing is asynchronous, so use the returned batch ID to retrieve
+     * its status and results.
      *
      * Creates and executes a batch from an uploaded file of requests
      *
-     * @param inputFileId The ID of an uploaded file that contains requests for the
-     *   new batch. See upload file for how to upload a file. Your input file must be
-     *   formatted as a JSONL file, and must be uploaded with the purpose `batch`. The
-     *   file can contain up to 50,000 requests, and can be up to 200 MB in size.
-     * @param endpoint The endpoint to be used for all requests in the batch.
-     *   Currently `/v1/responses`, `/v1/chat/completions`, `/v1/embeddings`,
-     *   `/v1/completions`, `/v1/moderations`, `/v1/images/generations`, and
-     *   `/v1/images/edits` are supported. Note that `/v1/embeddings` batches are also
-     *   restricted to a maximum of 50,000 embedding inputs across all requests in the
-     *   batch.
-     * @param completionWindow The time frame within which the batch should be
-     *   processed. Currently only `24h` is supported.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @param outputExpiresAfter The expiration policy for the output and/or error
-     *   file that are generated for a batch.
+     * @param inputFileId The ID of an uploaded file that contains requests for the new batch. See
+     *   upload file for how to upload a file. Your input file must be formatted as a JSONL file,
+     *   and must be uploaded with the purpose `batch`. The file can contain up to 50,000 requests,
+     *   and can be up to 200 MB in size.
+     * @param endpoint The endpoint to be used for all requests in the batch. Currently
+     *   `/v1/responses`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/completions`,
+     *   `/v1/moderations`, `/v1/images/generations`, and `/v1/images/edits` are supported. Note
+     *   that `/v1/embeddings` batches are also restricted to a maximum of 50,000 embedding inputs
+     *   across all requests in the batch.
+     * @param completionWindow The time frame within which the batch should be processed. Currently
+     *   only `24h` is supported.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @param outputExpiresAfter The expiration policy for the output and/or error file that are
+     *   generated for a batch.
      */
     suspend fun createBatch(
         clientConfig: ClientConfig,
@@ -54,20 +54,24 @@ object BatchMethods {
         completionWindow: CreateBatchRequestCompletionWindowEnum,
         metadata: Metadata? = null,
         outputExpiresAfter: BatchFileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Batch {
         return createBatchWithRawResponse(
-            clientConfig,
-            inputFileId,
-            endpoint,
-            completionWindow,
-            metadata,
-            outputExpiresAfter,
-            options
-        ).data
+                clientConfig,
+                inputFileId,
+                endpoint,
+                completionWindow,
+                metadata,
+                outputExpiresAfter,
+                options,
+            )
+            .data
     }
 
-    /** [createBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createBatchWithRawResponse(
         clientConfig: ClientConfig,
         inputFileId: String,
@@ -75,132 +79,149 @@ object BatchMethods {
         completionWindow: CreateBatchRequestCompletionWindowEnum,
         metadata: Metadata? = null,
         outputExpiresAfter: BatchFileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         return SdkClient.request<Batch>(
             SdkClient.RequestSpec(
                 "POST",
                 "/batches",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "input_file_id" to inputFileId,
-                    "endpoint" to endpoint,
-                    "completion_window" to completionWindow,
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "output_expires_after" to
-                            SdkClient.omitIfNull(outputExpiresAfter)),
+                body =
+                    SdkClient.bodyMap(
+                        "input_file_id" to inputFileId,
+                        "endpoint" to endpoint,
+                        "completion_window" to completionWindow,
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "output_expires_after" to SdkClient.omitIfNull(outputExpiresAfter),
+                    ),
                 operationId = "createBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to control
-     * the number of results per page. The response includes pagination cursors and indicates whether more batches are
-     * available.
+     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor
+     * and `limit` to control the number of results per page. The response includes pagination
+     * cursors and indicates whether more batches are available.
      *
      * List your organization's batches.
      *
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
      */
     suspend fun listBatch(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBatchesResponse {
         return listBatchWithRawResponse(clientConfig, after, limit, options).data
     }
 
-    /** [listBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listBatchWithRawResponse(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBatchesResponse> {
         return SdkClient.request<ListBatchesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/batches",
                 config = clientConfig,
-                query = mapOf("after" to SdkClient.queryValue(after), "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "after" to SdkClient.queryValue(after),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to control
-     * the number of results per page. The response includes pagination cursors and indicates whether more batches are
-     * available.
+     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor
+     * and `limit` to control the number of results per page. The response includes pagination
+     * cursors and indicates whether more batches are available.
      *
      * List your organization's batches.
      *
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
      */
     fun listBatchPaginated(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Batch> =
-        sdkItems(listBatchPages(clientConfig, after, limit, options))
+        options: RequestOptions? = null,
+    ): Flow<Batch> = sdkItems(listBatchPages(clientConfig, after, limit, options))
 
     /** The pages of [listBatchPaginated], each with the answer it came in. */
     fun listBatchPages(
         clientConfig: ClientConfig,
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListBatchesResponse, Batch>> = sdkPages(after) { position ->
-        val answer = listBatch(clientConfig, position, limit, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListBatchesResponse, Batch>> =
+        sdkPages(after) { position ->
+            val answer = listBatch(clientConfig, position, limit, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status, processing timestamps,
-     * endpoint, and input file details.
+     * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status, processing
+     * timestamps, endpoint, and input file details.
      *
      * Retrieves a batch.
      *
      * @param batchId The ID of the batch to retrieve.
      */
-    suspend fun retrieveBatch(clientConfig: ClientConfig, batchId: String, options: RequestOptions? = null): Batch {
+    suspend fun retrieveBatch(
+        clientConfig: ClientConfig,
+        batchId: String,
+        options: RequestOptions? = null,
+    ): Batch {
         return retrieveBatchWithRawResponse(clientConfig, batchId, options).data
     }
 
-    /** [retrieveBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveBatchWithRawResponse(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         return SdkClient.request<Batch>(
             SdkClient.RequestSpec(
@@ -209,30 +230,39 @@ object BatchMethods {
                 config = clientConfig,
                 operationId = "retrieveBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
-     * `cancelled`, where it will have partial results (if any) available in the output file.
+     * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes,
+     * before changing to `cancelled`, where it will have partial results (if any) available in the
+     * output file.
      *
      * @param batchId The ID of the batch to cancel.
      */
-    suspend fun cancelBatch(clientConfig: ClientConfig, batchId: String, options: RequestOptions? = null): Batch {
+    suspend fun cancelBatch(
+        clientConfig: ClientConfig,
+        batchId: String,
+        options: RequestOptions? = null,
+    ): Batch {
         return cancelBatchWithRawResponse(clientConfig, batchId, options).data
     }
 
-    /** [cancelBatch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelBatch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun cancelBatchWithRawResponse(
         clientConfig: ClientConfig,
         batchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Batch> {
         return SdkClient.request<Batch>(
             SdkClient.RequestSpec(
@@ -241,14 +271,14 @@ object BatchMethods {
                 config = clientConfig,
                 operationId = "cancelBatch",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

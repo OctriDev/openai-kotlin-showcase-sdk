@@ -8,35 +8,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A list of Response items.
- */
+/** A list of Response items. */
 data class ResponseItemList(
-    /**
-     * The type of object returned, must be `list`.
-     */
+    /** The type of object returned, must be `list`. */
     @JsonProperty("object") val `object`: ResponseItemListObjectEnum,
-    /**
-     * A list of items used to generate this response.
-     */
+    /** A list of items used to generate this response. */
     val data: List<ItemResource>,
-    /**
-     * Whether there are more items available.
-     */
+    /** Whether there are more items available. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * The ID of the first item in the list.
-     */
+    /** The ID of the first item in the list. */
     @JsonProperty("first_id") val firstId: String,
-    /**
-     * The ID of the last item in the list.
-     */
-    @JsonProperty("last_id") val lastId: String
+    /** The ID of the last item in the list. */
+    @JsonProperty("last_id") val lastId: String,
 ) : SdkResource()
 
-/**
- * The type of object returned, must be `list`.
- */
+/** The type of object returned, must be `list`. */
 enum class ResponseItemListObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -45,7 +31,8 @@ enum class ResponseItemListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -21,18 +21,20 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * A WAV, MP3, M4A, WebM, or Ogg container. Omit `sample_rate`; the container carries its audio metadata.
+ * A WAV, MP3, M4A, WebM, or Ogg container. Omit `sample_rate`; the container carries its audio
+ * metadata.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaEncodedAudioFormatParam(
-    val type: BetaEncodedAudioFormatType
-) : SdkResource(), BetaInputAudioFormat
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaEncodedAudioFormatParam(val type: BetaEncodedAudioFormatType) :
+    SdkResource(), BetaInputAudioFormat
 
-class BetaEncodedAudioFormatType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaEncodedAudioFormatType && value == other.value
+class BetaEncodedAudioFormatType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaEncodedAudioFormatType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,27 +46,26 @@ class BetaEncodedAudioFormatType private constructor(
         @JvmField val AUDIO_OGG = BetaEncodedAudioFormatType("audio/ogg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaEncodedAudioFormatType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaEncodedAudioFormatType(value)
     }
 }
 
-/**
- * Headerless mono, signed 16-bit little-endian PCM. Declare the actual source sample rate.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Headerless mono, signed 16-bit little-endian PCM. Declare the actual source sample rate. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRawAudioFormatParam(
     val type: BetaRawAudioFormatType,
-    /**
-     * Source sample rate in Hz, as an integer from 8,000 through 48,000.
-     */
-    @JsonProperty("sample_rate") val sampleRate: Long
+    /** Source sample rate in Hz, as an integer from 8,000 through 48,000. */
+    @JsonProperty("sample_rate") val sampleRate: Long,
 ) : SdkResource(), BetaInputAudioFormat
 
-class BetaRawAudioFormatType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaRawAudioFormatType && value == other.value
+class BetaRawAudioFormatType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaRawAudioFormatType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,32 +73,29 @@ class BetaRawAudioFormatType private constructor(
         @JvmField val AUDIO_PCM = BetaRawAudioFormatType("audio/pcm")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaRawAudioFormatType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaRawAudioFormatType(value)
     }
 }
 
-/**
- * Compacts the current context. Must be the final input item.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Compacts the current context. Must be the final input item. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCompactionTriggerItemParam(
-    /**
-     * The type of the item. Always `compaction_trigger`.
-     */
+    /** The type of the item. Always `compaction_trigger`. */
     val type: BetaCompactionTriggerItemParamTypeEnum,
     val agent: BetaAgentTagParam? = null,
     val id: String? = null,
-    /** The fields to send as null, such as `BetaCompactionTriggerItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCompactionTriggerItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCompactionTriggerItemParam::agent`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCompactionTriggerItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputItem, BetaInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the item. Always `compaction_trigger`.
- */
+/** The type of the item. Always `compaction_trigger`. */
 enum class BetaCompactionTriggerItemParamTypeEnum(@JsonValue val value: String) {
     COMPACTION_TRIGGER("compaction_trigger");
 
@@ -106,45 +104,42 @@ enum class BetaCompactionTriggerItemParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Audio in a user message or tool result, supplied through the Files API. The uploaded file must be at most 100 MiB and
- * the complete clip at most 20 minutes. Use a .wav, .mp3, .m4a, .webm, .ogg, or .pcm filename extension. Container
- * formats may omit `format`; raw PCM requires it.
+ * Audio in a user message or tool result, supplied through the Files API. The uploaded file must be
+ * at most 100 MiB and the complete clip at most 20 minutes. Use a .wav, .mp3, .m4a, .webm, .ogg, or
+ * .pcm filename extension. Container formats may omit `format`; raw PCM requires it.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputAudioFileParam(
-    /**
-     * The type of the input item. Always `input_audio`.
-     */
+    /** The type of the input item. Always `input_audio`. */
     val type: BetaInputAudioFileParamTypeEnum,
-    /**
-     * The ID of an uploaded audio file.
-     */
+    /** The ID of an uploaded audio file. */
     @JsonProperty("file_id") val fileId: String,
     /**
-     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm` with an integer
-     * `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit little-endian.
+     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use
+     * `audio/pcm` with an integer `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono,
+     * signed 16-bit little-endian.
      */
     val format: BetaInputAudioFormat? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `BetaInputAudioFileParam::promptCacheBreakpoint`. Any other null is left out.
+     * The fields to send as null, such as `BetaInputAudioFileParam::promptCacheBreakpoint`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaInputAudioFileParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaInputAudioFileParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputAudioParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_audio`.
- */
+/** The type of the input item. Always `input_audio`. */
 enum class BetaInputAudioFileParamTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO("input_audio");
 
@@ -153,80 +148,80 @@ enum class BetaInputAudioFileParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm` with an integer
- * `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit little-endian.
+ * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm`
+ * with an integer `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit
+ * little-endian.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaInputAudioFormat.Unknown::class
+    defaultImpl = BetaInputAudioFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = BetaEncodedAudioFormatParam::class,
-        names = ["audio/wav", "audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg"]
+        names = ["audio/wav", "audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg"],
     ),
-    JsonSubTypes.Type(value = BetaRawAudioFormatParam::class, name = "audio/pcm")
+    JsonSubTypes.Type(value = BetaRawAudioFormatParam::class, name = "audio/pcm"),
 )
 sealed interface BetaInputAudioFormat {
     /** A [BetaInputAudioFormat] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaInputAudioFormat {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaInputAudioFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInputAudioUrlParam::class),
-    JsonSubTypes.Type(value = BetaInputAudioFileParam::class)
+    JsonSubTypes.Type(value = BetaInputAudioFileParam::class),
 )
 sealed interface BetaInputAudioParam : BetaResponsesUserInputContent
 
 /**
- * Audio in a user message or tool result, supplied as a base64 data URL. The complete clip must be at most 20 minutes
- * and its data URL at most 50 MiB, including the prefix and base64 payload. Remote URLs are not supported. Container
- * formats may omit `format`; raw PCM requires it.
+ * Audio in a user message or tool result, supplied as a base64 data URL. The complete clip must be
+ * at most 20 minutes and its data URL at most 50 MiB, including the prefix and base64 payload.
+ * Remote URLs are not supported. Container formats may omit `format`; raw PCM requires it.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputAudioUrlParam(
-    /**
-     * The type of the input item. Always `input_audio`.
-     */
+    /** The type of the input item. Always `input_audio`. */
     val type: BetaInputAudioUrlParamTypeEnum,
-    /**
-     * A base64-encoded audio file in a data URL. Remote URLs are not supported.
-     */
+    /** A base64-encoded audio file in a data URL. Remote URLs are not supported. */
     @JsonProperty("audio_url") val audioUrl: String,
     /**
-     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm` with an integer
-     * `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit little-endian.
+     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use
+     * `audio/pcm` with an integer `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono,
+     * signed 16-bit little-endian.
      */
     val format: BetaInputAudioFormat? = null,
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
     /**
-     * The fields to send as null, such as `BetaInputAudioUrlParam::promptCacheBreakpoint`. Any other null is left out.
+     * The fields to send as null, such as `BetaInputAudioUrlParam::promptCacheBreakpoint`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaInputAudioUrlParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaInputAudioUrlParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputAudioParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the input item. Always `input_audio`.
- */
+/** The type of the input item. Always `input_audio`. */
 enum class BetaInputAudioUrlParamTypeEnum(@JsonValue val value: String) {
     INPUT_AUDIO("input_audio");
 
@@ -235,8 +230,9 @@ enum class BetaInputAudioUrlParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -244,46 +240,44 @@ enum class BetaInputAudioUrlParamTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaInputContent.Unknown::class
+    defaultImpl = BetaInputContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInputTextContent::class, name = "input_text"),
     JsonSubTypes.Type(value = BetaInputImageContent::class, name = "input_image"),
-    JsonSubTypes.Type(value = BetaInputFileContent::class, name = "input_file")
+    JsonSubTypes.Type(value = BetaInputFileContent::class, name = "input_file"),
 )
 sealed interface BetaInputContent {
     /** A [BetaInputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaInputContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaInputContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * An internal identifier for an item to reference.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An internal identifier for an item to reference. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaItemReferenceParam(
-    /**
-     * The ID of the item to reference.
-     */
+    /** The ID of the item to reference. */
     val id: String,
     val agent: BetaAgentTagParam? = null,
     val type: BetaItemReferenceParamTypeItemReferenceEnum? = null,
-    /** The fields to send as null, such as `BetaItemReferenceParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaItemReferenceParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaItemReferenceParam::agent`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaItemReferenceParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputItem, BetaInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of item to reference. Always `item_reference`.
- */
+/** The type of item to reference. Always `item_reference`. */
 enum class BetaItemReferenceParamTypeItemReferenceEnum(@JsonValue val value: String) {
     ITEM_REFERENCE("item_reference");
 
@@ -292,14 +286,16 @@ enum class BetaItemReferenceParamTypeItemReferenceEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An item representing part of the context for the response to be generated by the model. Can contain text, images, and
- * audio inputs, as well as previous assistant responses and tool call outputs.
+ * An item representing part of the context for the response to be generated by the model. Can
+ * contain text, images, and audio inputs, as well as previous assistant responses and tool call
+ * outputs.
  */
 @JsonDeserialize(using = BetaItemRequest.Deserializer::class)
 sealed interface BetaItemRequest : BetaInputItemRequest {
@@ -311,41 +307,44 @@ sealed interface BetaItemRequest : BetaInputItemRequest {
         ): BetaItemRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out BetaItemRequest>? = when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
-                "file_search_call" -> BetaFileSearchToolCall::class.java
-                "computer_call" -> BetaComputerToolCall::class.java
-                "computer_call_output" -> BetaComputerCallOutputItemParam::class.java
-                "web_search_call" -> BetaWebSearchToolCall::class.java
-                "function_call" -> BetaFunctionToolCall::class.java
-                "function_call_output" -> BetaFunctionCallOutputItemParam::class.java
-                "agent_message" -> BetaAgentMessageItemParam::class.java
-                "multi_agent_call" -> BetaMultiAgentCallItemParam::class.java
-                "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam::class.java
-                "tool_search_call" -> BetaToolSearchCallItemParam::class.java
-                "additional_tools" -> BetaAdditionalToolsItemParam::class.java
-                "configuration_update" -> BetaResponseConfigurationUpdateItemParam::class.java
-                "reasoning" -> BetaReasoningItem::class.java
-                "reasoning_deadline" -> BetaReasoningDeadlineItemParam::class.java
-                "current_time_reminder" -> BetaCurrentTimeReminderItemParam::class.java
-                "clock_call" -> BetaClockCallItemParam::class.java
-                "clock_call_output" -> BetaClockCallOutputItemParam::class.java
-                "compaction" -> BetaCompactionSummaryItemParam::class.java
-                "image_generation_call" -> BetaImageGenToolCall::class.java
-                "code_interpreter_call" -> BetaCodeInterpreterToolCall::class.java
-                "shell_call" -> BetaFunctionShellCallItemParam::class.java
-                "shell_call_output" -> BetaFunctionShellCallOutputItemParam::class.java
-                "apply_patch_call" -> BetaApplyPatchToolCallItemParam::class.java
-                "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam::class.java
-                "mcp_list_tools" -> BetaMCPListTools::class.java
-                "mcp_approval_request" -> BetaMCPApprovalRequest::class.java
-                "mcp_approval_response" -> BetaMCPApprovalResponse::class.java
-                "mcp_call" -> BetaMCPToolCall::class.java
-                "custom_tool_call" -> BetaCustomToolCall::class.java
-                else -> null
-            }
+            val taggedType: Class<out BetaItemRequest>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "file_search_call" -> BetaFileSearchToolCall::class.java
+                    "computer_call" -> BetaComputerToolCall::class.java
+                    "computer_call_output" -> BetaComputerCallOutputItemParam::class.java
+                    "web_search_call" -> BetaWebSearchToolCall::class.java
+                    "function_call" -> BetaFunctionToolCall::class.java
+                    "function_call_output" -> BetaFunctionCallOutputItemParam::class.java
+                    "agent_message" -> BetaAgentMessageItemParam::class.java
+                    "multi_agent_call" -> BetaMultiAgentCallItemParam::class.java
+                    "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam::class.java
+                    "tool_search_call" -> BetaToolSearchCallItemParam::class.java
+                    "additional_tools" -> BetaAdditionalToolsItemParam::class.java
+                    "configuration_update" -> BetaResponseConfigurationUpdateItemParam::class.java
+                    "reasoning" -> BetaReasoningItem::class.java
+                    "reasoning_deadline" -> BetaReasoningDeadlineItemParam::class.java
+                    "current_time_reminder" -> BetaCurrentTimeReminderItemParam::class.java
+                    "clock_call" -> BetaClockCallItemParam::class.java
+                    "clock_call_output" -> BetaClockCallOutputItemParam::class.java
+                    "compaction" -> BetaCompactionSummaryItemParam::class.java
+                    "image_generation_call" -> BetaImageGenToolCall::class.java
+                    "code_interpreter_call" -> BetaCodeInterpreterToolCall::class.java
+                    "shell_call" -> BetaFunctionShellCallItemParam::class.java
+                    "shell_call_output" -> BetaFunctionShellCallOutputItemParam::class.java
+                    "apply_patch_call" -> BetaApplyPatchToolCallItemParam::class.java
+                    "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam::class.java
+                    "mcp_list_tools" -> BetaMCPListTools::class.java
+                    "mcp_approval_request" -> BetaMCPApprovalRequest::class.java
+                    "mcp_approval_response" -> BetaMCPApprovalResponse::class.java
+                    "mcp_call" -> BetaMCPToolCall::class.java
+                    "custom_tool_call" -> BetaCustomToolCall::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
             val objectTypes = BetaItemRequestObjectTypes
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -353,85 +352,78 @@ sealed interface BetaItemRequest : BetaInputItemRequest {
     }
 
     /** A [BetaItemRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaItemRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaItemRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-internal val BetaItemRequestObjectTypes: List<Class<out BetaItemRequest>> = listOf(
-    BetaInputMessage::class.java,
-    BetaOutputMessage::class.java,
-    BetaFileSearchToolCall::class.java,
-    BetaComputerToolCall::class.java,
-    BetaComputerCallOutputItemParam::class.java,
-    BetaWebSearchToolCall::class.java,
-    BetaFunctionToolCall::class.java,
-    BetaFunctionCallOutputItemParam::class.java,
-    BetaAgentMessageItemParam::class.java,
-    BetaMultiAgentCallItemParam::class.java,
-    BetaMultiAgentCallOutputItemParam::class.java,
-    BetaToolSearchCallItemParam::class.java,
-    BetaToolSearchOutputItemParamRequest::class.java,
-    BetaAdditionalToolsItemParam::class.java,
-    BetaResponseConfigurationUpdateItemParam::class.java,
-    BetaReasoningItem::class.java,
-    BetaReasoningDeadlineItemParam::class.java,
-    BetaCurrentTimeReminderItemParam::class.java,
-    BetaClockCallItemParam::class.java,
-    BetaClockCallOutputItemParam::class.java,
-    BetaCompactionSummaryItemParam::class.java,
-    BetaImageGenToolCall::class.java,
-    BetaCodeInterpreterToolCall::class.java,
-    BetaFunctionShellCallItemParam::class.java,
-    BetaFunctionShellCallOutputItemParam::class.java,
-    BetaApplyPatchToolCallItemParam::class.java,
-    BetaApplyPatchToolCallOutputItemParam::class.java,
-    BetaMCPListTools::class.java,
-    BetaMCPApprovalRequest::class.java,
-    BetaMCPApprovalResponse::class.java,
-    BetaMCPToolCall::class.java,
-    BetaCustomToolCallOutput::class.java,
-    BetaCustomToolCall::class.java,
-)
+internal val BetaItemRequestObjectTypes: List<Class<out BetaItemRequest>> =
+    listOf(
+        BetaInputMessage::class.java,
+        BetaOutputMessage::class.java,
+        BetaFileSearchToolCall::class.java,
+        BetaComputerToolCall::class.java,
+        BetaComputerCallOutputItemParam::class.java,
+        BetaWebSearchToolCall::class.java,
+        BetaFunctionToolCall::class.java,
+        BetaFunctionCallOutputItemParam::class.java,
+        BetaAgentMessageItemParam::class.java,
+        BetaMultiAgentCallItemParam::class.java,
+        BetaMultiAgentCallOutputItemParam::class.java,
+        BetaToolSearchCallItemParam::class.java,
+        BetaToolSearchOutputItemParamRequest::class.java,
+        BetaAdditionalToolsItemParam::class.java,
+        BetaResponseConfigurationUpdateItemParam::class.java,
+        BetaReasoningItem::class.java,
+        BetaReasoningDeadlineItemParam::class.java,
+        BetaCurrentTimeReminderItemParam::class.java,
+        BetaClockCallItemParam::class.java,
+        BetaClockCallOutputItemParam::class.java,
+        BetaCompactionSummaryItemParam::class.java,
+        BetaImageGenToolCall::class.java,
+        BetaCodeInterpreterToolCall::class.java,
+        BetaFunctionShellCallItemParam::class.java,
+        BetaFunctionShellCallOutputItemParam::class.java,
+        BetaApplyPatchToolCallItemParam::class.java,
+        BetaApplyPatchToolCallOutputItemParam::class.java,
+        BetaMCPListTools::class.java,
+        BetaMCPApprovalRequest::class.java,
+        BetaMCPApprovalResponse::class.java,
+        BetaMCPToolCall::class.java,
+        BetaCustomToolCallOutput::class.java,
+        BetaCustomToolCall::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaProgramItemParam(
-    /**
-     * The unique ID of this program item.
-     */
+    /** The unique ID of this program item. */
     val id: String,
-    /**
-     * The item type. Always `program`.
-     */
+    /** The item type. Always `program`. */
     val type: BetaProgramItemParamTypeEnum,
-    /**
-     * The stable call ID of the program item.
-     */
+    /** The stable call ID of the program item. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The JavaScript source executed by programmatic tool calling.
-     */
+    /** The JavaScript source executed by programmatic tool calling. */
     val code: String,
-    /**
-     * Opaque program replay fingerprint that must be round-tripped.
-     */
+    /** Opaque program replay fingerprint that must be round-tripped. */
     val fingerprint: String,
     val agent: BetaAgentTagParam? = null,
-    /** The fields to send as null, such as `BetaProgramItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaProgramItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaProgramItemParam::agent`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaProgramItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputItem, BetaInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `program`.
- */
+/** The item type. Always `program`. */
 enum class BetaProgramItemParamTypeEnum(@JsonValue val value: String) {
     PROGRAM("program");
 
@@ -440,45 +432,36 @@ enum class BetaProgramItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaProgramOutputItemParam(
-    /**
-     * The unique ID of this program output item.
-     */
+    /** The unique ID of this program output item. */
     val id: String,
-    /**
-     * The item type. Always `program_output`.
-     */
+    /** The item type. Always `program_output`. */
     val type: BetaProgramOutputItemParamTypeEnum,
-    /**
-     * The call ID of the program item.
-     */
+    /** The call ID of the program item. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The result produced by the program item.
-     */
+    /** The result produced by the program item. */
     val result: String,
-    /**
-     * The terminal status of the program output.
-     */
+    /** The terminal status of the program output. */
     val status: BetaProgramOutputItemStatus,
     val agent: BetaAgentTagParam? = null,
-    /** The fields to send as null, such as `BetaProgramOutputItemParam::agent`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaProgramOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaProgramOutputItemParam::agent`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaProgramOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputItem, BetaInputItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `program_output`.
- */
+/** The item type. Always `program_output`. */
 enum class BetaProgramOutputItemParamTypeEnum(@JsonValue val value: String) {
     PROGRAM_OUTPUT("program_output");
 
@@ -487,16 +470,18 @@ enum class BetaProgramOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaProgramOutputItemStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaProgramOutputItemStatus && value == other.value
+class BetaProgramOutputItemStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaProgramOutputItemStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -505,6 +490,7 @@ class BetaProgramOutputItemStatus private constructor(
         @JvmField val INCOMPLETE = BetaProgramOutputItemStatus("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaProgramOutputItemStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaProgramOutputItemStatus(value)
     }
 }

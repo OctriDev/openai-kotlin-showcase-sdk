@@ -30,44 +30,40 @@ import kotlinx.coroutines.flow.Flow
 
 object Containers {
 
-    /**
-     * The container expires after the specified number of minutes of inactivity.
-     */
+    /** The container expires after the specified number of minutes of inactivity. */
     data class CreateContainerBodyExpiresAfter(
-        /**
-         * Time anchor for the expiration time. Currently only 'last_active_at' is supported.
-         */
+        /** Time anchor for the expiration time. Currently only 'last_active_at' is supported. */
         val anchor: CreateContainerBodyExpiresAfterAnchorEnum,
-        val minutes: Long
+        val minutes: Long,
     ) : SdkResource()
 
     data class DeleteContainerResponse(
         @JsonProperty("object") val `object`: DeleteContainerResponseObjectEnum,
         val deleted: Boolean,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     data class DeleteContainerFileResponse(
         @JsonProperty("object") val `object`: DeleteContainerFileResponseObjectEnum,
         val deleted: Boolean,
-        val id: String
+        val id: String,
     ) : SdkResource()
 
     /**
-     * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from a
-     * container ID and `limit` to control the page size. The response includes pagination cursors and indicates whether
-     * more containers are available.
+     * Lists containers, with optional filtering by name and sorting by creation time. Use `after`
+     * to continue from a container ID and `limit` to control the page size. The response includes
+     * pagination cursors and indicates whether more containers are available.
      *
      * List Containers
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      * @param name Filter results by container name.
      */
     suspend fun listContainers(
@@ -76,53 +72,58 @@ object Containers {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerListResource {
         return listContainersWithRawResponse(clientConfig, limit, order, after, name, options).data
     }
 
-    /** [listContainers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContainers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listContainersWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerListResource> {
         return SdkClient.request<ContainerListResource>(
             SdkClient.RequestSpec(
                 "GET",
                 "/containers",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "name" to SdkClient.queryValue(name)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "name" to SdkClient.queryValue(name),
+                    ),
                 operationId = "listContainers",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists containers, with optional filtering by name and sorting by creation time. Use `after` to continue from a
-     * container ID and `limit` to control the page size. The response includes pagination cursors and indicates whether
-     * more containers are available.
+     * Lists containers, with optional filtering by name and sorting by creation time. Use `after`
+     * to continue from a container ID and `limit` to control the page size. The response includes
+     * pagination cursors and indicates whether more containers are available.
      *
      * List Containers
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      * @param name Filter results by container name.
      */
     fun listContainersPaginated(
@@ -131,7 +132,7 @@ object Containers {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContainerResource> =
         sdkItems(listContainersPages(clientConfig, limit, order, after, name, options))
 
@@ -142,26 +143,27 @@ object Containers {
         order: ListContainersOrder? = null,
         after: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ContainerListResource, ContainerResource>> = sdkPages(after) { position ->
-        val answer = listContainers(clientConfig, limit, order, position, name, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ContainerListResource, ContainerResource>> =
+        sdkPages(after) { position ->
+            val answer = listContainers(clientConfig, limit, order, position, name, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a container with the supplied name and optional configuration. Set `memory_limit`, `expires_after`,
-     * `network_policy`, or attach files and skills as needed. The response contains the new container's identifier,
-     * status, and configuration.
+     * Creates a container with the supplied name and optional configuration. Set `memory_limit`,
+     * `expires_after`, `network_policy`, or attach files and skills as needed. The response
+     * contains the new container's identifier, status, and configuration.
      *
      * Create Container
      *
      * @param name Name of the container to create.
      * @param fileIds IDs of files to copy to the container.
-     * @param expiresAfter The container expires after the specified number of
-     *   minutes of inactivity.
+     * @param expiresAfter The container expires after the specified number of minutes of
+     *   inactivity.
      * @param skills An optional list of skills referenced by id or inline data.
      * @param memoryLimit Optional memory limit for the container. Defaults to "1g".
      * @param networkPolicy Network access policy for the container.
@@ -174,21 +176,25 @@ object Containers {
         skills: List<CreateContainerBodySkillsItem>? = null,
         memoryLimit: CreateContainerBodyMemoryLimitEnum? = null,
         networkPolicy: CreateContainerBodyNetworkPolicy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerResource {
         return createContainerWithRawResponse(
-            clientConfig,
-            name,
-            fileIds,
-            expiresAfter,
-            skills,
-            memoryLimit,
-            networkPolicy,
-            options
-        ).data
+                clientConfig,
+                name,
+                fileIds,
+                expiresAfter,
+                skills,
+                memoryLimit,
+                networkPolicy,
+                options,
+            )
+            .data
     }
 
-    /** [createContainer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createContainer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createContainerWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -197,47 +203,53 @@ object Containers {
         skills: List<CreateContainerBodySkillsItem>? = null,
         memoryLimit: CreateContainerBodyMemoryLimitEnum? = null,
         networkPolicy: CreateContainerBodyNetworkPolicy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerResource> {
         return SdkClient.request<ContainerResource>(
             SdkClient.RequestSpec(
                 "POST",
                 "/containers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "file_ids" to SdkClient.omitIfNull(fileIds),
-                    "expires_after" to SdkClient.omitIfNull(expiresAfter),
-                    "skills" to SdkClient.omitIfNull(skills),
-                    "memory_limit" to SdkClient.omitIfNull(memoryLimit),
-                    "network_policy" to SdkClient.omitIfNull(networkPolicy)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "file_ids" to SdkClient.omitIfNull(fileIds),
+                        "expires_after" to SdkClient.omitIfNull(expiresAfter),
+                        "skills" to SdkClient.omitIfNull(skills),
+                        "memory_limit" to SdkClient.omitIfNull(memoryLimit),
+                        "network_policy" to SdkClient.omitIfNull(networkPolicy),
+                    ),
                 operationId = "createContainer",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("400" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a container by its identifier. Use `container_id` to select the container whose details you need. The
-     * response includes its name, status, timestamps, and configured settings.
+     * Retrieves a container by its identifier. Use `container_id` to select the container whose
+     * details you need. The response includes its name, status, timestamps, and configured
+     * settings.
      *
      * Retrieve Container
      */
     suspend fun retrieveContainer(
         clientConfig: ClientConfig,
         containerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerResource {
         return retrieveContainerWithRawResponse(clientConfig, containerId, options).data
     }
 
-    /** [retrieveContainer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveContainer], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveContainerWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerResource> {
         return SdkClient.request<ContainerResource>(
             SdkClient.RequestSpec(
@@ -246,14 +258,15 @@ object Containers {
                 config = clientConfig,
                 operationId = "retrieveContainer",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Deletes a container by its identifier. Use `container_id` to select the container to remove. The response
-     * confirms deletion and includes the container ID.
+     * Deletes a container by its identifier. Use `container_id` to select the container to remove.
+     * The response confirms deletion and includes the container ID.
      *
      * Delete Container
      *
@@ -262,16 +275,19 @@ object Containers {
     suspend fun deleteContainer(
         clientConfig: ClientConfig,
         containerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteContainerResponse {
         return deleteContainerWithRawResponse(clientConfig, containerId, options).data
     }
 
-    /** [deleteContainer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteContainer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteContainerWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteContainerResponse> {
         return SdkClient.request<DeleteContainerResponse>(
             SdkClient.RequestSpec(
@@ -280,17 +296,19 @@ object Containers {
                 config = clientConfig,
                 operationId = "deleteContainer",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Creates a file in a container using raw file content or a file ID. Send the raw file as multipart form data, or
-     * send a JSON request with `file_id`. A successful response returns the created container file object.
+     * Creates a file in a container using raw file content or a file ID. Send the raw file as
+     * multipart form data, or send a JSON request with `file_id`. A successful response returns the
+     * created container file object.
      *
-     * Create a Container File You can send either a multipart/form-data request with the raw file content, or a JSON
-     * request with a file ID.
+     * Create a Container File You can send either a multipart/form-data request with the raw file
+     * content, or a JSON request with a file ID.
      *
      * @param fileId Name of the file to create.
      * @param file The File object (not file name) to be uploaded.
@@ -301,19 +319,30 @@ object Containers {
         fileId: String? = null,
         file: ByteArray? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileResource {
-        return createContainerFileWithRawResponse(clientConfig, containerId, fileId, file, contentType, options).data
+        return createContainerFileWithRawResponse(
+                clientConfig,
+                containerId,
+                fileId,
+                file,
+                contentType,
+                options,
+            )
+            .data
     }
 
-    /** [createContainerFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createContainerFile], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createContainerFileWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String? = null,
         file: ByteArray? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerFileResource> {
         return SdkClient.request<ContainerFileResource>(
             SdkClient.RequestSpec(
@@ -321,36 +350,40 @@ object Containers {
                 "/containers/${SdkClient.encodePathSegment(containerId, name = "container_id")}" +
                     "/files",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "file_id" to SdkClient.omitIfNull(fileId),
-                    "file" to SdkClient.omitIfNull(file)
-                ),
-                contentType = contentType ?: if (file != null) "multipart/form-data" else "application/json",
+                body =
+                    SdkClient.bodyMap(
+                        "file_id" to SdkClient.omitIfNull(fileId),
+                        "file" to SdkClient.omitIfNull(file),
+                    ),
+                contentType =
+                    contentType ?: if (file != null) "multipart/form-data" else "application/json",
                 operationId = "createContainerFile",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by creation
-     * time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+     * Lists files stored in a container. Use `limit` to control the number of results and `order`
+     * to sort by creation time. Use `after` with the ID of the last file from the previous response
+     * to retrieve the next page.
      *
      * List Container files
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     suspend fun listContainerFiles(
         clientConfig: ClientConfig,
@@ -358,19 +391,30 @@ object Containers {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileListResource {
-        return listContainerFilesWithRawResponse(clientConfig, containerId, limit, order, after, options).data
+        return listContainerFilesWithRawResponse(
+                clientConfig,
+                containerId,
+                limit,
+                order,
+                after,
+                options,
+            )
+            .data
     }
 
-    /** [listContainerFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContainerFiles], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listContainerFilesWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerFileListResource> {
         return SdkClient.request<ContainerFileListResource>(
             SdkClient.RequestSpec(
@@ -378,32 +422,35 @@ object Containers {
                 "/containers/${SdkClient.encodePathSegment(containerId, name = "container_id")}" +
                     "/files",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listContainerFiles",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists files stored in a container. Use `limit` to control the number of results and `order` to sort by creation
-     * time. Use `after` with the ID of the last file from the previous response to retrieve the next page.
+     * Lists files stored in a container. Use `limit` to control the number of results and `order`
+     * to sort by creation time. Use `after` with the ID of the last file from the previous response
+     * to retrieve the next page.
      *
      * List Container files
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     fun listContainerFilesPaginated(
         clientConfig: ClientConfig,
@@ -411,7 +458,7 @@ object Containers {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContainerFileResource> =
         sdkItems(listContainerFilesPages(clientConfig, containerId, limit, order, after, options))
 
@@ -422,18 +469,20 @@ object Containers {
         limit: Long? = null,
         order: ListContainerFilesOrder? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ContainerFileListResource, ContainerFileResource>> = sdkPages(after) { position ->
-        val answer = listContainerFiles(clientConfig, containerId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ContainerFileListResource, ContainerFileResource>> =
+        sdkPages(after) { position ->
+            val answer =
+                listContainerFiles(clientConfig, containerId, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to identify the file. The response
-     * includes the file's size, path, source, and creation timestamp.
+     * Retrieves metadata for a file in a container. Use `container_id` and `file_id` to identify
+     * the file. The response includes the file's size, path, source, and creation timestamp.
      *
      * Retrieve Container File
      */
@@ -441,17 +490,20 @@ object Containers {
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContainerFileResource {
         return retrieveContainerFileWithRawResponse(clientConfig, containerId, fileId, options).data
     }
 
-    /** [retrieveContainerFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveContainerFile], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveContainerFileWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContainerFileResource> {
         return SdkClient.request<ContainerFileResource>(
             SdkClient.RequestSpec(
@@ -461,14 +513,15 @@ object Containers {
                 config = clientConfig,
                 operationId = "retrieveContainerFile",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Deletes a file from a container. Use `container_id` and `file_id` to identify the container-file pair to remove.
-     * The response confirms whether the file was deleted.
+     * Deletes a file from a container. Use `container_id` and `file_id` to identify the
+     * container-file pair to remove. The response confirms whether the file was deleted.
      *
      * Delete Container File
      */
@@ -476,17 +529,20 @@ object Containers {
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteContainerFileResponse {
         return deleteContainerFileWithRawResponse(clientConfig, containerId, fileId, options).data
     }
 
-    /** [deleteContainerFile], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteContainerFile], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteContainerFileWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteContainerFileResponse> {
         return SdkClient.request<DeleteContainerFileResponse>(
             SdkClient.RequestSpec(
@@ -496,14 +552,16 @@ object Containers {
                 config = clientConfig,
                 operationId = "deleteContainerFile",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the raw content of a file stored in a container. Use `container_id` and `file_id` to identify the file
-     * whose contents you need. The response contains the file data as binary content.
+     * Retrieves the raw content of a file stored in a container. Use `container_id` and `file_id`
+     * to identify the file whose contents you need. The response contains the file data as binary
+     * content.
      *
      * Retrieve Container File Content
      */
@@ -511,20 +569,26 @@ object Containers {
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
-        return retrieveContainerFileContentWithRawResponse(clientConfig, containerId, fileId, options).data
+        return retrieveContainerFileContentWithRawResponse(
+                clientConfig,
+                containerId,
+                fileId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveContainerFileContent], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveContainerFileContent], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveContainerFileContentWithRawResponse(
         clientConfig: ClientConfig,
         containerId: String,
         fileId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -535,9 +599,9 @@ object Containers {
                 operationId = "retrieveContainerFileContent",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
-
 }

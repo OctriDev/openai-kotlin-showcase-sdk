@@ -19,36 +19,40 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ProjectsListProjectUsersOperation {
     /**
-     * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a user
-     * ID returned by a previous page. Results include pagination cursors and indicate whether more users are available.
+     * Lists users associated with a project. Use `limit` to control the page size and `after` to
+     * continue from a user ID returned by a previous page. Results include pagination cursors and
+     * indicate whether more users are available.
      *
      * Returns a list of users in the project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     suspend fun listProjectUsers(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUserListResponse {
         return listProjectUsersWithRawResponse(clientConfig, projectId, limit, after, options).data
     }
 
-    /** [listProjectUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectUsers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listProjectUsersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectUserListResponse> {
         return SdkClient.request<ProjectUserListResponse>(
             SdkClient.RequestSpec(
@@ -56,39 +60,45 @@ internal object ProjectsListProjectUsersOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/users",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listProjectUsers",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists users associated with a project. Use `limit` to control the page size and `after` to continue from a user
-     * ID returned by a previous page. Results include pagination cursors and indicate whether more users are available.
+     * Lists users associated with a project. Use `limit` to control the page size and `after` to
+     * continue from a user ID returned by a previous page. Results include pagination cursors and
+     * indicate whether more users are available.
      *
      * Returns a list of users in the project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     fun listProjectUsersPaginated(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectUser> =
         sdkItems(listProjectUsersPages(clientConfig, projectId, limit, after, options))
 
@@ -98,19 +108,21 @@ internal object ProjectsListProjectUsersOperation {
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectUserListResponse, ProjectUser>> = sdkPages(after) { position ->
-        val answer = listProjectUsers(clientConfig, projectId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectUserListResponse, ProjectUser>> =
+        sdkPages(after) { position ->
+            val answer = listProjectUsers(clientConfig, projectId, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object ProjectsCreateProjectUserOperation {
     /**
-     * Adds a user to the project. Users must already be members of the organization to be added to a project.
+     * Adds a user to the project. Users must already be members of the organization to be added to
+     * a project.
      *
      * @param projectId The ID of the project.
      * @param role `owner` or `member`
@@ -123,19 +135,30 @@ internal object ProjectsCreateProjectUserOperation {
         role: String,
         userId: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUser {
-        return createProjectUserWithRawResponse(clientConfig, projectId, role, userId, email, options).data
+        return createProjectUserWithRawResponse(
+                clientConfig,
+                projectId,
+                role,
+                userId,
+                email,
+                options,
+            )
+            .data
     }
 
-    /** [createProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createProjectUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         role: String,
         userId: String? = null,
         email: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectUser> {
         return SdkClient.request<ProjectUser>(
             SdkClient.RequestSpec(
@@ -143,20 +166,22 @@ internal object ProjectsCreateProjectUserOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/users",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "role" to role,
-                    "user_id" to SdkClient.omitIfNull(userId),
-                    "email" to SdkClient.omitIfNull(email)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "role" to role,
+                        "user_id" to SdkClient.omitIfNull(userId),
+                        "email" to SdkClient.omitIfNull(email),
+                    ),
                 operationId = "createProjectUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "409" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "409" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -164,8 +189,9 @@ internal object ProjectsCreateProjectUserOperation {
 
 internal object ProjectsRetrieveProjectUserOperation {
     /**
-     * Retrieves a user's membership details for a project. Supply both `project_id` and `user_id` to identify the
-     * project user. The response includes the user's role and the timestamp when the user was added to the project.
+     * Retrieves a user's membership details for a project. Supply both `project_id` and `user_id`
+     * to identify the project user. The response includes the user's role and the timestamp when
+     * the user was added to the project.
      *
      * Retrieves a user in the project.
      *
@@ -176,17 +202,20 @@ internal object ProjectsRetrieveProjectUserOperation {
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUser {
         return retrieveProjectUserWithRawResponse(clientConfig, projectId, userId, options).data
     }
 
-    /** [retrieveProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveProjectUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectUser> {
         return SdkClient.request<ProjectUser>(
             SdkClient.RequestSpec(
@@ -197,12 +226,13 @@ internal object ProjectsRetrieveProjectUserOperation {
                 config = clientConfig,
                 operationId = "retrieveProjectUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -210,8 +240,9 @@ internal object ProjectsRetrieveProjectUserOperation {
 
 internal object ProjectsModifyProjectUserOperation {
     /**
-     * Updates a user's role in a project. Supply the project and user IDs, and include `role` in the request body to
-     * set the user's project role. The accepted role values are `owner` and `member`.
+     * Updates a user's role in a project. Supply the project and user IDs, and include `role` in
+     * the request body to set the user's project role. The accepted role values are `owner` and
+     * `member`.
      *
      * Modifies a user's role in the project.
      *
@@ -224,18 +255,21 @@ internal object ProjectsModifyProjectUserOperation {
         projectId: String,
         userId: String,
         role: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUser {
         return modifyProjectUserWithRawResponse(clientConfig, projectId, userId, role, options).data
     }
 
-    /** [modifyProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun modifyProjectUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
         role: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectUser> {
         return SdkClient.request<ProjectUser>(
             SdkClient.RequestSpec(
@@ -247,12 +281,13 @@ internal object ProjectsModifyProjectUserOperation {
                 body = SdkClient.bodyMap("role" to SdkClient.omitIfNull(role)),
                 operationId = "modifyProjectUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -260,8 +295,8 @@ internal object ProjectsModifyProjectUserOperation {
 
 internal object ProjectsDeleteProjectUserOperation {
     /**
-     * Deletes a user from the project. Returns confirmation of project user deletion, or an error if the project is
-     * archived (archived projects have no users).
+     * Deletes a user from the project. Returns confirmation of project user deletion, or an error
+     * if the project is archived (archived projects have no users).
      *
      * @param projectId The ID of the project.
      * @param userId The ID of the user.
@@ -270,17 +305,20 @@ internal object ProjectsDeleteProjectUserOperation {
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectUserDeleteResponse {
         return deleteProjectUserWithRawResponse(clientConfig, projectId, userId, options).data
     }
 
-    /** [deleteProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteProjectUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteProjectUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectUserDeleteResponse> {
         return SdkClient.request<ProjectUserDeleteResponse>(
             SdkClient.RequestSpec(
@@ -291,12 +329,13 @@ internal object ProjectsDeleteProjectUserOperation {
                 config = clientConfig,
                 operationId = "deleteProjectUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

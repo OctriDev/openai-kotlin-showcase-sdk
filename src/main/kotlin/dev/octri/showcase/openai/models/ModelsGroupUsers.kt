@@ -9,54 +9,35 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Request payload for adding a user to a group.
- */
+/** Request payload for adding a user to a group. */
 data class CreateGroupUserBody(
-    /**
-     * Identifier of the user to add to the group.
-     */
+    /** Identifier of the user to add to the group. */
     @JsonProperty("user_id") val userId: String
 ) : SdkResource()
 
-/**
- * Details about a user returned from an organization group membership lookup.
- */
+/** Details about a user returned from an organization group membership lookup. */
 data class GroupMemberUser(
-    /**
-     * Identifier for the user.
-     */
+    /** Identifier for the user. */
     val id: String,
-    /**
-     * Display name of the user.
-     */
+    /** Display name of the user. */
     val name: String,
-    /**
-     * Email address of the user, or `null` for users without an email.
-     */
+    /** Email address of the user, or `null` for users without an email. */
     @get:JsonInclude val email: String?,
-    /**
-     * URL of the user's profile picture, if available.
-     */
+    /** URL of the user's profile picture, if available. */
     @get:JsonInclude val picture: String?,
-    /**
-     * Whether the user is a service account.
-     */
+    /** Whether the user is a service account. */
     @get:JsonInclude @JsonProperty("is_service_account") val isServiceAccount: Boolean?,
-    /**
-     * The type of user.
-     */
-    @JsonProperty("user_type") val userType: GroupMemberUserUserTypeEnum
+    /** The type of user. */
+    @JsonProperty("user_type") val userType: GroupMemberUserUserTypeEnum,
 ) : SdkResource()
 
-/**
- * The type of user.
- */
-class GroupMemberUserUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GroupMemberUserUserTypeEnum && value == other.value
+/** The type of user. */
+class GroupMemberUserUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GroupMemberUserUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,49 +46,32 @@ class GroupMemberUserUserTypeEnum private constructor(
         @JvmField val TENANT_USER = GroupMemberUserUserTypeEnum("tenant_user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GroupMemberUserUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GroupMemberUserUserTypeEnum(value)
     }
 }
 
-/**
- * Represents an individual user returned when inspecting group membership.
- */
+/** Represents an individual user returned when inspecting group membership. */
 data class GroupUser(
-    /**
-     * The identifier, which can be referenced in API endpoints
-     */
+    /** The identifier, which can be referenced in API endpoints */
     val id: String,
-    /**
-     * The name of the user.
-     */
+    /** The name of the user. */
     val name: String,
-    /**
-     * The email address of the user.
-     */
-    @get:JsonInclude val email: String?
+    /** The email address of the user. */
+    @get:JsonInclude val email: String?,
 ) : SdkResource()
 
-/**
- * Confirmation payload returned after adding a user to a group.
- */
+/** Confirmation payload returned after adding a user to a group. */
 data class GroupUserAssignment(
-    /**
-     * Always `group.user`.
-     */
+    /** Always `group.user`. */
     @JsonProperty("object") val `object`: GroupUserAssignmentObjectEnum,
-    /**
-     * Identifier of the user that was added.
-     */
+    /** Identifier of the user that was added. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * Identifier of the group the user was added to.
-     */
-    @JsonProperty("group_id") val groupId: String
+    /** Identifier of the group the user was added to. */
+    @JsonProperty("group_id") val groupId: String,
 ) : SdkResource()
 
-/**
- * Always `group.user`.
- */
+/** Always `group.user`. */
 enum class GroupUserAssignmentObjectEnum(@JsonValue val value: String) {
     GROUP_USER("group.user");
 
@@ -116,28 +80,21 @@ enum class GroupUserAssignmentObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Confirmation payload returned after removing a user from a group.
- */
+/** Confirmation payload returned after removing a user from a group. */
 data class GroupUserDeletedResource(
-    /**
-     * Always `group.user.deleted`.
-     */
+    /** Always `group.user.deleted`. */
     @JsonProperty("object") val `object`: GroupUserDeletedResourceObjectEnum,
-    /**
-     * Whether the group membership was removed.
-     */
-    val deleted: Boolean
+    /** Whether the group membership was removed. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * Always `group.user.deleted`.
- */
+/** Always `group.user.deleted`. */
 enum class GroupUserDeletedResourceObjectEnum(@JsonValue val value: String) {
     GROUP_USER_DELETED("group.user.deleted");
 
@@ -146,36 +103,25 @@ enum class GroupUserDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of user objects returned when inspecting group membership.
- */
+/** Paginated list of user objects returned when inspecting group membership. */
 data class UserListResource(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     @JsonProperty("object") val `object`: UserListResourceObjectEnum,
-    /**
-     * Users in the current page.
-     */
+    /** Users in the current page. */
     val data: List<GroupUser>,
-    /**
-     * Whether more users are available when paginating.
-     */
+    /** Whether more users are available when paginating. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Cursor to fetch the next page of results, or `null` when no further users are available.
-     */
-    @get:JsonInclude val next: String?
+    /** Cursor to fetch the next page of results, or `null` when no further users are available. */
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
+/** Always `list`. */
 enum class UserListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -184,7 +130,8 @@ enum class UserListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

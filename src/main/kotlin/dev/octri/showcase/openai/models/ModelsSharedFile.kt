@@ -8,8 +8,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files are
- * persisted until they are manually deleted.
+ * The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and
+ * all other files are persisted until they are manually deleted.
  */
 data class FileExpirationAfter(
     /**
@@ -17,15 +17,13 @@ data class FileExpirationAfter(
      */
     val anchor: FileExpirationAfterAnchorEnum,
     /**
-     * The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000
-     * (30 days).
+     * The number of seconds after the anchor time that the file will expire. Must be between 3600
+     * (1 hour) and 2592000 (30 days).
      */
-    val seconds: Long
+    val seconds: Long,
 ) : SdkResource()
 
-/**
- * Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`.
- */
+/** Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. */
 enum class FileExpirationAfterAnchorEnum(@JsonValue val value: String) {
     CREATED_AT("created_at");
 
@@ -34,7 +32,8 @@ enum class FileExpirationAfterAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

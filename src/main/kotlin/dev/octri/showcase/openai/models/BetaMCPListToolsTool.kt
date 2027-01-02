@@ -10,24 +10,19 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A tool available on an MCP server.
- */
+/** A tool available on an MCP server. */
 data class BetaMCPListToolsTool(
-    /**
-     * The name of the tool.
-     */
+    /** The name of the tool. */
     val name: String,
-    /**
-     * The JSON schema describing the tool's input.
-     */
+    /** The JSON schema describing the tool's input. */
     @JsonProperty("input_schema") val inputSchema: Map<String, Any>,
     val description: String? = null,
     val annotations: Map<String, Any>? = null,
-    /** The fields to send as null, such as `BetaMCPListToolsTool::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPListToolsTool, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMCPListToolsTool::description`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPListToolsTool, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

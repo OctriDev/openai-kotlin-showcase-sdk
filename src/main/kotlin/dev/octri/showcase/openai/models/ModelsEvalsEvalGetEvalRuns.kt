@@ -8,35 +8,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An object representing a list of runs for an evaluation.
- */
+/** An object representing a list of runs for an evaluation. */
 data class EvalRunList(
-    /**
-     * The type of this object. It is always set to "list".
-     */
+    /** The type of this object. It is always set to "list". */
     @JsonProperty("object") val `object`: EvalRunListObjectEnum,
-    /**
-     * An array of eval run objects.
-     */
+    /** An array of eval run objects. */
     val data: List<EvalRun>,
-    /**
-     * The identifier of the first eval run in the data array.
-     */
+    /** The identifier of the first eval run in the data array. */
     @JsonProperty("first_id") val firstId: String,
-    /**
-     * The identifier of the last eval run in the data array.
-     */
+    /** The identifier of the last eval run in the data array. */
     @JsonProperty("last_id") val lastId: String,
-    /**
-     * Indicates whether there are more evals available.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Indicates whether there are more evals available. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The type of this object. It is always set to "list".
- */
+/** The type of this object. It is always set to "list". */
 enum class EvalRunListObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -45,7 +31,8 @@ enum class EvalRunListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

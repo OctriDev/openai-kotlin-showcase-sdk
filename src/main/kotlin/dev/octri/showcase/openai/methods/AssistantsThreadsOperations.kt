@@ -43,24 +43,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AssistantsCreateThreadOperation {
     /**
-     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply `messages` to start
-     * the thread with content; each message requires a `role` and `content`. This operation is closing down and will be
-     * removed on August 26, 2026.
+     * Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply
+     * `messages` to start the thread with content; each message requires a `role` and `content`.
+     * This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create a thread.
      *
      * @param messages A list of messages to start the thread with.
-     * @param toolResources A set of resources that are made available to the
-     *   assistant's tools in this thread. The resources are specific to the type of
-     *   tool. For example, the `code_interpreter` tool requires a list of file IDs,
-     *   while the `file_search` tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param toolResources A set of resources that are made available to the assistant's tools in
+     *   this thread. The resources are specific to the type of tool. For example, the
+     *   `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires
+     *   a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -69,33 +68,38 @@ internal object AssistantsCreateThreadOperation {
         messages: List<CreateMessageRequest>? = null,
         toolResources: Assistants.CreateThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadObject {
-        return createThreadWithRawResponse(clientConfig, messages, toolResources, metadata, options).data
+        return createThreadWithRawResponse(clientConfig, messages, toolResources, metadata, options)
+            .data
     }
 
-    /** [createThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createThread], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createThreadWithRawResponse(
         clientConfig: ClientConfig,
         messages: List<CreateMessageRequest>? = null,
         toolResources: Assistants.CreateThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> {
         return SdkClient.request<ThreadObject>(
             SdkClient.RequestSpec(
                 "POST",
                 "/threads",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "messages" to SdkClient.omitIfNull(messages),
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "messages" to SdkClient.omitIfNull(messages),
+                        "tool_resources" to SdkClient.omitIfNull(toolResources),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createThread",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -103,63 +107,57 @@ internal object AssistantsCreateThreadOperation {
 
 internal object AssistantsCreateThreadAndRunOperation {
     /**
-     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and optionally configure
-     * the thread, model, instructions, tools, token limits, and generation settings. This operation is closing down and
-     * will be removed on August 26, 2026.
+     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and
+     * optionally configure the thread, model, instructions, tools, token limits, and generation
+     * settings. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create a thread and run it in one request.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create a thread and run it in one request.
      *
      * @param assistantId The ID of the assistant to use to execute this run.
-     * @param thread Options to create a new thread. If no thread is provided when
-     *   running a request, an empty thread will be created.
-     * @param model The ID of the Model to be used to execute this run. If a value is
-     *   provided here, it will override the model associated with the assistant. If
-     *   not, the model associated with the assistant will be used.
-     * @param instructions Override the default system message of the assistant. This
-     *   is useful for modifying the behavior on a per-run basis.
-     * @param tools Override the tools the assistant can use for this run. This is
-     *   useful for modifying the behavior on a per-run basis.
-     * @param toolResources A set of resources that are used by the assistant's
-     *   tools. The resources are specific to the type of tool. For example, the
-     *   `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     *   tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @param temperature What sampling temperature to use, between 0 and 2. Higher
-     *   values like 0.8 will make the output more random, while lower values like 0.2
-     *   will make it more focused and deterministic.
-     * @param topP An alternative to sampling with temperature, called nucleus
-     *   sampling, where the model considers the results of the tokens with top_p
-     *   probability mass. So 0.1 means only the tokens comprising the top 10%
-     *   probability mass are considered. We generally recommend altering this or
-     *   temperature but not both.
-     * @param stream If `true`, returns a stream of events that happen during the Run
-     *   as server-sent events, terminating when the Run enters a terminal state with a
-     *   `data: [DONE]` message.
-     * @param maxPromptTokens The maximum number of prompt tokens that may be used
-     *   over the course of the run. The run will make a best effort to use only the
-     *   number of prompt tokens specified, across multiple turns of the run. If the
-     *   run exceeds the number of prompt tokens specified, the run will end with
-     *   status `incomplete`. See `incomplete_details` for more info.
-     * @param maxCompletionTokens The maximum number of completion tokens that may be
-     *   used over the course of the run. The run will make a best effort to use only
-     *   the number of completion tokens specified, across multiple turns of the run.
-     *   If the run exceeds the number of completion tokens specified, the run will end
-     *   with status `incomplete`. See `incomplete_details` for more info.
-     * @param parallelToolCalls Whether to enable parallel function calling during
-     *   tool use.
-     * @param responseFormat Specifies the format that the model must output.
-     *   Compatible with GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since
-     *   `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema", "json_schema":
-     *   {...} }` enables Structured Outputs which ensures the model will match your
-     *   supplied JSON schema. Learn more in the Structured Outputs guide. Setting to
-     *   `{ "type": "json_object" }` enables JSON mode, which ensures the message the
+     * @param thread Options to create a new thread. If no thread is provided when running a
+     *   request, an empty thread will be created.
+     * @param model The ID of the Model to be used to execute this run. If a value is provided here,
+     *   it will override the model associated with the assistant. If not, the model associated with
+     *   the assistant will be used.
+     * @param instructions Override the default system message of the assistant. This is useful for
+     *   modifying the behavior on a per-run basis.
+     * @param tools Override the tools the assistant can use for this run. This is useful for
+     *   modifying the behavior on a per-run basis.
+     * @param toolResources A set of resources that are used by the assistant's tools. The resources
+     *   are specific to the type of tool. For example, the `code_interpreter` tool requires a list
+     *   of file IDs, while the `file_search` tool requires a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @param temperature What sampling temperature to use, between 0 and 2. Higher values like 0.8
+     *   will make the output more random, while lower values like 0.2 will make it more focused and
+     *   deterministic.
+     * @param topP An alternative to sampling with temperature, called nucleus sampling, where the
+     *   model considers the results of the tokens with top_p probability mass. So 0.1 means only
+     *   the tokens comprising the top 10% probability mass are considered. We generally recommend
+     *   altering this or temperature but not both.
+     * @param stream If `true`, returns a stream of events that happen during the Run as server-sent
+     *   events, terminating when the Run enters a terminal state with a `data: [DONE]` message.
+     * @param maxPromptTokens The maximum number of prompt tokens that may be used over the course
+     *   of the run. The run will make a best effort to use only the number of prompt tokens
+     *   specified, across multiple turns of the run. If the run exceeds the number of prompt tokens
+     *   specified, the run will end with status `incomplete`. See `incomplete_details` for more
+     *   info.
+     * @param maxCompletionTokens The maximum number of completion tokens that may be used over the
+     *   course of the run. The run will make a best effort to use only the number of completion
+     *   tokens specified, across multiple turns of the run. If the run exceeds the number of
+     *   completion tokens specified, the run will end with status `incomplete`. See
+     *   `incomplete_details` for more info.
+     * @param parallelToolCalls Whether to enable parallel function calling during tool use.
+     * @param responseFormat Specifies the format that the model must output. Compatible with
+     *   GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`. Setting to `{
+     *   "type": "json_schema", "json_schema": {...} }` enables Structured Outputs which ensures the
+     *   model will match your supplied JSON schema. Learn more in the Structured Outputs guide.
+     *   Setting to `{ "type": "json_object" }` enables JSON mode, which ensures the message the
      *   model generates is valid JSON. **Important:** when…
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -181,31 +179,35 @@ internal object AssistantsCreateThreadAndRunOperation {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject {
         return createThreadAndRunWithRawResponse(
-            clientConfig,
-            assistantId,
-            thread,
-            model,
-            instructions,
-            tools,
-            toolResources,
-            metadata,
-            temperature,
-            topP,
-            stream,
-            maxPromptTokens,
-            maxCompletionTokens,
-            truncationStrategy,
-            toolChoice,
-            parallelToolCalls,
-            responseFormat,
-            options
-        ).data
+                clientConfig,
+                assistantId,
+                thread,
+                model,
+                instructions,
+                tools,
+                toolResources,
+                metadata,
+                temperature,
+                topP,
+                stream,
+                maxPromptTokens,
+                maxCompletionTokens,
+                truncationStrategy,
+                toolChoice,
+                parallelToolCalls,
+                responseFormat,
+                options,
+            )
+            .data
     }
 
-    /** [createThreadAndRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createThreadAndRun], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createThreadAndRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -225,14 +227,18 @@ internal object AssistantsCreateThreadAndRunOperation {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> {
         if (tools != null) {
             Validation.validateItems("tools", tools, Validation.LengthOpts(max = 20))
         }
 
         if (temperature != null) {
-            Validation.validateRange("temperature", temperature, Validation.RangeOpts(min = 0.0, max = 2.0))
+            Validation.validateRange(
+                "temperature",
+                temperature,
+                Validation.RangeOpts(min = 0.0, max = 2.0),
+            )
         }
 
         if (topP != null) {
@@ -240,11 +246,19 @@ internal object AssistantsCreateThreadAndRunOperation {
         }
 
         if (maxPromptTokens != null) {
-            Validation.validateRange("max_prompt_tokens", maxPromptTokens, Validation.RangeOpts(min = 256.0))
+            Validation.validateRange(
+                "max_prompt_tokens",
+                maxPromptTokens,
+                Validation.RangeOpts(min = 256.0),
+            )
         }
 
         if (maxCompletionTokens != null) {
-            Validation.validateRange("max_completion_tokens", maxCompletionTokens, Validation.RangeOpts(min = 256.0))
+            Validation.validateRange(
+                "max_completion_tokens",
+                maxCompletionTokens,
+                Validation.RangeOpts(min = 256.0),
+            )
         }
 
         return SdkClient.request<RunObject>(
@@ -252,28 +266,28 @@ internal object AssistantsCreateThreadAndRunOperation {
                 "POST",
                 "/threads/runs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "assistant_id" to assistantId,
-                    "thread" to SdkClient.omitIfNull(thread),
-                    "model" to SdkClient.omitIfNull(model),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "temperature" to SdkClient.omitIfNull(temperature),
-                    "top_p" to SdkClient.omitIfNull(topP),
-                    "stream" to SdkClient.omitIfNull(stream),
-                    "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
-                    "max_completion_tokens" to
-                            SdkClient.omitIfNull(maxCompletionTokens), "truncation_strategy" to
-                            SdkClient.omitIfNull(truncationStrategy),
-                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
-                            "parallel_tool_calls" to
-                            SdkClient.omitIfNull(parallelToolCalls),
-                            "response_format" to SdkClient.omitIfNull(responseFormat)),
+                body =
+                    SdkClient.bodyMap(
+                        "assistant_id" to assistantId,
+                        "thread" to SdkClient.omitIfNull(thread),
+                        "model" to SdkClient.omitIfNull(model),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "tool_resources" to SdkClient.omitIfNull(toolResources),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "temperature" to SdkClient.omitIfNull(temperature),
+                        "top_p" to SdkClient.omitIfNull(topP),
+                        "stream" to SdkClient.omitIfNull(stream),
+                        "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
+                        "max_completion_tokens" to SdkClient.omitIfNull(maxCompletionTokens),
+                        "truncation_strategy" to SdkClient.omitIfNull(truncationStrategy),
+                        "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                        "parallel_tool_calls" to SdkClient.omitIfNull(parallelToolCalls),
+                        "response_format" to SdkClient.omitIfNull(responseFormat),
+                    ),
                 operationId = "createThreadAndRun",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -281,60 +295,55 @@ internal object AssistantsCreateThreadAndRunOperation {
 
 internal object AssistantsCreateThreadAndRunStreamOperation {
     /**
-     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and optionally configure
-     * the thread, model, instructions, tools, token limits, and generation settings. This operation is closing down and
-     * will be removed on August 26, 2026.
+     * Creates a thread and starts an assistant run in a single request. Supply `assistant_id` and
+     * optionally configure the thread, model, instructions, tools, token limits, and generation
+     * settings. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create a thread and run it in one request.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create a thread and run it in one request.
      *
      * @param assistantId The ID of the assistant to use to execute this run.
-     * @param thread Options to create a new thread. If no thread is provided when
-     *   running a request, an empty thread will be created.
-     * @param model The ID of the Model to be used to execute this run. If a value is
-     *   provided here, it will override the model associated with the assistant. If
-     *   not, the model associated with the assistant will be used.
-     * @param instructions Override the default system message of the assistant. This
-     *   is useful for modifying the behavior on a per-run basis.
-     * @param tools Override the tools the assistant can use for this run. This is
-     *   useful for modifying the behavior on a per-run basis.
-     * @param toolResources A set of resources that are used by the assistant's
-     *   tools. The resources are specific to the type of tool. For example, the
-     *   `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     *   tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @param temperature What sampling temperature to use, between 0 and 2. Higher
-     *   values like 0.8 will make the output more random, while lower values like 0.2
-     *   will make it more focused and deterministic.
-     * @param topP An alternative to sampling with temperature, called nucleus
-     *   sampling, where the model considers the results of the tokens with top_p
-     *   probability mass. So 0.1 means only the tokens comprising the top 10%
-     *   probability mass are considered. We generally recommend altering this or
-     *   temperature but not both.
-     * @param maxPromptTokens The maximum number of prompt tokens that may be used
-     *   over the course of the run. The run will make a best effort to use only the
-     *   number of prompt tokens specified, across multiple turns of the run. If the
-     *   run exceeds the number of prompt tokens specified, the run will end with
-     *   status `incomplete`. See `incomplete_details` for more info.
-     * @param maxCompletionTokens The maximum number of completion tokens that may be
-     *   used over the course of the run. The run will make a best effort to use only
-     *   the number of completion tokens specified, across multiple turns of the run.
-     *   If the run exceeds the number of completion tokens specified, the run will end
-     *   with status `incomplete`. See `incomplete_details` for more info.
-     * @param parallelToolCalls Whether to enable parallel function calling during
-     *   tool use.
-     * @param responseFormat Specifies the format that the model must output.
-     *   Compatible with GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since
-     *   `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema", "json_schema":
-     *   {...} }` enables Structured Outputs which ensures the model will match your
-     *   supplied JSON schema. Learn more in the Structured Outputs guide. Setting to
-     *   `{ "type": "json_object" }` enables JSON mode, which ensures the message the
+     * @param thread Options to create a new thread. If no thread is provided when running a
+     *   request, an empty thread will be created.
+     * @param model The ID of the Model to be used to execute this run. If a value is provided here,
+     *   it will override the model associated with the assistant. If not, the model associated with
+     *   the assistant will be used.
+     * @param instructions Override the default system message of the assistant. This is useful for
+     *   modifying the behavior on a per-run basis.
+     * @param tools Override the tools the assistant can use for this run. This is useful for
+     *   modifying the behavior on a per-run basis.
+     * @param toolResources A set of resources that are used by the assistant's tools. The resources
+     *   are specific to the type of tool. For example, the `code_interpreter` tool requires a list
+     *   of file IDs, while the `file_search` tool requires a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @param temperature What sampling temperature to use, between 0 and 2. Higher values like 0.8
+     *   will make the output more random, while lower values like 0.2 will make it more focused and
+     *   deterministic.
+     * @param topP An alternative to sampling with temperature, called nucleus sampling, where the
+     *   model considers the results of the tokens with top_p probability mass. So 0.1 means only
+     *   the tokens comprising the top 10% probability mass are considered. We generally recommend
+     *   altering this or temperature but not both.
+     * @param maxPromptTokens The maximum number of prompt tokens that may be used over the course
+     *   of the run. The run will make a best effort to use only the number of prompt tokens
+     *   specified, across multiple turns of the run. If the run exceeds the number of prompt tokens
+     *   specified, the run will end with status `incomplete`. See `incomplete_details` for more
+     *   info.
+     * @param maxCompletionTokens The maximum number of completion tokens that may be used over the
+     *   course of the run. The run will make a best effort to use only the number of completion
+     *   tokens specified, across multiple turns of the run. If the run exceeds the number of
+     *   completion tokens specified, the run will end with status `incomplete`. See
+     *   `incomplete_details` for more info.
+     * @param parallelToolCalls Whether to enable parallel function calling during tool use.
+     * @param responseFormat Specifies the format that the model must output. Compatible with
+     *   GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`. Setting to `{
+     *   "type": "json_schema", "json_schema": {...} }` enables Structured Outputs which ensures the
+     *   model will match your supplied JSON schema. Learn more in the Structured Outputs guide.
+     *   Setting to `{ "type": "json_object" }` enables JSON mode, which ensures the message the
      *   model generates is valid JSON. **Important:** when…
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -355,76 +364,83 @@ internal object AssistantsCreateThreadAndRunStreamOperation {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<AssistantStreamEvent> {
         return sdkEvents(
             SdkClient.stream(
-            SdkClient.RequestSpec(
-                "POST",
-                "/threads/runs",
-                config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "assistant_id" to assistantId,
-                    "thread" to SdkClient.omitIfNull(thread),
-                    "model" to SdkClient.omitIfNull(model),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "temperature" to SdkClient.omitIfNull(temperature),
-                    "top_p" to SdkClient.omitIfNull(topP),
-                    "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
-                    "max_completion_tokens" to
-        SdkClient.omitIfNull(maxCompletionTokens), "truncation_strategy" to
-        SdkClient.omitIfNull(truncationStrategy),
-        "tool_choice" to SdkClient.omitIfNull(toolChoice),
-        "parallel_tool_calls" to
-        SdkClient.omitIfNull(parallelToolCalls), "response_format" to SdkClient.omitIfNull(responseFormat)),
-                contentType = "application/json",
-                operationId = "createThreadAndRunStream",
-                streamFormat = "sse",
-                streamMediaType = "text/event-stream",
-                chunkDomain = "bytes",
-                options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
-            )
-        ),
+                SdkClient.RequestSpec(
+                    "POST",
+                    "/threads/runs",
+                    config = clientConfig,
+                    body =
+                        SdkClient.bodyMap(
+                            "assistant_id" to assistantId,
+                            "thread" to SdkClient.omitIfNull(thread),
+                            "model" to SdkClient.omitIfNull(model),
+                            "instructions" to SdkClient.omitIfNull(instructions),
+                            "tools" to SdkClient.omitIfNull(tools),
+                            "tool_resources" to SdkClient.omitIfNull(toolResources),
+                            "metadata" to SdkClient.omitIfNull(metadata),
+                            "temperature" to SdkClient.omitIfNull(temperature),
+                            "top_p" to SdkClient.omitIfNull(topP),
+                            "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
+                            "max_completion_tokens" to SdkClient.omitIfNull(maxCompletionTokens),
+                            "truncation_strategy" to SdkClient.omitIfNull(truncationStrategy),
+                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                            "parallel_tool_calls" to SdkClient.omitIfNull(parallelToolCalls),
+                            "response_format" to SdkClient.omitIfNull(responseFormat),
+                        ),
+                    contentType = "application/json",
+                    operationId = "createThreadAndRunStream",
+                    streamFormat = "sse",
+                    streamMediaType = "text/event-stream",
+                    chunkDomain = "bytes",
+                    options = options,
+                    errors = mapOf("429" to ErrorResponse::class.java),
+                )
+            ),
             errorFrames = true,
-
         ) { event ->
             try {
-                    SdkClient.mapper.readValue(event.data, AssistantStreamEvent::class.java)
-                } catch (error: JsonProcessingException) {
-                    SdkClient.rethrowEventDecode(error, event.data)
-                }
+                SdkClient.mapper.readValue(event.data, AssistantStreamEvent::class.java)
+            } catch (error: JsonProcessingException) {
+                SdkClient.rethrowEventDecode(error, event.data)
+            }
         }
     }
 }
 
 internal object AssistantsGetThreadOperation {
     /**
-     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool resources. Use
-     * `thread_id` to select the thread to retrieve. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool
+     * resources. Use `thread_id` to select the thread to retrieve. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Retrieves a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Retrieves a thread.
      *
      * @param threadId The ID of the thread to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun getThread(clientConfig: ClientConfig, threadId: String, options: RequestOptions? = null): ThreadObject {
+    suspend fun getThread(
+        clientConfig: ClientConfig,
+        threadId: String,
+        options: RequestOptions? = null,
+    ): ThreadObject {
         return getThreadWithRawResponse(clientConfig, threadId, options).data
     }
 
-    /** [getThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getThread], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> {
         return SdkClient.request<ThreadObject>(
             SdkClient.RequestSpec(
@@ -433,7 +449,7 @@ internal object AssistantsGetThreadOperation {
                 config = clientConfig,
                 operationId = "getThread",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -441,24 +457,23 @@ internal object AssistantsGetThreadOperation {
 
 internal object AssistantsModifyThreadOperation {
     /**
-     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and provide the settings to
-     * update in the request body. This operation is closing down and will be removed on August 26, 2026.
+     * Updates a thread's metadata and tool resources. Use `thread_id` to select the thread and
+     * provide the settings to update in the request body. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Modifies a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Modifies a thread.
      *
-     * @param threadId The ID of the thread to modify. Only the `metadata` can be
-     *   modified.
-     * @param toolResources A set of resources that are made available to the
-     *   assistant's tools in this thread. The resources are specific to the type of
-     *   tool. For example, the `code_interpreter` tool requires a list of file IDs,
-     *   while the `file_search` tool requires a list of vector store IDs.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param threadId The ID of the thread to modify. Only the `metadata` can be modified.
+     * @param toolResources A set of resources that are made available to the assistant's tools in
+     *   this thread. The resources are specific to the type of tool. For example, the
+     *   `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires
+     *   a list of vector store IDs.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -467,32 +482,37 @@ internal object AssistantsModifyThreadOperation {
         threadId: String,
         toolResources: Assistants.ModifyThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadObject {
-        return modifyThreadWithRawResponse(clientConfig, threadId, toolResources, metadata, options).data
+        return modifyThreadWithRawResponse(clientConfig, threadId, toolResources, metadata, options)
+            .data
     }
 
-    /** [modifyThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyThread], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun modifyThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
         toolResources: Assistants.ModifyThreadRequestToolResources? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadObject> {
         return SdkClient.request<ThreadObject>(
             SdkClient.RequestSpec(
                 "POST",
                 "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "tool_resources" to SdkClient.omitIfNull(toolResources),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "tool_resources" to SdkClient.omitIfNull(toolResources),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "modifyThread",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -500,32 +520,34 @@ internal object AssistantsModifyThreadOperation {
 
 internal object AssistantsDeleteThreadOperation {
     /**
-     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This operation is closing
-     * down and will be removed on August 26, 2026.
+     * Deletes a thread by its identifier. Use `thread_id` to select the thread to remove. This
+     * operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Delete a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Delete a thread.
      *
      * @param threadId The ID of the thread to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteThread(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteThreadResponse {
         return deleteThreadWithRawResponse(clientConfig, threadId, options).data
     }
 
-    /** [deleteThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteThread], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteThreadResponse> {
         return SdkClient.request<DeleteThreadResponse>(
             SdkClient.RequestSpec(
@@ -534,7 +556,7 @@ internal object AssistantsDeleteThreadOperation {
                 config = clientConfig,
                 operationId = "deleteThread",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -542,29 +564,28 @@ internal object AssistantsDeleteThreadOperation {
 
 internal object AssistantsListMessagesOperation {
     /**
-     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the results
-     * using cursors. Use `limit`, `order`, `after`, and `before` to control the returned page. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and
+     * navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control
+     * the returned page. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of messages for a given thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of messages for a given thread.
      *
      * @param threadId The ID of the thread the messages belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      * @param runId Filter messages by the run ID that generated them.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -576,12 +597,25 @@ internal object AssistantsListMessagesOperation {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListMessagesResponse {
-        return listMessagesWithRawResponse(clientConfig, threadId, limit, order, after, before, runId, options).data
+        return listMessagesWithRawResponse(
+                clientConfig,
+                threadId,
+                limit,
+                order,
+                after,
+                before,
+                runId,
+                options,
+            )
+            .data
     }
 
-    /** [listMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMessages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listMessagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -591,51 +625,51 @@ internal object AssistantsListMessagesOperation {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListMessagesResponse> {
         return SdkClient.request<ListMessagesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}/messages",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before),
-                    "run_id" to SdkClient.queryValue(runId)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                        "run_id" to SdkClient.queryValue(runId),
+                    ),
                 operationId = "listMessages",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the results
-     * using cursors. Use `limit`, `order`, `after`, and `before` to control the returned page. This operation is
-     * closing down and will be removed on August 26, 2026.
+     * Lists messages belonging to a thread, with options to filter by run, set the sort order, and
+     * navigate the results using cursors. Use `limit`, `order`, `after`, and `before` to control
+     * the returned page. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of messages for a given thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of messages for a given thread.
      *
      * @param threadId The ID of the thread the messages belong to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
      * @param runId Filter messages by the run ID that generated them.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -647,9 +681,11 @@ internal object AssistantsListMessagesOperation {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MessageObject> =
-        sdkItems(listMessagesPages(clientConfig, threadId, limit, order, after, before, runId, options))
+        sdkItems(
+            listMessagesPages(clientConfig, threadId, limit, order, after, before, runId, options)
+        )
 
     /** The pages of [listMessagesPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -662,39 +698,39 @@ internal object AssistantsListMessagesOperation {
         after: String? = null,
         before: String? = null,
         runId: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListMessagesResponse, MessageObject>> = sdkPages(after) { position ->
-        val answer = listMessages(clientConfig, threadId, limit, order, position, before, runId, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListMessagesResponse, MessageObject>> =
+        sdkPages(after) { position ->
+            val answer =
+                listMessages(clientConfig, threadId, limit, order, position, before, runId, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AssistantsCreateMessageOperation {
     /**
-     * Creates a message in a thread, with optional file attachments and metadata. Provide `role` and `content`; use
-     * `user` for user-generated messages or `assistant` to insert an assistant message. This operation is closing down
-     * and will be removed on August 26, 2026.
+     * Creates a message in a thread, with optional file attachments and metadata. Provide `role`
+     * and `content`; use `user` for user-generated messages or `assistant` to insert an assistant
+     * message. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create a message.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create a message.
      *
      * @param threadId The ID of the thread to create a message for.
-     * @param role The role of the entity that is creating the message. Allowed
-     *   values include: - `user`: Indicates the message is sent by an actual user and
-     *   should be used in most cases to represent user-generated messages. -
-     *   `assistant`: Indicates the message is generated by the assistant. Use this
-     *   value to insert messages from the assistant into the conversation.
-     * @param attachments A list of files attached to the message, and the tools they
-     *   should be added to.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param role The role of the entity that is creating the message. Allowed values include: -
+     *   `user`: Indicates the message is sent by an actual user and should be used in most cases to
+     *   represent user-generated messages. - `assistant`: Indicates the message is generated by the
+     *   assistant. Use this value to insert messages from the assistant into the conversation.
+     * @param attachments A list of files attached to the message, and the tools they should be
+     *   added to.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -705,12 +741,24 @@ internal object AssistantsCreateMessageOperation {
         content: CreateMessageRequestContent,
         attachments: List<Assistants.CreateMessageRequestAttachmentsItem>? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject {
-        return createMessageWithRawResponse(clientConfig, threadId, role, content, attachments, metadata, options).data
+        return createMessageWithRawResponse(
+                clientConfig,
+                threadId,
+                role,
+                content,
+                attachments,
+                metadata,
+                options,
+            )
+            .data
     }
 
-    /** [createMessage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMessage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createMessageWithRawResponse(
         clientConfig: ClientConfig,
@@ -719,22 +767,23 @@ internal object AssistantsCreateMessageOperation {
         content: CreateMessageRequestContent,
         attachments: List<Assistants.CreateMessageRequestAttachmentsItem>? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> {
         return SdkClient.request<MessageObject>(
             SdkClient.RequestSpec(
                 "POST",
                 "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}/messages",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "role" to role,
-                    "content" to content,
-                    "attachments" to SdkClient.omitIfNull(attachments),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "role" to role,
+                        "content" to content,
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createMessage",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -742,16 +791,16 @@ internal object AssistantsCreateMessageOperation {
 
 internal object AssistantsGetMessageOperation {
     /**
-     * Retrieves a message from a thread, including its role, content, status, and attachments. Use `thread_id` and
-     * `message_id` to identify the message. This operation is closing down and will be removed on August 26, 2026.
+     * Retrieves a message from a thread, including its role, content, status, and attachments. Use
+     * `thread_id` and `message_id` to identify the message. This operation is closing down and will
+     * be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Retrieve a message.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Retrieve a message.
      *
      * @param threadId The ID of the thread to which this message belongs.
      * @param messageId The ID of the message to retrieve.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -759,18 +808,21 @@ internal object AssistantsGetMessageOperation {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject {
         return getMessageWithRawResponse(clientConfig, threadId, messageId, options).data
     }
 
-    /** [getMessage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMessage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getMessageWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> {
         return SdkClient.request<MessageObject>(
             SdkClient.RequestSpec(
@@ -780,7 +832,7 @@ internal object AssistantsGetMessageOperation {
                 config = clientConfig,
                 operationId = "getMessage",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -788,20 +840,20 @@ internal object AssistantsGetMessageOperation {
 
 internal object AssistantsModifyMessageOperation {
     /**
-     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the message, and provide
-     * the metadata key-value pairs to attach. This operation is closing down and will be removed on August 26, 2026.
+     * Updates metadata on a message in a thread. Use `thread_id` and `message_id` to identify the
+     * message, and provide the metadata key-value pairs to attach. This operation is closing down
+     * and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Modifies a message.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Modifies a message.
      *
      * @param threadId The ID of the thread to which this message belongs.
      * @param messageId The ID of the message to modify.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -810,19 +862,23 @@ internal object AssistantsModifyMessageOperation {
         threadId: String,
         messageId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MessageObject {
-        return modifyMessageWithRawResponse(clientConfig, threadId, messageId, metadata, options).data
+        return modifyMessageWithRawResponse(clientConfig, threadId, messageId, metadata, options)
+            .data
     }
 
-    /** [modifyMessage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyMessage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun modifyMessageWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MessageObject> {
         return SdkClient.request<MessageObject>(
             SdkClient.RequestSpec(
@@ -833,7 +889,7 @@ internal object AssistantsModifyMessageOperation {
                 body = SdkClient.bodyMap("metadata" to SdkClient.omitIfNull(metadata)),
                 operationId = "modifyMessage",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -841,16 +897,15 @@ internal object AssistantsModifyMessageOperation {
 
 internal object AssistantsDeleteMessageOperation {
     /**
-     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and the message to
-     * remove. This operation is closing down and will be removed on August 26, 2026.
+     * Deletes a message from a thread. Use `thread_id` and `message_id` to identify the thread and
+     * the message to remove. This operation is closing down and will be removed on August 26, 2026.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Deletes a message.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Deletes a message.
      *
      * @param threadId The ID of the thread to which this message belongs.
      * @param messageId The ID of the message to delete.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -858,18 +913,21 @@ internal object AssistantsDeleteMessageOperation {
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteMessageResponse {
         return deleteMessageWithRawResponse(clientConfig, threadId, messageId, options).data
     }
 
-    /** [deleteMessage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMessage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun deleteMessageWithRawResponse(
         clientConfig: ClientConfig,
         threadId: String,
         messageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteMessageResponse> {
         return SdkClient.request<DeleteMessageResponse>(
             SdkClient.RequestSpec(
@@ -879,7 +937,7 @@ internal object AssistantsDeleteMessageOperation {
                 config = clientConfig,
                 operationId = "deleteMessage",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
@@ -887,28 +945,27 @@ internal object AssistantsDeleteMessageOperation {
 
 internal object AssistantsListRunsOperation {
     /**
-     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the page size, sort
-     * order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the
+     * page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026;
+     * migrate to Responses and Conversations.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of runs belonging to a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of runs belonging to a thread.
      *
      * @param threadId The ID of the thread the run belongs to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -919,12 +976,16 @@ internal object AssistantsListRunsOperation {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListRunsResponse {
-        return listRunsWithRawResponse(clientConfig, threadId, limit, order, after, before, options).data
+        return listRunsWithRawResponse(clientConfig, threadId, limit, order, after, before, options)
+            .data
     }
 
-    /** [listRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRuns], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -933,49 +994,49 @@ internal object AssistantsListRunsOperation {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListRunsResponse> {
         return SdkClient.request<ListRunsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}/runs",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listRuns",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the page size, sort
-     * order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to Responses and
-     * Conversations.
+     * Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before` to control the
+     * page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026;
+     * migrate to Responses and Conversations.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Returns a list of runs belonging to a thread.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Returns a list of runs belonging to a thread.
      *
      * @param threadId The ID of the thread the run belongs to.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order Sort order by the `created_at` timestamp of the objects. `asc`
-     *   for ascending order and `desc` for descending order.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
-     * @param before A cursor for use in pagination. `before` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, starting with obj_foo, your subsequent call can include
-     *   before=obj_foo in order to fetch the previous page of the list.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending
+     *   order and `desc` for descending order.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
+     * @param before A cursor for use in pagination. `before` is an object ID that defines your
+     *   place in the list. For instance, if you make a list request and receive 100 objects,
+     *   starting with obj_foo, your subsequent call can include before=obj_foo in order to fetch
+     *   the previous page of the list.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -986,7 +1047,7 @@ internal object AssistantsListRunsOperation {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RunObject> =
         sdkItems(listRunsPages(clientConfig, threadId, limit, order, after, before, options))
 
@@ -1000,80 +1061,73 @@ internal object AssistantsListRunsOperation {
         order: ListRunsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListRunsResponse, RunObject>> = sdkPages(after) { position ->
-        val answer = listRuns(clientConfig, threadId, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListRunsResponse, RunObject>> =
+        sdkPages(after) { position ->
+            val answer = listRuns(clientConfig, threadId, limit, order, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AssistantsCreateRunOperation {
     /**
-     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and optionally configure
-     * instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
-     * 2026; migrate to Responses and Conversations.
+     * Creates a run for a thread using the specified assistant. Supply `assistant_id` and
+     * optionally configure instructions, tools, sampling, or additional messages for this run. The
+     * Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
      *
-     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations. Historical operation —
-     * Create a run.
+     * The Assistants API shut down on August 26, 2026. Migrate to Responses and Conversations.
+     * Historical operation — Create a run.
      *
      * @param threadId The ID of the thread to run.
      * @param assistantId The ID of the assistant to use to execute this run.
-     * @param include A list of additional fields to include in the response.
-     *   Currently the only supported value is
-     *   `step_details.tool_calls*].file_search.results[*].content` to fetch the file
-     *   search result content. See the \[file search tool documentation for more
-     *   information.
-     * @param model The ID of the Model to be used to execute this run. If a value is
-     *   provided here, it will override the model associated with the assistant. If
-     *   not, the model associated with the assistant will be used.
-     * @param instructions Overrides the instructions of the assistant. This is
-     *   useful for modifying the behavior on a per-run basis.
-     * @param additionalInstructions Appends additional instructions at the end of
-     *   the instructions for the run. This is useful for modifying the behavior on a
-     *   per-run basis without overriding other instructions.
-     * @param additionalMessages Adds additional messages to the thread before
-     *   creating the run.
-     * @param tools Override the tools the assistant can use for this run. This is
-     *   useful for modifying the behavior on a per-run basis.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format. Keys are strings with a maximum length of 64 characters.
-     *   Values are strings with a maximum length of 512 characters.
-     * @param temperature What sampling temperature to use, between 0 and 2. Higher
-     *   values like 0.8 will make the output more random, while lower values like 0.2
-     *   will make it more focused and deterministic.
-     * @param topP An alternative to sampling with temperature, called nucleus
-     *   sampling, where the model considers the results of the tokens with top_p
-     *   probability mass. So 0.1 means only the tokens comprising the top 10%
-     *   probability mass are considered. We generally recommend altering this or
-     *   temperature but not both.
-     * @param stream If `true`, returns a stream of events that happen during the Run
-     *   as server-sent events, terminating when the Run enters a terminal state with a
-     *   `data: [DONE]` message.
-     * @param maxPromptTokens The maximum number of prompt tokens that may be used
-     *   over the course of the run. The run will make a best effort to use only the
-     *   number of prompt tokens specified, across multiple turns of the run. If the
-     *   run exceeds the number of prompt tokens specified, the run will end with
-     *   status `incomplete`. See `incomplete_details` for more info.
-     * @param maxCompletionTokens The maximum number of completion tokens that may be
-     *   used over the course of the run. The run will make a best effort to use only
-     *   the number of completion tokens specified, across multiple turns of the run.
-     *   If the run exceeds the number of completion tokens specified, the run will end
-     *   with status `incomplete`. See `incomplete_details` for more info.
-     * @param parallelToolCalls Whether to enable parallel function calling during
-     *   tool use.
-     * @param responseFormat Specifies the format that the model must output.
-     *   Compatible with GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since
-     *   `gpt-3.5-turbo-1106`. Setting to `{ "type": "json_schema", "json_schema":
-     *   {...} }` enables Structured Outputs which ensures the model will match your
-     *   supplied JSON schema. Learn more in the Structured Outputs guide. Setting to
-     *   `{ "type": "json_object" }` enables JSON mode, which ensures the message the
+     * @param include A list of additional fields to include in the response. Currently the only
+     *   supported value is `step_details.tool_calls*].file_search.results[*].content` to fetch the
+     *   file search result content. See the \[file search tool documentation for more information.
+     * @param model The ID of the Model to be used to execute this run. If a value is provided here,
+     *   it will override the model associated with the assistant. If not, the model associated with
+     *   the assistant will be used.
+     * @param instructions Overrides the instructions of the assistant. This is useful for modifying
+     *   the behavior on a per-run basis.
+     * @param additionalInstructions Appends additional instructions at the end of the instructions
+     *   for the run. This is useful for modifying the behavior on a per-run basis without
+     *   overriding other instructions.
+     * @param additionalMessages Adds additional messages to the thread before creating the run.
+     * @param tools Override the tools the assistant can use for this run. This is useful for
+     *   modifying the behavior on a per-run basis.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format. Keys are
+     *   strings with a maximum length of 64 characters. Values are strings with a maximum length of
+     *   512 characters.
+     * @param temperature What sampling temperature to use, between 0 and 2. Higher values like 0.8
+     *   will make the output more random, while lower values like 0.2 will make it more focused and
+     *   deterministic.
+     * @param topP An alternative to sampling with temperature, called nucleus sampling, where the
+     *   model considers the results of the tokens with top_p probability mass. So 0.1 means only
+     *   the tokens comprising the top 10% probability mass are considered. We generally recommend
+     *   altering this or temperature but not both.
+     * @param stream If `true`, returns a stream of events that happen during the Run as server-sent
+     *   events, terminating when the Run enters a terminal state with a `data: [DONE]` message.
+     * @param maxPromptTokens The maximum number of prompt tokens that may be used over the course
+     *   of the run. The run will make a best effort to use only the number of prompt tokens
+     *   specified, across multiple turns of the run. If the run exceeds the number of prompt tokens
+     *   specified, the run will end with status `incomplete`. See `incomplete_details` for more
+     *   info.
+     * @param maxCompletionTokens The maximum number of completion tokens that may be used over the
+     *   course of the run. The run will make a best effort to use only the number of completion
+     *   tokens specified, across multiple turns of the run. If the run exceeds the number of
+     *   completion tokens specified, the run will end with status `incomplete`. See
+     *   `incomplete_details` for more info.
+     * @param parallelToolCalls Whether to enable parallel function calling during tool use.
+     * @param responseFormat Specifies the format that the model must output. Compatible with
+     *   GPT-4o, GPT-4 Turbo, and all GPT-3.5 Turbo models since `gpt-3.5-turbo-1106`. Setting to `{
+     *   "type": "json_schema", "json_schema": {...} }` enables Structured Outputs which ensures the
+     *   model will match your supplied JSON schema. Learn more in the Structured Outputs guide.
+     *   Setting to `{ "type": "json_object" }` enables JSON mode, which ensures the message the
      *   model generates is valid JSON. **Important:** when…
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1098,34 +1152,38 @@ internal object AssistantsCreateRunOperation {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunObject {
         return createRunWithRawResponse(
-            clientConfig,
-            threadId,
-            assistantId,
-            include,
-            model,
-            reasoningEffort,
-            instructions,
-            additionalInstructions,
-            additionalMessages,
-            tools,
-            metadata,
-            temperature,
-            topP,
-            stream,
-            maxPromptTokens,
-            maxCompletionTokens,
-            truncationStrategy,
-            toolChoice,
-            parallelToolCalls,
-            responseFormat,
-            options
-        ).data
+                clientConfig,
+                threadId,
+                assistantId,
+                include,
+                model,
+                reasoningEffort,
+                instructions,
+                additionalInstructions,
+                additionalMessages,
+                tools,
+                metadata,
+                temperature,
+                topP,
+                stream,
+                maxPromptTokens,
+                maxCompletionTokens,
+                truncationStrategy,
+                toolChoice,
+                parallelToolCalls,
+                responseFormat,
+                options,
+            )
+            .data
     }
 
-    /** [createRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRun], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun createRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -1148,14 +1206,18 @@ internal object AssistantsCreateRunOperation {
         toolChoice: AssistantsApiToolChoiceOption? = null,
         parallelToolCalls: ParallelToolCalls? = null,
         responseFormat: AssistantsApiResponseFormatOption? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunObject> {
         if (tools != null) {
             Validation.validateItems("tools", tools, Validation.LengthOpts(max = 20))
         }
 
         if (temperature != null) {
-            Validation.validateRange("temperature", temperature, Validation.RangeOpts(min = 0.0, max = 2.0))
+            Validation.validateRange(
+                "temperature",
+                temperature,
+                Validation.RangeOpts(min = 0.0, max = 2.0),
+            )
         }
 
         if (topP != null) {
@@ -1163,11 +1225,19 @@ internal object AssistantsCreateRunOperation {
         }
 
         if (maxPromptTokens != null) {
-            Validation.validateRange("max_prompt_tokens", maxPromptTokens, Validation.RangeOpts(min = 256.0))
+            Validation.validateRange(
+                "max_prompt_tokens",
+                maxPromptTokens,
+                Validation.RangeOpts(min = 256.0),
+            )
         }
 
         if (maxCompletionTokens != null) {
-            Validation.validateRange("max_completion_tokens", maxCompletionTokens, Validation.RangeOpts(min = 256.0))
+            Validation.validateRange(
+                "max_completion_tokens",
+                maxCompletionTokens,
+                Validation.RangeOpts(min = 256.0),
+            )
         }
 
         return SdkClient.request<RunObject>(
@@ -1176,30 +1246,29 @@ internal object AssistantsCreateRunOperation {
                 "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}/runs",
                 config = clientConfig,
                 query = mapOf("include[]" to SdkClient.queryValue(include)),
-                body = SdkClient.bodyMap(
-                    "assistant_id" to assistantId,
-                    "model" to SdkClient.omitIfNull(model),
-                    "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "additional_instructions" to
-                            SdkClient.omitIfNull(additionalInstructions), "additional_messages" to
-                            SdkClient.omitIfNull(additionalMessages),
-                            "tools" to SdkClient.omitIfNull(tools),
-                            "metadata" to SdkClient.omitIfNull(metadata),
-                            "temperature" to SdkClient.omitIfNull(temperature),
-                            "top_p" to SdkClient.omitIfNull(topP),
-                            "stream" to SdkClient.omitIfNull(stream),
-                            "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
-                            "max_completion_tokens" to
-                            SdkClient.omitIfNull(maxCompletionTokens), "truncation_strategy" to
-                            SdkClient.omitIfNull(truncationStrategy),
-                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
-                            "parallel_tool_calls" to
-                            SdkClient.omitIfNull(parallelToolCalls),
-                            "response_format" to SdkClient.omitIfNull(responseFormat)),
+                body =
+                    SdkClient.bodyMap(
+                        "assistant_id" to assistantId,
+                        "model" to SdkClient.omitIfNull(model),
+                        "reasoning_effort" to SdkClient.omitIfNull(reasoningEffort),
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "additional_instructions" to SdkClient.omitIfNull(additionalInstructions),
+                        "additional_messages" to SdkClient.omitIfNull(additionalMessages),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "temperature" to SdkClient.omitIfNull(temperature),
+                        "top_p" to SdkClient.omitIfNull(topP),
+                        "stream" to SdkClient.omitIfNull(stream),
+                        "max_prompt_tokens" to SdkClient.omitIfNull(maxPromptTokens),
+                        "max_completion_tokens" to SdkClient.omitIfNull(maxCompletionTokens),
+                        "truncation_strategy" to SdkClient.omitIfNull(truncationStrategy),
+                        "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                        "parallel_tool_calls" to SdkClient.omitIfNull(parallelToolCalls),
+                        "response_format" to SdkClient.omitIfNull(responseFormat),
+                    ),
                 operationId = "createRun",
                 options = options,
-                errors = mapOf("429" to ErrorResponse::class.java)
+                errors = mapOf("429" to ErrorResponse::class.java),
             )
         )
     }

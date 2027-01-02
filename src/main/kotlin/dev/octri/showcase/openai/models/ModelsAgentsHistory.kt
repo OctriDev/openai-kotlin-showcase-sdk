@@ -12,14 +12,10 @@ import dev.octri.showcase.openai.SdkResource
 data class HistoryStoreList(
     @JsonProperty("object") val `object`: HistoryStoreListObjectEnum,
     val data: List<HistoryStoreResource>,
-    /**
-     * Pass this cursor as page to continue scanning. Null means the scan is complete.
-     */
+    /** Pass this cursor as page to continue scanning. Null means the scan is complete. */
     @get:JsonInclude val next: String?,
-    /**
-     * More candidates remain to check. A page can contain fewer than limit results or be empty.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** More candidates remain to check. A page can contain fewer than limit results or be empty. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class HistoryStoreListObjectEnum(@JsonValue val value: String) {
@@ -30,8 +26,9 @@ enum class HistoryStoreListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -39,20 +36,16 @@ data class HistoryStoreResource(
     val id: String,
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude val name: String?,
-    @get:JsonInclude val metadata: Map<String, String>?
+    @get:JsonInclude val metadata: Map<String, String>?,
 ) : SdkResource()
 
 data class HistoryStoreSessionList(
     @JsonProperty("object") val `object`: HistoryStoreSessionListObjectEnum,
     val data: List<SessionResource>,
-    /**
-     * Pass this cursor as page to continue scanning. Null means the scan is complete.
-     */
+    /** Pass this cursor as page to continue scanning. Null means the scan is complete. */
     @get:JsonInclude val next: String?,
-    /**
-     * More candidates remain to check. A page can contain fewer than limit results or be empty.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** More candidates remain to check. A page can contain fewer than limit results or be empty. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class HistoryStoreSessionListObjectEnum(@JsonValue val value: String) {
@@ -63,7 +56,8 @@ enum class HistoryStoreSessionListObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

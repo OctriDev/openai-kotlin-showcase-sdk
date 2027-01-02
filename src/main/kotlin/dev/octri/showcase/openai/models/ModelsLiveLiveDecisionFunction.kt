@@ -27,31 +27,42 @@ sealed interface LiveDecisionFunctionCallOutputParamOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionFunctionCallOutputParamOutputItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionFunctionCallOutputParamOutputItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionFunctionCallOutputParamOutput::class.java,
-                    "no LiveDecisionFunctionCallOutputParamOutput branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionFunctionCallOutputParamOutput::class.java,
+                        "no LiveDecisionFunctionCallOutputParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionFunctionCallOutputParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionFunctionCallOutputParamOutput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionFunctionCallOutputParamOutputItem>
     ) : LiveDecisionFunctionCallOutputParamOutput
 
     companion object {
         fun of(value: String): LiveDecisionFunctionCallOutputParamOutput = StringValue(value)
+
         fun of(
             value: List<LiveDecisionFunctionCallOutputParamOutputItem>
         ): LiveDecisionFunctionCallOutputParamOutput = ListValue(value)
@@ -62,21 +73,24 @@ sealed interface LiveDecisionFunctionCallOutputParamOutput {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionFunctionCallOutputParamOutputItem.Unknown::class
+    defaultImpl = LiveDecisionFunctionCallOutputParamOutputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionInputTextParam::class, name = "input_text"),
-    JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image")
+    JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image"),
 )
 sealed interface LiveDecisionFunctionCallOutputParamOutputItem {
     /**
-     * A [LiveDecisionFunctionCallOutputParamOutputItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [LiveDecisionFunctionCallOutputParamOutputItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionFunctionCallOutputParamOutputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveDecisionFunctionCallOutputParamOutputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -14,65 +14,65 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * An action that must be completed before a session can continue.
- */
+/** An action that must be completed before a session can continue. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = SessionRequiredActionResource.Unknown::class
+    defaultImpl = SessionRequiredActionResource.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = SessionRequiredActionResourceMcpApprovalRequest::class, name = "mcp_approval_request"),
+    JsonSubTypes.Type(
+        value = SessionRequiredActionResourceMcpApprovalRequest::class,
+        name = "mcp_approval_request",
+    ),
     JsonSubTypes.Type(
         value = SessionRequiredActionResourceComputerUseApprovalRequest::class,
-        name = "computer_use_approval_request"
+        name = "computer_use_approval_request",
     ),
-    JsonSubTypes.Type(value = SessionRequiredActionResourceFunctionCall::class, name = "function_call"),
+    JsonSubTypes.Type(
+        value = SessionRequiredActionResourceFunctionCall::class,
+        name = "function_call",
+    ),
     JsonSubTypes.Type(
         value = SessionRequiredActionResourceEnvironmentConnection::class,
-        name = "environment_connection"
-    )
+        name = "environment_connection",
+    ),
 )
 sealed interface SessionRequiredActionResource {
-    /** A [SessionRequiredActionResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionRequiredActionResource {
+    /**
+     * A [SessionRequiredActionResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionRequiredActionResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Respond to a computer-use request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Respond to a computer-use request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionRequiredActionResourceComputerUseApprovalRequest(
-    /**
-     * The type of the object. Always `computer_use_approval_request`.
-     */
+    /** The type of the object. Always `computer_use_approval_request`. */
     val type: SessionRequiredActionResourceComputerUseApprovalRequestTypeEnum,
-    /**
-     * The turn that requested approval.
-     */
+    /** The turn that requested approval. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The registered request ID to echo when responding.
-     */
+    /** The registered request ID to echo when responding. */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * The information needed to render the request.
-     */
-    val request: ComputerUseApprovalRequestKindResource
+    /** The information needed to render the request. */
+    val request: ComputerUseApprovalRequestKindResource,
 ) : SdkResource(), SessionRequiredActionResource
 
-/**
- * The type of the object. Always `computer_use_approval_request`.
- */
-enum class SessionRequiredActionResourceComputerUseApprovalRequestTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `computer_use_approval_request`. */
+enum class SessionRequiredActionResourceComputerUseApprovalRequestTypeEnum(
+    @JsonValue val value: String
+) {
     COMPUTER_USE_APPROVAL_REQUEST("computer_use_approval_request");
 
     override fun toString() = value
@@ -80,30 +80,26 @@ enum class SessionRequiredActionResourceComputerUseApprovalRequestTypeEnum(@Json
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Reconnect a session environment.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Reconnect a session environment. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionRequiredActionResourceEnvironmentConnection(
-    /**
-     * The type of the object. Always `environment_connection`.
-     */
+    /** The type of the object. Always `environment_connection`. */
     val type: SessionRequiredActionResourceEnvironmentConnectionTypeEnum,
-    /**
-     * The ID of the environment to reconnect.
-     */
-    @JsonProperty("environment_id") val environmentId: String
+    /** The ID of the environment to reconnect. */
+    @JsonProperty("environment_id") val environmentId: String,
 ) : SdkResource(), SessionRequiredActionResource
 
-/**
- * The type of the object. Always `environment_connection`.
- */
-enum class SessionRequiredActionResourceEnvironmentConnectionTypeEnum(@JsonValue val value: String) {
+/** The type of the object. Always `environment_connection`. */
+enum class SessionRequiredActionResourceEnvironmentConnectionTypeEnum(
+    @JsonValue val value: String
+) {
     ENVIRONMENT_CONNECTION("environment_connection");
 
     override fun toString() = value
@@ -111,41 +107,29 @@ enum class SessionRequiredActionResourceEnvironmentConnectionTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Run a function tool and submit its result.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Run a function tool and submit its result. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionRequiredActionResourceFunctionCall(
-    /**
-     * The type of the object. Always `function_call`.
-     */
+    /** The type of the object. Always `function_call`. */
     val type: SessionRequiredActionResourceFunctionCallTypeEnum,
-    /**
-     * The ID of the turn that requested the function call.
-     */
+    /** The ID of the turn that requested the function call. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The ID to include when submitting the function result.
-     */
+    /** The ID to include when submitting the function result. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The function name.
-     */
+    /** The function name. */
     val name: String,
-    /**
-     * The arguments supplied by the model.
-     */
-    @get:JsonInclude val arguments: Any?
+    /** The arguments supplied by the model. */
+    @get:JsonInclude val arguments: Any?,
 ) : SdkResource(), SessionRequiredActionResource
 
-/**
- * The type of the object. Always `function_call`.
- */
+/** The type of the object. Always `function_call`. */
 enum class SessionRequiredActionResourceFunctionCallTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL("function_call");
 
@@ -154,37 +138,27 @@ enum class SessionRequiredActionResourceFunctionCallTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Respond to an MCP tool-call approval request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Respond to an MCP tool-call approval request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionRequiredActionResourceMcpApprovalRequest(
-    /**
-     * The type of the object. Always `mcp_approval_request`.
-     */
+    /** The type of the object. Always `mcp_approval_request`. */
     val type: SessionRequiredActionResourceMcpApprovalRequestTypeEnum,
-    /**
-     * The turn that requested approval.
-     */
+    /** The turn that requested approval. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The opaque approval ID to echo when responding.
-     */
+    /** The opaque approval ID to echo when responding. */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * Information for presenting an MCP approval.
-     */
-    val request: McpApprovalRequestResource
+    /** Information for presenting an MCP approval. */
+    val request: McpApprovalRequestResource,
 ) : SdkResource(), SessionRequiredActionResource
 
-/**
- * The type of the object. Always `mcp_approval_request`.
- */
+/** The type of the object. Always `mcp_approval_request`. */
 enum class SessionRequiredActionResourceMcpApprovalRequestTypeEnum(@JsonValue val value: String) {
     MCP_APPROVAL_REQUEST("mcp_approval_request");
 
@@ -193,7 +167,8 @@ enum class SessionRequiredActionResourceMcpApprovalRequestTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

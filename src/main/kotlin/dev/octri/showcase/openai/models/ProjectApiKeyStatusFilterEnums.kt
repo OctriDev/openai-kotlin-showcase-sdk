@@ -6,11 +6,12 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ProjectApiKeyStatusFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectApiKeyStatusFilter && value == other.value
+class ProjectApiKeyStatusFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectApiKeyStatusFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,15 +21,17 @@ class ProjectApiKeyStatusFilter private constructor(
         @JvmField val ALL = ProjectApiKeyStatusFilter("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectApiKeyStatusFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectApiKeyStatusFilter(value)
     }
 }
 
-class PublicUsageApiSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PublicUsageApiSource && value == other.value
+class PublicUsageApiSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PublicUsageApiSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,15 +40,17 @@ class PublicUsageApiSource private constructor(
         @JvmField val UNLABELED = PublicUsageApiSource("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PublicUsageApiSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = PublicUsageApiSource(value)
     }
 }
 
-class RetrieveProjectGroupGroupType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RetrieveProjectGroupGroupType && value == other.value
+class RetrieveProjectGroupGroupType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RetrieveProjectGroupGroupType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,15 +59,16 @@ class RetrieveProjectGroupGroupType private constructor(
         @JvmField val TENANT_GROUP = RetrieveProjectGroupGroupType("tenant_group")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveProjectGroupGroupType(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveProjectGroupGroupType(value)
     }
 }
 
-class RuleType private constructor(
-    @get:JsonValue val value: String,
-) {
+class RuleType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RuleType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,15 +79,17 @@ class RuleType private constructor(
         @JvmField val SERVICE_TIER_FALLBACK_RATE = RuleType("service_tier_fallback_rate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RuleType(value)
+        @JvmStatic
+        fun fromValue(value: String) = RuleType(value)
     }
 }
 
-class UsageAudioSpeechesBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageAudioSpeechesBucketWidth && value == other.value
+class UsageAudioSpeechesBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageAudioSpeechesBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,15 +99,17 @@ class UsageAudioSpeechesBucketWidth private constructor(
         @JvmField val V1D = UsageAudioSpeechesBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageAudioSpeechesBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageAudioSpeechesBucketWidth(value)
     }
 }
 
-class UsageAudioSpeechesGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageAudioSpeechesGroupBy && value == other.value
+class UsageAudioSpeechesGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageAudioSpeechesGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,15 +120,17 @@ class UsageAudioSpeechesGroupBy private constructor(
         @JvmField val MODEL = UsageAudioSpeechesGroupBy("model")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageAudioSpeechesGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageAudioSpeechesGroupBy(value)
     }
 }
 
-class UsageAudioTranscriptionsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageAudioTranscriptionsBucketWidth && value == other.value
+class UsageAudioTranscriptionsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageAudioTranscriptionsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,15 +140,17 @@ class UsageAudioTranscriptionsBucketWidth private constructor(
         @JvmField val V1D = UsageAudioTranscriptionsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageAudioTranscriptionsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageAudioTranscriptionsBucketWidth(value)
     }
 }
 
-class UsageAudioTranscriptionsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageAudioTranscriptionsGroupBy && value == other.value
+class UsageAudioTranscriptionsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageAudioTranscriptionsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -147,15 +161,18 @@ class UsageAudioTranscriptionsGroupBy private constructor(
         @JvmField val MODEL = UsageAudioTranscriptionsGroupBy("model")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageAudioTranscriptionsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageAudioTranscriptionsGroupBy(value)
     }
 }
 
-class UsageCodeInterpreterSessionsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageCodeInterpreterSessionsBucketWidth && value == other.value
+class UsageCodeInterpreterSessionsBucketWidth
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageCodeInterpreterSessionsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,15 +182,17 @@ class UsageCodeInterpreterSessionsBucketWidth private constructor(
         @JvmField val V1D = UsageCodeInterpreterSessionsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCodeInterpreterSessionsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCodeInterpreterSessionsBucketWidth(value)
     }
 }
 
-class UsageCodeInterpreterSessionsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageCodeInterpreterSessionsGroupBy && value == other.value
+class UsageCodeInterpreterSessionsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageCodeInterpreterSessionsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,15 +200,17 @@ class UsageCodeInterpreterSessionsGroupBy private constructor(
         @JvmField val PROJECT_ID = UsageCodeInterpreterSessionsGroupBy("project_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCodeInterpreterSessionsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCodeInterpreterSessionsGroupBy(value)
     }
 }
 
-class UsageCompletionsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageCompletionsBucketWidth && value == other.value
+class UsageCompletionsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageCompletionsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,15 +220,17 @@ class UsageCompletionsBucketWidth private constructor(
         @JvmField val V1D = UsageCompletionsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCompletionsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCompletionsBucketWidth(value)
     }
 }
 
-class UsageCompletionsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageCompletionsGroupBy && value == other.value
+class UsageCompletionsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageCompletionsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -222,15 +245,17 @@ class UsageCompletionsGroupBy private constructor(
         @JvmField val COMPLETION_WINDOW = UsageCompletionsGroupBy("completion_window")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCompletionsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCompletionsGroupBy(value)
     }
 }
 
-class UsageCostsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageCostsBucketWidth && value == other.value
+class UsageCostsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageCostsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -238,15 +263,16 @@ class UsageCostsBucketWidth private constructor(
         @JvmField val V1D = UsageCostsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCostsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCostsBucketWidth(value)
     }
 }
 
-class UsageCostsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageCostsGroupBy private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UsageCostsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -260,15 +286,17 @@ class UsageCostsGroupBy private constructor(
         @JvmField val COMPLETION_WINDOW = UsageCostsGroupBy("completion_window")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageCostsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageCostsGroupBy(value)
     }
 }
 
-class UsageEmbeddingsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageEmbeddingsBucketWidth && value == other.value
+class UsageEmbeddingsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageEmbeddingsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -278,15 +306,17 @@ class UsageEmbeddingsBucketWidth private constructor(
         @JvmField val V1D = UsageEmbeddingsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageEmbeddingsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageEmbeddingsBucketWidth(value)
     }
 }
 
-class UsageEmbeddingsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageEmbeddingsGroupBy && value == other.value
+class UsageEmbeddingsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageEmbeddingsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -297,15 +327,17 @@ class UsageEmbeddingsGroupBy private constructor(
         @JvmField val MODEL = UsageEmbeddingsGroupBy("model")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageEmbeddingsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageEmbeddingsGroupBy(value)
     }
 }
 
-class UsageFileSearchCallsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageFileSearchCallsBucketWidth && value == other.value
+class UsageFileSearchCallsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageFileSearchCallsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -315,15 +347,17 @@ class UsageFileSearchCallsBucketWidth private constructor(
         @JvmField val V1D = UsageFileSearchCallsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageFileSearchCallsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageFileSearchCallsBucketWidth(value)
     }
 }
 
-class UsageFileSearchCallsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageFileSearchCallsGroupBy && value == other.value
+class UsageFileSearchCallsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageFileSearchCallsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -334,15 +368,17 @@ class UsageFileSearchCallsGroupBy private constructor(
         @JvmField val VECTOR_STORE_ID = UsageFileSearchCallsGroupBy("vector_store_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageFileSearchCallsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageFileSearchCallsGroupBy(value)
     }
 }
 
-class UsageImagesBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageImagesBucketWidth && value == other.value
+class UsageImagesBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageImagesBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -352,15 +388,16 @@ class UsageImagesBucketWidth private constructor(
         @JvmField val V1D = UsageImagesBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageImagesBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageImagesBucketWidth(value)
     }
 }
 
-class UsageImagesGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageImagesGroupBy private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UsageImagesGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -373,15 +410,16 @@ class UsageImagesGroupBy private constructor(
         @JvmField val SOURCE = UsageImagesGroupBy("source")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageImagesGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageImagesGroupBy(value)
     }
 }
 
-class UsageImagesSiz private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageImagesSiz private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UsageImagesSiz && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -393,15 +431,16 @@ class UsageImagesSiz private constructor(
         @JvmField val V1024X1792 = UsageImagesSiz("1024x1792")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageImagesSiz(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageImagesSiz(value)
     }
 }
 
-class UsageImagesSource private constructor(
-    @get:JsonValue val value: String,
-) {
+class UsageImagesSource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is UsageImagesSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -411,15 +450,17 @@ class UsageImagesSource private constructor(
         @JvmField val IMAGE_VARIATION = UsageImagesSource("image.variation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageImagesSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageImagesSource(value)
     }
 }
 
-class UsageModerationsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageModerationsBucketWidth && value == other.value
+class UsageModerationsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageModerationsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -429,15 +470,17 @@ class UsageModerationsBucketWidth private constructor(
         @JvmField val V1D = UsageModerationsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageModerationsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageModerationsBucketWidth(value)
     }
 }
 
-class UsageModerationsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageModerationsGroupBy && value == other.value
+class UsageModerationsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageModerationsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -448,15 +491,17 @@ class UsageModerationsGroupBy private constructor(
         @JvmField val MODEL = UsageModerationsGroupBy("model")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageModerationsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageModerationsGroupBy(value)
     }
 }
 
-class UsageVectorStoresBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageVectorStoresBucketWidth && value == other.value
+class UsageVectorStoresBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageVectorStoresBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -466,15 +511,17 @@ class UsageVectorStoresBucketWidth private constructor(
         @JvmField val V1D = UsageVectorStoresBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageVectorStoresBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageVectorStoresBucketWidth(value)
     }
 }
 
-class UsageVectorStoresGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageVectorStoresGroupBy && value == other.value
+class UsageVectorStoresGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageVectorStoresGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -482,15 +529,17 @@ class UsageVectorStoresGroupBy private constructor(
         @JvmField val PROJECT_ID = UsageVectorStoresGroupBy("project_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageVectorStoresGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageVectorStoresGroupBy(value)
     }
 }
 
-class UsageWebSearchCallsBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageWebSearchCallsBucketWidth && value == other.value
+class UsageWebSearchCallsBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageWebSearchCallsBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -500,15 +549,17 @@ class UsageWebSearchCallsBucketWidth private constructor(
         @JvmField val V1D = UsageWebSearchCallsBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageWebSearchCallsBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageWebSearchCallsBucketWidth(value)
     }
 }
 
-class UsageWebSearchCallsContextLevel private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageWebSearchCallsContextLevel && value == other.value
+class UsageWebSearchCallsContextLevel private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageWebSearchCallsContextLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -518,15 +569,17 @@ class UsageWebSearchCallsContextLevel private constructor(
         @JvmField val HIGH = UsageWebSearchCallsContextLevel("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageWebSearchCallsContextLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageWebSearchCallsContextLevel(value)
     }
 }
 
-class UsageWebSearchCallsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageWebSearchCallsGroupBy && value == other.value
+class UsageWebSearchCallsGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageWebSearchCallsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -539,15 +592,16 @@ class UsageWebSearchCallsGroupBy private constructor(
         @JvmField val API_SOURCE = UsageWebSearchCallsGroupBy("api_source")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageWebSearchCallsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageWebSearchCallsGroupBy(value)
     }
 }
 
-class VideoContentVariant private constructor(
-    @get:JsonValue val value: String,
-) {
+class VideoContentVariant private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VideoContentVariant && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -557,6 +611,7 @@ class VideoContentVariant private constructor(
         @JvmField val SPRITESHEET = VideoContentVariant("spritesheet")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VideoContentVariant(value)
+        @JvmStatic
+        fun fromValue(value: String) = VideoContentVariant(value)
     }
 }

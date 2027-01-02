@@ -16,12 +16,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionDeveloperMessageParam(
     val role: LiveDecisionDeveloperMessageParamRoleEnum,
     val content: LiveDecisionDeveloperMessageParamContent,
     val id: String? = null,
-    val type: LiveDecisionDeveloperMessageParamTypeEnum? = null
+    val type: LiveDecisionDeveloperMessageParamTypeEnum? = null,
 ) : SdkResource(), LiveDecisionInputItemParam
 
 enum class LiveDecisionDeveloperMessageParamRoleEnum(@JsonValue val value: String) {
@@ -32,8 +33,9 @@ enum class LiveDecisionDeveloperMessageParamRoleEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -45,8 +47,9 @@ enum class LiveDecisionDeveloperMessageParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -61,28 +64,39 @@ sealed interface LiveDecisionDeveloperMessageParamContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<LiveDecisionInputTextParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionDeveloperMessageParamContent::class.java,
-                    "no LiveDecisionDeveloperMessageParamContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<LiveDecisionInputTextParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionDeveloperMessageParamContent::class.java,
+                        "no LiveDecisionDeveloperMessageParamContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionDeveloperMessageParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionDeveloperMessageParamContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<LiveDecisionInputTextParam>
-    ) : LiveDecisionDeveloperMessageParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<LiveDecisionInputTextParam>) :
+        LiveDecisionDeveloperMessageParamContent
 
     companion object {
         fun of(value: String): LiveDecisionDeveloperMessageParamContent = StringValue(value)
-        fun of(value: List<LiveDecisionInputTextParam>): LiveDecisionDeveloperMessageParamContent = ListValue(value)
+
+        fun of(value: List<LiveDecisionInputTextParam>): LiveDecisionDeveloperMessageParamContent =
+            ListValue(value)
     }
 }

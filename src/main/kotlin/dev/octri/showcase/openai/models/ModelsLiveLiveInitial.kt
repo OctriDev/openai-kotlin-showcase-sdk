@@ -22,41 +22,36 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveCustomVoiceParam(
-    val id: String
-) : SdkResource(), LiveInitialSessionAudioOutputParamVoice
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveCustomVoiceParam(val id: String) :
+    SdkResource(), LiveInitialSessionAudioOutputParamVoice
 
-/**
- * An assistant message included in the initial text history of a Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An assistant message included in the initial text history of a Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInitialAssistantMessageItemParam(
-    /**
-     * The author of this history message. Always `assistant`.
-     */
+    /** The author of this history message. Always `assistant`. */
     val role: LiveInitialAssistantMessageItemParamRoleEnum,
     /**
      * The message content. Supply exactly one text part for the initial Live conversation history.
      */
     val content: List<LiveInitialAssistantMessageItemParamContentItem>,
     val id: String? = null,
-    /**
-     * The history item type. Always `message`.
-     */
+    /** The history item type. Always `message`. */
     val type: LiveInitialAssistantMessageItemParamTypeEnum? = null,
     val status: LiveInitialMessageStatus? = null,
-    /** The fields to send as null, such as `LiveInitialAssistantMessageItemParam::id`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `LiveInitialAssistantMessageItemParam::id`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveInitialAssistantMessageItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveInitialAssistantMessageItemParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveInitialItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The author of this history message. Always `assistant`.
- */
+/** The author of this history message. Always `assistant`. */
 enum class LiveInitialAssistantMessageItemParamRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -65,14 +60,13 @@ enum class LiveInitialAssistantMessageItemParamRoleEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The history item type. Always `message`.
- */
+/** The history item type. Always `message`. */
 enum class LiveInitialAssistantMessageItemParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -81,16 +75,18 @@ enum class LiveInitialAssistantMessageItemParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveInitialMessageStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveInitialMessageStatus && value == other.value
+class LiveInitialMessageStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveInitialMessageStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,7 +95,8 @@ class LiveInitialMessageStatus private constructor(
         @JvmField val COMPLETED = LiveInitialMessageStatus("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveInitialMessageStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveInitialMessageStatus(value)
     }
 }
 
@@ -107,56 +104,54 @@ class LiveInitialMessageStatus private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveInitialAssistantMessageItemParamContentItem.Unknown::class
+    defaultImpl = LiveInitialAssistantMessageItemParamContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveInitialTextContentPartParam::class, name = "text"),
-    JsonSubTypes.Type(value = LiveInitialOutputTextContentPartParam::class, name = "output_text")
+    JsonSubTypes.Type(value = LiveInitialOutputTextContentPartParam::class, name = "output_text"),
 )
 sealed interface LiveInitialAssistantMessageItemParamContentItem {
     /**
-     * A [LiveInitialAssistantMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveInitialAssistantMessageItemParamContentItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveInitialAssistantMessageItemParamContentItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveInitialAssistantMessageItemParamContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A developer message included in the initial text history of a Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A developer message included in the initial text history of a Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInitialDeveloperMessageItemParam(
-    /**
-     * The author of this history message. Always `developer`.
-     */
+    /** The author of this history message. Always `developer`. */
     val role: LiveInitialDeveloperMessageItemParamRoleEnum,
     /**
      * The message content. Supply exactly one text part for the initial Live conversation history.
      */
     val content: List<LiveInitialInputTextContentPartParam>,
     val id: String? = null,
-    /**
-     * The history item type. Always `message`.
-     */
+    /** The history item type. Always `message`. */
     val type: LiveInitialDeveloperMessageItemParamTypeEnum? = null,
     val status: LiveInitialMessageStatus? = null,
-    /** The fields to send as null, such as `LiveInitialDeveloperMessageItemParam::id`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `LiveInitialDeveloperMessageItemParam::id`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveInitialDeveloperMessageItemParam, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveInitialDeveloperMessageItemParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveInitialItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The author of this history message. Always `developer`.
- */
+/** The author of this history message. Always `developer`. */
 enum class LiveInitialDeveloperMessageItemParamRoleEnum(@JsonValue val value: String) {
     DEVELOPER("developer");
 
@@ -165,14 +160,13 @@ enum class LiveInitialDeveloperMessageItemParamRoleEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The history item type. Always `message`.
- */
+/** The history item type. Always `message`. */
 enum class LiveInitialDeveloperMessageItemParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -181,28 +175,21 @@ enum class LiveInitialDeveloperMessageItemParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text supplied in a developer or user message when starting a Live session.
- */
+/** Text supplied in a developer or user message when starting a Live session. */
 data class LiveInitialInputTextContentPartParam(
-    /**
-     * The message text to include in the Live session’s initial conversation history.
-     */
+    /** The message text to include in the Live session’s initial conversation history. */
     val text: String,
-    /**
-     * The text content type. Always `input_text`.
-     */
-    val type: LiveInitialInputTextContentPartParamTypeEnum? = null
+    /** The text content type. Always `input_text`. */
+    val type: LiveInitialInputTextContentPartParamTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * The text content type. Always `input_text`.
- */
+/** The text content type. Always `input_text`. */
 enum class LiveInitialInputTextContentPartParamTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -211,8 +198,9 @@ enum class LiveInitialInputTextContentPartParamTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -223,42 +211,37 @@ enum class LiveInitialInputTextContentPartParamTypeEnum(@JsonValue val value: St
     use = JsonTypeInfo.Id.NAME,
     property = "role",
     visible = true,
-    defaultImpl = LiveInitialItem.Unknown::class
+    defaultImpl = LiveInitialItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveInitialDeveloperMessageItemParam::class, name = "developer"),
     JsonSubTypes.Type(value = LiveInitialUserMessageItemParam::class, name = "user"),
-    JsonSubTypes.Type(value = LiveInitialAssistantMessageItemParam::class, name = "assistant")
+    JsonSubTypes.Type(value = LiveInitialAssistantMessageItemParam::class, name = "assistant"),
 )
 sealed interface LiveInitialItem {
     /** A [LiveInitialItem] whose `role` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveInitialItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveInitialItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("role").asText()
+        val tag: String
+            get() = raw.path("role").asText()
     }
 }
 
-/**
- * Assistant output text supplied as conversation history when starting a Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Assistant output text supplied as conversation history when starting a Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInitialOutputTextContentPartParam(
-    /**
-     * The text content type. Always `output_text`.
-     */
+    /** The text content type. Always `output_text`. */
     val type: LiveInitialOutputTextContentPartParamTypeEnum,
-    /**
-     * The message text to include in the Live session’s initial conversation history.
-     */
-    val text: String
+    /** The message text to include in the Live session’s initial conversation history. */
+    val text: String,
 ) : SdkResource(), LiveInitialAssistantMessageItemParamContentItem
 
-/**
- * The text content type. Always `output_text`.
- */
+/** The text content type. Always `output_text`. */
 enum class LiveInitialOutputTextContentPartParamTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
 
@@ -267,31 +250,30 @@ enum class LiveInitialOutputTextContentPartParamTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Choose the voice and output gain before starting the Live session.
- */
+/** Choose the voice and output gain before starting the Live session. */
 data class LiveInitialSessionAudioOutputParam(
     /**
-     * The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to
-     * `marin` and cannot change after startup.
+     * The voice used for Live speech, as a built-in voice name or a custom voice object containing
+     * its ID. Defaults to `marin` and cannot change after startup.
      */
     val voice: LiveInitialSessionAudioOutputParamVoice? = null,
     /**
-     * Gain applied to the mixed output before recording and encoding, from -12 to +12 dB. Defaults to 0 dB (unchanged).
-     * Negative values lower the volume. Positive values raise it, subject to peak limiting. Cannot change after
-     * startup.
+     * Gain applied to the mixed output before recording and encoding, from -12 to +12 dB. Defaults
+     * to 0 dB (unchanged). Negative values lower the volume. Positive values raise it, subject to
+     * peak limiting. Cannot change after startup.
      */
-    @JsonProperty("gain_db") val gainDb: Double? = null
+    @JsonProperty("gain_db") val gainDb: Double? = null,
 ) : SdkResource()
 
 /**
- * The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to
- * `marin` and cannot change after startup.
+ * The voice used for Live speech, as a built-in voice name or a custom voice object containing its
+ * ID. Defaults to `marin` and cannot change after startup.
  */
 @JsonDeserialize(using = LiveInitialSessionAudioOutputParamVoice.Deserializer::class)
 sealed interface LiveInitialSessionAudioOutputParamVoice {
@@ -313,17 +295,22 @@ sealed interface LiveInitialSessionAudioOutputParamVoice {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveInitialSessionAudioOutputParamVoice::class.java,
-                    "no LiveInitialSessionAudioOutputParamVoice branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveInitialSessionAudioOutputParamVoice::class.java,
+                        "no LiveInitialSessionAudioOutputParamVoice branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveInitialSessionAudioOutputParamVoice
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveInitialSessionAudioOutputParamVoice
 
     companion object {
         fun of(value: String): LiveInitialSessionAudioOutputParamVoice = StringValue(value)
@@ -331,39 +318,30 @@ sealed interface LiveInitialSessionAudioOutputParamVoice {
 }
 
 /**
- * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media
- * format. Voice, gain, and format are immutable after startup.
+ * Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP
+ * negotiate their media format. Voice, gain, and format are immutable after startup.
  */
 data class LiveInitialSessionAudioParam(
     /**
-     * Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP
-     * negotiate their media format separately.
+     * Audio encoding and sample rate for audio sent and received over a Live WebSocket connection.
+     * WebRTC and SIP negotiate their media format separately.
      */
     val format: LiveAudioFormat? = null,
-    /**
-     * Voice and gain settings for Live audio output.
-     */
-    val output: LiveInitialSessionAudioOutputParam? = null
+    /** Voice and gain settings for Live audio output. */
+    val output: LiveInitialSessionAudioOutputParam? = null,
 ) : SdkResource()
 
-/**
- * Assistant text supplied as conversation history when starting a Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Assistant text supplied as conversation history when starting a Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInitialTextContentPartParam(
-    /**
-     * The message text to include in the Live session’s initial conversation history.
-     */
+    /** The message text to include in the Live session’s initial conversation history. */
     val text: String,
-    /**
-     * The text content type. Always `text`.
-     */
-    val type: LiveInitialTextContentPartParamTypeEnum? = null
+    /** The text content type. Always `text`. */
+    val type: LiveInitialTextContentPartParamTypeEnum? = null,
 ) : SdkResource(), LiveInitialAssistantMessageItemParamContentItem
 
-/**
- * The text content type. Always `text`.
- */
+/** The text content type. Always `text`. */
 enum class LiveInitialTextContentPartParamTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -372,41 +350,36 @@ enum class LiveInitialTextContentPartParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A user message included in the initial text history of a Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A user message included in the initial text history of a Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInitialUserMessageItemParam(
-    /**
-     * The author of this history message. Always `user`.
-     */
+    /** The author of this history message. Always `user`. */
     val role: LiveInitialUserMessageItemParamRoleEnum,
     /**
      * The message content. Supply exactly one text part for the initial Live conversation history.
      */
     val content: List<LiveInitialInputTextContentPartParam>,
     val id: String? = null,
-    /**
-     * The history item type. Always `message`.
-     */
+    /** The history item type. Always `message`. */
     val type: LiveInitialUserMessageItemParamTypeEnum? = null,
     val status: LiveInitialMessageStatus? = null,
-    /** The fields to send as null, such as `LiveInitialUserMessageItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveInitialUserMessageItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `LiveInitialUserMessageItemParam::id`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveInitialUserMessageItemParam, Any?>> = emptySet(),
 ) : SdkResource(), LiveInitialItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The author of this history message. Always `user`.
- */
+/** The author of this history message. Always `user`. */
 enum class LiveInitialUserMessageItemParamRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -415,14 +388,13 @@ enum class LiveInitialUserMessageItemParamRoleEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The history item type. Always `message`.
- */
+/** The history item type. Always `message`. */
 enum class LiveInitialUserMessageItemParamTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -431,7 +403,8 @@ enum class LiveInitialUserMessageItemParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -25,40 +25,39 @@ import kotlin.reflect.KProperty1
 
 data class CompactResponseMethodPublicBody(
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project.
      */
     @get:JsonInclude val model: ModelIdsCompaction?,
     val input: InputParam? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     val instructions: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
-    /**
-     * A list of tools that the model may call while generating the response.
-     */
+    /** A list of tools that the model may call while generating the response. */
     val tools: List<Tool>? = null,
     val reasoning: Reasoning? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: ImageOptionsParam? = null,
     @JsonProperty("prompt_cache_key") val promptCacheKey: String? = null,
-    @JsonProperty("prompt_cache_retention") val promptCacheRetention: PromptCacheRetentionEnum? = null,
+    @JsonProperty("prompt_cache_retention")
+    val promptCacheRetention: PromptCacheRetentionEnum? = null,
     @JsonProperty("prompt_cache_options") val promptCacheOptions: PromptCacheOptionsParam? = null,
-    @JsonProperty("service_tier") val serviceTier: ServiceTierEnum? = null
+    @JsonProperty("service_tier") val serviceTier: ServiceTierEnum? = null,
 ) : SdkResource()
 
 /**
- * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
- * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare available
- * models. For Daybreak, use an explicit model ID approved for your project.
+ * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+ * models with different capabilities, performance characteristics, and price points. Refer to the
+ * model guide to browse and compare available models. For Daybreak, use an explicit model ID
+ * approved for your project.
  */
-class ModelIdsCompaction private constructor(
-    @get:JsonValue val value: String,
-) {
+class ModelIdsCompaction private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ModelIdsCompaction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,11 +67,15 @@ class ModelIdsCompaction private constructor(
         @JvmField val O3_PRO = ModelIdsCompaction("o3-pro")
         @JvmField val O3_PRO_2025_06_10 = ModelIdsCompaction("o3-pro-2025-06-10")
         @JvmField val O3_DEEP_RESEARCH = ModelIdsCompaction("o3-deep-research")
-        @JvmField val O3_DEEP_RESEARCH_2025_06_26 = ModelIdsCompaction("o3-deep-research-2025-06-26")
+        @JvmField
+        val O3_DEEP_RESEARCH_2025_06_26 = ModelIdsCompaction("o3-deep-research-2025-06-26")
         @JvmField val O4_MINI_DEEP_RESEARCH = ModelIdsCompaction("o4-mini-deep-research")
-        @JvmField val O4_MINI_DEEP_RESEARCH_2025_06_26 = ModelIdsCompaction("o4-mini-deep-research-2025-06-26")
+        @JvmField
+        val O4_MINI_DEEP_RESEARCH_2025_06_26 =
+            ModelIdsCompaction("o4-mini-deep-research-2025-06-26")
         @JvmField val COMPUTER_USE_PREVIEW = ModelIdsCompaction("computer-use-preview")
-        @JvmField val COMPUTER_USE_PREVIEW_2025_03_11 = ModelIdsCompaction("computer-use-preview-2025-03-11")
+        @JvmField
+        val COMPUTER_USE_PREVIEW_2025_03_11 = ModelIdsCompaction("computer-use-preview-2025-03-11")
         @JvmField val GPT_5_5_PRO = ModelIdsCompaction("gpt-5.5-pro")
         @JvmField val GPT_5_5_PRO_2026_04_23 = ModelIdsCompaction("gpt-5.5-pro-2026-04-23")
         @JvmField val GPT_5_CODEX = ModelIdsCompaction("gpt-5-codex")
@@ -97,15 +100,17 @@ class ModelIdsCompaction private constructor(
         @JvmField val GPT_6_LUNA_HEALTHCARE = ModelIdsCompaction("gpt-6-luna-healthcare")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ModelIdsCompaction(value)
+        @JvmStatic
+        fun fromValue(value: String) = ModelIdsCompaction(value)
     }
 }
 
-class PromptCacheRetentionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromptCacheRetentionEnum && value == other.value
+class PromptCacheRetentionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromptCacheRetentionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,15 +119,16 @@ class PromptCacheRetentionEnum private constructor(
         @JvmField val V24H = PromptCacheRetentionEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheRetentionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheRetentionEnum(value)
     }
 }
 
-class ServiceTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ServiceTierEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ServiceTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,40 +140,27 @@ class ServiceTierEnum private constructor(
         @JvmField val PRIORITY = ServiceTierEnum("priority")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ServiceTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ServiceTierEnum(value)
     }
 }
 
 data class ContainerFileCitationParam(
-    /**
-     * The citation type. Always `container_file_citation`.
-     */
+    /** The citation type. Always `container_file_citation`. */
     val type: ContainerFileCitationParamTypeEnum,
-    /**
-     * The index of the first character of the citation in the message.
-     */
+    /** The index of the first character of the citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The index of the last character of the citation in the message.
-     */
+    /** The index of the last character of the citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The ID of the container.
-     */
+    /** The ID of the container. */
     @JsonProperty("container_id") val containerId: String,
-    /**
-     * The ID of the container file.
-     */
+    /** The ID of the container file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The filename of the container file cited.
-     */
-    val filename: String
+    /** The filename of the container file cited. */
+    val filename: String,
 ) : SdkResource()
 
-/**
- * The citation type. Always `container_file_citation`.
- */
+/** The citation type. Always `container_file_citation`. */
 enum class ContainerFileCitationParamTypeEnum(@JsonValue val value: String) {
     CONTAINER_FILE_CITATION("container_file_citation");
 
@@ -176,8 +169,9 @@ enum class ContainerFileCitationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -191,131 +185,121 @@ sealed interface ConversationInputItem {
         ): ConversationInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ConversationInputItem>> = listOf(
-                EasyInputMessage::class.java,
-                InputMessage::class.java,
-                OutputMessage::class.java,
-                FileSearchToolCall::class.java,
-                ComputerToolCall::class.java,
-                ComputerCallOutputItemParam::class.java,
-                WebSearchToolCall::class.java,
-                FunctionToolCall::class.java,
-                FunctionCallOutputItemParam::class.java,
-                ToolSearchCallItemParam::class.java,
-                ToolSearchOutputItemParam::class.java,
-                AdditionalToolsItemParam::class.java,
-                ReasoningItem::class.java,
-                CompactionSummaryItemParam::class.java,
-                ImageGenToolCall::class.java,
-                CodeInterpreterToolCall::class.java,
-                FunctionShellCallItemParam::class.java,
-                FunctionShellCallOutputItemParam::class.java,
-                ApplyPatchToolCallItemParam::class.java,
-                ApplyPatchToolCallOutputItemParam::class.java,
-                MCPListTools::class.java,
-                MCPApprovalRequest::class.java,
-                MCPApprovalResponse::class.java,
-                MCPToolCall::class.java,
-                CustomToolCallOutput::class.java,
-                CustomToolCall::class.java,
-                CompactionTriggerItemParam::class.java,
-                ItemReferenceParam::class.java,
-                ProgramItemParam::class.java,
-                ProgramOutputItemParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ConversationInputItem>> =
+                listOf(
+                    EasyInputMessage::class.java,
+                    InputMessage::class.java,
+                    OutputMessage::class.java,
+                    FileSearchToolCall::class.java,
+                    ComputerToolCall::class.java,
+                    ComputerCallOutputItemParam::class.java,
+                    WebSearchToolCall::class.java,
+                    FunctionToolCall::class.java,
+                    FunctionCallOutputItemParam::class.java,
+                    ToolSearchCallItemParam::class.java,
+                    ToolSearchOutputItemParam::class.java,
+                    AdditionalToolsItemParam::class.java,
+                    ReasoningItem::class.java,
+                    CompactionSummaryItemParam::class.java,
+                    ImageGenToolCall::class.java,
+                    CodeInterpreterToolCall::class.java,
+                    FunctionShellCallItemParam::class.java,
+                    FunctionShellCallOutputItemParam::class.java,
+                    ApplyPatchToolCallItemParam::class.java,
+                    ApplyPatchToolCallOutputItemParam::class.java,
+                    MCPListTools::class.java,
+                    MCPApprovalRequest::class.java,
+                    MCPApprovalResponse::class.java,
+                    MCPToolCall::class.java,
+                    CustomToolCallOutput::class.java,
+                    CustomToolCall::class.java,
+                    CompactionTriggerItemParam::class.java,
+                    ItemReferenceParam::class.java,
+                    ProgramItemParam::class.java,
+                    ProgramOutputItemParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, ConversationInputItem::class.java, "no ConversationInputItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ConversationInputItem::class.java,
+                        "no ConversationInputItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 /**
- * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
- * `decisions` to delegate to the corresponding API.
+ * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+ * `responses` or `decisions` to delegate to the corresponding API.
  */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = Delegation.Unknown::class)
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = Delegation.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveClientDelegationParam::class, name = "client"),
     JsonSubTypes.Type(value = LiveResponsesDelegationParam::class, name = "responses"),
-    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions")
+    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions"),
 )
 sealed interface Delegation {
     /** A [Delegation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : Delegation {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : Delegation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class DeletedConversation(
     @JsonProperty("object") val `object`: DeletedConversationResourceObjectEnum,
     val deleted: Boolean,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
-/**
- * An x/y coordinate pair, e.g. `{ x: 100, y: 200 }`.
- */
+/** An x/y coordinate pair, e.g. `{ x: 100, y: 200 }`. */
 data class DragPoint(
-    /**
-     * The x-coordinate.
-     */
+    /** The x-coordinate. */
     val x: Long,
-    /**
-     * The y-coordinate.
-     */
-    val y: Long
+    /** The y-coordinate. */
+    val y: Long,
 ) : SdkResource()
 
-/**
- * An error payload that was emitted for a streaming error event.
- */
+/** An error payload that was emitted for a streaming error event. */
 data class ErrorPayload(
-    /**
-     * The error type that was emitted.
-     */
+    /** The error type that was emitted. */
     val type: String,
     @get:JsonInclude val code: String?,
-    /**
-     * The human-readable error message that was emitted.
-     */
+    /** The human-readable error message that was emitted. */
     val message: String,
     @get:JsonInclude val param: String?,
-    /**
-     * The response headers that were emitted with the error, if any.
-     */
+    /** The response headers that were emitted with the error, if any. */
     val headers: Map<String, String>? = null,
-    val misalignment: MisalignmentErrorDetailsResource? = null
+    val misalignment: MisalignmentErrorDetailsResource? = null,
 ) : SdkResource()
 
 data class FileCitationParam(
-    /**
-     * The citation type. Always `file_citation`.
-     */
+    /** The citation type. Always `file_citation`. */
     val type: FileCitationParamTypeEnum,
-    /**
-     * The index of the file in the list of files.
-     */
+    /** The index of the file in the list of files. */
     val index: Long,
-    /**
-     * The ID of the file.
-     */
+    /** The ID of the file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * The filename of the file cited.
-     */
-    val filename: String
+    /** The filename of the file cited. */
+    val filename: String,
 ) : SdkResource()
 
-/**
- * The citation type. Always `file_citation`.
- */
+/** The citation type. Always `file_citation`. */
 enum class FileCitationParamTypeEnum(@JsonValue val value: String) {
     FILE_CITATION("file_citation");
 
@@ -324,81 +308,57 @@ enum class FileCitationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FineTuneChatCompletionRequestAssistantMessage(
-    /**
-     * The role of the messages author, in this case `assistant`.
-     */
+    /** The role of the messages author, in this case `assistant`. */
     val role: ChatCompletionRequestAssistantMessageRoleEnum,
-    /**
-     * Controls whether the assistant message is trained against (0 or 1)
-     */
+    /** Controls whether the assistant message is trained against (0 or 1) */
     val weight: Long? = null,
     val content: ChatCompletionRequestAssistantMessageContent? = null,
     val refusal: String? = null,
     /**
-     * An optional name for the participant. Provides the model information to differentiate between participants of the
-     * same role.
+     * An optional name for the participant. Provides the model information to differentiate between
+     * participants of the same role.
      */
     val name: String? = null,
-    /**
-     * Data about a previous audio response from the model. Learn more.
-     */
+    /** Data about a previous audio response from the model. Learn more. */
     val audio: ChatCompletionRequestAssistantMessageAudio? = null,
-    /**
-     * The tool calls generated by the model, such as function calls.
-     */
+    /** The tool calls generated by the model, such as function calls. */
     @JsonProperty("tool_calls") val toolCalls: ChatCompletionMessageToolCalls? = null,
     /**
-     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated
-     * by the model.
+     * Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be
+     * called, as generated by the model.
      */
-    @JsonProperty("function_call") val functionCall: ChatCompletionRequestAssistantMessageFunctionCall? = null
+    @JsonProperty("function_call")
+    val functionCall: ChatCompletionRequestAssistantMessageFunctionCall? = null,
 ) : SdkResource()
 
-/**
- * A log probability object.
- */
+/** A log probability object. */
 data class LogProbProperties(
-    /**
-     * The token that was used to generate the log probability.
-     */
+    /** The token that was used to generate the log probability. */
     val token: String,
-    /**
-     * The log probability of the token.
-     */
+    /** The log probability of the token. */
     val logprob: Double,
-    /**
-     * The bytes that were used to generate the log probability.
-     */
-    val bytes: List<Long>
+    /** The bytes that were used to generate the log probability. */
+    val bytes: List<Long>,
 ) : SdkResource()
 
-/**
- * An audio output from the model.
- */
+/** An audio output from the model. */
 data class OutputAudio(
-    /**
-     * The type of the output audio. Always `output_audio`.
-     */
+    /** The type of the output audio. Always `output_audio`. */
     val type: OutputAudioTypeEnum,
-    /**
-     * Base64-encoded audio data from the model.
-     */
+    /** Base64-encoded audio data from the model. */
     val data: String,
-    /**
-     * The transcript of the audio data from the model.
-     */
-    val transcript: String
+    /** The transcript of the audio data from the model. */
+    val transcript: String,
 ) : SdkResource()
 
-/**
- * The type of the output audio. Always `output_audio`.
- */
+/** The type of the output audio. Always `output_audio`. */
 enum class OutputAudioTypeEnum(@JsonValue val value: String) {
     OUTPUT_AUDIO("output_audio");
 
@@ -407,39 +367,34 @@ enum class OutputAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolSearchOutputItemParam(
-    /**
-     * The item type. Always `tool_search_output`.
-     */
+    /** The item type. Always `tool_search_output`. */
     val type: ToolSearchOutputItemParamTypeEnum,
-    /**
-     * The loaded tool definitions returned by the tool search output.
-     */
+    /** The loaded tool definitions returned by the tool search output. */
     val tools: List<ToolSearchOutputTool>,
     val id: String? = null,
     @JsonProperty("call_id") val callId: String? = null,
-    /**
-     * Whether tool search was executed by the server or by the client.
-     */
+    /** Whether tool search was executed by the server or by the client. */
     val execution: ToolSearchExecutionType? = null,
     val status: FunctionCallItemStatus? = null,
-    /** The fields to send as null, such as `ToolSearchOutputItemParam::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ToolSearchOutputItemParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ToolSearchOutputItemParam::id`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ToolSearchOutputItemParam, Any?>> = emptySet(),
 ) : SdkResource(), Item, ConversationInputItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The item type. Always `tool_search_output`.
- */
+/** The item type. Always `tool_search_output`. */
 enum class ToolSearchOutputItemParamTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_OUTPUT("tool_search_output");
 
@@ -448,15 +403,17 @@ enum class ToolSearchOutputItemParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses
- * voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection
- * parameters manually. If unset, the audio is transcribed as a single block.
+ * Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes
+ * loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object
+ * can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as
+ * a single block.
  */
 @JsonDeserialize(using = TranscriptionChunkingStrategy.Deserializer::class)
 sealed interface TranscriptionChunkingStrategy {
@@ -468,7 +425,8 @@ sealed interface TranscriptionChunkingStrategy {
         ): TranscriptionChunkingStrategy {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out TranscriptionChunkingStrategy>> = listOf(VadConfig::class.java)
+            val objectTypes: List<Class<out TranscriptionChunkingStrategy>> =
+                listOf(VadConfig::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -477,16 +435,20 @@ sealed interface TranscriptionChunkingStrategy {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    TranscriptionChunkingStrategy::class.java,
-                    "no TranscriptionChunkingStrategy branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        TranscriptionChunkingStrategy::class.java,
+                        "no TranscriptionChunkingStrategy branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : TranscriptionChunkingStrategy
 
     companion object {
@@ -495,31 +457,19 @@ sealed interface TranscriptionChunkingStrategy {
 }
 
 data class UrlCitationParam(
-    /**
-     * The citation type. Always `url_citation`.
-     */
+    /** The citation type. Always `url_citation`. */
     val type: UrlCitationParamTypeEnum,
-    /**
-     * The index of the first character of the citation in the message.
-     */
+    /** The index of the first character of the citation in the message. */
     @JsonProperty("start_index") val startIndex: Long,
-    /**
-     * The index of the last character of the citation in the message.
-     */
+    /** The index of the last character of the citation in the message. */
     @JsonProperty("end_index") val endIndex: Long,
-    /**
-     * The URL of the cited resource.
-     */
+    /** The URL of the cited resource. */
     val url: String,
-    /**
-     * The title of the cited resource.
-     */
-    val title: String
+    /** The title of the cited resource. */
+    val title: String,
 ) : SdkResource()
 
-/**
- * The citation type. Always `url_citation`.
- */
+/** The citation type. Always `url_citation`. */
 enum class UrlCitationParamTypeEnum(@JsonValue val value: String) {
     URL_CITATION("url_citation");
 
@@ -528,41 +478,38 @@ enum class UrlCitationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VadConfig(
-    /**
-     * Must be set to `server_vad` to enable manual chunking using server side VAD.
-     */
+    /** Must be set to `server_vad` to enable manual chunking using server side VAD. */
     val type: VadConfigTypeEnum,
-    /**
-     * Amount of audio to include before the VAD detected speech (in milliseconds).
-     */
+    /** Amount of audio to include before the VAD detected speech (in milliseconds). */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Duration of silence to detect speech stop (in milliseconds). With shorter values the model will respond more
-     * quickly, but may jump in on short pauses from the user.
+     * Duration of silence to detect speech stop (in milliseconds). With shorter values the model
+     * will respond more quickly, but may jump in on short pauses from the user.
      */
     @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
     /**
-     * Sensitivity threshold (0.0 to 1.0) for voice activity detection. A higher threshold will require louder audio to
-     * activate the model, and thus might perform better in noisy environments.
+     * Sensitivity threshold (0.0 to 1.0) for voice activity detection. A higher threshold will
+     * require louder audio to activate the model, and thus might perform better in noisy
+     * environments.
      */
-    val threshold: Double? = null
+    val threshold: Double? = null,
 ) : SdkResource(), TranscriptionChunkingStrategy, CreateTranscriptionRequestChunkingStrategy
 
-/**
- * Must be set to `server_vad` to enable manual chunking using server side VAD.
- */
-class VadConfigTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Must be set to `server_vad` to enable manual chunking using server side VAD. */
+class VadConfigTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VadConfigTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -570,6 +517,7 @@ class VadConfigTypeEnum private constructor(
         @JvmField val SERVER_VAD = VadConfigTypeEnum("server_vad")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VadConfigTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VadConfigTypeEnum(value)
     }
 }

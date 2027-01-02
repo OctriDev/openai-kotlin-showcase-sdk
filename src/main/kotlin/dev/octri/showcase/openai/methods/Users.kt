@@ -20,18 +20,18 @@ import kotlinx.coroutines.flow.Flow
 object Users {
 
     /**
-     * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor, or
-     * provide `emails` to filter the results. The response includes pagination identifiers and indicates whether more
-     * users are available.
+     * Lists users in the organization. Set `limit` to control the page size, use `after` to
+     * continue from a cursor, or provide `emails` to filter the results. The response includes
+     * pagination identifiers and indicates whether more users are available.
      *
      * Lists all of the users in the organization.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      * @param emails Filter by the email address of users.
      */
     suspend fun listUsers(
@@ -39,53 +39,58 @@ object Users {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserListResponse {
         return listUsersWithRawResponse(clientConfig, limit, after, emails, options).data
     }
 
-    /** [listUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listUsersWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserListResponse> {
         return SdkClient.request<UserListResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/organization/users",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "emails" to SdkClient.queryValue(emails)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "emails" to SdkClient.queryValue(emails),
+                    ),
                 operationId = "listUsers",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists users in the organization. Set `limit` to control the page size, use `after` to continue from a cursor, or
-     * provide `emails` to filter the results. The response includes pagination identifiers and indicates whether more
-     * users are available.
+     * Lists users in the organization. Set `limit` to control the page size, use `after` to
+     * continue from a cursor, or provide `emails` to filter the results. The response includes
+     * pagination identifiers and indicates whether more users are available.
      *
      * Lists all of the users in the organization.
      *
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      * @param emails Filter by the email address of users.
      */
     fun listUsersPaginated(
@@ -93,9 +98,8 @@ object Users {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
-    ): Flow<User> =
-        sdkItems(listUsersPages(clientConfig, limit, after, emails, options))
+        options: RequestOptions? = null,
+    ): Flow<User> = sdkItems(listUsersPages(clientConfig, limit, after, emails, options))
 
     /** The pages of [listUsersPaginated], each with the answer it came in. */
     fun listUsersPages(
@@ -103,32 +107,41 @@ object Users {
         limit: Long? = null,
         after: String? = null,
         emails: List<String>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<UserListResponse, User>> = sdkPages(after) { position ->
-        val answer = listUsers(clientConfig, limit, position, emails, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<UserListResponse, User>> =
+        sdkPages(after) { position ->
+            val answer = listUsers(clientConfig, limit, position, emails, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a user in the organization by their identifier. Supply the `user_id` of the user whose details you
-     * need. The response includes the user's organization metadata and associated projects when included.
+     * Retrieves a user in the organization by their identifier. Supply the `user_id` of the user
+     * whose details you need. The response includes the user's organization metadata and associated
+     * projects when included.
      *
      * Retrieves a user by their identifier.
      *
      * @param userId The ID of the user.
      */
-    suspend fun retrieveUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User {
+    suspend fun retrieveUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User {
         return retrieveUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [retrieveUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -137,18 +150,20 @@ object Users {
                 config = clientConfig,
                 operationId = "retrieveUser",
                 options = options,
-                errors = mapOf(
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a user's role and related metadata in the organization. Supply the `user_id` of the user to update and
-     * the applicable role or metadata fields in the request body. The response contains the updated user object.
+     * Updates a user's role and related metadata in the organization. Supply the `user_id` of the
+     * user to update and the applicable role or metadata fields in the request body. The response
+     * contains the updated user object.
      *
      * Modifies a user's role in the organization.
      *
@@ -165,20 +180,24 @@ object Users {
         roleId: String? = null,
         technicalLevel: String? = null,
         developerPersona: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User {
         return modifyUserWithRawResponse(
-            clientConfig,
-            userId,
-            role,
-            roleId,
-            technicalLevel,
-            developerPersona,
-            options
-        ).data
+                clientConfig,
+                userId,
+                role,
+                roleId,
+                technicalLevel,
+                developerPersona,
+                options,
+            )
+            .data
     }
 
-    /** [modifyUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [modifyUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun modifyUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
@@ -186,34 +205,37 @@ object Users {
         roleId: String? = null,
         technicalLevel: String? = null,
         developerPersona: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/users/${SdkClient.encodePathSegment(userId, name = "user_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "role" to SdkClient.omitIfNull(role),
-                    "role_id" to SdkClient.omitIfNull(roleId),
-                    "technical_level" to SdkClient.omitIfNull(technicalLevel),
-                    "developer_persona" to
-                            SdkClient.omitIfNull(developerPersona)),
+                body =
+                    SdkClient.bodyMap(
+                        "role" to SdkClient.omitIfNull(role),
+                        "role_id" to SdkClient.omitIfNull(roleId),
+                        "technical_level" to SdkClient.omitIfNull(technicalLevel),
+                        "developer_persona" to SdkClient.omitIfNull(developerPersona),
+                    ),
                 operationId = "modifyUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a user from the organization. Supply the `user_id` of the user to remove. The user must be removable in
-     * their current state, and the authenticated user must have permission to delete them.
+     * Deletes a user from the organization. Supply the `user_id` of the user to remove. The user
+     * must be removable in their current state, and the authenticated user must have permission to
+     * delete them.
      *
      * Deletes a user from the organization.
      *
@@ -222,16 +244,19 @@ object Users {
     suspend fun deleteUser(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserDeleteResponse {
         return deleteUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [deleteUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserDeleteResponse> {
         return SdkClient.request<UserDeleteResponse>(
             SdkClient.RequestSpec(
@@ -240,14 +265,14 @@ object Users {
                 config = clientConfig,
                 operationId = "deleteUser",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

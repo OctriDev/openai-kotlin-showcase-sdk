@@ -8,32 +8,20 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Sent when an agent session enters the in-progress state.
- */
+/** Sent when an agent session enters the in-progress state. */
 data class WebhookAgentSessionInProgress(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.session.in_progress`.
-     */
+    /** The event type. Always `agent.session.in_progress`. */
     val type: WebhookAgentSessionInProgressTypeEnum,
-    val data: AgentSessionEnvironmentPayloadResource
+    val data: AgentSessionEnvironmentPayloadResource,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.session.in_progress`.
- */
+/** The event type. Always `agent.session.in_progress`. */
 enum class WebhookAgentSessionInProgressTypeEnum(@JsonValue val value: String) {
     AGENT_SESSION_IN_PROGRESS("agent.session.in_progress");
 
@@ -42,7 +30,8 @@ enum class WebhookAgentSessionInProgressTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

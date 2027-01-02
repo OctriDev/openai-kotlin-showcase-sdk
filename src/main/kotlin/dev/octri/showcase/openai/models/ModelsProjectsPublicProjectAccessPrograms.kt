@@ -15,17 +15,16 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 data class PublicProjectAccessPrograms(
-    /**
-     * Saved project Cyber access, or organization_managed when the organization manages access.
-     */
+    /** Saved project Cyber access, or organization_managed when the organization manages access. */
     val cyber: PublicProjectCyberAccess
 ) : SdkResource()
 
-class PublicProjectCyberAccess private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PublicProjectCyberAccess && value == other.value
+class PublicProjectCyberAccess private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PublicProjectCyberAccess && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,7 +35,8 @@ class PublicProjectCyberAccess private constructor(
         @JvmField val ORGANIZATION_MANAGED = PublicProjectCyberAccess("organization_managed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PublicProjectCyberAccess(value)
+        @JvmStatic
+        fun fromValue(value: String) = PublicProjectCyberAccess(value)
     }
 }
 
@@ -59,8 +59,12 @@ sealed interface SpendLimit {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, SpendLimit::class.java, "no SpendLimit branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SpendLimit::class.java,
+                        "no SpendLimit branch accepts this payload",
+                    )
             }
         }
     }

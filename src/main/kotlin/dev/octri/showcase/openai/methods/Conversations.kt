@@ -25,38 +25,46 @@ import kotlinx.coroutines.flow.Flow
 object Conversations {
 
     /**
-     * Creates items in a conversation, including messages and other supported conversation item types. Supply the items
-     * in `items`, and use `include` to request supported additional output data. You can add up to 20 items in one
-     * request.
+     * Creates items in a conversation, including messages and other supported conversation item
+     * types. Supply the items in `items`, and use `include` to request supported additional output
+     * data. You can add up to 20 items in one request.
      *
      * Create items in a conversation with the given ID.
      *
      * @param conversationId The ID of the conversation to add the item to.
-     * @param items The items to add to the conversation. You may add up to 20 items
-     *   at a time. Function and custom tool outputs cannot include audio here. To save
-     *   a tool result with audio, pass the conversation ID to `POST /v1/responses`.
-     * @param include Additional fields to include in the response. See the `include`
-     *   parameter for listing Conversation items above for more information.
+     * @param items The items to add to the conversation. You may add up to 20 items at a time.
+     *   Function and custom tool outputs cannot include audio here. To save a tool result with
+     *   audio, pass the conversation ID to `POST /v1/responses`.
+     * @param include Additional fields to include in the response. See the `include` parameter for
+     *   listing Conversation items above for more information.
      */
     suspend fun createConversationItems(
         clientConfig: ClientConfig,
         conversationId: String,
         items: List<ConversationInputItemRequest>,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItemList {
-        return createConversationItemsWithRawResponse(clientConfig, conversationId, items, include, options).data
+        return createConversationItemsWithRawResponse(
+                clientConfig,
+                conversationId,
+                items,
+                include,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createConversationItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createConversationItems], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createConversationItemsWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         items: List<ConversationInputItemRequest>,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationItemList> {
         Validation.validateItems("items", items, Validation.LengthOpts(max = 20))
 
@@ -70,37 +78,36 @@ object Conversations {
                 body = SdkClient.bodyMap("items" to items),
                 operationId = "createConversationItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported additional
-     * output data. Use `after` with an item ID to continue listing from a previous result.
+     * Lists items in a conversation. Use `order` to choose the item order and `include` to request
+     * supported additional output data. Use `after` with an item ID to continue listing from a
+     * previous result.
      *
      * List all items for a conversation with the given ID.
      *
      * @param conversationId The ID of the conversation to list items for.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order The order to return the input items in. Default is `desc`. -
-     *   `asc`: Return the input items in ascending order. - `desc`: Return the input
-     *   items in descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order The order to return the input items in. Default is `desc`. - `asc`: Return the
+     *   input items in ascending order. - `desc`: Return the input items in descending order.
      * @param after An item ID to list items after, used in pagination.
-     * @param include Specify additional output data to include in the model
-     *   response. Currently supported values are: - `web_search_call.action.sources`:
-     *   Include the sources of the web search tool call. -
-     *   `code_interpreter_call.outputs`: Includes the outputs of python code execution
-     *   in code interpreter tool call items. -
-     *   `computer_call_output.output.image_url`: Include image urls from the computer
-     *   call output. - `file_search_call.results`: Include the search results of the
-     *   file search tool call.…
+     * @param include Specify additional output data to include in the model response. Currently
+     *   supported values are: - `web_search_call.action.sources`: Include the sources of the web
+     *   search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code
+     *   execution in code interpreter tool call items. - `computer_call_output.output.image_url`:
+     *   Include image urls from the computer call output. - `file_search_call.results`: Include the
+     *   search results of the file search tool call.…
      */
     suspend fun listConversationItems(
         clientConfig: ClientConfig,
@@ -109,20 +116,24 @@ object Conversations {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItemList {
         return listConversationItemsWithRawResponse(
-            clientConfig,
-            conversationId,
-            limit,
-            order,
-            after,
-            include,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                limit,
+                order,
+                after,
+                include,
+                options,
+            )
+            .data
     }
 
-    /** [listConversationItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listConversationItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listConversationItemsWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
@@ -130,7 +141,7 @@ object Conversations {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationItemList> {
         return SdkClient.request<ConversationItemList>(
             SdkClient.RequestSpec(
@@ -138,44 +149,44 @@ object Conversations {
                 "/conversations" +
                     "/${SdkClient.encodePathSegment(conversationId, name = "conversation_id")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "include" to SdkClient.queryValue(include)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "include" to SdkClient.queryValue(include),
+                    ),
                 operationId = "listConversationItems",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists items in a conversation. Use `order` to choose the item order and `include` to request supported additional
-     * output data. Use `after` with an item ID to continue listing from a previous result.
+     * Lists items in a conversation. Use `order` to choose the item order and `include` to request
+     * supported additional output data. Use `after` with an item ID to continue listing from a
+     * previous result.
      *
      * List all items for a conversation with the given ID.
      *
      * @param conversationId The ID of the conversation to list items for.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param order The order to return the input items in. Default is `desc`. -
-     *   `asc`: Return the input items in ascending order. - `desc`: Return the input
-     *   items in descending order.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param order The order to return the input items in. Default is `desc`. - `asc`: Return the
+     *   input items in ascending order. - `desc`: Return the input items in descending order.
      * @param after An item ID to list items after, used in pagination.
-     * @param include Specify additional output data to include in the model
-     *   response. Currently supported values are: - `web_search_call.action.sources`:
-     *   Include the sources of the web search tool call. -
-     *   `code_interpreter_call.outputs`: Includes the outputs of python code execution
-     *   in code interpreter tool call items. -
-     *   `computer_call_output.output.image_url`: Include image urls from the computer
-     *   call output. - `file_search_call.results`: Include the search results of the
-     *   file search tool call.…
+     * @param include Specify additional output data to include in the model response. Currently
+     *   supported values are: - `web_search_call.action.sources`: Include the sources of the web
+     *   search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code
+     *   execution in code interpreter tool call items. - `computer_call_output.output.image_url`:
+     *   Include image urls from the computer call output. - `file_search_call.results`: Include the
+     *   search results of the file search tool call.…
      */
     fun listConversationItemsPaginated(
         clientConfig: ClientConfig,
@@ -184,9 +195,19 @@ object Conversations {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConversationItem> =
-        sdkItems(listConversationItemsPages(clientConfig, conversationId, limit, order, after, include, options))
+        sdkItems(
+            listConversationItemsPages(
+                clientConfig,
+                conversationId,
+                limit,
+                order,
+                after,
+                include,
+                options,
+            )
+        )
 
     /** The pages of [listConversationItemsPaginated], each with the answer it came in. */
     fun listConversationItemsPages(
@@ -196,43 +217,64 @@ object Conversations {
         order: ListConversationItemsOrder? = null,
         after: String? = null,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ConversationItemList, ConversationItem>> = sdkPages(after) { position ->
-        val answer = listConversationItems(clientConfig, conversationId, limit, order, position, include, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ConversationItemList, ConversationItem>> =
+        sdkPages(after) { position ->
+            val answer =
+                listConversationItems(
+                    clientConfig,
+                    conversationId,
+                    limit,
+                    order,
+                    position,
+                    include,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify the item, and use
-     * `include` to request supported additional output data. The response contains the requested conversation item.
+     * Retrieves one item from a conversation. Use `conversation_id` and `item_id` to identify the
+     * item, and use `include` to request supported additional output data. The response contains
+     * the requested conversation item.
      *
      * Get a single item from a conversation with the given IDs.
      *
      * @param conversationId The ID of the conversation that contains the item.
      * @param itemId The ID of the item to retrieve.
-     * @param include Additional fields to include in the response. See the `include`
-     *   parameter for listing Conversation items above for more information.
+     * @param include Additional fields to include in the response. See the `include` parameter for
+     *   listing Conversation items above for more information.
      */
     suspend fun getConversationItem(
         clientConfig: ClientConfig,
         conversationId: String,
         itemId: String,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationItem {
-        return getConversationItemWithRawResponse(clientConfig, conversationId, itemId, include, options).data
+        return getConversationItemWithRawResponse(
+                clientConfig,
+                conversationId,
+                itemId,
+                include,
+                options,
+            )
+            .data
     }
 
-    /** [getConversationItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConversationItem], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getConversationItemWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         itemId: String,
         include: List<IncludeEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationItem> {
         return SdkClient.request<ConversationItem>(
             SdkClient.RequestSpec(
@@ -244,14 +286,15 @@ object Conversations {
                 query = mapOf("include" to SdkClient.queryValue(include)),
                 operationId = "getConversationItem",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the conversation-item pair
-     * to remove. The response returns the conversation object.
+     * Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the
+     * conversation-item pair to remove. The response returns the conversation object.
      *
      * Delete an item from a conversation with the given IDs.
      *
@@ -262,17 +305,21 @@ object Conversations {
         clientConfig: ClientConfig,
         conversationId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
-        return deleteConversationItemWithRawResponse(clientConfig, conversationId, itemId, options).data
+        return deleteConversationItemWithRawResponse(clientConfig, conversationId, itemId, options)
+            .data
     }
 
-    /** [deleteConversationItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConversationItem], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteConversationItemWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         itemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationResource> {
         return SdkClient.request<ConversationResource>(
             SdkClient.RequestSpec(
@@ -283,43 +330,54 @@ object Conversations {
                 config = clientConfig,
                 operationId = "deleteConversationItem",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a conversation with optional initial context items, metadata, and a safety identifier. Use `items` to
-     * seed the conversation with up to 20 items and `safety_identifier` to provide a stable identifier for safety
-     * monitoring.
+     * Creates a conversation with optional initial context items, metadata, and a safety
+     * identifier. Use `items` to seed the conversation with up to 20 items and `safety_identifier`
+     * to provide a stable identifier for safety monitoring.
      *
      * Create a conversation.
      *
-     * @param items Initial items to include in the conversation context. You may add
-     *   up to 20 items at a time.
+     * @param items Initial items to include in the conversation context. You may add up to 20 items
+     *   at a time.
      */
     suspend fun createConversation(
         clientConfig: ClientConfig,
         metadata: Metadata? = null,
         safetyIdentifier: String? = null,
         items: List<ConversationInputItemRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
-        return createConversationWithRawResponse(clientConfig, metadata, safetyIdentifier, items, options).data
+        return createConversationWithRawResponse(
+                clientConfig,
+                metadata,
+                safetyIdentifier,
+                items,
+                options,
+            )
+            .data
     }
 
-    /** [createConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createConversationWithRawResponse(
         clientConfig: ClientConfig,
         metadata: Metadata? = null,
         safetyIdentifier: String? = null,
         items: List<ConversationInputItemRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationResource> {
         if (items != null) {
             Validation.validateItems("items", items, Validation.LengthOpts(max = 20))
@@ -330,22 +388,28 @@ object Conversations {
                 "POST",
                 "/conversations",
                 config = clientConfig,
-                body = SdkClient.bodyMap("metadata" to SdkClient.omitIfNull(metadata), "safety_identifier" to
-                        SdkClient.omitIfNull(safetyIdentifier), "items" to SdkClient.omitIfNull(items)),
+                body =
+                    SdkClient.bodyMap(
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "safety_identifier" to SdkClient.omitIfNull(safetyIdentifier),
+                        "items" to SdkClient.omitIfNull(items),
+                    ),
                 operationId = "createConversation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a conversation by its identifier. Use `conversation_id` to identify the conversation you want to
-     * inspect, and use the returned metadata and creation time to understand its current record.
+     * Retrieves a conversation by its identifier. Use `conversation_id` to identify the
+     * conversation you want to inspect, and use the returned metadata and creation time to
+     * understand its current record.
      *
      * Get a conversation
      *
@@ -354,16 +418,19 @@ object Conversations {
     suspend fun getConversation(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
         return getConversationWithRawResponse(clientConfig, conversationId, options).data
     }
 
-    /** [getConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConversation], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationResource> {
         return SdkClient.request<ConversationResource>(
             SdkClient.RequestSpec(
@@ -373,7 +440,8 @@ object Conversations {
                 config = clientConfig,
                 operationId = "getConversation",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
@@ -386,16 +454,19 @@ object Conversations {
     suspend fun deleteConversation(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedConversationResource {
         return deleteConversationWithRawResponse(clientConfig, conversationId, options).data
     }
 
-    /** [deleteConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedConversationResource> {
         return SdkClient.request<DeletedConversationResource>(
             SdkClient.RequestSpec(
@@ -405,39 +476,44 @@ object Conversations {
                 config = clientConfig,
                 operationId = "deleteConversation",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Updates the metadata attached to a conversation. Send `metadata` to replace the conversation's metadata with an
-     * object or clear it with null; you can omit the request body when no update is needed.
+     * Updates the metadata attached to a conversation. Send `metadata` to replace the
+     * conversation's metadata with an object or clear it with null; you can omit the request body
+     * when no update is needed.
      *
      * Update a conversation
      *
      * @param conversationId The ID of the conversation to update.
-     * @param metadata Set of 16 key-value pairs that can be attached to an object.
-     *   This can be useful for storing additional information about the object in a
-     *   structured format, and querying for objects via API or the dashboard. Keys are
-     *   strings with a maximum length of 64 characters. Values are strings with a
-     *   maximum length of 512 characters.
+     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be
+     *   useful for storing additional information about the object in a structured format, and
+     *   querying for objects via API or the dashboard. Keys are strings with a maximum length of 64
+     *   characters. Values are strings with a maximum length of 512 characters.
      */
     suspend fun updateConversation(
         clientConfig: ClientConfig,
         conversationId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationResource {
-        return updateConversationWithRawResponse(clientConfig, conversationId, metadata, options).data
+        return updateConversationWithRawResponse(clientConfig, conversationId, metadata, options)
+            .data
     }
 
-    /** [updateConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         metadata: Metadata?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationResource> {
         return SdkClient.request<ConversationResource>(
             SdkClient.RequestSpec(
@@ -448,14 +524,14 @@ object Conversations {
                 body = SdkClient.bodyMap("metadata" to metadata),
                 operationId = "updateConversation",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

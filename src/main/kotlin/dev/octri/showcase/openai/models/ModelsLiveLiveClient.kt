@@ -15,35 +15,46 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
- * connections are unaffected.
+ * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted
+ * sideband connections are unaffected.
  */
 data class LiveClientConfigParam(
-    /**
-     * Client and server event permissions for the WebRTC frontend data channel.
-     */
+    /** Client and server event permissions for the WebRTC frontend data channel. */
     @JsonProperty("data_channel") val dataChannel: LiveDataChannelConfigParam
 ) : SdkResource()
 
 /**
- * Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC
- * creation already starts the session. Audio append is primary WebSocket-only. See the Live prompting guide before
- * writing frontend instructions and delegation policies.
+ * Client events for Live. Initialize a primary WebSocket with session.start and wait for
+ * session.started. WebRTC creation already starts the session. Audio append is primary
+ * WebSocket-only. See the Live prompting guide before writing frontend instructions and delegation
+ * policies.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveClientEvent.Unknown::class
+    defaultImpl = LiveClientEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveSessionStartEvent::class, name = "session.start"),
     JsonSubTypes.Type(value = LiveSessionUpdateParam::class, name = "session.update"),
-    JsonSubTypes.Type(value = LiveInputAudioAppendEvent::class, name = "session.input_audio.append"),
+    JsonSubTypes.Type(
+        value = LiveInputAudioAppendEvent::class,
+        name = "session.input_audio.append",
+    ),
     JsonSubTypes.Type(value = LiveInputAudioMuteParam::class, name = "session.input_audio.mute"),
-    JsonSubTypes.Type(value = LiveInputAudioUnmuteParam::class, name = "session.input_audio.unmute"),
-    JsonSubTypes.Type(value = LiveOutputAudioFixturePlayParam::class, name = "session.output_audio.fixture.play"),
-    JsonSubTypes.Type(value = LiveInstructionsAppendParam::class, name = "session.instructions.append"),
+    JsonSubTypes.Type(
+        value = LiveInputAudioUnmuteParam::class,
+        name = "session.input_audio.unmute",
+    ),
+    JsonSubTypes.Type(
+        value = LiveOutputAudioFixturePlayParam::class,
+        name = "session.output_audio.fixture.play",
+    ),
+    JsonSubTypes.Type(
+        value = LiveInstructionsAppendParam::class,
+        name = "session.instructions.append",
+    ),
     JsonSubTypes.Type(value = LiveThinkingAppendParam::class, name = "session.thinking.append"),
     JsonSubTypes.Type(value = LiveCommentaryAppendParam::class, name = "session.commentary.append"),
     JsonSubTypes.Type(value = LiveDecisionCreateParam::class, name = "decision.create"),
@@ -51,41 +62,40 @@ data class LiveClientConfigParam(
     JsonSubTypes.Type(value = LiveDecisionItemDeleteParam::class, name = "decision.item.delete"),
     JsonSubTypes.Type(value = LiveResponseItemCreateParam::class, name = "response.item.create"),
     JsonSubTypes.Type(value = LiveResponseCreateParam::class, name = "response.create"),
-    JsonSubTypes.Type(value = LiveSessionCloseParam::class, name = "session.close")
+    JsonSubTypes.Type(value = LiveSessionCloseParam::class, name = "session.close"),
 )
 sealed interface LiveClientEvent {
     /** A [LiveClientEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveClientEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveClientEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Provide context the Live model can communicate to the user, optionally for an existing client delegation. Rejected
- * while an audio fixture is active.
+ * Provide context the Live model can communicate to the user, optionally for an existing client
+ * delegation. Rejected while an audio fixture is active.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveCommentaryAppendParam(
-    /**
-     * The Live client event type. Always `session.commentary.append`.
-     */
+    /** The Live client event type. Always `session.commentary.append`. */
     val type: LiveCommentaryAppendParamTypeEnum,
     @get:JsonInclude @JsonProperty("delegation_id") val delegationId: String?,
     /**
-     * Speakable context for the Live model, limited to 500 tokens. Use this for a result the model should communicate;
-     * use session.thinking.append for silent context.
+     * Speakable context for the Live model, limited to 500 tokens. Use this for a result the model
+     * should communicate; use session.thinking.append for silent context.
      */
     val content: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.commentary.append`.
- */
+/** The Live client event type. Always `session.commentary.append`. */
 enum class LiveCommentaryAppendParamTypeEnum(@JsonValue val value: String) {
     SESSION_COMMENTARY_APPEND("session.commentary.append");
 
@@ -94,19 +104,21 @@ enum class LiveCommentaryAppendParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Evaluate the configured questions using the current conversation and Decision inputs. Reusing an event_id is rejected
- * for the lifetime of the session.
+ * Evaluate the configured questions using the current conversation and Decision inputs. Reusing an
+ * event_id is rejected for the lifetime of the session.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionCreateParam(
     @JsonProperty("event_id") val eventId: String,
-    val type: LiveDecisionCreateParamTypeEnum
+    val type: LiveDecisionCreateParamTypeEnum,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
 enum class LiveDecisionCreateParamTypeEnum(@JsonValue val value: String) {
@@ -117,19 +129,22 @@ enum class LiveDecisionCreateParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Append an input item for future decisions without starting an evaluation or changing Live voice context.
+ * Append an input item for future decisions without starting an evaluation or changing Live voice
+ * context.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionItemCreateParam(
     val type: LiveDecisionItemCreateParamTypeEnum,
     val item: LiveDecisionInputItemParam,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
 enum class LiveDecisionItemCreateParamTypeEnum(@JsonValue val value: String) {
@@ -140,19 +155,22 @@ enum class LiveDecisionItemCreateParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Delete an input item from future decisions without starting an evaluation or changing Live voice context.
+ * Delete an input item from future decisions without starting an evaluation or changing Live voice
+ * context.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionItemDeleteParam(
     val type: LiveDecisionItemDeleteParamTypeEnum,
     @JsonProperty("item_id") val itemId: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
 enum class LiveDecisionItemDeleteParamTypeEnum(@JsonValue val value: String) {
@@ -163,34 +181,32 @@ enum class LiveDecisionItemDeleteParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Send audio to a Live session over its primary WebSocket. WebRTC and SIP sessions send audio over their media
- * transport.
+ * Send audio to a Live session over its primary WebSocket. WebRTC and SIP sessions send audio over
+ * their media transport.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioAppendEvent(
-    /**
-     * The Live client event type. Always `session.input_audio.append`.
-     */
+    /** The Live client event type. Always `session.input_audio.append`. */
     val type: LiveInputAudioAppendEventTypeEnum,
     /**
-     * Base64-encoded raw audio in the startup-selected format, without a WAV or other container header. Primary
-     * WebSocket only; media transports use their audio track. Audio appends have no acknowledgment. Reflected sideband
-     * server events reuse this event type and audio key, with no timestamps or event_id; their audio is always mono
-     * PCM16LE at 24 kHz.
+     * Base64-encoded raw audio in the startup-selected format, without a WAV or other container
+     * header. Primary WebSocket only; media transports use their audio track. Audio appends have no
+     * acknowledgment. Reflected sideband server events reuse this event type and audio key, with no
+     * timestamps or event_id; their audio is always mono PCM16LE at 24 kHz.
      */
     val audio: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent
 
-/**
- * The Live client event type. Always `session.input_audio.append`.
- */
+/** The Live client event type. Always `session.input_audio.append`. */
 enum class LiveInputAudioAppendEventTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_APPEND("session.input_audio.append");
 
@@ -199,8 +215,9 @@ enum class LiveInputAudioAppendEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -208,18 +225,15 @@ enum class LiveInputAudioAppendEventTypeEnum(@JsonValue val value: String) {
  * Mute audio input to the Live model without closing the session. The server acknowledges with
  * `session.input_audio.muted`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioMuteParam(
-    /**
-     * The Live client event type. Always `session.input_audio.mute`.
-     */
+    /** The Live client event type. Always `session.input_audio.mute`. */
     val type: LiveInputAudioMuteParamTypeEnum,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.input_audio.mute`.
- */
+/** The Live client event type. Always `session.input_audio.mute`. */
 enum class LiveInputAudioMuteParamTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_MUTE("session.input_audio.mute");
 
@@ -228,27 +242,26 @@ enum class LiveInputAudioMuteParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Resume audio input to a Live model after muting it. The server acknowledges with `session.input_audio.unmuted`. An
- * active audio fixture still pauses inference until playback finishes.
+ * Resume audio input to a Live model after muting it. The server acknowledges with
+ * `session.input_audio.unmuted`. An active audio fixture still pauses inference until playback
+ * finishes.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInputAudioUnmuteParam(
-    /**
-     * The Live client event type. Always `session.input_audio.unmute`.
-     */
+    /** The Live client event type. Always `session.input_audio.unmute`. */
     val type: LiveInputAudioUnmuteParamTypeEnum,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.input_audio.unmute`.
- */
+/** The Live client event type. Always `session.input_audio.unmute`. */
 enum class LiveInputAudioUnmuteParamTypeEnum(@JsonValue val value: String) {
     SESSION_INPUT_AUDIO_UNMUTE("session.input_audio.unmute");
 
@@ -257,34 +270,34 @@ enum class LiveInputAudioUnmuteParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Append developer instructions to the Live conversation while it is running, optionally associating them with an
- * existing client delegation. Rejected while an audio fixture is active. These instructions remain in conversation
- * history through compaction and are included in future backend delegations. For external audio, describe content
- * already delivered so the assistant does not repeat it.
+ * Append developer instructions to the Live conversation while it is running, optionally
+ * associating them with an existing client delegation. Rejected while an audio fixture is active.
+ * These instructions remain in conversation history through compaction and are included in future
+ * backend delegations. For external audio, describe content already delivered so the assistant does
+ * not repeat it.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveInstructionsAppendParam(
-    /**
-     * The Live client event type. Always `session.instructions.append`.
-     */
+    /** The Live client event type. Always `session.instructions.append`. */
     val type: LiveInstructionsAppendParamTypeEnum,
     @get:JsonInclude @JsonProperty("delegation_id") val delegationId: String?,
     /**
-     * Instruction text to append, limited to 500 tokens. This is a plain string, not an array of content parts.
+     * Instruction text to append, limited to 500 tokens. This is a plain string, not an array of
+     * content parts.
      */
     val content: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.instructions.append`.
- */
+/** The Live client event type. Always `session.instructions.append`. */
 enum class LiveInstructionsAppendParamTypeEnum(@JsonValue val value: String) {
     SESSION_INSTRUCTIONS_APPEND("session.instructions.append");
 
@@ -293,26 +306,30 @@ enum class LiveInstructionsAppendParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Play one complete audio fixture through the session output. Send this event over the primary WebSocket or a server
- * sideband. Audio must be raw mono PCM16 little-endian at 24 kHz, regardless of the session audio format, and at most
- * 30 seconds. The entire payload is validated before model speech is interrupted and input is muted. Only one fixture
- * can be active. fixture.playing acknowledges acceptance and fixture.played reports server mixer drain. These
- * notifications are not…
+ * Play one complete audio fixture through the session output. Send this event over the primary
+ * WebSocket or a server sideband. Audio must be raw mono PCM16 little-endian at 24 kHz, regardless
+ * of the session audio format, and at most 30 seconds. The entire payload is validated before model
+ * speech is interrupted and input is muted. Only one fixture can be active. fixture.playing
+ * acknowledges acceptance and fixture.played reports server mixer drain. These notifications are
+ * not…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveOutputAudioFixturePlayParam(
     val type: LiveOutputAudioFixturePlayParamTypeEnum,
     /**
-     * Base64-encoded raw mono PCM16 audio, little-endian, at 24 kHz. Do not include a WAV or other container header.
+     * Base64-encoded raw mono PCM16 audio, little-endian, at 24 kHz. Do not include a WAV or other
+     * container header.
      */
     val audio: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
 enum class LiveOutputAudioFixturePlayParamTypeEnum(@JsonValue val value: String) {
@@ -323,27 +340,25 @@ enum class LiveOutputAudioFixturePlayParamTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Request a response from the Live session’s Responses backend, or continue a delegated response waiting for tool
- * results. Requires Responses delegation.
+ * Request a response from the Live session’s Responses backend, or continue a delegated response
+ * waiting for tool results. Requires Responses delegation.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveResponseCreateParam(
-    /**
-     * The Live client event type. Always `response.create`.
-     */
+    /** The Live client event type. Always `response.create`. */
     val type: LiveResponseCreateParamTypeEnum,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `response.create`.
- */
+/** The Live client event type. Always `response.create`. */
 enum class LiveResponseCreateParamTypeEnum(@JsonValue val value: String) {
     RESPONSE_CREATE("response.create");
 
@@ -352,31 +367,30 @@ enum class LiveResponseCreateParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to
- * request a response.
+ * Add an input item to the Live session’s Responses backend. Requires Responses delegation; use
+ * `response.create` to request a response.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveResponseItemCreateParam(
-    /**
-     * The Live client event type. Always `response.item.create`.
-     */
+    /** The Live client event type. Always `response.item.create`. */
     val type: LiveResponseItemCreateParamTypeEnum,
     /**
-     * An input item to append to the Responses backend conversation, such as a user message or a function tool result.
+     * An input item to append to the Responses backend conversation, such as a user message or a
+     * function tool result.
      */
     val item: InputItem,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `response.item.create`.
- */
+/** The Live client event type. Always `response.item.create`. */
 enum class LiveResponseItemCreateParamTypeEnum(@JsonValue val value: String) {
     RESPONSE_ITEM_CREATE("response.item.create");
 
@@ -385,26 +399,25 @@ enum class LiveResponseItemCreateParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Request that the Live session close. The terminal `session.closed` event contains the close reason and final usage.
+ * Request that the Live session close. The terminal `session.closed` event contains the close
+ * reason and final usage.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionCloseParam(
-    /**
-     * The Live client event type. Always `session.close`.
-     */
+    /** The Live client event type. Always `session.close`. */
     val type: LiveSessionCloseParamTypeEnum,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.close`.
- */
+/** The Live client event type. Always `session.close`. */
 enum class LiveSessionCloseParamTypeEnum(@JsonValue val value: String) {
     SESSION_CLOSE("session.close");
 
@@ -413,32 +426,31 @@ enum class LiveSessionCloseParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Start a Live session on a primary WebSocket. Send this event before other commands and wait for `session.started`.
+ * Start a Live session on a primary WebSocket. Send this event before other commands and wait for
+ * `session.started`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionStartEvent(
-    /**
-     * The Live client event type. Always `session.start`.
-     */
+    /** The Live client event type. Always `session.start`. */
     val type: LiveSessionStartEventTypeEnum,
     /**
-     * Initial configuration for a primary WebSocket. Send session.start first and wait for session.started before
-     * application commands. WebRTC creation already starts the session; do not send this event again on its data
-     * channel.
+     * Initial configuration for a primary WebSocket. Send session.start first and wait for
+     * session.started before application commands. WebRTC creation already starts the session; do
+     * not send this event again on its data channel.
      */
     val session: LiveSessionCreateParams,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent
 
-/**
- * The Live client event type. Always `session.start`.
- */
+/** The Live client event type. Always `session.start`. */
 enum class LiveSessionStartEventTypeEnum(@JsonValue val value: String) {
     SESSION_START("session.start");
 
@@ -447,32 +459,30 @@ enum class LiveSessionStartEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Update the delegation settings or transcript triggers of an active Live session. The server acknowledges accepted
- * changes with `session.updated`.
+ * Update the delegation settings or transcript triggers of an active Live session. The server
+ * acknowledges accepted changes with `session.updated`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveSessionUpdateParam(
-    /**
-     * The Live client event type. Always `session.update`.
-     */
+    /** The Live client event type. Always `session.update`. */
     val type: LiveSessionUpdateParamTypeEnum,
     /**
-     * Sparse delegation and trigger updates. Omitted settings retain their values. The delegation type cannot change.
-     * Model, frontend instructions, audio, and startup input are immutable.
+     * Sparse delegation and trigger updates. Omitted settings retain their values. The delegation
+     * type cannot change. Model, frontend instructions, audio, and startup input are immutable.
      */
     val session: LiveSessionUpdateParams,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.update`.
- */
+/** The Live client event type. Always `session.update`. */
 enum class LiveSessionUpdateParamTypeEnum(@JsonValue val value: String) {
     SESSION_UPDATE("session.update");
 
@@ -481,33 +491,31 @@ enum class LiveSessionUpdateParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Provide silent reasoning or progress context to the Live model, optionally for an existing client delegation.
- * Rejected while an audio fixture is active.
+ * Provide silent reasoning or progress context to the Live model, optionally for an existing client
+ * delegation. Rejected while an audio fixture is active.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveThinkingAppendParam(
-    /**
-     * The Live client event type. Always `session.thinking.append`.
-     */
+    /** The Live client event type. Always `session.thinking.append`. */
     val type: LiveThinkingAppendParamTypeEnum,
     @get:JsonInclude @JsonProperty("delegation_id") val delegationId: String?,
     /**
-     * Silent reasoning or progress context, limited to 500 tokens. It does not directly request speech, but can
-     * influence later speech and is not a secrecy boundary.
+     * Silent reasoning or progress context, limited to 500 tokens. It does not directly request
+     * speech, but can influence later speech and is not a secrecy boundary.
      */
     val content: String,
-    @JsonProperty("event_id") val eventId: String? = null
+    @JsonProperty("event_id") val eventId: String? = null,
 ) : SdkResource(), LiveClientEvent, LiveForkClientEvent, LiveSidebandClientEvent
 
-/**
- * The Live client event type. Always `session.thinking.append`.
- */
+/** The Live client event type. Always `session.thinking.append`. */
 enum class LiveThinkingAppendParamTypeEnum(@JsonValue val value: String) {
     SESSION_THINKING_APPEND("session.thinking.append");
 
@@ -516,7 +524,8 @@ enum class LiveThinkingAppendParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

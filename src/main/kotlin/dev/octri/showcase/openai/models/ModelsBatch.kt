@@ -13,153 +13,100 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class BatchErrors(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: String? = null,
-    val data: List<BatchError>? = null
+    val data: List<BatchError>? = null,
 ) : SdkResource()
 
-/**
- * A detailed breakdown of the input tokens.
- */
+/** A detailed breakdown of the input tokens. */
 data class BatchUsageInputTokensDetails(
     /**
-     * The number of tokens that were retrieved from the cache. \[More on prompt caching\](developers.openai.com).
+     * The number of tokens that were retrieved from the cache. \[More on prompt
+     * caching\](developers.openai.com).
      */
     @JsonProperty("cached_tokens") val cachedTokens: Long
 ) : SdkResource()
 
-/**
- * A detailed breakdown of the output tokens.
- */
+/** A detailed breakdown of the output tokens. */
 data class BatchUsageOutputTokensDetails(
-    /**
-     * The number of reasoning tokens.
-     */
+    /** The number of reasoning tokens. */
     @JsonProperty("reasoning_tokens") val reasoningTokens: Long
 ) : SdkResource()
 
 /**
- * Represents token usage details including input tokens, output tokens, a breakdown of output tokens, and the total
- * tokens used. Only populated on batches created after September 7, 2025.
+ * Represents token usage details including input tokens, output tokens, a breakdown of output
+ * tokens, and the total tokens used. Only populated on batches created after September 7, 2025.
  */
 data class BatchUsage(
-    /**
-     * The number of input tokens.
-     */
+    /** The number of input tokens. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * A detailed breakdown of the input tokens.
-     */
+    /** A detailed breakdown of the input tokens. */
     @JsonProperty("input_tokens_details") val inputTokensDetails: BatchUsageInputTokensDetails,
-    /**
-     * The number of output tokens.
-     */
+    /** The number of output tokens. */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * A detailed breakdown of the output tokens.
-     */
+    /** A detailed breakdown of the output tokens. */
     @JsonProperty("output_tokens_details") val outputTokensDetails: BatchUsageOutputTokensDetails,
-    /**
-     * The total number of tokens used.
-     */
-    @JsonProperty("total_tokens") val totalTokens: Long
+    /** The total number of tokens used. */
+    @JsonProperty("total_tokens") val totalTokens: Long,
 ) : SdkResource()
 
 data class Batch(
     val id: String,
-    /**
-     * The object type, which is always `batch`.
-     */
+    /** The object type, which is always `batch`. */
     @JsonProperty("object") val `object`: BatchObjectEnum,
-    /**
-     * The OpenAI API endpoint used by the batch.
-     */
+    /** The OpenAI API endpoint used by the batch. */
     val endpoint: String,
-    /**
-     * The ID of the input file for the batch.
-     */
+    /** The ID of the input file for the batch. */
     @JsonProperty("input_file_id") val inputFileId: String,
-    /**
-     * The time frame within which the batch should be processed.
-     */
+    /** The time frame within which the batch should be processed. */
     @JsonProperty("completion_window") val completionWindow: String,
-    /**
-     * The current status of the batch.
-     */
+    /** The current status of the batch. */
     val status: BatchStatusEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the batch was created.
-     */
+    /** The Unix timestamp (in seconds) for when the batch was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * Model ID used to process the batch, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the \[model guide\](developers.openai.com)
-     * to browse and compare available models.
+     * Model ID used to process the batch, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the \[model guide\](developers.openai.com) to browse and compare available models.
      */
     val model: String? = null,
     val errors: BatchErrors? = null,
-    /**
-     * The ID of the file containing the outputs of successfully executed requests.
-     */
+    /** The ID of the file containing the outputs of successfully executed requests. */
     @JsonProperty("output_file_id") val outputFileId: String? = null,
-    /**
-     * The ID of the file containing the outputs of requests with errors.
-     */
+    /** The ID of the file containing the outputs of requests with errors. */
     @JsonProperty("error_file_id") val errorFileId: String? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch started processing.
-     */
+    /** The Unix timestamp (in seconds) for when the batch started processing. */
     @JsonProperty("in_progress_at") val inProgressAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch will expire.
-     */
+    /** The Unix timestamp (in seconds) for when the batch will expire. */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch started finalizing.
-     */
+    /** The Unix timestamp (in seconds) for when the batch started finalizing. */
     @JsonProperty("finalizing_at") val finalizingAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch was completed.
-     */
+    /** The Unix timestamp (in seconds) for when the batch was completed. */
     @JsonProperty("completed_at") val completedAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch failed.
-     */
+    /** The Unix timestamp (in seconds) for when the batch failed. */
     @JsonProperty("failed_at") val failedAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch expired.
-     */
+    /** The Unix timestamp (in seconds) for when the batch expired. */
     @JsonProperty("expired_at") val expiredAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch started cancelling.
-     */
+    /** The Unix timestamp (in seconds) for when the batch started cancelling. */
     @JsonProperty("cancelling_at") val cancellingAt: Long? = null,
-    /**
-     * The Unix timestamp (in seconds) for when the batch was cancelled.
-     */
+    /** The Unix timestamp (in seconds) for when the batch was cancelled. */
     @JsonProperty("cancelled_at") val cancelledAt: Long? = null,
-    /**
-     * The request counts for different statuses within the batch.
-     */
+    /** The request counts for different statuses within the batch. */
     @JsonProperty("request_counts") val requestCounts: BatchRequestCounts? = null,
     /**
-     * Represents token usage details including input tokens, output tokens, a breakdown of output tokens, and the total
-     * tokens used. Only populated on batches created after September 7, 2025.
+     * Represents token usage details including input tokens, output tokens, a breakdown of output
+     * tokens, and the total tokens used. Only populated on batches created after September 7, 2025.
      */
     val usage: BatchUsage? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
-    val metadata: Metadata? = null
+    val metadata: Metadata? = null,
 ) : SdkResource()
 
-/**
- * The object type, which is always `batch`.
- */
+/** The object type, which is always `batch`. */
 enum class BatchObjectEnum(@JsonValue val value: String) {
     BATCH("batch");
 
@@ -168,19 +115,18 @@ enum class BatchObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The current status of the batch.
- */
-class BatchStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of the batch. */
+class BatchStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BatchStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -195,42 +141,37 @@ class BatchStatusEnum private constructor(
         @JvmField val CANCELLED = BatchStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BatchStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BatchStatusEnum(value)
     }
 }
 
 data class BatchError(
-    /**
-     * An error code identifying the error type.
-     */
+    /** An error code identifying the error type. */
     val code: String? = null,
-    /**
-     * A human-readable message providing more details about the error.
-     */
+    /** A human-readable message providing more details about the error. */
     val message: String? = null,
     val param: String? = null,
-    val line: Long? = null
+    val line: Long? = null,
 ) : SdkResource()
 
-/**
- * The expiration policy for the output and/or error file that are generated for a batch.
- */
+/** The expiration policy for the output and/or error file that are generated for a batch. */
 data class BatchFileExpirationAfter(
     /**
-     * Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. Note that the anchor
-     * is the file creation time, not the time the batch is created.
+     * Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`.
+     * Note that the anchor is the file creation time, not the time the batch is created.
      */
     val anchor: BatchFileExpirationAfterAnchorEnum,
     /**
-     * The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000
-     * (30 days).
+     * The number of seconds after the anchor time that the file will expire. Must be between 3600
+     * (1 hour) and 2592000 (30 days).
      */
-    val seconds: Long
+    val seconds: Long,
 ) : SdkResource()
 
 /**
- * Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. Note that the anchor is
- * the file creation time, not the time the batch is created.
+ * Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. Note
+ * that the anchor is the file creation time, not the time the batch is created.
  */
 enum class BatchFileExpirationAfterAnchorEnum(@JsonValue val value: String) {
     CREATED_AT("created_at");
@@ -240,41 +181,36 @@ enum class BatchFileExpirationAfterAnchorEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The request counts for different statuses within the batch.
- */
+/** The request counts for different statuses within the batch. */
 data class BatchRequestCounts(
-    /**
-     * Total number of requests in the batch.
-     */
+    /** Total number of requests in the batch. */
     val total: Long,
-    /**
-     * Number of requests that have been completed successfully.
-     */
+    /** Number of requests that have been completed successfully. */
     val completed: Long,
-    /**
-     * Number of requests that have failed.
-     */
-    val failed: Long
+    /** Number of requests that have failed. */
+    val failed: Long,
 ) : SdkResource()
 
 data class CreateBatchRequest(
     /**
-     * The ID of an uploaded file that contains requests for the new batch. See upload file for how to upload a file.
-     * Your input file must be formatted as a JSONL file, and must be uploaded with the purpose `batch`. The file can
-     * contain up to 50,000 requests, and can be up to 200 MB in size.
+     * The ID of an uploaded file that contains requests for the new batch. See upload file for how
+     * to upload a file. Your input file must be formatted as a JSONL file, and must be uploaded
+     * with the purpose `batch`. The file can contain up to 50,000 requests, and can be up to 200 MB
+     * in size.
      */
     @JsonProperty("input_file_id") val inputFileId: String,
     /**
-     * The endpoint to be used for all requests in the batch. Currently `/v1/responses`, `/v1/chat/completions`,
-     * `/v1/embeddings`, `/v1/completions`, `/v1/moderations`, `/v1/images/generations`, and `/v1/images/edits` are
-     * supported. Note that `/v1/embeddings` batches are also restricted to a maximum of 50,000 embedding inputs across
-     * all requests in the batch.
+     * The endpoint to be used for all requests in the batch. Currently `/v1/responses`,
+     * `/v1/chat/completions`, `/v1/embeddings`, `/v1/completions`, `/v1/moderations`,
+     * `/v1/images/generations`, and `/v1/images/edits` are supported. Note that `/v1/embeddings`
+     * batches are also restricted to a maximum of 50,000 embedding inputs across all requests in
+     * the batch.
      */
     val endpoint: CreateBatchRequestEndpointEnum,
     /**
@@ -282,34 +218,35 @@ data class CreateBatchRequest(
      */
     @JsonProperty("completion_window") val completionWindow: CreateBatchRequestCompletionWindowEnum,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /**
-     * The expiration policy for the output and/or error file that are generated for a batch.
-     */
+    /** The expiration policy for the output and/or error file that are generated for a batch. */
     @JsonProperty("output_expires_after") val outputExpiresAfter: BatchFileExpirationAfter? = null,
-    /** The fields to send as null, such as `CreateBatchRequest::metadata`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateBatchRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateBatchRequest::metadata`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateBatchRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The endpoint to be used for all requests in the batch. Currently `/v1/responses`, `/v1/chat/completions`,
- * `/v1/embeddings`, `/v1/completions`, `/v1/moderations`, `/v1/images/generations`, and `/v1/images/edits` are
- * supported. Note that `/v1/embeddings` batches are also restricted to a maximum of 50,000 embedding inputs across all
- * requests in the batch.
+ * The endpoint to be used for all requests in the batch. Currently `/v1/responses`,
+ * `/v1/chat/completions`, `/v1/embeddings`, `/v1/completions`, `/v1/moderations`,
+ * `/v1/images/generations`, and `/v1/images/edits` are supported. Note that `/v1/embeddings`
+ * batches are also restricted to a maximum of 50,000 embedding inputs across all requests in the
+ * batch.
  */
-class CreateBatchRequestEndpointEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateBatchRequestEndpointEnum && value == other.value
+class CreateBatchRequestEndpointEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateBatchRequestEndpointEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,23 +256,24 @@ class CreateBatchRequestEndpointEnum private constructor(
         @JvmField val V1_EMBEDDINGS = CreateBatchRequestEndpointEnum("/v1/embeddings")
         @JvmField val V1_COMPLETIONS = CreateBatchRequestEndpointEnum("/v1/completions")
         @JvmField val V1_MODERATIONS = CreateBatchRequestEndpointEnum("/v1/moderations")
-        @JvmField val V1_IMAGES_GENERATIONS = CreateBatchRequestEndpointEnum("/v1/images/generations")
+        @JvmField
+        val V1_IMAGES_GENERATIONS = CreateBatchRequestEndpointEnum("/v1/images/generations")
         @JvmField val V1_IMAGES_EDITS = CreateBatchRequestEndpointEnum("/v1/images/edits")
         @JvmField val V1_VIDEOS = CreateBatchRequestEndpointEnum("/v1/videos")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBatchRequestEndpointEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBatchRequestEndpointEnum(value)
     }
 }
 
-/**
- * The time frame within which the batch should be processed. Currently only `24h` is supported.
- */
-class CreateBatchRequestCompletionWindowEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateBatchRequestCompletionWindowEnum && value == other.value
+/** The time frame within which the batch should be processed. Currently only `24h` is supported. */
+class CreateBatchRequestCompletionWindowEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateBatchRequestCompletionWindowEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -343,7 +281,8 @@ class CreateBatchRequestCompletionWindowEnum private constructor(
         @JvmField val V24H = CreateBatchRequestCompletionWindowEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBatchRequestCompletionWindowEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBatchRequestCompletionWindowEnum(value)
     }
 }
 
@@ -352,7 +291,7 @@ data class ListBatchesResponse(
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("object") val `object`: ListBatchesResponseObjectEnum,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class ListBatchesResponseObjectEnum(@JsonValue val value: String) {
@@ -363,7 +302,8 @@ enum class ListBatchesResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

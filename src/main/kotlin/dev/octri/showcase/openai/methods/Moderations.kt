@@ -14,33 +14,37 @@ import dev.octri.showcase.openai.models.ErrorResponse
 object Moderations {
 
     /**
-     * Classifies text and/or image inputs to assess whether they are potentially harmful. Supply `input` as a string,
-     * an array of strings, or an array of multimodal input objects; `model` defaults to `omni-moderation-latest`. The
-     * response includes a moderation result for the submitted input.
+     * Classifies text and/or image inputs to assess whether they are potentially harmful. Supply
+     * `input` as a string, an array of strings, or an array of multimodal input objects; `model`
+     * defaults to `omni-moderation-latest`. The response includes a moderation result for the
+     * submitted input.
      *
-     * Classifies if text and/or image inputs are potentially harmful. Learn more in the moderation guide.
+     * Classifies if text and/or image inputs are potentially harmful. Learn more in the moderation
+     * guide.
      *
-     * @param input Input (or inputs) to classify. Can be a single string, an array
-     *   of strings, or an array of multi-modal input objects similar to other models.
-     * @param model Use `omni-moderation-latest` for text and image moderation.
-     *   Approved organizations can use `omni-moderation-csam-latest` with a single
-     *   `image_url` input.
+     * @param input Input (or inputs) to classify. Can be a single string, an array of strings, or
+     *   an array of multi-modal input objects similar to other models.
+     * @param model Use `omni-moderation-latest` for text and image moderation. Approved
+     *   organizations can use `omni-moderation-csam-latest` with a single `image_url` input.
      */
     suspend fun createModeration(
         clientConfig: ClientConfig,
         input: CreateModerationRequestInput,
         model: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateModerationResponseValue {
         return createModerationWithRawResponse(clientConfig, input, model, options).data
     }
 
-    /** [createModeration], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createModeration], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createModerationWithRawResponse(
         clientConfig: ClientConfig,
         input: CreateModerationRequestInput,
         model: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateModerationResponseValue> {
         return SdkClient.request<CreateModerationResponseValue>(
             SdkClient.RequestSpec(
@@ -50,15 +54,15 @@ object Moderations {
                 body = SdkClient.bodyMap("input" to input, "model" to SdkClient.omitIfNull(model)),
                 operationId = "createModeration",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

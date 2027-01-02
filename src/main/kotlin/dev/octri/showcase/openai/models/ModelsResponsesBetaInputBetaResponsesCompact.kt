@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The input items to compact.
- */
+/** The input items to compact. */
 @JsonDeserialize(using = BetaInputParamRequest.Deserializer::class)
 sealed interface BetaInputParamRequest {
     /** Chooses the branch this payload is shaped like. */
@@ -29,39 +27,58 @@ sealed interface BetaInputParamRequest {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<BetaInputItemRequest>>() {}))
+                    return ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaInputItemRequest>>() {},
+                        )
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> BetaResponsesAudioInputItemListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaResponsesAudioInputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, BetaInputParamRequest::class.java, "no BetaInputParamRequest branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    BetaResponsesAudioInputItemListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaResponsesAudioInputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaInputParamRequest::class.java,
+                        "no BetaInputParamRequest branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaInputParamRequest
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaInputItemRequest>) : BetaInputParamRequest
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaInputItemRequest>) :
+        BetaInputParamRequest
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BetaResponsesAudioInputItemListValue(
         @get:JsonValue val value: List<BetaResponsesAudioInputItem>
     ) : BetaInputParamRequest
 
     companion object {
         fun of(value: String): BetaInputParamRequest = StringValue(value)
+
         fun of(value: List<BetaInputItemRequest>): BetaInputParamRequest = ListValue(value)
+
         @JvmName("ofBetaResponsesAudioInputItemListValue")
-        fun of(
-            value: List<BetaResponsesAudioInputItem>
-        ): BetaInputParamRequest = BetaResponsesAudioInputItemListValue(value)
+        fun of(value: List<BetaResponsesAudioInputItem>): BetaInputParamRequest =
+            BetaResponsesAudioInputItemListValue(value)
     }
 }

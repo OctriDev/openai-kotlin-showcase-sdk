@@ -11,62 +11,54 @@ import dev.octri.showcase.openai.SdkResource
 
 data class ThreadObjectToolResourcesCodeInterpreter(
     /**
-     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files associated
-     * with the tool.
+     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of
+     * 20 files associated with the tool.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null
 ) : SdkResource()
 
 data class ThreadObjectToolResourcesFileSearch(
     /**
-     * The vector store attached to this thread. There can be a maximum of 1 vector store attached to the thread.
+     * The vector store attached to this thread. There can be a maximum of 1 vector store attached
+     * to the thread.
      */
     @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null
 ) : SdkResource()
 
 /**
- * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to the
- * type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool
- * requires a list of vector store IDs.
+ * A set of resources that are made available to the assistant's tools in this thread. The resources
+ * are specific to the type of tool. For example, the `code_interpreter` tool requires a list of
+ * file IDs, while the `file_search` tool requires a list of vector store IDs.
  */
 data class ThreadObjectToolResources(
-    @JsonProperty("code_interpreter") val codeInterpreter: ThreadObjectToolResourcesCodeInterpreter? = null,
-    @JsonProperty("file_search") val fileSearch: ThreadObjectToolResourcesFileSearch? = null
+    @JsonProperty("code_interpreter")
+    val codeInterpreter: ThreadObjectToolResourcesCodeInterpreter? = null,
+    @JsonProperty("file_search") val fileSearch: ThreadObjectToolResourcesFileSearch? = null,
 ) : SdkResource()
 
-/**
- * Represents a thread that contains messages.
- */
+/** Represents a thread that contains messages. */
 data class ThreadObject(
-    /**
-     * The identifier, which can be referenced in API endpoints.
-     */
+    /** The identifier, which can be referenced in API endpoints. */
     val id: String,
-    /**
-     * The object type, which is always `thread`.
-     */
+    /** The object type, which is always `thread`. */
     @JsonProperty("object") val `object`: ThreadObjectObjectEnum,
-    /**
-     * The Unix timestamp (in seconds) for when the thread was created.
-     */
+    /** The Unix timestamp (in seconds) for when the thread was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
-     * the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     * tool requires a list of vector store IDs.
+     * A set of resources that are made available to the assistant's tools in this thread. The
+     * resources are specific to the type of tool. For example, the `code_interpreter` tool requires
+     * a list of file IDs, while the `file_search` tool requires a list of vector store IDs.
      */
     @get:JsonInclude @JsonProperty("tool_resources") val toolResources: ThreadObjectToolResources?,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
-    @get:JsonInclude val metadata: Metadata?
+    @get:JsonInclude val metadata: Metadata?,
 ) : SdkResource()
 
-/**
- * The object type, which is always `thread`.
- */
+/** The object type, which is always `thread`. */
 enum class ThreadObjectObjectEnum(@JsonValue val value: String) {
     THREAD("thread");
 
@@ -75,7 +67,8 @@ enum class ThreadObjectObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

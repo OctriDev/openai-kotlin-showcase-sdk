@@ -9,23 +9,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class VoiceDeletedResource(
-    /**
-     * The voice identifier.
-     */
+    /** The voice identifier. */
     val id: String,
-    /**
-     * The object type, which is always `audio.voice.deleted`.
-     */
+    /** The object type, which is always `audio.voice.deleted`. */
     @JsonProperty("object") val `object`: VoiceDeletedResourceObjectEnum,
-    /**
-     * Whether the voice was deleted.
-     */
-    val deleted: Boolean
+    /** Whether the voice was deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `audio.voice.deleted`.
- */
+/** The object type, which is always `audio.voice.deleted`. */
 enum class VoiceDeletedResourceObjectEnum(@JsonValue val value: String) {
     AUDIO_VOICE_DELETED("audio.voice.deleted");
 
@@ -34,7 +26,8 @@ enum class VoiceDeletedResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

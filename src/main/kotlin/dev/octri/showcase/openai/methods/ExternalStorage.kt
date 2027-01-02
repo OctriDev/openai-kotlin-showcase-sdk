@@ -23,8 +23,9 @@ import kotlinx.coroutines.flow.Flow
 object ExternalStorage {
 
     /**
-     * Lists the organization's customer-managed external storage configurations. Use `project_id` to filter by project,
-     * `after` to continue from a configuration ID, and `order` and `limit` to control the results.
+     * Lists the organization's customer-managed external storage configurations. Use `project_id`
+     * to filter by project, `after` to continue from a configuration ID, and `order` and `limit` to
+     * control the results.
      *
      * List the organization's customer-managed external storage configurations.
      *
@@ -36,19 +37,30 @@ object ExternalStorage {
         after: String? = null,
         order: ExternalStorageOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalStorageListResource {
-        return listExternalStorageWithRawResponse(clientConfig, projectId, after, order, limit, options).data
+        return listExternalStorageWithRawResponse(
+                clientConfig,
+                projectId,
+                after,
+                order,
+                limit,
+                options,
+            )
+            .data
     }
 
-    /** [listExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listExternalStorageWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String? = null,
         after: String? = null,
         order: ExternalStorageOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalStorageListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -59,26 +71,29 @@ object ExternalStorage {
                 "GET",
                 "/organization/external_storage",
                 config = clientConfig,
-                query = mapOf(
-                    "project_id" to SdkClient.queryValue(projectId),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order),
-                    "limit" to SdkClient.queryValue(limit)
-                ),
+                query =
+                    mapOf(
+                        "project_id" to SdkClient.queryValue(projectId),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listExternalStorage",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the organization's customer-managed external storage configurations. Use `project_id` to filter by project,
-     * `after` to continue from a configuration ID, and `order` and `limit` to control the results.
+     * Lists the organization's customer-managed external storage configurations. Use `project_id`
+     * to filter by project, `after` to continue from a configuration ID, and `order` and `limit` to
+     * control the results.
      *
      * List the organization's customer-managed external storage configurations.
      *
@@ -90,7 +105,7 @@ object ExternalStorage {
         after: String? = null,
         order: ExternalStorageOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ExternalStorageResponse> =
         sdkItems(listExternalStoragePages(clientConfig, projectId, after, order, limit, options))
 
@@ -101,19 +116,22 @@ object ExternalStorage {
         after: String? = null,
         order: ExternalStorageOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ExternalStorageListResource, ExternalStorageResponse>> = sdkPages(after) { position ->
-        val answer = listExternalStorage(clientConfig, projectId, position, order, limit, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ExternalStorageListResource, ExternalStorageResponse>> =
+        sdkPages(after) { position ->
+            val answer =
+                listExternalStorage(clientConfig, projectId, position, order, limit, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a customer-managed external storage configuration for an organization. Supply `project_id` and a
-     * `provider` configuration containing the required provider-specific settings. The configuration response includes
-     * its ID, provider details, geography, and status.
+     * Creates a customer-managed external storage configuration for an organization. Supply
+     * `project_id` and a `provider` configuration containing the required provider-specific
+     * settings. The configuration response includes its ID, provider details, geography, and
+     * status.
      *
      * Register one customer-managed external storage configuration.
      */
@@ -121,17 +139,20 @@ object ExternalStorage {
         clientConfig: ClientConfig,
         projectId: String,
         provider: CreateExternalStorageBodyProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalStorageCreateResource {
         return createExternalStorageWithRawResponse(clientConfig, projectId, provider, options).data
     }
 
-    /** [createExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createExternalStorage], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createExternalStorageWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         provider: CreateExternalStorageBodyProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalStorageCreateResource> {
         return SdkClient.request<ExternalStorageCreateResource>(
             SdkClient.RequestSpec(
@@ -141,37 +162,39 @@ object ExternalStorage {
                 body = SdkClient.bodyMap("project_id" to projectId, "provider" to provider),
                 operationId = "createExternalStorage",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves one customer-managed external storage configuration. Use `external_storage_id` to identify the
-     * configuration you want to inspect.
+     * Retrieves one customer-managed external storage configuration. Use `external_storage_id` to
+     * identify the configuration you want to inspect.
      *
      * Get one customer-managed external storage configuration.
      */
     suspend fun retrieveExternalStorage(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalStorageResponse {
         return retrieveExternalStorageWithRawResponse(clientConfig, externalStorageId, options).data
     }
 
     /**
-     * [retrieveExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveExternalStorage], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveExternalStorageWithRawResponse(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalStorageResponse> {
         return SdkClient.request<ExternalStorageResponse>(
             SdkClient.RequestSpec(
@@ -181,38 +204,43 @@ object ExternalStorage {
                 config = clientConfig,
                 operationId = "retrieveExternalStorage",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a customer-managed external storage configuration. Use `external_storage_id` to identify the
-     * configuration to disconnect. Removing a project's last configuration restores organization-default retention when
-     * customer-managed retention was active; repeating the deletion completes any interrupted retention update, and
-     * cloud storage is unchanged.
+     * Deletes a customer-managed external storage configuration. Use `external_storage_id` to
+     * identify the configuration to disconnect. Removing a project's last configuration restores
+     * organization-default retention when customer-managed retention was active; repeating the
+     * deletion completes any interrupted retention update, and cloud storage is unchanged.
      *
-     * Disconnect a customer-managed external storage configuration. Removing the project's last configuration restores
-     * organization-default retention if customer-managed retention was active. Repeating a deletion also completes any
-     * interrupted retention update. Cloud storage is unchanged.
+     * Disconnect a customer-managed external storage configuration. Removing the project's last
+     * configuration restores organization-default retention if customer-managed retention was
+     * active. Repeating a deletion also completes any interrupted retention update. Cloud storage
+     * is unchanged.
      */
     suspend fun deleteExternalStorage(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalStorageDeletedResource {
         return deleteExternalStorageWithRawResponse(clientConfig, externalStorageId, options).data
     }
 
-    /** [deleteExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteExternalStorage], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteExternalStorageWithRawResponse(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalStorageDeletedResource> {
         return SdkClient.request<ExternalStorageDeletedResource>(
             SdkClient.RequestSpec(
@@ -222,37 +250,39 @@ object ExternalStorage {
                 config = clientConfig,
                 operationId = "deleteExternalStorage",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Validates a customer-managed external storage configuration. Use `external_storage_id` to select the
-     * configuration to validate. The response returns the configuration with its current status so you can inspect the
-     * validation result.
+     * Validates a customer-managed external storage configuration. Use `external_storage_id` to
+     * select the configuration to validate. The response returns the configuration with its current
+     * status so you can inspect the validation result.
      *
      * Validate one customer-managed external storage configuration.
      */
     suspend fun validateExternalStorage(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalStorageResponse {
         return validateExternalStorageWithRawResponse(clientConfig, externalStorageId, options).data
     }
 
     /**
-     * [validateExternalStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [validateExternalStorage], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun validateExternalStorageWithRawResponse(
         clientConfig: ClientConfig,
         externalStorageId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ExternalStorageResponse> {
         return SdkClient.request<ExternalStorageResponse>(
             SdkClient.RequestSpec(
@@ -263,14 +293,14 @@ object ExternalStorage {
                 config = clientConfig,
                 operationId = "validateExternalStorage",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "503" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "503" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -23,25 +23,25 @@ import dev.octri.showcase.openai.models.UpdateProjectSpendLimitBodyIntervalEnum
 object SpendLimits {
 
     /**
-     * Retrieves the organization's hard spend limit. Use this operation to inspect the configured threshold, currency,
-     * evaluation interval, enforcement state, and notification settings.
+     * Retrieves the organization's hard spend limit. Use this operation to inspect the configured
+     * threshold, currency, evaluation interval, enforcement state, and notification settings.
      *
      * Get the organization's hard spend limit.
      */
     suspend fun retrieveSpendLimitsOrganization(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendLimitResource {
         return retrieveSpendLimitsOrganizationWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [retrieveSpendLimitsOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveSpendLimitsOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun retrieveSpendLimitsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendLimitResource> {
         return SdkClient.request<OrganizationSpendLimitResource>(
             SdkClient.RequestSpec(
@@ -50,23 +50,27 @@ object SpendLimits {
                 config = clientConfig,
                 operationId = "retrieveSpendLimitsOrganization",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`, `currency`, and `interval`;
-     * `notification_channel` can be omitted to retain its current settings or set to null to reset to owner-only
-     * notifications. The response contains the configured limit and its enforcement and notification settings.
+     * Creates or replaces the organization's hard spend limit. Supply `threshold_amount`,
+     * `currency`, and `interval`; `notification_channel` can be omitted to retain its current
+     * settings or set to null to reset to owner-only notifications. The response contains the
+     * configured limit and its enforcement and notification settings.
      *
      * Create or replace the organization's hard spend limit.
      *
      * @param thresholdAmount The hard spend limit amount, in cents.
-     * @param currency The currency for the threshold amount. Currently, only `USD`
-     *   is supported.
-     * @param interval The time interval for evaluating spend against the threshold.
-     *   Currently, only `month` is supported.
+     * @param currency The currency for the threshold amount. Currently, only `USD` is supported.
+     * @param interval The time interval for evaluating spend against the threshold. Currently, only
+     *   `month` is supported.
      */
     suspend fun updateSpendLimitsOrganization(
         clientConfig: ClientConfig,
@@ -74,21 +78,22 @@ object SpendLimits {
         currency: UpdateOrganizationSpendLimitBodyCurrencyEnum,
         interval: UpdateOrganizationSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendLimitResource {
         return updateSpendLimitsOrganizationWithRawResponse(
-            clientConfig,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateSpendLimitsOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateSpendLimitsOrganization], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSpendLimitsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -96,48 +101,57 @@ object SpendLimits {
         currency: UpdateOrganizationSpendLimitBodyCurrencyEnum,
         interval: UpdateOrganizationSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendLimitResource> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         return SdkClient.request<OrganizationSpendLimitResource>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/spend_limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to
-                            SdkClient.omitIfNull(notificationChannel)),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to SdkClient.omitIfNull(notificationChannel),
+                    ),
                 operationId = "updateSpendLimitsOrganization",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "403" to PermissionErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes the organization's hard spend limit. Use this operation when you want to remove the organization-level
-     * spending threshold. The response confirms whether the limit was deleted.
+     * Deletes the organization's hard spend limit. Use this operation when you want to remove the
+     * organization-level spending threshold. The response confirms whether the limit was deleted.
      *
      * Delete the organization's hard spend limit.
      */
     suspend fun deleteSpendLimitsOrganization(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendLimitDeletedResource {
         return deleteSpendLimitsOrganizationWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [deleteSpendLimitsOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteSpendLimitsOrganization], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSpendLimitsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendLimitDeletedResource> {
         return SdkClient.request<OrganizationSpendLimitDeletedResource>(
             SdkClient.RequestSpec(
@@ -146,35 +160,40 @@ object SpendLimits {
                 config = clientConfig,
                 operationId = "deleteSpendLimitsOrganization",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the hard spend limit configured for a project. Use the project identifier to inspect its threshold,
-     * currency, evaluation interval, enforcement state, and notification settings.
+     * Retrieves the hard spend limit configured for a project. Use the project identifier to
+     * inspect its threshold, currency, evaluation interval, enforcement state, and notification
+     * settings.
      *
      * Get a project's hard spend limit.
      *
-     * @param projectId The ID of the project whose hard spend limit is being
-     *   managed.
+     * @param projectId The ID of the project whose hard spend limit is being managed.
      */
     suspend fun retrieveSpendLimitsProject(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendLimitResource {
         return retrieveSpendLimitsProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [retrieveSpendLimitsProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveSpendLimitsProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveSpendLimitsProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendLimitResource> {
         return SdkClient.request<ProjectSpendLimitResource>(
             SdkClient.RequestSpec(
@@ -184,39 +203,40 @@ object SpendLimits {
                 config = clientConfig,
                 operationId = "retrieveSpendLimitsProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a project's hard spend limit. Use `project_id` to identify the project whose spending threshold you want
-     * to remove. The response confirms whether the limit was deleted.
+     * Deletes a project's hard spend limit. Use `project_id` to identify the project whose spending
+     * threshold you want to remove. The response confirms whether the limit was deleted.
      *
      * Delete a project's hard spend limit.
      *
-     * @param projectId The ID of the project whose hard spend limit is being
-     *   managed.
+     * @param projectId The ID of the project whose hard spend limit is being managed.
      */
     suspend fun deleteSpendLimitsProject(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendLimitDeletedResource {
         return deleteSpendLimitsProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [deleteSpendLimitsProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteSpendLimitsProject], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSpendLimitsProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendLimitDeletedResource> {
         return SdkClient.request<ProjectSpendLimitDeletedResource>(
             SdkClient.RequestSpec(
@@ -226,29 +246,28 @@ object SpendLimits {
                 config = clientConfig,
                 operationId = "deleteSpendLimitsProject",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`, and `interval`; you can
-     * also configure notification settings or leave them unchanged. The response contains the resulting spend limit
-     * configuration.
+     * Creates or replaces a project's hard spend limit. Provide `threshold_amount`, `currency`, and
+     * `interval`; you can also configure notification settings or leave them unchanged. The
+     * response contains the resulting spend limit configuration.
      *
      * Create or replace a project's hard spend limit.
      *
-     * @param projectId The ID of the project whose hard spend limit is being
-     *   managed.
+     * @param projectId The ID of the project whose hard spend limit is being managed.
      * @param thresholdAmount The hard spend limit amount, in cents.
-     * @param currency The currency for the threshold amount. Currently, only `USD`
-     *   is supported.
-     * @param interval The time interval for evaluating spend against the threshold.
-     *   Currently, only `month` is supported.
+     * @param currency The currency for the threshold amount. Currently, only `USD` is supported.
+     * @param interval The time interval for evaluating spend against the threshold. Currently, only
+     *   `month` is supported.
      */
     suspend fun updateProjectSpendLimit(
         clientConfig: ClientConfig,
@@ -257,21 +276,23 @@ object SpendLimits {
         currency: UpdateProjectSpendLimitBodyCurrencyEnum,
         interval: UpdateProjectSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendLimitResource {
         return updateProjectSpendLimitWithRawResponse(
-            clientConfig,
-            projectId,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectSpendLimit], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateProjectSpendLimit], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectSpendLimitWithRawResponse(
         clientConfig: ClientConfig,
@@ -280,9 +301,13 @@ object SpendLimits {
         currency: UpdateProjectSpendLimitBodyCurrencyEnum,
         interval: UpdateProjectSpendLimitBodyIntervalEnum,
         notificationChannel: SpendLimitEmailNotificationChannelParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendLimitResource> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 1.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 1.0),
+        )
 
         return SdkClient.request<ProjectSpendLimitResource>(
             SdkClient.RequestSpec(
@@ -290,21 +315,22 @@ object SpendLimits {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/spend_limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to
-                            SdkClient.omitIfNull(notificationChannel)),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to SdkClient.omitIfNull(notificationChannel),
+                    ),
                 operationId = "updateProjectSpendLimit",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

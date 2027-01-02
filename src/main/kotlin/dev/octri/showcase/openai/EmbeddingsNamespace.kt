@@ -9,9 +9,9 @@ import dev.octri.showcase.openai.models.CreateEmbeddingResponse
 
 class EmbeddingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an embedding vector representing input text or token IDs. Supply `model` and `input`, and optionally set
-     * the output dimensions, encoding format, or end-user identifier. The response includes the generated embeddings
-     * and token usage.
+     * Creates an embedding vector representing input text or token IDs. Supply `model` and `input`,
+     * and optionally set the output dimensions, encoding format, or end-user identifier. The
+     * response includes the generated embeddings and token usage.
      *
      * Creates an embedding vector representing the input text.
      */
@@ -21,7 +21,7 @@ class EmbeddingsNamespace(private val clientConfig: ClientConfig) {
         encodingFormat: CreateEmbeddingRequestEncodingFormatEnum? = null,
         dimensions: Long? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateEmbeddingResponse {
         return dev.octri.showcase.openai.methods.Embeddings.createEmbedding(
             clientConfig,
@@ -30,19 +30,25 @@ class EmbeddingsNamespace(private val clientConfig: ClientConfig) {
             encodingFormat,
             dimensions,
             user,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EmbeddingsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EmbeddingsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an embedding vector representing input text or token IDs. Supply `model` and `input`, and optionally
-         * set the output dimensions, encoding format, or end-user identifier. The response includes the generated
-         * embeddings and token usage.
+         * Creates an embedding vector representing input text or token IDs. Supply `model` and
+         * `input`, and optionally set the output dimensions, encoding format, or end-user
+         * identifier. The response includes the generated embeddings and token usage.
          *
          * Creates an embedding vector representing the input text.
          */
@@ -52,7 +58,7 @@ class EmbeddingsNamespace(private val clientConfig: ClientConfig) {
             encodingFormat: CreateEmbeddingRequestEncodingFormatEnum? = null,
             dimensions: Long? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateEmbeddingResponse> {
             return dev.octri.showcase.openai.methods.Embeddings.createEmbeddingWithRawResponse(
                 clientConfig,
@@ -61,9 +67,8 @@ class EmbeddingsNamespace(private val clientConfig: ClientConfig) {
                 encodingFormat,
                 dimensions,
                 user,
-                options
+                options,
             )
         }
-
     }
 }

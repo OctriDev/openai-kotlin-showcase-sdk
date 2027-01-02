@@ -22,21 +22,16 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeAudioFormatsPCMAudioFormat(
-    /**
-     * The audio format. Always `audio/pcm`.
-     */
+    /** The audio format. Always `audio/pcm`. */
     val type: RealtimeAudioFormatsPCMAudioFormatTypeEnum? = null,
-    /**
-     * The sample rate of the audio. Always `24000`.
-     */
-    val rate: Long? = null
+    /** The sample rate of the audio. Always `24000`. */
+    val rate: Long? = null,
 ) : SdkResource(), RealtimeAudioFormats
 
-/**
- * The audio format. Always `audio/pcm`.
- */
+/** The audio format. Always `audio/pcm`. */
 enum class RealtimeAudioFormatsPCMAudioFormatTypeEnum(@JsonValue val value: String) {
     AUDIO_PCM("audio/pcm");
 
@@ -45,22 +40,20 @@ enum class RealtimeAudioFormatsPCMAudioFormatTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeAudioFormatsPCMUAudioFormat(
-    /**
-     * The audio format. Always `audio/pcmu`.
-     */
+    /** The audio format. Always `audio/pcmu`. */
     val type: RealtimeAudioFormatsPCMUAudioFormatTypeEnum? = null
 ) : SdkResource(), RealtimeAudioFormats
 
-/**
- * The audio format. Always `audio/pcmu`.
- */
+/** The audio format. Always `audio/pcmu`. */
 enum class RealtimeAudioFormatsPCMUAudioFormatTypeEnum(@JsonValue val value: String) {
     AUDIO_PCMU("audio/pcmu");
 
@@ -69,22 +62,20 @@ enum class RealtimeAudioFormatsPCMUAudioFormatTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeAudioFormatsPCMAAudioFormat(
-    /**
-     * The audio format. Always `audio/pcma`.
-     */
+    /** The audio format. Always `audio/pcma`. */
     val type: RealtimeAudioFormatsPCMAAudioFormatTypeEnum? = null
 ) : SdkResource(), RealtimeAudioFormats
 
-/**
- * The audio format. Always `audio/pcma`.
- */
+/** The audio format. Always `audio/pcma`. */
 enum class RealtimeAudioFormatsPCMAAudioFormatTypeEnum(@JsonValue val value: String) {
     AUDIO_PCMA("audio/pcma");
 
@@ -93,8 +84,9 @@ enum class RealtimeAudioFormatsPCMAAudioFormatTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -102,47 +94,47 @@ enum class RealtimeAudioFormatsPCMAAudioFormatTypeEnum(@JsonValue val value: Str
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeAudioFormatsPCMAudioFormat::class, name = "audio/pcm"),
     JsonSubTypes.Type(value = RealtimeAudioFormatsPCMUAudioFormat::class, name = "audio/pcmu"),
-    JsonSubTypes.Type(value = RealtimeAudioFormatsPCMAAudioFormat::class, name = "audio/pcma")
+    JsonSubTypes.Type(value = RealtimeAudioFormatsPCMAAudioFormat::class, name = "audio/pcma"),
 )
 sealed interface RealtimeAudioFormats
 
 typealias RealtimeNoiseReductionStrength = Double
 
 /**
- * Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be
- * used.
+ * Optional custom token limits for this truncation strategy. If not provided, the model's default
+ * token limits will be used.
  */
 data class RealtimeTruncationRetentionRatioTruncationTokenLimits(
     /**
-     * Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example,
-     * setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after
-     * instructions. This cannot be higher than the model's context window size minus the maximum output tokens.
+     * Maximum tokens allowed in the conversation after instructions (which including tool
+     * definitions). For example, setting this to 5,000 would mean that truncation would occur when
+     * the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the
+     * model's context window size minus the maximum output tokens.
      */
     @JsonProperty("post_instructions") val postInstructions: Long? = null
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeTruncationRetentionRatioTruncation(
-    /**
-     * Use retention ratio truncation.
-     */
+    /** Use retention ratio truncation. */
     val type: RealtimeTruncationRetentionRatioTruncationTypeEnum,
     /**
-     * Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the
-     * input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed
-     * tokens are used. This helps reduce the frequency of truncations and improve cache rates.
+     * Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the
+     * conversation exceeds the input token limit. Setting this to `0.8` means that messages will be
+     * dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of
+     * truncations and improve cache rates.
      */
     @JsonProperty("retention_ratio") val retentionRatio: Double,
     /**
-     * Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will
-     * be used.
+     * Optional custom token limits for this truncation strategy. If not provided, the model's
+     * default token limits will be used.
      */
-    @JsonProperty("token_limits") val tokenLimits: RealtimeTruncationRetentionRatioTruncationTokenLimits? = null
+    @JsonProperty("token_limits")
+    val tokenLimits: RealtimeTruncationRetentionRatioTruncationTokenLimits? = null,
 ) : SdkResource(), RealtimeTruncation
 
-/**
- * Use retention ratio truncation.
- */
+/** Use retention ratio truncation. */
 enum class RealtimeTruncationRetentionRatioTruncationTypeEnum(@JsonValue val value: String) {
     RETENTION_RATIO("retention_ratio");
 
@@ -151,17 +143,19 @@ enum class RealtimeTruncationRetentionRatioTruncationTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated,
- * meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with
- * 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs. Clients can configure
- * truncation behavior to truncate with a lower max token limit, which is an effective way to control token usage and
- * cost. Truncation…
+ * When the number of tokens in a conversation exceeds the model's input token limit, the
+ * conversation be truncated, meaning messages (starting from the oldest) will not be included in
+ * the model's context. A 32k context model with 4,096 max output tokens can only include 28,224
+ * tokens in the context before truncation occurs. Clients can configure truncation behavior to
+ * truncate with a lower max token limit, which is an effective way to control token usage and cost.
+ * Truncation…
  */
 @JsonDeserialize(using = RealtimeTruncation.Deserializer::class)
 sealed interface RealtimeTruncation {
@@ -173,9 +167,8 @@ sealed interface RealtimeTruncation {
         ): RealtimeTruncation {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RealtimeTruncation>> = listOf(
-                RealtimeTruncationRetentionRatioTruncation::class.java
-            )
+            val objectTypes: List<Class<out RealtimeTruncation>> =
+                listOf(RealtimeTruncationRetentionRatioTruncation::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -184,14 +177,20 @@ sealed interface RealtimeTruncation {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, RealtimeTruncation::class.java, "no RealtimeTruncation branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeTruncation::class.java,
+                        "no RealtimeTruncation branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RealtimeTruncation
 
     companion object {
@@ -199,55 +198,54 @@ sealed interface RealtimeTruncation {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeTurnDetectionServerVAD(
-    /**
-     * Type of turn detection, `server_vad` to turn on simple Server VAD.
-     */
+    /** Type of turn detection, `server_vad` to turn on simple Server VAD. */
     val type: RealtimeTurnDetectionServerVADTypeEnum,
     /**
-     * Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher
-     * threshold will require louder audio to activate the model, and thus might perform better in noisy environments.
+     * Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to
+     * 0.5. A higher threshold will require louder audio to activate the model, and thus might
+     * perform better in noisy environments.
      */
     val threshold: Double? = null,
     /**
-     * Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in milliseconds).
-     * Defaults to 300ms.
+     * Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech
+     * (in milliseconds). Defaults to 300ms.
      */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms.
-     * With shorter values the model will respond more quickly, but may jump in on short pauses from the user.
+     * Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds).
+     * Defaults to 500ms. With shorter values the model will respond more quickly, but may jump in
+     * on short pauses from the user.
      */
     @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
     /**
-     * Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set
-     * to `false` this may fail to create a response if the model is already responding. If both `create_response` and
-     * `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be
-     * emitted.
+     * Whether or not to automatically generate a response when a VAD stop event occurs. If
+     * `interrupt_response` is set to `false` this may fail to create a response if the model is
+     * already responding. If both `create_response` and `interrupt_response` are set to `false`,
+     * the model will never respond automatically but VAD events will still be emitted.
      */
     @JsonProperty("create_response") val createResponse: Boolean? = null,
     /**
-     * Whether or not to automatically interrupt (cancel) any ongoing response with output to the default conversation
-     * (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled,
-     * otherwise it will continue until complete. If both `create_response` and `interrupt_response` are set to `false`,
-     * the model will never respond automatically but VAD events will still be emitted.
+     * Whether or not to automatically interrupt (cancel) any ongoing response with output to the
+     * default conversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true`
+     * then the response will be cancelled, otherwise it will continue until complete. If both
+     * `create_response` and `interrupt_response` are set to `false`, the model will never respond
+     * automatically but VAD events will still be emitted.
      */
     @JsonProperty("interrupt_response") val interruptResponse: Boolean? = null,
     @JsonProperty("idle_timeout_ms") val idleTimeoutMs: Long? = null,
     /**
-     * The fields to send as null, such as `RealtimeTurnDetectionServerVAD::idleTimeoutMs`. Any other null is left out.
+     * The fields to send as null, such as `RealtimeTurnDetectionServerVAD::idleTimeoutMs`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RealtimeTurnDetectionServerVAD, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<RealtimeTurnDetectionServerVAD, Any?>> = emptySet(),
 ) : SdkResource(), RealtimeTurnDetection {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Type of turn detection, `server_vad` to turn on simple Server VAD.
- */
+/** Type of turn detection, `server_vad` to turn on simple Server VAD. */
 enum class RealtimeTurnDetectionServerVADTypeEnum(@JsonValue val value: String) {
     SERVER_VAD("server_vad");
 
@@ -256,37 +254,34 @@ enum class RealtimeTurnDetectionServerVADTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeTurnDetectionSemanticVAD(
-    /**
-     * Type of turn detection, `semantic_vad` to turn on Semantic VAD.
-     */
+    /** Type of turn detection, `semantic_vad` to turn on Semantic VAD. */
     val type: RealtimeTurnDetectionSemanticVADTypeEnum,
     /**
-     * Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer for the user to
-     * continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`,
-     * `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.
+     * Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait
+     * longer for the user to continue speaking, `high` will respond more quickly. `auto` is the
+     * default and is equivalent to `medium`. `low`, `medium`, and `high` have max timeouts of 8s,
+     * 4s, and 2s respectively.
      */
     val eagerness: RealtimeTurnDetectionSemanticVADEagernessEnum? = null,
-    /**
-     * Whether or not to automatically generate a response when a VAD stop event occurs.
-     */
+    /** Whether or not to automatically generate a response when a VAD stop event occurs. */
     @JsonProperty("create_response") val createResponse: Boolean? = null,
     /**
-     * Whether or not to automatically interrupt any ongoing response with output to the default conversation (i.e.
-     * `conversation` of `auto`) when a VAD start event occurs.
+     * Whether or not to automatically interrupt any ongoing response with output to the default
+     * conversation (i.e. `conversation` of `auto`) when a VAD start event occurs.
      */
-    @JsonProperty("interrupt_response") val interruptResponse: Boolean? = null
+    @JsonProperty("interrupt_response") val interruptResponse: Boolean? = null,
 ) : SdkResource(), RealtimeTurnDetection
 
-/**
- * Type of turn detection, `semantic_vad` to turn on Semantic VAD.
- */
+/** Type of turn detection, `semantic_vad` to turn on Semantic VAD. */
 enum class RealtimeTurnDetectionSemanticVADTypeEnum(@JsonValue val value: String) {
     SEMANTIC_VAD("semantic_vad");
 
@@ -295,22 +290,25 @@ enum class RealtimeTurnDetectionSemanticVADTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer for the user to
- * continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`,
- * `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.
+ * Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer
+ * for the user to continue speaking, `high` will respond more quickly. `auto` is the default and is
+ * equivalent to `medium`. `low`, `medium`, and `high` have max timeouts of 8s, 4s, and 2s
+ * respectively.
  */
-class RealtimeTurnDetectionSemanticVADEagernessEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeTurnDetectionSemanticVADEagernessEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeTurnDetectionSemanticVADEagernessEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -321,34 +319,37 @@ class RealtimeTurnDetectionSemanticVADEagernessEnum private constructor(
         @JvmField val AUTO = RealtimeTurnDetectionSemanticVADEagernessEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeTurnDetectionSemanticVADEagernessEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeTurnDetectionSemanticVADEagernessEnum(value)
     }
 }
 
 /**
- * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to `null` to turn off, in which
- * case the client must manually trigger model response. Server VAD means that the model will detect the start and end
- * of speech based on audio volume and respond at the end of user speech. Semantic VAD is more advanced and uses a turn
- * detection model (in conjunction with VAD) to semantically estimate whether the user has finished speaking, then
- * dynamically sets…
+ * Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to `null` to
+ * turn off, in which case the client must manually trigger model response. Server VAD means that
+ * the model will detect the start and end of speech based on audio volume and respond at the end of
+ * user speech. Semantic VAD is more advanced and uses a turn detection model (in conjunction with
+ * VAD) to semantically estimate whether the user has finished speaking, then dynamically sets…
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeTurnDetection.Unknown::class
+    defaultImpl = RealtimeTurnDetection.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeTurnDetectionServerVAD::class, name = "server_vad"),
-    JsonSubTypes.Type(value = RealtimeTurnDetectionSemanticVAD::class, name = "semantic_vad")
+    JsonSubTypes.Type(value = RealtimeTurnDetectionSemanticVAD::class, name = "semantic_vad"),
 )
 sealed interface RealtimeTurnDetection {
     /** A [RealtimeTurnDetection] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeTurnDetection {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeTurnDetection {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

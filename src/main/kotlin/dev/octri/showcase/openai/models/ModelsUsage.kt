@@ -23,7 +23,8 @@ sealed interface CompletionWindow {
         ): CompletionWindow {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CompletionWindow>> = listOf(ReportedCompletionWindow::class.java)
+            val objectTypes: List<Class<out CompletionWindow>> =
+                listOf(ReportedCompletionWindow::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -32,19 +33,25 @@ sealed interface CompletionWindow {
                 }
             }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, CompletionWindow::class.java, "no CompletionWindow branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CompletionWindow::class.java,
+                        "no CompletionWindow branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class ReportedCompletionWindow private constructor(
-    @get:JsonValue val value: String,
-) : CompletionWindow {
-    override fun equals(other: Any?): Boolean = other is ReportedCompletionWindow && value == other.value
+class ReportedCompletionWindow private constructor(@get:JsonValue val value: String) :
+    CompletionWindow {
+    override fun equals(other: Any?): Boolean =
+        other is ReportedCompletionWindow && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,6 +61,7 @@ class ReportedCompletionWindow private constructor(
         @JvmField val UNLABELED = ReportedCompletionWindow("unlabeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReportedCompletionWindow(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReportedCompletionWindow(value)
     }
 }

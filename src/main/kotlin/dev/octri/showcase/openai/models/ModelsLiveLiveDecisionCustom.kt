@@ -27,31 +27,42 @@ sealed interface LiveDecisionCustomToolCallOutputParamOutput {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionCustomToolCallOutputParamOutputItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionCustomToolCallOutputParamOutputItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionCustomToolCallOutputParamOutput::class.java,
-                    "no LiveDecisionCustomToolCallOutputParamOutput branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionCustomToolCallOutputParamOutput::class.java,
+                        "no LiveDecisionCustomToolCallOutputParamOutput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionCustomToolCallOutputParamOutput
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionCustomToolCallOutputParamOutput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionCustomToolCallOutputParamOutputItem>
     ) : LiveDecisionCustomToolCallOutputParamOutput
 
     companion object {
         fun of(value: String): LiveDecisionCustomToolCallOutputParamOutput = StringValue(value)
+
         fun of(
             value: List<LiveDecisionCustomToolCallOutputParamOutputItem>
         ): LiveDecisionCustomToolCallOutputParamOutput = ListValue(value)
@@ -62,22 +73,25 @@ sealed interface LiveDecisionCustomToolCallOutputParamOutput {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionCustomToolCallOutputParamOutputItem.Unknown::class
+    defaultImpl = LiveDecisionCustomToolCallOutputParamOutputItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionInputTextParam::class, name = "input_text"),
-    JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image")
+    JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image"),
 )
 sealed interface LiveDecisionCustomToolCallOutputParamOutputItem {
     /**
-     * A [LiveDecisionCustomToolCallOutputParamOutputItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveDecisionCustomToolCallOutputParamOutputItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionCustomToolCallOutputParamOutputItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveDecisionCustomToolCallOutputParamOutputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

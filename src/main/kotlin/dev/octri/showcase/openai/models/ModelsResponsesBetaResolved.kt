@@ -9,17 +9,18 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class BetaResolvedImageOptions(
-    /**
-     * Effective image context optimization policy.
-     */
-    @JsonProperty("context_compression") val contextCompression: BetaResolvedImageContextCompressionEnum
+    /** Effective image context optimization policy. */
+    @JsonProperty("context_compression")
+    val contextCompression: BetaResolvedImageContextCompressionEnum
 ) : SdkResource()
 
-class BetaResolvedImageContextCompressionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaResolvedImageContextCompressionEnum && value == other.value
+class BetaResolvedImageContextCompressionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaResolvedImageContextCompressionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,24 +29,19 @@ class BetaResolvedImageContextCompressionEnum private constructor(
         @JvmField val DISABLED = BetaResolvedImageContextCompressionEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaResolvedImageContextCompressionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaResolvedImageContextCompressionEnum(value)
     }
 }
 
-/**
- * The reasoning settings used for this response.
- */
+/** The reasoning settings used for this response. */
 data class BetaResolvedReasoning(
     val mode: BetaReasoningModeEnum? = null,
-    /**
-     * The reasoning effort that was requested for the model, if specified.
-     */
+    /** The reasoning effort that was requested for the model, if specified. */
     val effort: Betaeffort? = null,
     val summary: Betasummary? = null,
     val context: Betacontext? = null,
     @JsonProperty("generate_summary") val generateSummary: BetagenerateSummary? = null,
-    /**
-     * Experimental reasoning capabilities used for this response.
-     */
-    val experimental: BetaExperimentalReasoning? = null
+    /** Experimental reasoning capabilities used for this response. */
+    val experimental: BetaExperimentalReasoning? = null,
 ) : SdkResource()

@@ -8,20 +8,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class PromptCacheOptionsParam2(
-    /**
-     * Minimum lifetime for new prompt cache entries. Defaults to 30 minutes.
-     */
+    /** Minimum lifetime for new prompt cache entries. Defaults to 30 minutes. */
     val ttl: PromptCacheTtlParam? = null
 ) : SdkResource()
 
-/**
- * Minimum lifetime for prompt cache entries written during the turn.
- */
-class PromptCacheTtlParam private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Minimum lifetime for prompt cache entries written during the turn. */
+class PromptCacheTtlParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PromptCacheTtlParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -30,19 +26,19 @@ class PromptCacheTtlParam private constructor(
         @JvmField val V12H = PromptCacheTtlParam("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheTtlParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheTtlParam(value)
     }
 }
 
-data class PromptCacheOptionsResource(
-    val ttl: PromptCacheTtlResource
-) : SdkResource()
+data class PromptCacheOptionsResource(val ttl: PromptCacheTtlResource) : SdkResource()
 
-class PromptCacheTtlResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PromptCacheTtlResource && value == other.value
+class PromptCacheTtlResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PromptCacheTtlResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,6 +47,7 @@ class PromptCacheTtlResource private constructor(
         @JvmField val V12H = PromptCacheTtlResource("12h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PromptCacheTtlResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = PromptCacheTtlResource(value)
     }
 }

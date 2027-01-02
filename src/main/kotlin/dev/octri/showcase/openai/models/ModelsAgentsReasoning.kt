@@ -12,35 +12,28 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Reasoning configuration for the agent.
- */
+/** Reasoning configuration for the agent. */
 data class ReasoningParam(
-    /**
-     * The amount of reasoning effort the model should use. Omission lets the model select it.
-     */
+    /** The amount of reasoning effort the model should use. Omission lets the model select it. */
     val effort: ReasoningEffortParam? = null,
-    /**
-     * Controls whether the response includes a reasoning summary.
-     */
+    /** Controls whether the response includes a reasoning summary. */
     val summary: ReasoningSummaryParam? = null,
     /** The fields to send as null, such as `ReasoningParam::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ReasoningParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<ReasoningParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The amount of reasoning effort the model should use. Use `persistent` on supported models in V2 sessions to keep
- * working without a fixed reasoning budget. This mode does not set a deadline.
+ * The amount of reasoning effort the model should use. Use `persistent` on supported models in V2
+ * sessions to keep working without a fixed reasoning budget. This mode does not set a deadline.
  */
-class ReasoningEffortParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningEffortParam && value == other.value
+class ReasoningEffortParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningEffortParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,18 +48,18 @@ class ReasoningEffortParam private constructor(
         @JvmField val PERSISTENT = ReasoningEffortParam("persistent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningEffortParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningEffortParam(value)
     }
 }
 
-/**
- * The reasoning summary format requested from the model.
- */
-class ReasoningSummaryParam private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningSummaryParam && value == other.value
+/** The reasoning summary format requested from the model. */
+class ReasoningSummaryParam private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningSummaryParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,32 +69,29 @@ class ReasoningSummaryParam private constructor(
         @JvmField val AUTO = ReasoningSummaryParam("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningSummaryParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningSummaryParam(value)
     }
 }
 
-/**
- * The reasoning configuration used by an agent.
- */
+/** The reasoning configuration used by an agent. */
 data class ReasoningResource(
-    /**
-     * The requested reasoning effort, or `null` when the model selects its own default.
-     */
+    /** The requested reasoning effort, or `null` when the model selects its own default. */
     @get:JsonInclude val effort: ReasoningEffortResource?,
-    /**
-     * The requested reasoning summary format, or `null` when summaries are disabled.
-     */
-    @get:JsonInclude val summary: ReasoningSummaryResource?
+    /** The requested reasoning summary format, or `null` when summaries are disabled. */
+    @get:JsonInclude val summary: ReasoningSummaryResource?,
 ) : SdkResource()
 
 /**
- * The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a V2 session.
+ * The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a
+ * V2 session.
  */
-class ReasoningEffortResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningEffortResource && value == other.value
+class ReasoningEffortResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningEffortResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,18 +106,18 @@ class ReasoningEffortResource private constructor(
         @JvmField val PERSISTENT = ReasoningEffortResource("persistent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningEffortResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningEffortResource(value)
     }
 }
 
-/**
- * The reasoning summary format requested from an agent.
- */
-class ReasoningSummaryResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReasoningSummaryResource && value == other.value
+/** The reasoning summary format requested from an agent. */
+class ReasoningSummaryResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReasoningSummaryResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -137,6 +127,7 @@ class ReasoningSummaryResource private constructor(
         @JvmField val AUTO = ReasoningSummaryResource("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReasoningSummaryResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReasoningSummaryResource(value)
     }
 }

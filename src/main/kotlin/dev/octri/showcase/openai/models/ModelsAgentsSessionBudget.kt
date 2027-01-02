@@ -8,48 +8,32 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Sets the session-wide limit without changing recorded spend.
- */
+/** Sets the session-wide limit without changing recorded spend. */
 data class SessionBudgetControlParams(
-    /**
-     * Positive USD cents, or null to remove the limit.
-     */
+    /** Positive USD cents, or null to remove the limit. */
     @get:JsonInclude val limit: Long?
 ) : SdkResource()
 
-/**
- * Session-wide spending limit and best-effort consumption, including unlimited sessions.
- */
+/** Session-wide spending limit and best-effort consumption, including unlimited sessions. */
 data class SessionBudgetControlResource(
-    /**
-     * The configured positive limit in USD cents, or null when unlimited.
-     */
+    /** The configured positive limit in USD cents, or null when unlimited. */
     @get:JsonInclude val limit: Long?,
     /**
-     * Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when
-     * unavailable.
+     * Best-effort recorded spend for the session, including its subagents, floored to whole USD
+     * cents. Null when unavailable.
      */
-    @get:JsonInclude val consumed: Long?
+    @get:JsonInclude val consumed: Long?,
 ) : SdkResource()
 
-/**
- * The spending limit captured when a percentage threshold was crossed.
- */
+/** The spending limit captured when a percentage threshold was crossed. */
 data class SessionBudgetPercentageSpendControlResource(
-    /**
-     * The currency of the limit, always USD.
-     */
+    /** The currency of the limit, always USD. */
     val currency: SessionBudgetPercentageSpendControlResourceCurrencyEnum,
-    /**
-     * The positive limit in USD cents at the time of this event.
-     */
-    val limit: Long
+    /** The positive limit in USD cents at the time of this event. */
+    val limit: Long,
 ) : SdkResource()
 
-/**
- * The currency of the limit, always USD.
- */
+/** The currency of the limit, always USD. */
 enum class SessionBudgetPercentageSpendControlResourceCurrencyEnum(@JsonValue val value: String) {
     USD("usd");
 
@@ -58,7 +42,8 @@ enum class SessionBudgetPercentageSpendControlResourceCurrencyEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

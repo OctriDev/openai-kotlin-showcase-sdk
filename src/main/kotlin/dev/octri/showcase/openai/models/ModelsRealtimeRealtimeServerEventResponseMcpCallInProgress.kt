@@ -13,32 +13,21 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Returned when an MCP tool call has started and is in progress.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when an MCP tool call has started and is in progress. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventResponseMCPCallInProgress(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.mcp_call.in_progress`.
-     */
+    /** The event type, must be `response.mcp_call.in_progress`. */
     val type: RealtimeServerEventResponseMCPCallInProgressTypeEnum,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The ID of the MCP tool call item.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The ID of the MCP tool call item. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `response.mcp_call.in_progress`.
- */
+/** The event type, must be `response.mcp_call.in_progress`. */
 enum class RealtimeServerEventResponseMCPCallInProgressTypeEnum(@JsonValue val value: String) {
     RESPONSE_MCP_CALL_IN_PROGRESS("response.mcp_call.in_progress");
 
@@ -47,41 +36,29 @@ enum class RealtimeServerEventResponseMCPCallInProgressTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when a new Item is created during Response generation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when a new Item is created during Response generation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventResponseOutputItemAdded(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_item.added`.
-     */
+    /** The event type, must be `response.output_item.added`. */
     val type: RealtimeServerEventResponseOutputItemAddedTypeEnum,
-    /**
-     * The ID of the Response to which the item belongs.
-     */
+    /** The ID of the Response to which the item belongs. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The index of the output item in the Response.
-     */
+    /** The index of the output item in the Response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * A single item within a Realtime conversation.
-     */
-    val item: RealtimeConversationItem
+    /** A single item within a Realtime conversation. */
+    val item: RealtimeConversationItem,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `response.output_item.added`.
- */
+/** The event type, must be `response.output_item.added`. */
 enum class RealtimeServerEventResponseOutputItemAddedTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_ADDED("response.output_item.added");
 
@@ -90,41 +67,32 @@ enum class RealtimeServerEventResponseOutputItemAddedTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when an Item is done streaming. Also emitted when a Response is interrupted, incomplete, or cancelled.
+ * Returned when an Item is done streaming. Also emitted when a Response is interrupted, incomplete,
+ * or cancelled.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventResponseOutputItemDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_item.done`.
-     */
+    /** The event type, must be `response.output_item.done`. */
     val type: RealtimeServerEventResponseOutputItemDoneTypeEnum,
-    /**
-     * The ID of the Response to which the item belongs.
-     */
+    /** The ID of the Response to which the item belongs. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The index of the output item in the Response.
-     */
+    /** The index of the output item in the Response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * A single item within a Realtime conversation.
-     */
-    val item: RealtimeConversationItem
+    /** A single item within a Realtime conversation. */
+    val item: RealtimeConversationItem,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `response.output_item.done`.
- */
+/** The event type, must be `response.output_item.done`. */
 enum class RealtimeServerEventResponseOutputItemDoneTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_ITEM_DONE("response.output_item.done");
 
@@ -133,49 +101,33 @@ enum class RealtimeServerEventResponseOutputItemDoneTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when the text value of an "output_text" content part is updated.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when the text value of an "output_text" content part is updated. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventResponseTextDelta(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_text.delta`.
-     */
+    /** The event type, must be `response.output_text.delta`. */
     val type: RealtimeServerEventResponseTextDeltaTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The text delta.
-     */
-    val delta: String
+    /** The text delta. */
+    val delta: String,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `response.output_text.delta`.
- */
+/** The event type, must be `response.output_text.delta`. */
 enum class RealtimeServerEventResponseTextDeltaTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_DELTA("response.output_text.delta");
 
@@ -184,50 +136,36 @@ enum class RealtimeServerEventResponseTextDeltaTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when the text value of an "output_text" content part is done streaming. Also emitted when a Response is
- * interrupted, incomplete, or cancelled.
+ * Returned when the text value of an "output_text" content part is done streaming. Also emitted
+ * when a Response is interrupted, incomplete, or cancelled.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventResponseTextDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_text.done`.
-     */
+    /** The event type, must be `response.output_text.done`. */
     val type: RealtimeServerEventResponseTextDoneTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The final text content.
-     */
-    val text: String
+    /** The final text content. */
+    val text: String,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `response.output_text.done`.
- */
+/** The event type, must be `response.output_text.done`. */
 enum class RealtimeServerEventResponseTextDoneTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_TEXT_DONE("response.output_text.done");
 
@@ -236,34 +174,28 @@ enum class RealtimeServerEventResponseTextDoneTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a Session is created. Emitted automatically when a new connection is established as the first server
- * event. This event will contain the default Session configuration.
+ * Returned when a Session is created. Emitted automatically when a new connection is established as
+ * the first server event. This event will contain the default Session configuration.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventSessionCreated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `session.created`.
-     */
+    /** The event type, must be `session.created`. */
     val type: RealtimeServerEventSessionCreatedTypeEnum,
-    /**
-     * The session configuration.
-     */
-    val session: RealtimeServerEventSessionCreatedSession
+    /** The session configuration. */
+    val session: RealtimeServerEventSessionCreatedSession,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `session.created`.
- */
+/** The event type, must be `session.created`. */
 enum class RealtimeServerEventSessionCreatedTypeEnum(@JsonValue val value: String) {
     SESSION_CREATED("session.created");
 
@@ -272,57 +204,55 @@ enum class RealtimeServerEventSessionCreatedTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The session configuration.
- */
+/** The session configuration. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeServerEventSessionCreatedSession.Unknown::class
+    defaultImpl = RealtimeServerEventSessionCreatedSession.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeSessionCreateResponseGA::class, name = "realtime"),
-    JsonSubTypes.Type(value = RealtimeTranscriptionSessionCreateResponseGA::class, name = "transcription")
+    JsonSubTypes.Type(
+        value = RealtimeTranscriptionSessionCreateResponseGA::class,
+        name = "transcription",
+    ),
 )
 sealed interface RealtimeServerEventSessionCreatedSession {
-    /** A [RealtimeServerEventSessionCreatedSession] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeServerEventSessionCreatedSession {
+    /**
+     * A [RealtimeServerEventSessionCreatedSession] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeServerEventSessionCreatedSession {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Returned when a session is updated with a `session.update` event, unless there is an error.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when a session is updated with a `session.update` event, unless there is an error. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeServerEventSessionUpdated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `session.updated`.
-     */
+    /** The event type, must be `session.updated`. */
     val type: RealtimeServerEventSessionUpdatedTypeEnum,
-    /**
-     * The session configuration.
-     */
-    val session: RealtimeServerEventSessionUpdatedSession
+    /** The session configuration. */
+    val session: RealtimeServerEventSessionUpdatedSession,
 ) : SdkResource(), RealtimeServerEvent
 
-/**
- * The event type, must be `session.updated`.
- */
+/** The event type, must be `session.updated`. */
 enum class RealtimeServerEventSessionUpdatedTypeEnum(@JsonValue val value: String) {
     SESSION_UPDATED("session.updated");
 
@@ -331,59 +261,60 @@ enum class RealtimeServerEventSessionUpdatedTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The session configuration.
- */
+/** The session configuration. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeServerEventSessionUpdatedSession.Unknown::class
+    defaultImpl = RealtimeServerEventSessionUpdatedSession.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeSessionCreateResponseGA::class, name = "realtime"),
-    JsonSubTypes.Type(value = RealtimeTranscriptionSessionCreateResponseGA::class, name = "transcription")
+    JsonSubTypes.Type(
+        value = RealtimeTranscriptionSessionCreateResponseGA::class,
+        name = "transcription",
+    ),
 )
 sealed interface RealtimeServerEventSessionUpdatedSession {
-    /** A [RealtimeServerEventSessionUpdatedSession] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeServerEventSessionUpdatedSession {
+    /**
+     * A [RealtimeServerEventSessionUpdatedSession] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeServerEventSessionUpdatedSession {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Returned when a transcription session is updated with a `transcription_session.update` event, unless there is an
- * error.
+ * Returned when a transcription session is updated with a `transcription_session.update` event,
+ * unless there is an error.
  */
 data class RealtimeServerEventTranscriptionSessionUpdated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `transcription_session.updated`.
-     */
+    /** The event type, must be `transcription_session.updated`. */
     val type: RealtimeServerEventTranscriptionSessionUpdatedTypeEnum,
     /**
-     * A new Realtime transcription session configuration. When a session is created on the server via REST API, the
-     * session object also contains an ephemeral key. Default TTL for keys is 10 minutes. This property is not present
-     * when a session is updated via the WebSocket API.
+     * A new Realtime transcription session configuration. When a session is created on the server
+     * via REST API, the session object also contains an ephemeral key. Default TTL for keys is 10
+     * minutes. This property is not present when a session is updated via the WebSocket API.
      */
-    val session: RealtimeTranscriptionSessionCreateResponse
+    val session: RealtimeTranscriptionSessionCreateResponse,
 ) : SdkResource()
 
-/**
- * The event type, must be `transcription_session.updated`.
- */
+/** The event type, must be `transcription_session.updated`. */
 enum class RealtimeServerEventTranscriptionSessionUpdatedTypeEnum(@JsonValue val value: String) {
     TRANSCRIPTION_SESSION_UPDATED("transcription_session.updated");
 
@@ -392,7 +323,8 @@ enum class RealtimeServerEventTranscriptionSessionUpdatedTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

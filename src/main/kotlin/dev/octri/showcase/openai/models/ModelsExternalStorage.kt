@@ -14,11 +14,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AwsExternalStorageProviderParams(
     val type: AwsExternalStorageProviderParamsTypeEnum,
     val bucket: String,
-    @JsonProperty("role_arn") val roleArn: String
+    @JsonProperty("role_arn") val roleArn: String,
 ) : SdkResource(), CreateExternalStorageBodyProvider
 
 enum class AwsExternalStorageProviderParamsTypeEnum(@JsonValue val value: String) {
@@ -29,19 +30,21 @@ enum class AwsExternalStorageProviderParamsTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AzureExternalStorageProviderParams(
     val type: AzureExternalStorageProviderParamsTypeEnum,
     @JsonProperty("tenant_id") val tenantId: String,
     @JsonProperty("subscription_id") val subscriptionId: String,
     @JsonProperty("resource_group") val resourceGroup: String,
     @JsonProperty("account_name") val accountName: String,
-    val container: String
+    val container: String,
 ) : SdkResource(), CreateExternalStorageBodyProvider
 
 enum class AzureExternalStorageProviderParamsTypeEnum(@JsonValue val value: String) {
@@ -52,20 +55,20 @@ enum class AzureExternalStorageProviderParamsTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreatedCustomEndpointProviderResponse(
     val type: CreatedCustomEndpointProviderResponseTypeEnum,
     @JsonProperty("endpoint_url") val endpointUrl: String,
     @JsonProperty("signing_secret_hint") val signingSecretHint: String,
-    /**
-     * Signing secret returned only on creation.
-     */
-    @JsonProperty("signing_secret") val signingSecret: String
+    /** Signing secret returned only on creation. */
+    @JsonProperty("signing_secret") val signingSecret: String,
 ) : SdkResource(), ExternalStorageCreateResourceProvider
 
 enum class CreatedCustomEndpointProviderResponseTypeEnum(@JsonValue val value: String) {
@@ -76,53 +79,60 @@ enum class CreatedCustomEndpointProviderResponseTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateExternalStorageBody(
     @JsonProperty("project_id") val projectId: String,
-    val provider: CreateExternalStorageBodyProvider
+    val provider: CreateExternalStorageBodyProvider,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateExternalStorageBodyProvider.Unknown::class
+    defaultImpl = CreateExternalStorageBodyProvider.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AwsExternalStorageProviderParams::class, name = "aws"),
     JsonSubTypes.Type(value = AzureExternalStorageProviderParams::class, name = "azure"),
     JsonSubTypes.Type(value = GcpExternalStorageProviderParams::class, name = "gcp"),
     JsonSubTypes.Type(value = OciExternalStorageProviderParams::class, name = "oci"),
-    JsonSubTypes.Type(value = CustomEndpointProviderParams::class, name = "custom_endpoint")
+    JsonSubTypes.Type(value = CustomEndpointProviderParams::class, name = "custom_endpoint"),
 )
 sealed interface CreateExternalStorageBodyProvider {
-    /** A [CreateExternalStorageBodyProvider] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateExternalStorageBodyProvider {
+    /**
+     * A [CreateExternalStorageBodyProvider] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateExternalStorageBodyProvider {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomEndpointProviderParams(
     val type: CustomEndpointProviderParamsTypeEnum,
     /**
-     * The base URL for your storage endpoint. Use an absolute `` URL of up to 2,048 characters without credentials, a
-     * query string, or a fragment.
+     * The base URL for your storage endpoint. Use an absolute `` URL of up to 2,048 characters
+     * without credentials, a query string, or a fragment.
      */
     @JsonProperty("endpoint_url") val endpointUrl: String,
     /**
-     * Required for a global project. Defaults to the assigned geography for a regional project and must match it when
-     * supplied.
+     * Required for a global project. Defaults to the assigned geography for a regional project and
+     * must match it when supplied.
      */
-    val geography: String? = null
+    val geography: String? = null,
 ) : SdkResource(), CreateExternalStorageBodyProvider
 
 enum class CustomEndpointProviderParamsTypeEnum(@JsonValue val value: String) {
@@ -133,8 +143,9 @@ enum class CustomEndpointProviderParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -145,7 +156,7 @@ data class ExternalStorageCreateResource(
     val provider: ExternalStorageCreateResourceProvider,
     val geography: String,
     val status: ExternalStorageStatus,
-    @JsonProperty("created_at") val createdAt: Long
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
 enum class ExternalStorageCreateResourceObjectEnum(@JsonValue val value: String) {
@@ -156,16 +167,18 @@ enum class ExternalStorageCreateResourceObjectEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ExternalStorageStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ExternalStorageStatus && value == other.value
+class ExternalStorageStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ExternalStorageStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,7 +189,8 @@ class ExternalStorageStatus private constructor(
         @JvmField val UNHEALTHY = ExternalStorageStatus("unhealthy")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExternalStorageStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExternalStorageStatus(value)
     }
 }
 
@@ -184,30 +198,38 @@ class ExternalStorageStatus private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ExternalStorageCreateResourceProvider.Unknown::class
+    defaultImpl = ExternalStorageCreateResourceProvider.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AwsExternalStorageProviderResponse::class, name = "aws"),
     JsonSubTypes.Type(value = AzureExternalStorageProviderResponse::class, name = "azure"),
     JsonSubTypes.Type(value = GcpExternalStorageProviderResponse::class, name = "gcp"),
     JsonSubTypes.Type(value = OciExternalStorageProviderResponse::class, name = "oci"),
-    JsonSubTypes.Type(value = CreatedCustomEndpointProviderResponse::class, name = "custom_endpoint")
+    JsonSubTypes.Type(
+        value = CreatedCustomEndpointProviderResponse::class,
+        name = "custom_endpoint",
+    ),
 )
 sealed interface ExternalStorageCreateResourceProvider {
-    /** A [ExternalStorageCreateResourceProvider] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ExternalStorageCreateResourceProvider {
+    /**
+     * A [ExternalStorageCreateResourceProvider] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ExternalStorageCreateResourceProvider {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class ExternalStorageDeletedResource(
     @JsonProperty("object") val `object`: ExternalStorageDeletedResourceObjectEnum,
     val id: String,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class ExternalStorageDeletedResourceObjectEnum(@JsonValue val value: String) {
@@ -218,8 +240,9 @@ enum class ExternalStorageDeletedResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -228,7 +251,7 @@ data class ExternalStorageListResource(
     val data: List<ExternalStorageResponse>,
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class ExternalStorageListResourceObjectEnum(@JsonValue val value: String) {
@@ -239,18 +262,20 @@ enum class ExternalStorageListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GcpExternalStorageProviderParams(
     val type: GcpExternalStorageProviderParamsTypeEnum,
     val bucket: String,
     @JsonProperty("workload_identity_project_number") val workloadIdentityProjectNumber: String,
     @JsonProperty("workload_identity_pool_id") val workloadIdentityPoolId: String,
-    @JsonProperty("workload_identity_provider_id") val workloadIdentityProviderId: String
+    @JsonProperty("workload_identity_provider_id") val workloadIdentityProviderId: String,
 ) : SdkResource(), CreateExternalStorageBodyProvider
 
 enum class GcpExternalStorageProviderParamsTypeEnum(@JsonValue val value: String) {
@@ -261,17 +286,19 @@ enum class GcpExternalStorageProviderParamsTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OciExternalStorageProviderParams(
     val type: OciExternalStorageProviderParamsTypeEnum,
     @JsonProperty("tenancy_ocid") val tenancyOcid: String,
     val region: String,
-    val bucket: String
+    val bucket: String,
 ) : SdkResource(), CreateExternalStorageBodyProvider
 
 enum class OciExternalStorageProviderParamsTypeEnum(@JsonValue val value: String) {
@@ -282,7 +309,8 @@ enum class OciExternalStorageProviderParamsTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

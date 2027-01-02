@@ -9,25 +9,20 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class ProjectModelPermissionsUpdateRequest(
-    /**
-     * The model permissions mode to apply.
-     */
+    /** The model permissions mode to apply. */
     val mode: ProjectModelPermissionsUpdateRequestModeEnum,
-    /**
-     * The model IDs included in this permissions policy.
-     */
-    @JsonProperty("model_ids") val modelIds: List<String>
+    /** The model IDs included in this permissions policy. */
+    @JsonProperty("model_ids") val modelIds: List<String>,
 ) : SdkResource()
 
-/**
- * The model permissions mode to apply.
- */
-class ProjectModelPermissionsUpdateRequestModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The model permissions mode to apply. */
+class ProjectModelPermissionsUpdateRequestModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectModelPermissionsUpdateRequestModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,6 +31,7 @@ class ProjectModelPermissionsUpdateRequestModeEnum private constructor(
         @JvmField val DENY_LIST = ProjectModelPermissionsUpdateRequestModeEnum("deny_list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectModelPermissionsUpdateRequestModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectModelPermissionsUpdateRequestModeEnum(value)
     }
 }

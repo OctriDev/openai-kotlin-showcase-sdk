@@ -27,31 +27,42 @@ sealed interface LiveDecisionPredicateQuestionParamInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionPredicateQuestionParamInstructionsItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionPredicateQuestionParamInstructionsItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionPredicateQuestionParamInstructions::class.java,
-                    "no LiveDecisionPredicateQuestionParamInstructions branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionPredicateQuestionParamInstructions::class.java,
+                        "no LiveDecisionPredicateQuestionParamInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionPredicateQuestionParamInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionPredicateQuestionParamInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionPredicateQuestionParamInstructionsItem>
     ) : LiveDecisionPredicateQuestionParamInstructions
 
     companion object {
         fun of(value: String): LiveDecisionPredicateQuestionParamInstructions = StringValue(value)
+
         fun of(
             value: List<LiveDecisionPredicateQuestionParamInstructionsItem>
         ): LiveDecisionPredicateQuestionParamInstructions = ListValue(value)
@@ -62,23 +73,26 @@ sealed interface LiveDecisionPredicateQuestionParamInstructions {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionPredicateQuestionParamInstructionsItem.Unknown::class
+    defaultImpl = LiveDecisionPredicateQuestionParamInstructionsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionInputTextParam::class, name = "input_text"),
     JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json")
+    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json"),
 )
 sealed interface LiveDecisionPredicateQuestionParamInstructionsItem {
     /**
-     * A [LiveDecisionPredicateQuestionParamInstructionsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveDecisionPredicateQuestionParamInstructionsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionPredicateQuestionParamInstructionsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveDecisionPredicateQuestionParamInstructionsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

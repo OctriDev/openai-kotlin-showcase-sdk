@@ -26,29 +26,32 @@ import kotlin.reflect.KProperty1
     use = JsonTypeInfo.Id.NAME,
     property = "role",
     visible = true,
-    defaultImpl = DecisionInputMessage.Unknown::class
+    defaultImpl = DecisionInputMessage.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DecisionInputUserMessage::class, name = "user"),
     JsonSubTypes.Type(value = DecisionInputDeveloperMessage::class, name = "developer"),
     JsonSubTypes.Type(value = DecisionInputSystemMessage::class, name = "system"),
-    JsonSubTypes.Type(value = DecisionInputAssistantMessage::class, name = "assistant")
+    JsonSubTypes.Type(value = DecisionInputAssistantMessage::class, name = "assistant"),
 )
 sealed interface DecisionInputMessage : DecisionInputItem {
     /** A [DecisionInputMessage] whose `role` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionInputMessage {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionInputMessage {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("role").asText()
+        val tag: String
+            get() = raw.path("role").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputOutputText(
     val type: DecisionInputOutputTextTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), DecisionInputAssistantContentPartsItem
 
 enum class DecisionInputOutputTextTypeEnum(@JsonValue val value: String) {
@@ -59,15 +62,17 @@ enum class DecisionInputOutputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputRefusal(
     val type: DecisionInputRefusalTypeEnum,
-    val refusal: String
+    val refusal: String,
 ) : SdkResource(), DecisionInputAssistantContentPartsItem
 
 enum class DecisionInputRefusalTypeEnum(@JsonValue val value: String) {
@@ -78,22 +83,20 @@ enum class DecisionInputRefusalTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A system message containing input text.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A system message containing input text. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputSystemMessage(
     val role: DecisionInputSystemMessageRoleEnum,
-    /**
-     * A text string or an ordered list of input text parts.
-     */
+    /** A text string or an ordered list of input text parts. */
     val content: DecisionInputDeveloperContent,
-    val type: DecisionInputSystemMessageTypeEnum? = null
+    val type: DecisionInputSystemMessageTypeEnum? = null,
 ) : SdkResource(), DecisionInputMessage
 
 enum class DecisionInputSystemMessageRoleEnum(@JsonValue val value: String) {
@@ -104,8 +107,9 @@ enum class DecisionInputSystemMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -117,25 +121,22 @@ enum class DecisionInputSystemMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
- * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+ * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the
+ * request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
  */
 data class DecisionInputTextPromptCacheBreakpoint(
-    /**
-     * The breakpoint mode. Always `explicit`.
-     */
+    /** The breakpoint mode. Always `explicit`. */
     val mode: DecisionInputTextPromptCacheBreakpointModeEnum
 ) : SdkResource()
 
-/**
- * The breakpoint mode. Always `explicit`.
- */
+/** The breakpoint mode. Always `explicit`. */
 enum class DecisionInputTextPromptCacheBreakpointModeEnum(@JsonValue val value: String) {
     EXPLICIT("explicit");
 
@@ -144,26 +145,30 @@ enum class DecisionInputTextPromptCacheBreakpointModeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputText(
     val type: DecisionInputTextTypeEnum,
     val text: String,
     /**
-     * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the
+     * request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: DecisionInputTextPromptCacheBreakpoint? = null,
-    /** The fields to send as null, such as `DecisionInputText::promptCacheBreakpoint`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionInputText, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: DecisionInputTextPromptCacheBreakpoint? = null,
+    /**
+     * The fields to send as null, such as `DecisionInputText::promptCacheBreakpoint`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionInputText, Any?>> = emptySet(),
 ) : SdkResource(), DecisionInputContentPartsItem, DecisionInputToolOutputContentPartsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionInputTextTypeEnum(@JsonValue val value: String) {
@@ -174,14 +179,13 @@ enum class DecisionInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Text evidence or an ordered list of text and image parts.
- */
+/** Text evidence or an ordered list of text and image parts. */
 @JsonDeserialize(using = DecisionInputToolOutputContent.Deserializer::class)
 sealed interface DecisionInputToolOutputContent {
     /** Chooses the branch this payload is shaped like. */
@@ -192,9 +196,8 @@ sealed interface DecisionInputToolOutputContent {
         ): DecisionInputToolOutputContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out DecisionInputToolOutputContent>> = listOf(
-                DecisionInputToolOutputContentParts::class.java
-            )
+            val objectTypes: List<Class<out DecisionInputToolOutputContent>> =
+                listOf(DecisionInputToolOutputContentParts::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -203,16 +206,20 @@ sealed interface DecisionInputToolOutputContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DecisionInputToolOutputContent::class.java,
-                    "no DecisionInputToolOutputContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DecisionInputToolOutputContent::class.java,
+                        "no DecisionInputToolOutputContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DecisionInputToolOutputContent
 
     companion object {
@@ -220,43 +227,47 @@ sealed interface DecisionInputToolOutputContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class DecisionInputToolOutputContentParts @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<DecisionInputToolOutputContentPartsItem>
-) : DecisionInputToolOutputContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class DecisionInputToolOutputContentParts
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<DecisionInputToolOutputContentPartsItem>) :
+    DecisionInputToolOutputContent
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = DecisionInputToolOutputContentPartsItem.Unknown::class
+    defaultImpl = DecisionInputToolOutputContentPartsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DecisionInputText::class, name = "input_text"),
-    JsonSubTypes.Type(value = DecisionInputImage::class, name = "input_image")
+    JsonSubTypes.Type(value = DecisionInputImage::class, name = "input_image"),
 )
 sealed interface DecisionInputToolOutputContentPartsItem {
-    /** A [DecisionInputToolOutputContentPartsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionInputToolOutputContentPartsItem {
+    /**
+     * A [DecisionInputToolOutputContentPartsItem] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionInputToolOutputContentPartsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A user message containing input text, images, or JSON.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A user message containing input text, images, or JSON. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionInputUserMessage(
     val role: DecisionInputUserMessageRoleEnum,
-    /**
-     * A text string or an ordered list of text, image, and JSON parts.
-     */
+    /** A text string or an ordered list of text, image, and JSON parts. */
     val content: DecisionInputContent,
-    val type: DecisionInputUserMessageTypeEnum? = null
+    val type: DecisionInputUserMessageTypeEnum? = null,
 ) : SdkResource(), DecisionInputMessage
 
 enum class DecisionInputUserMessageRoleEnum(@JsonValue val value: String) {
@@ -267,8 +278,9 @@ enum class DecisionInputUserMessageRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -280,31 +292,31 @@ enum class DecisionInputUserMessageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * An image provided as a base64 data URL or a publicly accessible HTTP(S) URL. File IDs are not supported.
+ * An image provided as a base64 data URL or a publicly accessible HTTP(S) URL. File IDs are not
+ * supported.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionQuestionInputImage(
-    /**
-     * A base64-encoded image in a data URL or a publicly accessible HTTP(S) image URL.
-     */
+    /** A base64-encoded image in a data URL or a publicly accessible HTTP(S) image URL. */
     @JsonProperty("image_url") val imageUrl: String,
     val type: DecisionQuestionInputImageTypeEnum,
-    /**
-     * The image detail level, using the selected model's image profile. Defaults to auto.
-     */
+    /** The image detail level, using the selected model's image profile. Defaults to auto. */
     val detail: ImageDetailParam? = null,
-    /** The fields to send as null, such as `DecisionQuestionInputImage::detail`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionQuestionInputImage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `DecisionQuestionInputImage::detail`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionQuestionInputImage, Any?>> = emptySet(),
 ) : SdkResource(), DecisionQuestionInputPart {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class DecisionQuestionInputImageTypeEnum(@JsonValue val value: String) {
@@ -315,40 +327,44 @@ enum class DecisionQuestionInputImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A text, image, or JSON content part in a question instruction.
- */
+/** A text, image, or JSON content part in a question instruction. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = DecisionQuestionInputPart.Unknown::class
+    defaultImpl = DecisionQuestionInputPart.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DecisionQuestionInputText::class, name = "input_text"),
     JsonSubTypes.Type(value = DecisionQuestionInputImage::class, name = "input_image"),
-    JsonSubTypes.Type(value = DecisionInputJson::class, name = "input_json")
+    JsonSubTypes.Type(value = DecisionInputJson::class, name = "input_json"),
 )
 sealed interface DecisionQuestionInputPart {
-    /** A [DecisionQuestionInputPart] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DecisionQuestionInputPart {
+    /**
+     * A [DecisionQuestionInputPart] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DecisionQuestionInputPart {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DecisionQuestionInputText(
     val type: DecisionQuestionInputTextTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), DecisionQuestionInputPart
 
 enum class DecisionQuestionInputTextTypeEnum(@JsonValue val value: String) {
@@ -359,42 +375,49 @@ enum class DecisionQuestionInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
- * implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each
- * request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in the
- * conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint.
- * The `ttl`…
+ * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+ * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to content
+ * blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints. For cache
+ * matching, OpenAI considers up to the latest 80 breakpoints in the conversation, without a
+ * content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint. The
+ * `ttl`…
  */
 data class DecisionRequestPromptCacheOptions(
     /**
-     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
-     * `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
+     * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+     * request. Defaults to `30m`, which is currently the only supported value. The backend may
+     * retain cache entries for longer.
      */
     val ttl: DecisionRequestPromptCacheOptionsTtlEnum? = null,
     /**
-     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
-     * `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
-     * request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
-     * breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
+     * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to
+     * `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the
+     * latest three explicit breakpoints in the request. With `explicit`, OpenAI does not create an
+     * implicit breakpoint and writes up to the latest four explicit breakpoints. If there are no
+     * explicit breakpoints, the request does not use prompt caching.
      */
     val mode: DecisionRequestPromptCacheOptionsModeEnum? = null,
-    /** The fields to send as null, such as `DecisionRequestPromptCacheOptions::mode`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `DecisionRequestPromptCacheOptions::mode`. Any other null
+     * is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionRequestPromptCacheOptions, Any?>> = emptySet()
+    val clear: Set<KProperty1<DecisionRequestPromptCacheOptions, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
- * `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
+ * The minimum lifetime applied to every implicit and explicit cache breakpoint written by the
+ * request. Defaults to `30m`, which is currently the only supported value. The backend may retain
+ * cache entries for longer.
  */
 enum class DecisionRequestPromptCacheOptionsTtlEnum(@JsonValue val value: String) {
     V30M("30m");
@@ -404,23 +427,26 @@ enum class DecisionRequestPromptCacheOptionsTtlEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With `implicit`,
- * OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the request. With
- * `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit breakpoints. If
- * there are no explicit breakpoints, the request does not use prompt caching.
+ * Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to
+ * `implicit`. With `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest
+ * three explicit breakpoints in the request. With `explicit`, OpenAI does not create an implicit
+ * breakpoint and writes up to the latest four explicit breakpoints. If there are no explicit
+ * breakpoints, the request does not use prompt caching.
  */
-class DecisionRequestPromptCacheOptionsModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DecisionRequestPromptCacheOptionsModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DecisionRequestPromptCacheOptionsModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -429,62 +455,60 @@ class DecisionRequestPromptCacheOptionsModeEnum private constructor(
         @JvmField val EXPLICIT = DecisionRequestPromptCacheOptionsModeEnum("explicit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DecisionRequestPromptCacheOptionsModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DecisionRequestPromptCacheOptionsModeEnum(value)
     }
 }
 
 data class DecisionRequest(
-    /**
-     * The model to use. Only `gpt-6-luna` is supported.
-     */
+    /** The model to use. Only `gpt-6-luna` is supported. */
     val model: String,
     /**
-     * The input to evaluate for every question. Provide a text string or an ordered array of messages, function calls
-     * and outputs, or custom tool calls and outputs. Each tool output must identify a matching call by call ID.
+     * The input to evaluate for every question. Provide a text string or an ordered array of
+     * messages, function calls and outputs, or custom tool calls and outputs. Each tool output must
+     * identify a matching call by call ID.
      */
     val input: DecisionInput,
     /**
-     * Ask 1–400 questions about the input. Each question can be a predicate, choice, or score. Answers come back in the
-     * same order.
+     * Ask 1–400 questions about the input. Each question can be a predicate, choice, or score.
+     * Answers come back in the same order.
      */
     val questions: List<QuestionParam>,
     /**
-     * Opaque caller-provided end-user identifier, scoped by the verified org. Match Responses' limit; this is never the
-     * authenticated user identity.
+     * Opaque caller-provided end-user identifier, scoped by the verified org. Match Responses'
+     * limit; this is never the authenticated user identity.
      */
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
-    /**
-     * Partition prompt cache reuse by caller-provided key.
-     */
+    /** Partition prompt cache reuse by caller-provided key. */
     @JsonProperty("prompt_cache_key") val promptCacheKey: String? = null,
     /**
-     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses
-     * one implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`.
-     * Each request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80
-     * breakpoints in the conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the
-     * implicit breakpoint. The `ttl`…
+     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+     * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to
+     * content blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints.
+     * For cache matching, OpenAI considers up to the latest 80 breakpoints in the conversation,
+     * without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit
+     * breakpoint. The `ttl`…
      */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: DecisionRequestPromptCacheOptions? = null,
-    /** The fields to send as null, such as `DecisionRequest::safetyIdentifier`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<DecisionRequest, Any?>> = emptySet()
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: DecisionRequestPromptCacheOptions? = null,
+    /**
+     * The fields to send as null, such as `DecisionRequest::safetyIdentifier`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<DecisionRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class DecisionResponse(
-    /**
-     * The model used.
-     */
+    /** The model used. */
     val model: String,
     /**
-     * Answers in question order. Any question can return a refusal instead of an answer; other questions can still
-     * receive answers. A refusal has `type: "refusal"` and the question's `name`, or `null` if it was unnamed.
+     * Answers in question order. Any question can return a refusal instead of an answer; other
+     * questions can still receive answers. A refusal has `type: "refusal"` and the question's
+     * `name`, or `null` if it was unnamed.
      */
     val answers: List<AnswerResource>,
-    /**
-     * Token usage for the request.
-     */
-    val usage: ResponseUsageResource
+    /** Token usage for the request. */
+    val usage: ResponseUsageResource,
 ) : SdkResource()

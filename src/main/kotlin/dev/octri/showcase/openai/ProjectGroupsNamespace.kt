@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-     * number of group memberships returned; set `order` to choose the sort direction. Each result includes the group
-     * and project identifiers and membership details.
+     * Lists the groups that have access to a project. Use `after` to fetch the next page and
+     * `limit` to control the number of group memberships returned; set `order` to choose the sort
+     * direction. Each result includes the group and project identifiers and membership details.
      *
      * Lists the groups that have access to a project.
      */
@@ -23,7 +23,7 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroupListResource {
         return dev.octri.showcase.openai.methods.ProjectGroups.listProjectGroups(
             clientConfig,
@@ -31,14 +31,14 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-     * number of group memberships returned; set `order` to choose the sort direction. Each result includes the group
-     * and project identifiers and membership details.
+     * Lists the groups that have access to a project. Use `after` to fetch the next page and
+     * `limit` to control the number of group memberships returned; set `order` to choose the sort
+     * direction. Each result includes the group and project identifiers and membership details.
      *
      * Lists the groups that have access to a project.
      */
@@ -47,7 +47,7 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectGroup> {
         return dev.octri.showcase.openai.methods.ProjectGroups.listProjectGroupsPaginated(
             clientConfig,
@@ -55,14 +55,14 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-     * number of group memberships returned; set `order` to choose the sort direction. Each result includes the group
-     * and project identifiers and membership details.
+     * Lists the groups that have access to a project. Use `after` to fetch the next page and
+     * `limit` to control the number of group memberships returned; set `order` to choose the sort
+     * direction. Each result includes the group and project identifiers and membership details.
      *
      * Lists the groups that have access to a project.
      */
@@ -71,7 +71,7 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectGroupsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ProjectGroupListResource, ProjectGroup>> {
         return dev.octri.showcase.openai.methods.ProjectGroups.listProjectGroupsPages(
             clientConfig,
@@ -79,29 +79,35 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             limit,
             after,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Grants a group access to a project with a specified project role. Supply `group_id` and `role` to identify the
-     * group and the role to grant. The response includes the group’s project membership details.
+     * Grants a group access to a project with a specified project role. Supply `group_id` and
+     * `role` to identify the group and the role to grant. The response includes the group’s project
+     * membership details.
      *
      * Grants a group access to a project.
      */
-    suspend fun add(projectId: String, groupId: String, role: String, options: RequestOptions? = null): ProjectGroup {
+    suspend fun add(
+        projectId: String,
+        groupId: String,
+        role: String,
+        options: RequestOptions? = null,
+    ): ProjectGroup {
         return dev.octri.showcase.openai.methods.ProjectGroups.addProjectGroup(
             clientConfig,
             projectId,
             groupId,
             role,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a group’s membership details for a project. Use `group_type` to specify whether to retrieve a standard
-     * group or a tenant group; it defaults to `group` when omitted.
+     * Retrieves a group’s membership details for a project. Use `group_type` to specify whether to
+     * retrieve a standard group or a tenant group; it defaults to `group` when omitted.
      *
      * Retrieves a project's group.
      */
@@ -109,45 +115,52 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         groupId: String,
         groupType: RetrieveProjectGroupGroupType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroup {
         return dev.octri.showcase.openai.methods.ProjectGroups.retrieveProjectGroup(
             clientConfig,
             projectId,
             groupId,
             groupType,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the project membership to
-     * remove. The response confirms whether the membership was deleted.
+     * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the
+     * project membership to remove. The response confirms whether the membership was deleted.
      *
      * Revokes a group's access to a project.
      */
     suspend fun remove(
         projectId: String,
         groupId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectGroupDeletedResource {
         return dev.octri.showcase.openai.methods.ProjectGroups.removeProjectGroup(
             clientConfig,
             projectId,
             groupId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectGroupsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectGroupsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the groups that have access to a project. Use `after` to fetch the next page and `limit` to control the
-         * number of group memberships returned; set `order` to choose the sort direction. Each result includes the
-         * group and project identifiers and membership details.
+         * Lists the groups that have access to a project. Use `after` to fetch the next page and
+         * `limit` to control the number of group memberships returned; set `order` to choose the
+         * sort direction. Each result includes the group and project identifiers and membership
+         * details.
          *
          * Lists the groups that have access to a project.
          */
@@ -156,7 +169,7 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             after: String? = null,
             order: ListProjectGroupsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectGroupListResource> {
             return dev.octri.showcase.openai.methods.ProjectGroups.listProjectGroupsWithRawResponse(
                 clientConfig,
@@ -164,13 +177,14 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 after,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Grants a group access to a project with a specified project role. Supply `group_id` and `role` to identify
-         * the group and the role to grant. The response includes the group’s project membership details.
+         * Grants a group access to a project with a specified project role. Supply `group_id` and
+         * `role` to identify the group and the role to grant. The response includes the group’s
+         * project membership details.
          *
          * Grants a group access to a project.
          */
@@ -178,20 +192,20 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             groupId: String,
             role: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectGroup> {
             return dev.octri.showcase.openai.methods.ProjectGroups.addProjectGroupWithRawResponse(
                 clientConfig,
                 projectId,
                 groupId,
                 role,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a group’s membership details for a project. Use `group_type` to specify whether to retrieve a
-         * standard group or a tenant group; it defaults to `group` when omitted.
+         * Retrieves a group’s membership details for a project. Use `group_type` to specify whether
+         * to retrieve a standard group or a tenant group; it defaults to `group` when omitted.
          *
          * Retrieves a project's group.
          */
@@ -199,35 +213,36 @@ class ProjectGroupsNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             groupId: String,
             groupType: RetrieveProjectGroupGroupType? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectGroup> {
-            return dev.octri.showcase.openai.methods.ProjectGroups.retrieveProjectGroupWithRawResponse(
-                clientConfig,
-                projectId,
-                groupId,
-                groupType,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectGroups
+                .retrieveProjectGroupWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    groupId,
+                    groupType,
+                    options,
+                )
         }
 
         /**
-         * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the project membership to
-         * remove. The response confirms whether the membership was deleted.
+         * Revokes a group’s access to a project. Use `project_id` and `group_id` to identify the
+         * project membership to remove. The response confirms whether the membership was deleted.
          *
          * Revokes a group's access to a project.
          */
         suspend fun remove(
             projectId: String,
             groupId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectGroupDeletedResource> {
-            return dev.octri.showcase.openai.methods.ProjectGroups.removeProjectGroupWithRawResponse(
-                clientConfig,
-                projectId,
-                groupId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.ProjectGroups
+                .removeProjectGroupWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    groupId,
+                    options,
+                )
         }
-
     }
 }

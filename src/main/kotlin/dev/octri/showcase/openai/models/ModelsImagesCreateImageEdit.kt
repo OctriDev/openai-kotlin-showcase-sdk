@@ -16,133 +16,144 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class CreateImageEditRequest(
-    /**
-     * Supply up to 16 input images. Each must be a PNG, WebP, or JPEG file smaller than 50 MB.
-     */
+    /** Supply up to 16 input images. Each must be a PNG, WebP, or JPEG file smaller than 50 MB. */
     val image: List<ByteArray>,
     /**
-     * A text description of the desired image(s). The maximum length is 32000 characters for the GPT image models.
+     * A text description of the desired image(s). The maximum length is 32000 characters for the
+     * GPT image models.
      */
     val prompt: String,
     /**
-     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail. Specify the model
-     * explicitly.
+     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+     * Specify the model explicitly.
      */
     val model: String,
     /**
-     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported
-     * with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not
-     * support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for
-     * the selected model.
+     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when
+     * omitted. Only supported with output_format=gif. The requested size must satisfy the selected
+     * model's GIF size limits. GIF output does not support streaming, partial images, masks, or
+     * custom output compression. Requires access to the GIF preview for the selected model.
      */
     @JsonProperty("frame_count") val frameCount: FrameCount? = null,
     /**
-     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10
-     * ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
+     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output
+     * rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only
+     * supported with output_format=gif.
      */
     @JsonProperty("frame_duration_ms") val frameDurationMs: FrameDurationMs? = null,
     /**
-     * Computation spent planning the image, independently of rendering quality. Uses the image model's configured
-     * default when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning.
+     * Computation spent planning the image, independently of rendering quality. Uses the image
+     * model's configured default when omitted. For SVG output, controls the reference image,
+     * independently of the SVG author's reasoning.
      */
     val complexity: Complexity? = null,
     /**
-     * To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+     * To help preserve details, send the latest image and its edit state unchanged. Put that image
+     * first.
      */
     @JsonProperty("encrypted_edit_state") val encryptedEditState: EncryptedEditState? = null,
     /**
-     * An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be
-     * edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG
-     * file, less than 4MB, and have the same dimensions as `image`.
+     * An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where
+     * `image` should be edited. If there are multiple images provided, the mask will be applied on
+     * the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as
+     * `image`.
      */
     val mask: ByteArray? = null,
     /**
-     * A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after
-     * orientation and contain transparent pixels. Supported by GPT Image 2.5 and 2.6. Cannot be combined with `mask`.
+     * A transparent PNG overlaid on the first image to guide the edit. Must match that image's
+     * dimensions after orientation and contain transparent pixels. Supported by GPT Image 2.5 and
+     * 2.6. Cannot be combined with `mask`.
      */
     val markup: Markup? = null,
     /**
-     * Controls content filtering for GPT Image edits. Use `auto` for standard filtering or `low` for less restrictive
-     * filtering.
+     * Controls content filtering for GPT Image edits. Use `auto` for standard filtering or `low`
+     * for less restrictive filtering.
      */
     val moderation: ImageModeration? = null,
     /**
-     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as
-     * GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
+     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a
+     * supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or
+     * `webp`.
      */
     val background: CreateImageEditRequestBackgroundPresetEnum? = null,
-    /**
-     * The number of images to generate. Must be between 1 and 10.
-     */
+    /** The number of images to generate. Must be between 1 and 10. */
     val n: Long? = null,
     /**
-     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`. Sunburst and Flare also
-     * support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21`
-     * models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of
-     * 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
+     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+     * Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The
+     * deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their
+     * scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840
+     * pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
      * total. For GPT Image 2.5,…
      */
     val size: String? = null,
     /**
-     * Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
-     * base64-encoded images.
+     * Legacy response format parameter for retired image models. Unsupported for GPT image models,
+     * which always return base64-encoded images.
      */
-    @JsonProperty("response_format") val responseFormat: CreateImageEditRequestResponseFormatEnum? = null,
+    @JsonProperty("response_format")
+    val responseFormat: CreateImageEditRequestResponseFormatEnum? = null,
     /**
-     * The format in which the generated images are returned. This parameter is only supported for the GPT image models.
-     * The default value is `png`. SVG output requires a supported image model and project access.
+     * The format in which the generated images are returned. This parameter is only supported for
+     * the GPT image models. The default value is `png`. SVG output requires a supported image model
+     * and project access.
      */
     @JsonProperty("output_format") val outputFormat: ImagesApiOutputFormat? = null,
     /**
-     * Selects the author model and reasoning effort for `output_format=svg`. Supply `svg.model` when SVG model
-     * selection is enabled. Otherwise, omit this object. SVG output requires `n=1` and cannot use streaming, partial
-     * images, or output compression. Use multipart fields such as `svg[model]`.
+     * Selects the author model and reasoning effort for `output_format=svg`. Supply `svg.model`
+     * when SVG model selection is enabled. Otherwise, omit this object. SVG output requires `n=1`
+     * and cannot use streaming, partial images, or output compression. Use multipart fields such as
+     * `svg[model]`.
      */
     val svg: SvgParam? = null,
     /**
-     * The compression level (0-100%) for the generated images. This parameter is only supported for the GPT image
-     * models with the `webp` or `jpeg` output formats, and defaults to 100.
+     * The compression level (0-100%) for the generated images. This parameter is only supported for
+     * the GPT image models with the `webp` or `jpeg` output formats, and defaults to 100.
      */
     @JsonProperty("output_compression") val outputCompression: Long? = null,
     /**
-     * A stable identifier for an end user in your organization, used for safety monitoring and abuse detection. Hash a
-     * username or email address to avoid sending identifying information. A non-empty value takes precedence over the
-     * deprecated `user` parameter. If omitted, null, or empty, the API uses `user` when available. Learn more.
+     * A stable identifier for an end user in your organization, used for safety monitoring and
+     * abuse detection. Hash a username or email address to avoid sending identifying information. A
+     * non-empty value takes precedence over the deprecated `user` parameter. If omitted, null, or
+     * empty, the API uses `user` when available. Learn more.
      */
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     /**
-     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward compatibility and is
-     * used when `safety_identifier` is omitted, null, or empty. Learn more.
+     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward
+     * compatibility and is used when `safety_identifier` is omitted, null, or empty. Learn more.
      */
     val user: String? = null,
     @JsonProperty("input_fidelity") val inputFidelity: InputFidelity? = null,
     /**
-     * Edit the image in streaming mode. Defaults to `false`. See the Image generation guide for more information.
+     * Edit the image in streaming mode. Defaults to `false`. See the Image generation guide for
+     * more information.
      */
     val stream: Boolean? = null,
     @JsonProperty("partial_images") val partialImages: PartialImages? = null,
     /**
-     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare
-     * also support `xhigh` and `max`.
+     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5
+     * Sunburst and Flare also support `xhigh` and `max`.
      */
     val quality: CreateImageEditRequestQualityPresetEnum? = null,
-    /** The fields to send as null, such as `CreateImageEditRequest::frameCount`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateImageEditRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateImageEditRequest::frameCount`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateImageEditRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Computation spent planning the image, independently of rendering quality. Uses the image model's configured default
- * when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning.
+ * Computation spent planning the image, independently of rendering quality. Uses the image model's
+ * configured default when omitted. For SVG output, controls the reference image, independently of
+ * the SVG author's reasoning.
  */
-class Complexity private constructor(
-    @get:JsonValue val value: String,
-) {
+class Complexity private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is Complexity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -152,15 +163,16 @@ class Complexity private constructor(
         @JvmField val HIGH = Complexity("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = Complexity(value)
+        @JvmStatic
+        fun fromValue(value: String) = Complexity(value)
     }
 }
 
-class ImageModeration private constructor(
-    @get:JsonValue val value: String,
-) {
+class ImageModeration private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ImageModeration && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -169,16 +181,18 @@ class ImageModeration private constructor(
         @JvmField val LOW = ImageModeration("low")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageModeration(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageModeration(value)
     }
 }
 
-class CreateImageEditRequestBackgroundPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateImageEditRequestBackgroundPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateImageEditRequestBackgroundPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,20 +202,22 @@ class CreateImageEditRequestBackgroundPresetEnum private constructor(
         @JvmField val AUTO = CreateImageEditRequestBackgroundPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageEditRequestBackgroundPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageEditRequestBackgroundPresetEnum(value)
     }
 }
 
 /**
- * Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
- * base64-encoded images.
+ * Legacy response format parameter for retired image models. Unsupported for GPT image models,
+ * which always return base64-encoded images.
  */
-class CreateImageEditRequestResponseFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateImageEditRequestResponseFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateImageEditRequestResponseFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,15 +226,17 @@ class CreateImageEditRequestResponseFormatEnum private constructor(
         @JvmField val B64_JSON = CreateImageEditRequestResponseFormatEnum("b64_json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageEditRequestResponseFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageEditRequestResponseFormatEnum(value)
     }
 }
 
-class ImagesApiOutputFormat private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImagesApiOutputFormat && value == other.value
+class ImagesApiOutputFormat private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImagesApiOutputFormat && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,18 +248,20 @@ class ImagesApiOutputFormat private constructor(
         @JvmField val SVG = ImagesApiOutputFormat("svg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImagesApiOutputFormat(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImagesApiOutputFormat(value)
     }
 }
 
 /**
- * Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
+ * Legacy control for matching the style and features of input images. Omit this parameter for GPT
+ * Image 2 and later.
  */
-class InputFidelity private constructor(
-    @get:JsonValue val value: String,
-) {
+class InputFidelity private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InputFidelity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -250,15 +270,18 @@ class InputFidelity private constructor(
         @JvmField val LOW = InputFidelity("low")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InputFidelity(value)
+        @JvmStatic
+        fun fromValue(value: String) = InputFidelity(value)
     }
 }
 
-class CreateImageEditRequestQualityPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageEditRequestQualityPresetEnum && value == other.value
+class CreateImageEditRequestQualityPresetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageEditRequestQualityPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -272,149 +295,155 @@ class CreateImageEditRequestQualityPresetEnum private constructor(
         @JvmField val STANDARD = CreateImageEditRequestQualityPresetEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageEditRequestQualityPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageEditRequestQualityPresetEnum(value)
     }
 }
 
 /**
- * JSON request body for image edits. Send a `prompt` with `images` or use `previous_request_id` to continue a stored
- * edit. JSON edits support GPT image models.
+ * JSON request body for image edits. Send a `prompt` with `images` or use `previous_request_id` to
+ * continue a stored edit. JSON edits support GPT image models.
  */
 data class EditImageBodyJsonParam(
-    /**
-     * A text description of the desired image edit.
-     */
+    /** A text description of the desired image edit. */
     val prompt: String,
     /**
-     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported
-     * with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not
-     * support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for
-     * the selected model.
+     * Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when
+     * omitted. Only supported with output_format=gif. The requested size must satisfy the selected
+     * model's GIF size limits. GIF output does not support streaming, partial images, masks, or
+     * custom output compression. Requires access to the GIF preview for the selected model.
      */
     @JsonProperty("frame_count") val frameCount: FrameCount? = null,
     /**
-     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10
-     * ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
+     * Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output
+     * rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only
+     * supported with output_format=gif.
      */
     @JsonProperty("frame_duration_ms") val frameDurationMs: FrameDurationMs? = null,
     /**
-     * Computation spent planning the image, independently of rendering quality. Uses the image model's configured
-     * default when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning.
+     * Computation spent planning the image, independently of rendering quality. Uses the image
+     * model's configured default when omitted. For SVG output, controls the reference image,
+     * independently of the SVG author's reasoning.
      */
     val complexity: Complexity? = null,
     /**
-     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail. The default for a new
-     * edit is `gpt-image-2.6-sunburst`. With `previous_request_id`, the default is the model from the stored edit.
+     * Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+     * The default for a new edit is `gpt-image-2.6-sunburst`. With `previous_request_id`, the
+     * default is the model from the stored edit.
      */
     val model: String? = null,
     /**
-     * The images to edit. This field is required unless you continue a stored edit with `previous_request_id`. For a
-     * standard edit, you can provide up to 16 images as URLs, base64 data URLs, or file IDs.
+     * The images to edit. This field is required unless you continue a stored edit with
+     * `previous_request_id`. For a standard edit, you can provide up to 16 images as URLs, base64
+     * data URLs, or file IDs.
      */
     val images: List<ImageRefParam>? = null,
     /**
-     * To continue a stored edit in the same project, use the value of its `x-request-id` response header. Send a new
-     * `prompt` in a JSON request. Omit `images` to reuse the stored images. Your organization must have access to
-     * stored edits. If Zero Data Retention (ZDR) applies to your organization or project, the API ignores
-     * `previous_request_id` and requires `images`.
+     * To continue a stored edit in the same project, use the value of its `x-request-id` response
+     * header. Send a new `prompt` in a JSON request. Omit `images` to reuse the stored images. Your
+     * organization must have access to stored edits. If Zero Data Retention (ZDR) applies to your
+     * organization or project, the API ignores `previous_request_id` and requires `images`.
      */
     @JsonProperty("previous_request_id") val previousRequestId: PreviousRequestId? = null,
     /**
-     * Set `store` to `true` to save this JSON edit for use with `previous_request_id`. When stored edits are enabled,
-     * the API saves eligible first edits on `gpt-image-2.6-sunburst` and edits with `previous_request_id` by default.
-     * Set `store` to `false` to skip saving this edit. Request IDs in a sequence expire 30 days after the first saved
-     * edit. If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `store` and does not
-     * save the edit.
+     * Set `store` to `true` to save this JSON edit for use with `previous_request_id`. When stored
+     * edits are enabled, the API saves eligible first edits on `gpt-image-2.6-sunburst` and edits
+     * with `previous_request_id` by default. Set `store` to `false` to skip saving this edit.
+     * Request IDs in a sequence expire 30 days after the first saved edit. If Zero Data Retention
+     * (ZDR) applies to your organization or project, the API ignores `store` and does not save the
+     * edit.
      */
     val store: ImageEditStore? = null,
     /**
-     * To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+     * To help preserve details, send the latest image and its edit state unchanged. Put that image
+     * first.
      */
     @JsonProperty("encrypted_edit_state") val encryptedEditState: EncryptedEditState? = null,
     /**
-     * Reference an input image by either URL or uploaded file ID. Provide exactly one of `image_url` or `file_id`.
+     * Reference an input image by either URL or uploaded file ID. Provide exactly one of
+     * `image_url` or `file_id`.
      */
     val mask: ImageRefParam? = null,
     /**
-     * A transparent PNG overlaid on the first image, referenced by file ID, HTTPS URL, or base64 data URL. Must match
-     * that image's dimensions after orientation and contain transparent pixels. Supported by GPT Image 2.5 and 2.6.
-     * Cannot be combined with `mask`.
+     * A transparent PNG overlaid on the first image, referenced by file ID, HTTPS URL, or base64
+     * data URL. Must match that image's dimensions after orientation and contain transparent
+     * pixels. Supported by GPT Image 2.5 and 2.6. Cannot be combined with `mask`.
      */
     val markup: ImageRefParam? = null,
-    /**
-     * The number of edited images to generate.
-     */
+    /** The number of edited images to generate. */
     val n: Long? = null,
     /**
-     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare
-     * also support `xhigh` and `max`.
+     * Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5
+     * Sunburst and Flare also support `xhigh` and `max`.
      */
     val quality: EditImageBodyJsonParamQualityPresetEnum? = null,
     /**
-     * Legacy control for matching the style and features of input images. Omit it for GPT Image 2 and later.
+     * Legacy control for matching the style and features of input images. Omit it for GPT Image 2
+     * and later.
      */
-    @JsonProperty("input_fidelity") val inputFidelity: EditImageBodyJsonParamInputFidelityPresetEnum? = null,
+    @JsonProperty("input_fidelity")
+    val inputFidelity: EditImageBodyJsonParamInputFidelityPresetEnum? = null,
     /**
-     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`. Sunburst and Flare also
-     * support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21`
-     * models support custom sizes until their scheduled shutdown on February 10, 2027. Both edges must be multiples of
-     * 16 and at most 3840 pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
+     * Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+     * Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`. The
+     * deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes until their
+     * scheduled shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840
+     * pixels. The aspect ratio must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in
      * total. For GPT Image 2.5,…
      */
     val size: String? = null,
     /**
-     * A stable identifier for an end user in your organization, used for safety monitoring and abuse detection. Hash a
-     * username or email address to avoid sending identifying information. A non-empty value takes precedence over the
-     * deprecated `user` parameter. If omitted, null, or empty, the API uses `user` when available. Learn more.
+     * A stable identifier for an end user in your organization, used for safety monitoring and
+     * abuse detection. Hash a username or email address to avoid sending identifying information. A
+     * non-empty value takes precedence over the deprecated `user` parameter. If omitted, null, or
+     * empty, the API uses `user` when available. Learn more.
      */
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
     /**
-     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward compatibility and is
-     * used when `safety_identifier` is omitted, null, or empty. Learn more.
+     * Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward
+     * compatibility and is used when `safety_identifier` is omitted, null, or empty. Learn more.
      */
     val user: String? = null,
     /**
-     * Output image format. Supported for GPT image models. SVG output requires a supported image model and project
-     * access.
+     * Output image format. Supported for GPT image models. SVG output requires a supported image
+     * model and project access.
      */
     @JsonProperty("output_format") val outputFormat: ImagesApiOutputFormat? = null,
     /**
-     * Selects the author model and reasoning effort for `output_format=svg`. Supply `svg.model` when SVG model
-     * selection is enabled. Otherwise, omit this object. SVG output requires `n=1` and cannot use streaming, partial
-     * images, or output compression.
+     * Selects the author model and reasoning effort for `output_format=svg`. Supply `svg.model`
+     * when SVG model selection is enabled. Otherwise, omit this object. SVG output requires `n=1`
+     * and cannot use streaming, partial images, or output compression.
      */
     val svg: SvgParam? = null,
-    /**
-     * Compression level for `jpeg` or `webp` output.
-     */
+    /** Compression level for `jpeg` or `webp` output. */
     @JsonProperty("output_compression") val outputCompression: Long? = null,
-    /**
-     * Moderation level for GPT image models.
-     */
+    /** Moderation level for GPT image models. */
     val moderation: EditImageBodyJsonParamModerationPresetEnum? = null,
     /**
-     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as
-     * GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
+     * Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a
+     * supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or
+     * `webp`.
      */
     val background: EditImageBodyJsonParamBackgroundPresetEnum? = null,
-    /**
-     * Stream partial image results as events.
-     */
+    /** Stream partial image results as events. */
     val stream: Boolean? = null,
     @JsonProperty("partial_images") val partialImages: PartialImages? = null,
-    /** The fields to send as null, such as `EditImageBodyJsonParam::frameCount`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<EditImageBodyJsonParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `EditImageBodyJsonParam::frameCount`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<EditImageBodyJsonParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class EditImageBodyJsonParamQualityPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EditImageBodyJsonParamQualityPresetEnum && value == other.value
+class EditImageBodyJsonParamQualityPresetEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EditImageBodyJsonParamQualityPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -427,16 +456,18 @@ class EditImageBodyJsonParamQualityPresetEnum private constructor(
         @JvmField val AUTO = EditImageBodyJsonParamQualityPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditImageBodyJsonParamQualityPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditImageBodyJsonParamQualityPresetEnum(value)
     }
 }
 
-class EditImageBodyJsonParamInputFidelityPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditImageBodyJsonParamInputFidelityPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditImageBodyJsonParamInputFidelityPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -445,16 +476,18 @@ class EditImageBodyJsonParamInputFidelityPresetEnum private constructor(
         @JvmField val LOW = EditImageBodyJsonParamInputFidelityPresetEnum("low")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditImageBodyJsonParamInputFidelityPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditImageBodyJsonParamInputFidelityPresetEnum(value)
     }
 }
 
-class EditImageBodyJsonParamModerationPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditImageBodyJsonParamModerationPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditImageBodyJsonParamModerationPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -463,16 +496,18 @@ class EditImageBodyJsonParamModerationPresetEnum private constructor(
         @JvmField val AUTO = EditImageBodyJsonParamModerationPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditImageBodyJsonParamModerationPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditImageBodyJsonParamModerationPresetEnum(value)
     }
 }
 
-class EditImageBodyJsonParamBackgroundPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class EditImageBodyJsonParamBackgroundPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EditImageBodyJsonParamBackgroundPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -482,65 +517,47 @@ class EditImageBodyJsonParamBackgroundPresetEnum private constructor(
         @JvmField val AUTO = EditImageBodyJsonParamBackgroundPresetEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EditImageBodyJsonParamBackgroundPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EditImageBodyJsonParamBackgroundPresetEnum(value)
     }
 }
 
 typealias EncryptedEditState = String
 
-/**
- * Emitted when image editing has completed and the final image is available.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when image editing has completed and the final image is available. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageEditCompletedEvent(
-    /**
-     * The type of the event. Always `image_edit.completed`.
-     */
+    /** The type of the event. Always `image_edit.completed`. */
     val type: ImageEditCompletedEventTypeEnum,
-    /**
-     * Base64-encoded final edited image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded final edited image data, suitable for rendering as an image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The Unix timestamp when the event was created.
-     */
+    /** The Unix timestamp when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
-     */
+    /** The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`. */
     val size: String,
-    /**
-     * The quality setting for the edited image.
-     */
+    /** The quality setting for the edited image. */
     val quality: ImageEditCompletedEventQualityEnum,
-    /**
-     * The background setting for the edited image.
-     */
+    /** The background setting for the edited image. */
     val background: ImageEditCompletedEventBackgroundEnum,
-    /**
-     * The output format for the edited image.
-     */
+    /** The output format for the edited image. */
     @JsonProperty("output_format") val outputFormat: ImageEditCompletedEventOutputFormatEnum,
-    /**
-     * For the GPT image models only, the token usage information for the image generation.
-     */
+    /** For the GPT image models only, the token usage information for the image generation. */
     val usage: ImagesUsage,
     /**
-     * The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the
-     * endpoint’s default model ID.
+     * The model used to generate the image. The API may return a dated snapshot in place of the
+     * requested alias or the endpoint’s default model ID.
      */
     val model: ModelValue? = null,
     /**
-     * The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty
-     * `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null,
-     * or empty.
+     * The effective safety identifier used for safety monitoring and abuse detection. This is the
+     * non-empty `safety_identifier` from the request, or the deprecated `user` value when
+     * `safety_identifier` is omitted, null, or empty.
      */
-    @JsonProperty("safety_identifier") val safetyIdentifier: String? = null
+    @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
 ) : SdkResource(), ImageEditStreamEvent
 
-/**
- * The type of the event. Always `image_edit.completed`.
- */
+/** The type of the event. Always `image_edit.completed`. */
 enum class ImageEditCompletedEventTypeEnum(@JsonValue val value: String) {
     IMAGE_EDIT_COMPLETED("image_edit.completed");
 
@@ -549,19 +566,19 @@ enum class ImageEditCompletedEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The quality setting for the edited image.
- */
-class ImageEditCompletedEventQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageEditCompletedEventQualityEnum && value == other.value
+/** The quality setting for the edited image. */
+class ImageEditCompletedEventQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageEditCompletedEventQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -574,18 +591,18 @@ class ImageEditCompletedEventQualityEnum private constructor(
         @JvmField val AUTO = ImageEditCompletedEventQualityEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageEditCompletedEventQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageEditCompletedEventQualityEnum(value)
     }
 }
 
-/**
- * The background setting for the edited image.
- */
-class ImageEditCompletedEventBackgroundEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageEditCompletedEventBackgroundEnum && value == other.value
+/** The background setting for the edited image. */
+class ImageEditCompletedEventBackgroundEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageEditCompletedEventBackgroundEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -595,18 +612,19 @@ class ImageEditCompletedEventBackgroundEnum private constructor(
         @JvmField val AUTO = ImageEditCompletedEventBackgroundEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageEditCompletedEventBackgroundEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageEditCompletedEventBackgroundEnum(value)
     }
 }
 
-/**
- * The output format for the edited image.
- */
-class ImageEditCompletedEventOutputFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ImageEditCompletedEventOutputFormatEnum && value == other.value
+/** The output format for the edited image. */
+class ImageEditCompletedEventOutputFormatEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ImageEditCompletedEventOutputFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -616,52 +634,34 @@ class ImageEditCompletedEventOutputFormatEnum private constructor(
         @JvmField val JPEG = ImageEditCompletedEventOutputFormatEnum("jpeg")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImageEditCompletedEventOutputFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImageEditCompletedEventOutputFormatEnum(value)
     }
 }
 
-/**
- * Emitted when a partial image is available during image editing streaming.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a partial image is available during image editing streaming. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ImageEditPartialImageEvent(
-    /**
-     * The type of the event. Always `image_edit.partial_image`.
-     */
+    /** The type of the event. Always `image_edit.partial_image`. */
     val type: ImageEditPartialImageEventTypeEnum,
-    /**
-     * Base64-encoded partial image data, suitable for rendering as an image.
-     */
+    /** Base64-encoded partial image data, suitable for rendering as an image. */
     @JsonProperty("b64_json") val b64Json: String,
-    /**
-     * The Unix timestamp when the event was created.
-     */
+    /** The Unix timestamp when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
-     */
+    /** The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`. */
     val size: String,
-    /**
-     * The quality setting for the requested edited image.
-     */
+    /** The quality setting for the requested edited image. */
     val quality: ImageEditPartialImageEventQualityEnum,
-    /**
-     * The background setting for the requested edited image.
-     */
+    /** The background setting for the requested edited image. */
     val background: ImageEditPartialImageEventBackgroundEnum,
-    /**
-     * The output format for the requested edited image.
-     */
+    /** The output format for the requested edited image. */
     @JsonProperty("output_format") val outputFormat: ImageEditPartialImageEventOutputFormatEnum,
-    /**
-     * 0-based index for the partial image (streaming).
-     */
-    @JsonProperty("partial_image_index") val partialImageIndex: Long
+    /** 0-based index for the partial image (streaming). */
+    @JsonProperty("partial_image_index") val partialImageIndex: Long,
 ) : SdkResource(), ImageEditStreamEvent
 
-/**
- * The type of the event. Always `image_edit.partial_image`.
- */
+/** The type of the event. Always `image_edit.partial_image`. */
 enum class ImageEditPartialImageEventTypeEnum(@JsonValue val value: String) {
     IMAGE_EDIT_PARTIAL_IMAGE("image_edit.partial_image");
 
@@ -670,7 +670,8 @@ enum class ImageEditPartialImageEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

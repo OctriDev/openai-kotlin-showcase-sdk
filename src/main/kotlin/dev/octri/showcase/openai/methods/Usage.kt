@@ -46,9 +46,10 @@ import kotlinx.coroutines.flow.Flow
 
 object Usage {
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      */
     suspend fun usageCosts(
         clientConfig: ClientConfig,
@@ -63,7 +64,7 @@ object Usage {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicOrganizationCostsResource =
         dev.octri.showcase.openai.methods.UsageCostsOperation.usageCosts(
             clientConfig,
@@ -82,9 +83,10 @@ object Usage {
         )
 
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      */
     suspend fun usageCostsWithRawResponse(
         clientConfig: ClientConfig,
@@ -99,7 +101,7 @@ object Usage {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicOrganizationCostsResource> =
         dev.octri.showcase.openai.methods.UsageCostsOperation.usageCostsWithRawResponse(
             clientConfig,
@@ -118,9 +120,10 @@ object Usage {
         )
 
     /**
-     * Iterates through all pages: Lists organization costs in time buckets for a requested Unix-time range. Use
-     * `start_time` and optionally `end_time` to set the range, then use the available filters and grouping fields to
-     * scope or break down the costs. Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Iterates through all pages: Lists organization costs in time buckets for a requested
+     * Unix-time range. Use `start_time` and optionally `end_time` to set the range, then use the
+     * available filters and grouping fields to scope or break down the costs. Pass the response's
+     * `next_page` value as `page` to retrieve the next page.
      */
     fun usageCostsPaginated(
         clientConfig: ClientConfig,
@@ -135,7 +138,7 @@ object Usage {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PublicOrganizationCostBucketModel> =
         dev.octri.showcase.openai.methods.UsageCostsOperation.usageCostsPaginated(
             clientConfig,
@@ -154,9 +157,10 @@ object Usage {
         )
 
     /**
-     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time` and optionally
-     * `end_time` to set the range, then use the available filters and grouping fields to scope or break down the costs.
-     * Pass the response's `next_page` value as `page` to retrieve the next page.
+     * Lists organization costs in time buckets for a requested Unix-time range. Use `start_time`
+     * and optionally `end_time` to set the range, then use the available filters and grouping
+     * fields to scope or break down the costs. Pass the response's `next_page` value as `page` to
+     * retrieve the next page.
      */
     fun usageCostsPages(
         clientConfig: ClientConfig,
@@ -171,7 +175,7 @@ object Usage {
         apiSource: PublicUsageApiSource? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicOrganizationCostsResource, PublicOrganizationCostBucketModel>> =
         dev.octri.showcase.openai.methods.UsageCostsOperation.usageCostsPages(
             clientConfig,
@@ -189,9 +193,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     suspend fun usageAudioSpeeches(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -204,7 +206,7 @@ object Usage {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageAudioSpeechesOperation.usageAudioSpeeches(
             clientConfig,
@@ -221,9 +223,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     suspend fun usageAudioSpeechesWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -236,26 +236,25 @@ object Usage {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageAudioSpeechesOperation.usageAudioSpeechesWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageAudioSpeechesOperation
+            .usageAudioSpeechesWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get audio speeches usage details for the organization.
-     */
+    /** Iterates through all pages: Get audio speeches usage details for the organization. */
     fun usageAudioSpeechesPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -268,7 +267,7 @@ object Usage {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageAudioSpeechesOperation.usageAudioSpeechesPaginated(
             clientConfig,
@@ -285,9 +284,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get audio speeches usage details for the organization.
-     */
+    /** Get audio speeches usage details for the organization. */
     fun usageAudioSpeechesPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -300,7 +297,7 @@ object Usage {
         groupBy: List<UsageAudioSpeechesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageAudioSpeechesOperation.usageAudioSpeechesPages(
             clientConfig,
@@ -317,9 +314,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     suspend fun usageAudioTranscriptions(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -332,26 +327,25 @@ object Usage {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
-        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation.usageAudioTranscriptions(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation
+            .usageAudioTranscriptions(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     suspend fun usageAudioTranscriptionsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -364,26 +358,25 @@ object Usage {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation.usageAudioTranscriptionsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation
+            .usageAudioTranscriptionsWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get audio transcriptions usage details for the organization.
-     */
+    /** Iterates through all pages: Get audio transcriptions usage details for the organization. */
     fun usageAudioTranscriptionsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -396,26 +389,25 @@ object Usage {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
-        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation.usageAudioTranscriptionsPaginated(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation
+            .usageAudioTranscriptionsPaginated(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get audio transcriptions usage details for the organization.
-     */
+    /** Get audio transcriptions usage details for the organization. */
     fun usageAudioTranscriptionsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -428,26 +420,25 @@ object Usage {
         groupBy: List<UsageAudioTranscriptionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
-        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation.usageAudioTranscriptionsPages(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageAudioTranscriptionsOperation
+            .usageAudioTranscriptionsPages(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     suspend fun usageCodeInterpreterSessions(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -457,23 +448,22 @@ object Usage {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
-        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation.usageCodeInterpreterSessions(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation
+            .usageCodeInterpreterSessions(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     suspend fun usageCodeInterpreterSessionsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -483,19 +473,20 @@ object Usage {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation.usageCodeInterpreterSessionsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation
+            .usageCodeInterpreterSessionsWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Get code interpreter sessions usage details for the organization.
@@ -509,23 +500,22 @@ object Usage {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
-        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation.usageCodeInterpreterSessionsPaginated(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation
+            .usageCodeInterpreterSessionsPaginated(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get code interpreter sessions usage details for the organization.
-     */
+    /** Get code interpreter sessions usage details for the organization. */
     fun usageCodeInterpreterSessionsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -535,23 +525,22 @@ object Usage {
         groupBy: List<UsageCodeInterpreterSessionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
-        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation.usageCodeInterpreterSessionsPages(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageCodeInterpreterSessionsOperation
+            .usageCodeInterpreterSessionsPages(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     suspend fun usageCompletions(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -566,7 +555,7 @@ object Usage {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageCompletionsOperation.usageCompletions(
             clientConfig,
@@ -585,9 +574,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     suspend fun usageCompletionsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -602,7 +589,7 @@ object Usage {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
         dev.octri.showcase.openai.methods.UsageCompletionsOperation.usageCompletionsWithRawResponse(
             clientConfig,
@@ -621,9 +608,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Iterates through all pages: Get completions usage details for the organization.
-     */
+    /** Iterates through all pages: Get completions usage details for the organization. */
     fun usageCompletionsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -638,7 +623,7 @@ object Usage {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageCompletionsOperation.usageCompletionsPaginated(
             clientConfig,
@@ -657,9 +642,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get completions usage details for the organization.
-     */
+    /** Get completions usage details for the organization. */
     fun usageCompletionsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -674,7 +657,7 @@ object Usage {
         groupBy: List<UsageCompletionsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageCompletionsOperation.usageCompletionsPages(
             clientConfig,
@@ -693,9 +676,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     suspend fun usageEmbeddings(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -708,7 +689,7 @@ object Usage {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageEmbeddingsOperation.usageEmbeddings(
             clientConfig,
@@ -725,9 +706,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     suspend fun usageEmbeddingsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -740,7 +719,7 @@ object Usage {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
         dev.octri.showcase.openai.methods.UsageEmbeddingsOperation.usageEmbeddingsWithRawResponse(
             clientConfig,
@@ -757,9 +736,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Iterates through all pages: Get embeddings usage details for the organization.
-     */
+    /** Iterates through all pages: Get embeddings usage details for the organization. */
     fun usageEmbeddingsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -772,7 +749,7 @@ object Usage {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageEmbeddingsOperation.usageEmbeddingsPaginated(
             clientConfig,
@@ -789,9 +766,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get embeddings usage details for the organization.
-     */
+    /** Get embeddings usage details for the organization. */
     fun usageEmbeddingsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -804,7 +779,7 @@ object Usage {
         groupBy: List<UsageEmbeddingsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageEmbeddingsOperation.usageEmbeddingsPages(
             clientConfig,
@@ -821,9 +796,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     suspend fun usageFileSearchCalls(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -836,7 +809,7 @@ object Usage {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation.usageFileSearchCalls(
             clientConfig,
@@ -853,9 +826,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     suspend fun usageFileSearchCallsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -868,26 +839,25 @@ object Usage {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation.usageFileSearchCallsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            vectorStoreIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation
+            .usageFileSearchCallsWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                vectorStoreIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get file search calls usage details for the organization.
-     */
+    /** Iterates through all pages: Get file search calls usage details for the organization. */
     fun usageFileSearchCallsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -900,26 +870,25 @@ object Usage {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
-        dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation.usageFileSearchCallsPaginated(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            vectorStoreIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation
+            .usageFileSearchCallsPaginated(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                vectorStoreIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Get file search calls usage details for the organization.
-     */
+    /** Get file search calls usage details for the organization. */
     fun usageFileSearchCallsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -932,7 +901,7 @@ object Usage {
         groupBy: List<UsageFileSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageFileSearchCallsOperation.usageFileSearchCallsPages(
             clientConfig,
@@ -950,9 +919,9 @@ object Usage {
         )
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      */
     suspend fun usageImages(
         clientConfig: ClientConfig,
@@ -968,7 +937,7 @@ object Usage {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageImagesOperation.usageImages(
             clientConfig,
@@ -988,9 +957,9 @@ object Usage {
         )
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      */
     suspend fun usageImagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1006,7 +975,7 @@ object Usage {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
         dev.octri.showcase.openai.methods.UsageImagesOperation.usageImagesWithRawResponse(
             clientConfig,
@@ -1026,9 +995,10 @@ object Usage {
         )
 
     /**
-     * Iterates through all pages: Lists image usage for an organization in time buckets. Use `start_time` and
-     * `end_time` to set the query range, and apply source, size, project, user, API key, or model filters as needed.
-     * Use the `next_page` value to retrieve another page when `has_more` is true.
+     * Iterates through all pages: Lists image usage for an organization in time buckets. Use
+     * `start_time` and `end_time` to set the query range, and apply source, size, project, user,
+     * API key, or model filters as needed. Use the `next_page` value to retrieve another page when
+     * `has_more` is true.
      */
     fun usageImagesPaginated(
         clientConfig: ClientConfig,
@@ -1044,7 +1014,7 @@ object Usage {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageImagesOperation.usageImagesPaginated(
             clientConfig,
@@ -1064,9 +1034,9 @@ object Usage {
         )
 
     /**
-     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set the query range,
-     * and apply source, size, project, user, API key, or model filters as needed. Use the `next_page` value to retrieve
-     * another page when `has_more` is true.
+     * Lists image usage for an organization in time buckets. Use `start_time` and `end_time` to set
+     * the query range, and apply source, size, project, user, API key, or model filters as needed.
+     * Use the `next_page` value to retrieve another page when `has_more` is true.
      */
     fun usageImagesPages(
         clientConfig: ClientConfig,
@@ -1082,7 +1052,7 @@ object Usage {
         groupBy: List<UsageImagesGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageImagesOperation.usageImagesPages(
             clientConfig,
@@ -1101,9 +1071,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     suspend fun usageModerations(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1116,7 +1084,7 @@ object Usage {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageModerationsOperation.usageModerations(
             clientConfig,
@@ -1133,9 +1101,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     suspend fun usageModerationsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1148,7 +1114,7 @@ object Usage {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
         dev.octri.showcase.openai.methods.UsageModerationsOperation.usageModerationsWithRawResponse(
             clientConfig,
@@ -1165,9 +1131,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Iterates through all pages: Get moderations usage details for the organization.
-     */
+    /** Iterates through all pages: Get moderations usage details for the organization. */
     fun usageModerationsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1180,7 +1144,7 @@ object Usage {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageModerationsOperation.usageModerationsPaginated(
             clientConfig,
@@ -1197,9 +1161,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get moderations usage details for the organization.
-     */
+    /** Get moderations usage details for the organization. */
     fun usageModerationsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1212,7 +1174,7 @@ object Usage {
         groupBy: List<UsageModerationsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageModerationsOperation.usageModerationsPages(
             clientConfig,
@@ -1229,9 +1191,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     suspend fun usageVectorStores(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1241,7 +1201,7 @@ object Usage {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageVectorStoresOperation.usageVectorStores(
             clientConfig,
@@ -1255,9 +1215,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     suspend fun usageVectorStoresWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1267,23 +1225,22 @@ object Usage {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageVectorStoresOperation.usageVectorStoresWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageVectorStoresOperation
+            .usageVectorStoresWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get vector stores usage details for the organization.
-     */
+    /** Iterates through all pages: Get vector stores usage details for the organization. */
     fun usageVectorStoresPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1293,7 +1250,7 @@ object Usage {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageVectorStoresOperation.usageVectorStoresPaginated(
             clientConfig,
@@ -1307,9 +1264,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get vector stores usage details for the organization.
-     */
+    /** Get vector stores usage details for the organization. */
     fun usageVectorStoresPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1319,7 +1274,7 @@ object Usage {
         groupBy: List<UsageVectorStoresGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageVectorStoresOperation.usageVectorStoresPages(
             clientConfig,
@@ -1333,9 +1288,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     suspend fun usageWebSearchCalls(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1349,7 +1302,7 @@ object Usage {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsageResponse =
         dev.octri.showcase.openai.methods.UsageWebSearchCallsOperation.usageWebSearchCalls(
             clientConfig,
@@ -1367,9 +1320,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     suspend fun usageWebSearchCallsWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1383,27 +1334,26 @@ object Usage {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsageResponse> =
-        dev.octri.showcase.openai.methods.UsageWebSearchCallsOperation.usageWebSearchCallsWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            projectIds,
-            userIds,
-            apiKeyIds,
-            models,
-            contextLevels,
-            groupBy,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageWebSearchCallsOperation
+            .usageWebSearchCallsWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                projectIds,
+                userIds,
+                apiKeyIds,
+                models,
+                contextLevels,
+                groupBy,
+                limit,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get web search calls usage details for the organization.
-     */
+    /** Iterates through all pages: Get web search calls usage details for the organization. */
     fun usageWebSearchCallsPaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1417,7 +1367,7 @@ object Usage {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UsageTimeBucket> =
         dev.octri.showcase.openai.methods.UsageWebSearchCallsOperation.usageWebSearchCallsPaginated(
             clientConfig,
@@ -1435,9 +1385,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get web search calls usage details for the organization.
-     */
+    /** Get web search calls usage details for the organization. */
     fun usageWebSearchCallsPages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1451,7 +1399,7 @@ object Usage {
         groupBy: List<UsageWebSearchCallsGroupBy>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<UsageResponse, UsageTimeBucket>> =
         dev.octri.showcase.openai.methods.UsageWebSearchCallsOperation.usageWebSearchCallsPages(
             clientConfig,
@@ -1469,9 +1417,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     suspend fun decisionsUsage(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1485,7 +1431,7 @@ object Usage {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicDecisionsUsageResponseResource =
         dev.octri.showcase.openai.methods.UsageDecisionsUsageOperation.decisionsUsage(
             clientConfig,
@@ -1503,9 +1449,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     suspend fun decisionsUsageWithRawResponse(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1519,27 +1463,26 @@ object Usage {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicDecisionsUsageResponseResource> =
-        dev.octri.showcase.openai.methods.UsageDecisionsUsageOperation.decisionsUsageWithRawResponse(
-            clientConfig,
-            startTime,
-            endTime,
-            bucketWidth,
-            limit,
-            page,
-            projectIds,
-            groupBy,
-            userIds,
-            apiKeyIds,
-            models,
-            batch,
-            options,
-        )
+        dev.octri.showcase.openai.methods.UsageDecisionsUsageOperation
+            .decisionsUsageWithRawResponse(
+                clientConfig,
+                startTime,
+                endTime,
+                bucketWidth,
+                limit,
+                page,
+                projectIds,
+                groupBy,
+                userIds,
+                apiKeyIds,
+                models,
+                batch,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Get Decisions API usage details for the organization.
-     */
+    /** Iterates through all pages: Get Decisions API usage details for the organization. */
     fun decisionsUsagePaginated(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1553,7 +1496,7 @@ object Usage {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DecisionsUsageBucket> =
         dev.octri.showcase.openai.methods.UsageDecisionsUsageOperation.decisionsUsagePaginated(
             clientConfig,
@@ -1571,9 +1514,7 @@ object Usage {
             options,
         )
 
-    /**
-     * Get Decisions API usage details for the organization.
-     */
+    /** Get Decisions API usage details for the organization. */
     fun decisionsUsagePages(
         clientConfig: ClientConfig,
         startTime: Long,
@@ -1587,7 +1528,7 @@ object Usage {
         apiKeyIds: List<String>? = null,
         models: List<String>? = null,
         batch: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>> =
         dev.octri.showcase.openai.methods.UsageDecisionsUsageOperation.decisionsUsagePages(
             clientConfig,

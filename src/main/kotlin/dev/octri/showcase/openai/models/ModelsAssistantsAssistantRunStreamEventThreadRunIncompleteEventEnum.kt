@@ -19,18 +19,18 @@ enum class RunStreamEventThreadRunIncompleteEventEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStreamEventThreadRunFailed(
     val event: RunStreamEventThreadRunFailedEventEnum,
-    /**
-     * Represents an execution run on a thread.
-     */
-    val data: RunObject
+    /** Represents an execution run on a thread. */
+    val data: RunObject,
 ) : SdkResource(), RunStreamEvent
 
 enum class RunStreamEventThreadRunFailedEventEnum(@JsonValue val value: String) {
@@ -41,18 +41,18 @@ enum class RunStreamEventThreadRunFailedEventEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStreamEventThreadRunCancelling(
     val event: RunStreamEventThreadRunCancellingEventEnum,
-    /**
-     * Represents an execution run on a thread.
-     */
-    val data: RunObject
+    /** Represents an execution run on a thread. */
+    val data: RunObject,
 ) : SdkResource(), RunStreamEvent
 
 enum class RunStreamEventThreadRunCancellingEventEnum(@JsonValue val value: String) {
@@ -63,18 +63,18 @@ enum class RunStreamEventThreadRunCancellingEventEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStreamEventThreadRunCancelled(
     val event: RunStreamEventThreadRunCancelledEventEnum,
-    /**
-     * Represents an execution run on a thread.
-     */
-    val data: RunObject
+    /** Represents an execution run on a thread. */
+    val data: RunObject,
 ) : SdkResource(), RunStreamEvent
 
 enum class RunStreamEventThreadRunCancelledEventEnum(@JsonValue val value: String) {
@@ -85,18 +85,18 @@ enum class RunStreamEventThreadRunCancelledEventEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RunStreamEventThreadRunExpired(
     val event: RunStreamEventThreadRunExpiredEventEnum,
-    /**
-     * Represents an execution run on a thread.
-     */
-    val data: RunObject
+    /** Represents an execution run on a thread. */
+    val data: RunObject,
 ) : SdkResource(), RunStreamEvent
 
 enum class RunStreamEventThreadRunExpiredEventEnum(@JsonValue val value: String) {
@@ -107,8 +107,9 @@ enum class RunStreamEventThreadRunExpiredEventEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -116,31 +117,44 @@ enum class RunStreamEventThreadRunExpiredEventEnum(@JsonValue val value: String)
 @JsonSubTypes(
     JsonSubTypes.Type(value = RunStreamEventThreadRunCreated::class, name = "thread.run.created"),
     JsonSubTypes.Type(value = RunStreamEventThreadRunQueued::class, name = "thread.run.queued"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunInProgress::class, name = "thread.run.in_progress"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunRequiresAction::class, name = "thread.run.requires_action"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunCompleted::class, name = "thread.run.completed"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunIncomplete::class, name = "thread.run.incomplete"),
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunInProgress::class,
+        name = "thread.run.in_progress",
+    ),
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunRequiresAction::class,
+        name = "thread.run.requires_action",
+    ),
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunCompleted::class,
+        name = "thread.run.completed",
+    ),
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunIncomplete::class,
+        name = "thread.run.incomplete",
+    ),
     JsonSubTypes.Type(value = RunStreamEventThreadRunFailed::class, name = "thread.run.failed"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunCancelling::class, name = "thread.run.cancelling"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunCancelled::class, name = "thread.run.cancelled"),
-    JsonSubTypes.Type(value = RunStreamEventThreadRunExpired::class, name = "thread.run.expired")
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunCancelling::class,
+        name = "thread.run.cancelling",
+    ),
+    JsonSubTypes.Type(
+        value = RunStreamEventThreadRunCancelled::class,
+        name = "thread.run.cancelled",
+    ),
+    JsonSubTypes.Type(value = RunStreamEventThreadRunExpired::class, name = "thread.run.expired"),
 )
 sealed interface RunStreamEvent : AssistantStreamEvent
 
-/**
- * Occurs when a new thread is created.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Occurs when a new thread is created. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThreadStreamEvent(
     val event: ThreadStreamEventEventEnum,
-    /**
-     * Represents a thread that contains messages.
-     */
+    /** Represents a thread that contains messages. */
     val data: ThreadObject,
-    /**
-     * Whether to enable input audio transcription.
-     */
-    val enabled: Boolean? = null
+    /** Whether to enable input audio transcription. */
+    val enabled: Boolean? = null,
 ) : SdkResource(), AssistantStreamEvent
 
 enum class ThreadStreamEventEventEnum(@JsonValue val value: String) {
@@ -151,7 +165,8 @@ enum class ThreadStreamEventEventEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -16,74 +16,74 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Use a JSON schema for structured output or text to return to plain text.
- */
+/** Use a JSON schema for structured output or text to return to plain text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseConfigurationUpdateItemParamTextFormat.Unknown::class
+    defaultImpl = BetaResponseConfigurationUpdateItemParamTextFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseFormatText::class, name = "text"),
-    JsonSubTypes.Type(value = BetaTextResponseFormatJsonSchema::class, name = "json_schema")
+    JsonSubTypes.Type(value = BetaTextResponseFormatJsonSchema::class, name = "json_schema"),
 )
 sealed interface BetaResponseConfigurationUpdateItemParamTextFormat {
     /**
-     * A [BetaResponseConfigurationUpdateItemParamTextFormat] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BetaResponseConfigurationUpdateItemParamTextFormat] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseConfigurationUpdateItemParamTextFormat {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaResponseConfigurationUpdateItemParamTextFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Use a JSON schema for structured output or text to return to plain text.
- */
+/** Use a JSON schema for structured output or text to return to plain text. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseConfigurationUpdateTextFormat.Unknown::class
+    defaultImpl = BetaResponseConfigurationUpdateTextFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseFormatText::class, name = "text"),
-    JsonSubTypes.Type(value = BetaTextResponseFormatJsonSchema::class, name = "json_schema")
+    JsonSubTypes.Type(value = BetaTextResponseFormatJsonSchema::class, name = "json_schema"),
 )
 sealed interface BetaResponseConfigurationUpdateTextFormat {
-    /** A [BetaResponseConfigurationUpdateTextFormat] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseConfigurationUpdateTextFormat {
+    /**
+     * A [BetaResponseConfigurationUpdateTextFormat] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseConfigurationUpdateTextFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Default response format. Used to generate text responses.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Default response format. Used to generate text responses. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseFormatText(
-    /**
-     * The type of response format being defined. Always `text`.
-     */
+    /** The type of response format being defined. Always `text`. */
     val type: BetaResponseFormatTextTypeEnum
-) : SdkResource(),
-BetaTextResponseFormatConfiguration,
-BetaResponseConfigurationUpdateItemParamTextFormat,
-BetaResponseConfigurationUpdateTextFormat
+) :
+    SdkResource(),
+    BetaTextResponseFormatConfiguration,
+    BetaResponseConfigurationUpdateItemParamTextFormat,
+    BetaResponseConfigurationUpdateTextFormat
 
-/**
- * The type of response format being defined. Always `text`.
- */
+/** The type of response format being defined. Always `text`. */
 enum class BetaResponseFormatTextTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -92,48 +92,51 @@ enum class BetaResponseFormatTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * JSON Schema response format. Used to generate structured JSON responses. Learn more about Structured Outputs.
+ * JSON Schema response format. Used to generate structured JSON responses. Learn more about
+ * Structured Outputs.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTextResponseFormatJsonSchema(
-    /**
-     * The type of response format being defined. Always `json_schema`.
-     */
+    /** The type of response format being defined. Always `json_schema`. */
     val type: BetaTextResponseFormatJsonSchemaTypeEnum,
     /**
-     * The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length
-     * of 64.
+     * The name of the response format. Must be a-z, A-Z, 0-9, or contain underscores and dashes,
+     * with a maximum length of 64.
      */
     val name: String,
     /**
-     * The schema for the response format, described as a JSON Schema object. Learn how to build JSON schemas here.
+     * The schema for the response format, described as a JSON Schema object. Learn how to build
+     * JSON schemas here.
      */
     val schema: BetaResponseFormatJsonSchemaSchema,
     /**
-     * A description of what the response format is for, used by the model to determine how to respond in the format.
+     * A description of what the response format is for, used by the model to determine how to
+     * respond in the format.
      */
     val description: String? = null,
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaTextResponseFormatJsonSchema::strict`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaTextResponseFormatJsonSchema, Any?>> = emptySet()
-) : SdkResource(),
-BetaTextResponseFormatConfiguration,
-BetaResponseConfigurationUpdateItemParamTextFormat,
-BetaResponseConfigurationUpdateTextFormat {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaTextResponseFormatJsonSchema::strict`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaTextResponseFormatJsonSchema, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaTextResponseFormatConfiguration,
+    BetaResponseConfigurationUpdateItemParamTextFormat,
+    BetaResponseConfigurationUpdateTextFormat {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of response format being defined. Always `json_schema`.
- */
+/** The type of response format being defined. Always `json_schema`. */
 enum class BetaTextResponseFormatJsonSchemaTypeEnum(@JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -142,7 +145,8 @@ enum class BetaTextResponseFormatJsonSchemaTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

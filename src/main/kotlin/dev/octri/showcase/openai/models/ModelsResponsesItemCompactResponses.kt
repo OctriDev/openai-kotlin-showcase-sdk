@@ -11,10 +11,13 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * An item representing a message, tool call, tool output, reasoning, or other response element.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = ItemField.Unknown::class)
+/** An item representing a message, tool call, tool output, reasoning, or other response element. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ItemField.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = Message::class, name = "message"),
     JsonSubTypes.Type(value = Program::class, name = "program"),
@@ -42,15 +45,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
     JsonSubTypes.Type(value = MCPToolCall::class, name = "mcp_call"),
     JsonSubTypes.Type(value = CustomToolCall::class, name = "custom_tool_call"),
     JsonSubTypes.Type(value = CustomToolCallOutput::class, name = "custom_tool_call_output"),
-    JsonSubTypes.Type(value = ResponseConfigurationUpdate::class, name = "configuration_update")
+    JsonSubTypes.Type(value = ResponseConfigurationUpdate::class, name = "configuration_update"),
 )
 sealed interface ItemField {
     /** A [ItemField] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ItemField {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ItemField {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

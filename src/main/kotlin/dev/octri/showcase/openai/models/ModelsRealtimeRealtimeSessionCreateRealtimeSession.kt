@@ -21,81 +21,70 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Ephemeral key returned by the API.
- */
+/** Ephemeral key returned by the API. */
 data class RealtimeSessionCreateRequestClientSecret(
     /**
-     * Ephemeral key usable in client environments to authenticate connections to the Realtime API. Use this in
-     * client-side environments rather than a standard API token, which should only be used server-side.
+     * Ephemeral key usable in client environments to authenticate connections to the Realtime API.
+     * Use this in client-side environments rather than a standard API token, which should only be
+     * used server-side.
      */
     val value: String,
-    /**
-     * Timestamp for when the token expires. Currently, all tokens expire after one minute.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long
+    /** Timestamp for when the token expires. Currently, all tokens expire after one minute. */
+    @JsonProperty("expires_at") val expiresAt: Long,
 ) : SdkResource()
 
 /**
- * Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input
- * audio transcription is not native to the model, since the model consumes audio directly. Transcription runs
- * asynchronously and should be treated as rough guidance rather than the representation understood by the model.
+ * Configuration for input audio transcription, defaults to off and can be set to `null` to turn off
+ * once on. Input audio transcription is not native to the model, since the model consumes audio
+ * directly. Transcription runs asynchronously and should be treated as rough guidance rather than
+ * the representation understood by the model.
  */
 data class RealtimeSessionCreateRequestInputAudioTranscription(
-    /**
-     * The model to use for transcription.
-     */
+    /** The model to use for transcription. */
     val model: String? = null
 ) : SdkResource()
 
 /**
- * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the
- * start and end of speech based on audio volume and respond at the end of user speech.
+ * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the
+ * model will detect the start and end of speech based on audio volume and respond at the end of
+ * user speech.
  */
 data class RealtimeSessionCreateRequestTurnDetection(
-    /**
-     * Type of turn detection, only `server_vad` is currently supported.
-     */
+    /** Type of turn detection, only `server_vad` is currently supported. */
     val type: String? = null,
     /**
-     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio to
-     * activate the model, and thus might perform better in noisy environments.
+     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+     * require louder audio to activate the model, and thus might perform better in noisy
+     * environments.
      */
     val threshold: Double? = null,
     /**
-     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+     * 300ms.
      */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-     * will respond more quickly, but may jump in on short pauses from the user.
+     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter
+     * values the model will respond more quickly, but may jump in on short pauses from the user.
      */
-    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
 ) : SdkResource()
 
 data class RealtimeSessionCreateRequestToolsItem(
-    /**
-     * The type of the tool, i.e. `function`.
-     */
+    /** The type of the tool, i.e. `function`. */
     val type: RealtimeSessionCreateRequestToolsItemTypeEnum? = null,
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String? = null,
     /**
-     * The description of the function, including guidance on when and how to call it, and guidance about what to tell
-     * the user when calling (if anything).
+     * The description of the function, including guidance on when and how to call it, and guidance
+     * about what to tell the user when calling (if anything).
      */
     val description: String? = null,
-    /**
-     * Parameters of the function in JSON Schema.
-     */
-    val parameters: Map<String, Any>? = null
+    /** Parameters of the function in JSON Schema. */
+    val parameters: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The type of the tool, i.e. `function`.
- */
+/** The type of the tool, i.e. `function`. */
 enum class RealtimeSessionCreateRequestToolsItemTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -104,8 +93,9 @@ enum class RealtimeSessionCreateRequestToolsItemTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -113,107 +103,107 @@ enum class RealtimeSessionCreateRequestToolsItemTypeEnum(@JsonValue val value: S
  * A new Realtime session configuration, with an ephemeral key. Default TTL for keys is one minute.
  */
 data class RealtimeSessionCreateRequest(
-    /**
-     * Ephemeral key returned by the API.
-     */
+    /** Ephemeral key returned by the API. */
     @JsonProperty("client_secret") val clientSecret: RealtimeSessionCreateRequestClientSecret,
     /**
      * The set of modalities the model can respond with. To disable audio, set this to \["text"\].
      */
     val modalities: List<RealtimeSessionCreateRequestModalitiesItemEnum>? = null,
     /**
-     * The default system instructions (i.e. system message) prepended to model calls. This field allows the client to
-     * guide the model on desired responses. The model can be instructed on response content and format, (e.g. "be
-     * extremely succinct", "act friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
-     * quickly", "inject emotion into your voice", "laugh frequently"). The instructions are not guaranteed to be
-     * followed by the model, but they provide…
+     * The default system instructions (i.e. system message) prepended to model calls. This field
+     * allows the client to guide the model on desired responses. The model can be instructed on
+     * response content and format, (e.g. "be extremely succinct", "act friendly", "here are
+     * examples of good responses") and on audio behavior (e.g. "talk quickly", "inject emotion into
+     * your voice", "laugh frequently"). The instructions are not guaranteed to be followed by the
+     * model, but they provide…
      */
     val instructions: String? = null,
     /**
-     * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`, `echo`,
-     * `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom voice object with an `id`, for
-     * example `{ "id": "voice_1234" }`. Voice cannot be changed during the session once the model has responded with
-     * audio at least once. Custom voices must be created from audio samples. Voices created from text prompts are
-     * supported only in Live.
+     * The voice the model uses to respond. Supported built-in voices are `alloy`, `ash`, `ballad`,
+     * `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a
+     * custom voice object with an `id`, for example `{ "id": "voice_1234" }`. Voice cannot be
+     * changed during the session once the model has responded with audio at least once. Custom
+     * voices must be created from audio samples. Voices created from text prompts are supported
+     * only in Live.
      */
     val voice: VoiceIdsOrCustomVoice? = null,
-    /**
-     * The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
-     */
+    /** The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. */
     @JsonProperty("input_audio_format") val inputAudioFormat: String? = null,
-    /**
-     * The format of output audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
-     */
+    /** The format of output audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`. */
     @JsonProperty("output_audio_format") val outputAudioFormat: String? = null,
     /**
-     * Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input
-     * audio transcription is not native to the model, since the model consumes audio directly. Transcription runs
-     * asynchronously and should be treated as rough guidance rather than the representation understood by the model.
+     * Configuration for input audio transcription, defaults to off and can be set to `null` to turn
+     * off once on. Input audio transcription is not native to the model, since the model consumes
+     * audio directly. Transcription runs asynchronously and should be treated as rough guidance
+     * rather than the representation understood by the model.
      */
     @JsonProperty("input_audio_transcription")
     val inputAudioTranscription: RealtimeSessionCreateRequestInputAudioTranscription? = null,
     /**
-     * The speed of the model's spoken response. 1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the maximum
-     * speed. This value can only be changed in between model turns, not while a response is in progress.
+     * The speed of the model's spoken response. 1.0 is the default speed. 0.25 is the minimum
+     * speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not
+     * while a response is in progress.
      */
     val speed: Double? = null,
     /**
-     * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a session, the
-     * configuration cannot be modified. `auto` will create a trace for the session with default values for the workflow
-     * name, group id, and metadata.
+     * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled
+     * for a session, the configuration cannot be modified. `auto` will create a trace for the
+     * session with default values for the workflow name, group id, and metadata.
      */
     val tracing: RealtimeSessionCreateRequestTracing? = null,
     /**
-     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect
-     * the start and end of speech based on audio volume and respond at the end of user speech.
+     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the
+     * model will detect the start and end of speech based on audio volume and respond at the end of
+     * user speech.
      */
-    @JsonProperty("turn_detection") val turnDetection: RealtimeSessionCreateRequestTurnDetection? = null,
-    /**
-     * Tools (functions) available to the model.
-     */
+    @JsonProperty("turn_detection")
+    val turnDetection: RealtimeSessionCreateRequestTurnDetection? = null,
+    /** Tools (functions) available to the model. */
     val tools: List<RealtimeSessionCreateRequestToolsItem>? = null,
     /**
      * How the model chooses tools. Options are `auto`, `none`, `required`, or specify a function.
      */
     @JsonProperty("tool_choice") val toolChoice: String? = null,
-    /**
-     * Sampling temperature for the model, limited to \[0.6, 1.2\]. Defaults to 0.8.
-     */
+    /** Sampling temperature for the model, limited to \[0.6, 1.2\]. Defaults to 0.8. */
     val temperature: Double? = null,
     /**
-     * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide an integer
-     * between 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens for a given model. Defaults
-     * to `inf`.
+     * Maximum number of output tokens for a single assistant response, inclusive of tool calls.
+     * Provide an integer between 1 and 4096 to limit output tokens, or `inf` for the maximum
+     * available tokens for a given model. Defaults to `inf`.
      */
     @JsonProperty("max_response_output_tokens")
     val maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens? = null,
     /**
-     * When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated,
-     * meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with
-     * 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs. Clients can
-     * configure truncation behavior to truncate with a lower max token limit, which is an effective way to control
-     * token usage and cost. Truncation…
+     * When the number of tokens in a conversation exceeds the model's input token limit, the
+     * conversation be truncated, meaning messages (starting from the oldest) will not be included
+     * in the model's context. A 32k context model with 4,096 max output tokens can only include
+     * 28,224 tokens in the context before truncation occurs. Clients can configure truncation
+     * behavior to truncate with a lower max token limit, which is an effective way to control token
+     * usage and cost. Truncation…
      */
     val truncation: RealtimeTruncation? = null,
     /**
-     * Reference to a prompt template and its variables. This field is deprecated in favor of prompts in application
-     * code. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+     * Reference to a prompt template and its variables. This field is deprecated in favor of
+     * prompts in application code. OpenAI scheduled the shutdown of saved prompts for November
+     * 30, 2026.
      */
     val prompt: Prompt? = null,
-    /** The fields to send as null, such as `RealtimeSessionCreateRequest::prompt`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RealtimeSessionCreateRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `RealtimeSessionCreateRequest::prompt`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RealtimeSessionCreateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class RealtimeSessionCreateRequestModalitiesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeSessionCreateRequestModalitiesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeSessionCreateRequestModalitiesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -222,13 +212,15 @@ class RealtimeSessionCreateRequestModalitiesItemEnum private constructor(
         @JvmField val AUDIO = RealtimeSessionCreateRequestModalitiesItemEnum("audio")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeSessionCreateRequestModalitiesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeSessionCreateRequestModalitiesItemEnum(value)
     }
 }
 
 /**
- * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide an integer between
- * 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens for a given model. Defaults to `inf`.
+ * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide
+ * an integer between 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens
+ * for a given model. Defaults to `inf`.
  */
 @JsonDeserialize(using = RealtimeSessionCreateRequestMaxResponseOutputTokens.Deserializer::class)
 sealed interface RealtimeSessionCreateRequestMaxResponseOutputTokens {
@@ -241,48 +233,61 @@ sealed interface RealtimeSessionCreateRequestMaxResponseOutputTokens {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateRequestMaxResponseOutputTokens::class.java,
-                    "no RealtimeSessionCreateRequestMaxResponseOutputTokens branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateRequestMaxResponseOutputTokens::class.java,
+                        "no RealtimeSessionCreateRequestMaxResponseOutputTokens branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : RealtimeSessionCreateRequestMaxResponseOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        RealtimeSessionCreateRequestMaxResponseOutputTokens
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateRequestMaxResponseOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RealtimeSessionCreateRequestMaxResponseOutputTokens
 
     companion object {
         fun of(value: Long): RealtimeSessionCreateRequestMaxResponseOutputTokens = LongValue(value)
-        fun of(value: String): RealtimeSessionCreateRequestMaxResponseOutputTokens = StringValue(value)
+
+        fun of(value: String): RealtimeSessionCreateRequestMaxResponseOutputTokens =
+            StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeSessionCreateRequestTracingTracingConfiguration(
     /**
-     * The name of the workflow to attach to this trace. This is used to name the trace in the traces dashboard.
+     * The name of the workflow to attach to this trace. This is used to name the trace in the
+     * traces dashboard.
      */
     @JsonProperty("workflow_name") val workflowName: String? = null,
     /**
-     * The group id to attach to this trace to enable filtering and grouping in the traces dashboard.
+     * The group id to attach to this trace to enable filtering and grouping in the traces
+     * dashboard.
      */
     @JsonProperty("group_id") val groupId: String? = null,
     /**
      * The arbitrary metadata to attach to this trace to enable filtering in the traces dashboard.
      */
-    val metadata: Map<String, Any>? = null
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), RealtimeSessionCreateRequestTracing
 
 /**
- * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a session, the
- * configuration cannot be modified. `auto` will create a trace for the session with default values for the workflow
- * name, group id, and metadata.
+ * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a
+ * session, the configuration cannot be modified. `auto` will create a trace for the session with
+ * default values for the workflow name, group id, and metadata.
  */
 @JsonDeserialize(using = RealtimeSessionCreateRequestTracing.Deserializer::class)
 sealed interface RealtimeSessionCreateRequestTracing {
@@ -294,9 +299,8 @@ sealed interface RealtimeSessionCreateRequestTracing {
         ): RealtimeSessionCreateRequestTracing {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RealtimeSessionCreateRequestTracing>> = listOf(
-                RealtimeSessionCreateRequestTracingTracingConfiguration::class.java
-            )
+            val objectTypes: List<Class<out RealtimeSessionCreateRequestTracing>> =
+                listOf(RealtimeSessionCreateRequestTracingTracingConfiguration::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -305,16 +309,20 @@ sealed interface RealtimeSessionCreateRequestTracing {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateRequestTracing::class.java,
-                    "no RealtimeSessionCreateRequestTracing branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateRequestTracing::class.java,
+                        "no RealtimeSessionCreateRequestTracing branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateRequestTracing
 
     companion object {
@@ -322,109 +330,88 @@ sealed interface RealtimeSessionCreateRequestTracing {
     }
 }
 
-/**
- * Configuration for input audio noise reduction.
- */
+/** Configuration for input audio noise reduction. */
 data class RealtimeSessionCreateResponseAudioInputNoiseReduction(
     /**
-     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
-     * far-field microphones such as laptop or conference room microphones.
+     * Type of noise reduction. `near_field` is for close-talking microphones such as headphones,
+     * `far_field` is for far-field microphones such as laptop or conference room microphones.
      */
     val type: NoiseReductionType? = null
 ) : SdkResource()
 
-/**
- * Configuration for turn detection.
- */
+/** Configuration for turn detection. */
 data class RealtimeSessionCreateResponseAudioInputTurnDetection(
-    /**
-     * Type of turn detection, only `server_vad` is currently supported.
-     */
+    /** Type of turn detection, only `server_vad` is currently supported. */
     val type: String? = null,
     val threshold: Double? = null,
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
-    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
 ) : SdkResource()
 
 data class RealtimeSessionCreateResponseAudioInput(
     val format: RealtimeAudioFormats? = null,
-    /**
-     * Configuration for input audio transcription.
-     */
+    /** Configuration for input audio transcription. */
     val transcription: AudioTranscriptionResponse? = null,
-    /**
-     * Configuration for input audio noise reduction.
-     */
-    @JsonProperty("noise_reduction") val noiseReduction: RealtimeSessionCreateResponseAudioInputNoiseReduction? = null,
-    /**
-     * Configuration for turn detection.
-     */
-    @JsonProperty("turn_detection") val turnDetection: RealtimeSessionCreateResponseAudioInputTurnDetection? = null
+    /** Configuration for input audio noise reduction. */
+    @JsonProperty("noise_reduction")
+    val noiseReduction: RealtimeSessionCreateResponseAudioInputNoiseReduction? = null,
+    /** Configuration for turn detection. */
+    @JsonProperty("turn_detection")
+    val turnDetection: RealtimeSessionCreateResponseAudioInputTurnDetection? = null,
 ) : SdkResource()
 
 data class RealtimeSessionCreateResponseAudioOutput(
     val format: RealtimeAudioFormats? = null,
     val voice: VoiceIdsShared? = null,
-    val speed: Double? = null
+    val speed: Double? = null,
 ) : SdkResource()
 
-/**
- * Configuration for input and output audio for the session.
- */
+/** Configuration for input and output audio for the session. */
 data class RealtimeSessionCreateResponseAudio(
     val input: RealtimeSessionCreateResponseAudioInput? = null,
-    val output: RealtimeSessionCreateResponseAudioOutput? = null
+    val output: RealtimeSessionCreateResponseAudioOutput? = null,
 ) : SdkResource()
 
 /**
- * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the
- * start and end of speech based on audio volume and respond at the end of user speech.
+ * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the
+ * model will detect the start and end of speech based on audio volume and respond at the end of
+ * user speech.
  */
 data class RealtimeSessionCreateResponseTurnDetection(
-    /**
-     * Type of turn detection, only `server_vad` is currently supported.
-     */
+    /** Type of turn detection, only `server_vad` is currently supported. */
     val type: String? = null,
     /**
-     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will require louder audio to
-     * activate the model, and thus might perform better in noisy environments.
+     * Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A higher threshold will
+     * require louder audio to activate the model, and thus might perform better in noisy
+     * environments.
      */
     val threshold: Double? = null,
     /**
-     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to 300ms.
+     * Amount of audio to include before the VAD detected speech (in milliseconds). Defaults to
+     * 300ms.
      */
     @JsonProperty("prefix_padding_ms") val prefixPaddingMs: Long? = null,
     /**
-     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter values the model
-     * will respond more quickly, but may jump in on short pauses from the user.
+     * Duration of silence to detect speech stop (in milliseconds). Defaults to 500ms. With shorter
+     * values the model will respond more quickly, but may jump in on short pauses from the user.
      */
-    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null
+    @JsonProperty("silence_duration_ms") val silenceDurationMs: Long? = null,
 ) : SdkResource()
 
-/**
- * A Realtime session configuration object.
- */
+/** A Realtime session configuration object. */
 data class RealtimeSessionCreateResponse(
-    /**
-     * Unique identifier for the session that looks like `sess_1234567890abcdef`.
-     */
+    /** Unique identifier for the session that looks like `sess_1234567890abcdef`. */
     val id: String? = null,
-    /**
-     * The object type. Always `realtime.session`.
-     */
+    /** The object type. Always `realtime.session`. */
     @JsonProperty("object") val `object`: String? = null,
-    /**
-     * Expiration timestamp for the session, in seconds since epoch.
-     */
+    /** Expiration timestamp for the session, in seconds since epoch. */
     @JsonProperty("expires_at") val expiresAt: Long? = null,
     /**
-     * Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`: Include logprobs for
-     * input audio transcription.
+     * Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`:
+     * Include logprobs for input audio transcription.
      */
     val include: List<RealtimeSessionCreateResponseIncludeItemEnum>? = null,
-    /**
-     * The Realtime model used for this session.
-     */
+    /** The Realtime model used for this session. */
     val model: String? = null,
     /**
      * The set of modalities the model can respond with. To disable audio, set this to \["text"\].
@@ -432,70 +419,72 @@ data class RealtimeSessionCreateResponse(
     @JsonProperty("output_modalities")
     val outputModalities: List<RealtimeSessionCreateResponseOutputModalitiesItemEnum>? = null,
     /**
-     * The default system instructions (i.e. system message) prepended to model calls. This field allows the client to
-     * guide the model on desired responses. The model can be instructed on response content and format, (e.g. "be
-     * extremely succinct", "act friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
-     * quickly", "inject emotion into your voice", "laugh frequently"). The instructions are not guaranteed to be
-     * followed by the model, but they provide…
+     * The default system instructions (i.e. system message) prepended to model calls. This field
+     * allows the client to guide the model on desired responses. The model can be instructed on
+     * response content and format, (e.g. "be extremely succinct", "act friendly", "here are
+     * examples of good responses") and on audio behavior (e.g. "talk quickly", "inject emotion into
+     * your voice", "laugh frequently"). The instructions are not guaranteed to be followed by the
+     * model, but they provide…
      */
     val instructions: String? = null,
-    /**
-     * Configuration for input and output audio for the session.
-     */
+    /** Configuration for input and output audio for the session. */
     val audio: RealtimeSessionCreateResponseAudio? = null,
     /**
-     * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a session, the
-     * configuration cannot be modified. `auto` will create a trace for the session with default values for the workflow
-     * name, group id, and metadata.
+     * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled
+     * for a session, the configuration cannot be modified. `auto` will create a trace for the
+     * session with default values for the workflow name, group id, and metadata.
      */
     val tracing: RealtimeSessionCreateResponseTracing? = null,
     /**
-     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect
-     * the start and end of speech based on audio volume and respond at the end of user speech.
+     * Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the
+     * model will detect the start and end of speech based on audio volume and respond at the end of
+     * user speech.
      */
-    @JsonProperty("turn_detection") val turnDetection: RealtimeSessionCreateResponseTurnDetection? = null,
-    /**
-     * Tools (functions) available to the model.
-     */
+    @JsonProperty("turn_detection")
+    val turnDetection: RealtimeSessionCreateResponseTurnDetection? = null,
+    /** Tools (functions) available to the model. */
     val tools: List<RealtimeFunctionTool>? = null,
     /**
      * How the model chooses tools. Options are `auto`, `none`, `required`, or specify a function.
      */
     @JsonProperty("tool_choice") val toolChoice: String? = null,
     /**
-     * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide an integer
-     * between 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens for a given model. Defaults
-     * to `inf`.
+     * Maximum number of output tokens for a single assistant response, inclusive of tool calls.
+     * Provide an integer between 1 and 4096 to limit output tokens, or `inf` for the maximum
+     * available tokens for a given model. Defaults to `inf`.
      */
-    @JsonProperty("max_output_tokens") val maxOutputTokens: RealtimeSessionCreateResponseMaxOutputTokens? = null
+    @JsonProperty("max_output_tokens")
+    val maxOutputTokens: RealtimeSessionCreateResponseMaxOutputTokens? = null,
 ) : SdkResource()
 
-class RealtimeSessionCreateResponseIncludeItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeSessionCreateResponseIncludeItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeSessionCreateResponseIncludeItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ITEM_INPUT_AUDIO_TRANSCRIPTION_LOGPROBS = RealtimeSessionCreateResponseIncludeItemEnum(
-            "item.input_audio_transcription.logprobs"
-        )
+        val ITEM_INPUT_AUDIO_TRANSCRIPTION_LOGPROBS =
+            RealtimeSessionCreateResponseIncludeItemEnum("item.input_audio_transcription.logprobs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeSessionCreateResponseIncludeItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeSessionCreateResponseIncludeItemEnum(value)
     }
 }
 
-class RealtimeSessionCreateResponseOutputModalitiesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeSessionCreateResponseOutputModalitiesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeSessionCreateResponseOutputModalitiesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -504,13 +493,15 @@ class RealtimeSessionCreateResponseOutputModalitiesItemEnum private constructor(
         @JvmField val AUDIO = RealtimeSessionCreateResponseOutputModalitiesItemEnum("audio")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeSessionCreateResponseOutputModalitiesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeSessionCreateResponseOutputModalitiesItemEnum(value)
     }
 }
 
 /**
- * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide an integer between
- * 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens for a given model. Defaults to `inf`.
+ * Maximum number of output tokens for a single assistant response, inclusive of tool calls. Provide
+ * an integer between 1 and 4096 to limit output tokens, or `inf` for the maximum available tokens
+ * for a given model. Defaults to `inf`.
  */
 @JsonDeserialize(using = RealtimeSessionCreateResponseMaxOutputTokens.Deserializer::class)
 sealed interface RealtimeSessionCreateResponseMaxOutputTokens {
@@ -523,48 +514,60 @@ sealed interface RealtimeSessionCreateResponseMaxOutputTokens {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateResponseMaxOutputTokens::class.java,
-                    "no RealtimeSessionCreateResponseMaxOutputTokens branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateResponseMaxOutputTokens::class.java,
+                        "no RealtimeSessionCreateResponseMaxOutputTokens branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : RealtimeSessionCreateResponseMaxOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        RealtimeSessionCreateResponseMaxOutputTokens
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateResponseMaxOutputTokens
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RealtimeSessionCreateResponseMaxOutputTokens
 
     companion object {
         fun of(value: Long): RealtimeSessionCreateResponseMaxOutputTokens = LongValue(value)
+
         fun of(value: String): RealtimeSessionCreateResponseMaxOutputTokens = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeSessionCreateResponseTracingTracingConfiguration(
     /**
-     * The name of the workflow to attach to this trace. This is used to name the trace in the traces dashboard.
+     * The name of the workflow to attach to this trace. This is used to name the trace in the
+     * traces dashboard.
      */
     @JsonProperty("workflow_name") val workflowName: String? = null,
     /**
-     * The group id to attach to this trace to enable filtering and grouping in the traces dashboard.
+     * The group id to attach to this trace to enable filtering and grouping in the traces
+     * dashboard.
      */
     @JsonProperty("group_id") val groupId: String? = null,
     /**
      * The arbitrary metadata to attach to this trace to enable filtering in the traces dashboard.
      */
-    val metadata: Map<String, Any>? = null
+    val metadata: Map<String, Any>? = null,
 ) : SdkResource(), RealtimeSessionCreateResponseTracing
 
 /**
- * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a session, the
- * configuration cannot be modified. `auto` will create a trace for the session with default values for the workflow
- * name, group id, and metadata.
+ * Configuration options for tracing. Set to null to disable tracing. Once tracing is enabled for a
+ * session, the configuration cannot be modified. `auto` will create a trace for the session with
+ * default values for the workflow name, group id, and metadata.
  */
 @JsonDeserialize(using = RealtimeSessionCreateResponseTracing.Deserializer::class)
 sealed interface RealtimeSessionCreateResponseTracing {
@@ -576,9 +579,8 @@ sealed interface RealtimeSessionCreateResponseTracing {
         ): RealtimeSessionCreateResponseTracing {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out RealtimeSessionCreateResponseTracing>> = listOf(
-                RealtimeSessionCreateResponseTracingTracingConfiguration::class.java
-            )
+            val objectTypes: List<Class<out RealtimeSessionCreateResponseTracing>> =
+                listOf(RealtimeSessionCreateResponseTracingTracingConfiguration::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -587,16 +589,20 @@ sealed interface RealtimeSessionCreateResponseTracing {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeSessionCreateResponseTracing::class.java,
-                    "no RealtimeSessionCreateResponseTracing branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeSessionCreateResponseTracing::class.java,
+                        "no RealtimeSessionCreateResponseTracing branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RealtimeSessionCreateResponseTracing
 
     companion object {

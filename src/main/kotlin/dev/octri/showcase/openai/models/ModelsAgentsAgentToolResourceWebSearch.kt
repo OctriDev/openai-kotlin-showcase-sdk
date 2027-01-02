@@ -12,36 +12,23 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Web search.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Web search. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentToolResourceWebSearch(
-    /**
-     * The type of the object. Always `web_search`.
-     */
+    /** The type of the object. Always `web_search`. */
     val type: AgentToolResourceWebSearchTypeEnum,
-    /**
-     * The source used for web search results.
-     */
+    /** The source used for web search results. */
     val mode: WebSearchModeResource,
-    /**
-     * The amount of search context made available to the model. Defaults to `medium`.
-     */
+    /** The amount of search context made available to the model. Defaults to `medium`. */
     @JsonProperty("context_size") val contextSize: WebSearchContextSizeResource,
-    /**
-     * Allowed search domains, or `null` when the search is unrestricted.
-     */
+    /** Allowed search domains, or `null` when the search is unrestricted. */
     @get:JsonInclude @JsonProperty("allowed_domains") val allowedDomains: List<String>?,
-    /**
-     * Approximate location used to localize search results, if provided.
-     */
-    @get:JsonInclude val location: WebSearchLocationResource?
+    /** Approximate location used to localize search results, if provided. */
+    @get:JsonInclude val location: WebSearchLocationResource?,
 ) : SdkResource(), AgentToolResource
 
-/**
- * The type of the object. Always `web_search`.
- */
+/** The type of the object. Always `web_search`. */
 enum class AgentToolResourceWebSearchTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -50,19 +37,19 @@ enum class AgentToolResourceWebSearchTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The source used for web search results.
- */
-class WebSearchModeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebSearchModeResource && value == other.value
+/** The source used for web search results. */
+class WebSearchModeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebSearchModeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,18 +59,18 @@ class WebSearchModeResource private constructor(
         @JvmField val LIVE = WebSearchModeResource("live")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebSearchModeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebSearchModeResource(value)
     }
 }
 
-/**
- * The amount of web search context made available to the model.
- */
-class WebSearchContextSizeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebSearchContextSizeResource && value == other.value
+/** The amount of web search context made available to the model. */
+class WebSearchContextSizeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebSearchContextSizeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,48 +80,32 @@ class WebSearchContextSizeResource private constructor(
         @JvmField val HIGH = WebSearchContextSizeResource("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebSearchContextSizeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebSearchContextSizeResource(value)
     }
 }
 
-/**
- * An assistant message produced by the agent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An assistant message produced by the agent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantMessageItemResource(
-    /**
-     * The item type. Always `message`.
-     */
+    /** The item type. Always `message`. */
     val type: AssistantMessageItemResourceTypeEnum,
-    /**
-     * The ID of the message.
-     */
+    /** The ID of the message. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The role of the message author. Always `assistant`.
-     */
+    /** The role of the message author. Always `assistant`. */
     val role: AssistantMessageItemResourceRoleEnum,
-    /**
-     * The status of the message.
-     */
+    /** The status of the message. */
     val status: OutputItemStatusResource,
-    /**
-     * The content of the message.
-     */
+    /** The content of the message. */
     val content: List<OutputTextResource>,
-    /**
-     * The phase of the assistant message.
-     */
-    @get:JsonInclude val phase: MessagePhaseResource?
+    /** The phase of the assistant message. */
+    @get:JsonInclude val phase: MessagePhaseResource?,
 ) : SdkResource(), AgentOutputItemResource
 
-/**
- * The item type. Always `message`.
- */
+/** The item type. Always `message`. */
 enum class AssistantMessageItemResourceTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -143,14 +114,13 @@ enum class AssistantMessageItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the message author. Always `assistant`.
- */
+/** The role of the message author. Always `assistant`. */
 enum class AssistantMessageItemResourceRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -159,19 +129,19 @@ enum class AssistantMessageItemResourceRoleEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of an agent output item.
- */
-class OutputItemStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OutputItemStatusResource && value == other.value
+/** The status of an agent output item. */
+class OutputItemStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OutputItemStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,18 +151,18 @@ class OutputItemStatusResource private constructor(
         @JvmField val INCOMPLETE = OutputItemStatusResource("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OutputItemStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = OutputItemStatusResource(value)
     }
 }
 
-/**
- * The phase of an assistant message.
- */
-class MessagePhaseResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessagePhaseResource && value == other.value
+/** The phase of an assistant message. */
+class MessagePhaseResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessagePhaseResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,31 +171,25 @@ class MessagePhaseResource private constructor(
         @JvmField val FINAL_ANSWER = MessagePhaseResource("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessagePhaseResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessagePhaseResource(value)
     }
 }
 
-/**
- * A credential-free history record of the emitted login request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A credential-free history record of the emitted login request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserAuthenticationRequestItemResource(
     @JsonProperty("turn_id") val turnId: String,
     @JsonProperty("request_id") val requestId: String,
     val request: BrowserAuthenticationHistoryRequestKindResource,
-    /**
-     * The stable history item ID.
-     */
+    /** The stable history item ID. */
     val id: String,
-    /**
-     * The item type. Always computer_use_approval_request.
-     */
-    val type: BrowserAuthenticationRequestItemResourceTypeEnum
+    /** The item type. Always computer_use_approval_request. */
+    val type: BrowserAuthenticationRequestItemResourceTypeEnum,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always computer_use_approval_request.
- */
+/** The item type. Always computer_use_approval_request. */
 enum class BrowserAuthenticationRequestItemResourceTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE_APPROVAL_REQUEST("computer_use_approval_request");
 
@@ -234,45 +198,31 @@ enum class BrowserAuthenticationRequestItemResourceTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A request to close a subagent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to close a subagent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CloseSubagentCallItemResource(
-    /**
-     * The item type. Always `close_subagent_call`.
-     */
+    /** The item type. Always `close_subagent_call`. */
     val type: CloseSubagentCallItemResourceTypeEnum,
-    /**
-     * The ID of the tool call item.
-     */
+    /** The ID of the tool call item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The status of the tool call.
-     */
+    /** The status of the tool call. */
     val status: FunctionCallStatusResource,
-    /**
-     * The ID of the agent requesting the close.
-     */
+    /** The ID of the agent requesting the close. */
     @JsonProperty("sender_agent_id") val senderAgentId: String,
-    /**
-     * The ID of the agent to close.
-     */
-    @JsonProperty("recipient_agent_id") val recipientAgentId: String
+    /** The ID of the agent to close. */
+    @JsonProperty("recipient_agent_id") val recipientAgentId: String,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `close_subagent_call`.
- */
+/** The item type. Always `close_subagent_call`. */
 enum class CloseSubagentCallItemResourceTypeEnum(@JsonValue val value: String) {
     CLOSE_SUBAGENT_CALL("close_subagent_call");
 
@@ -281,19 +231,19 @@ enum class CloseSubagentCallItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of a tool call.
- */
-class FunctionCallStatusResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FunctionCallStatusResource && value == other.value
+/** The status of a tool call. */
+class FunctionCallStatusResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FunctionCallStatusResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -304,56 +254,36 @@ class FunctionCallStatusResource private constructor(
         @JvmField val INCOMPLETE = FunctionCallStatusResource("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FunctionCallStatusResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = FunctionCallStatusResource(value)
     }
 }
 
-/**
- * A command execution produced by the agent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A command execution produced by the agent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CommandExecutionItemResource(
-    /**
-     * The item type. Always `command_execution`.
-     */
+    /** The item type. Always `command_execution`. */
     val type: CommandExecutionItemResourceTypeEnum,
-    /**
-     * The ID of the command execution item.
-     */
+    /** The ID of the command execution item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The command that was executed.
-     */
+    /** The command that was executed. */
     val command: String,
-    /**
-     * The working directory used to execute the command.
-     */
+    /** The working directory used to execute the command. */
     @get:JsonInclude val cwd: String?,
-    /**
-     * The status of the command execution.
-     */
+    /** The status of the command execution. */
     val status: FunctionCallStatusResource,
-    /**
-     * The command output, if available.
-     */
+    /** The command output, if available. */
     @get:JsonInclude val output: String?,
-    /**
-     * The process exit code, if the command completed.
-     */
+    /** The process exit code, if the command completed. */
     @get:JsonInclude @JsonProperty("exit_code") val exitCode: Long?,
-    /**
-     * The command duration in milliseconds.
-     */
-    @get:JsonInclude @JsonProperty("duration_ms") val durationMs: Long?
+    /** The command duration in milliseconds. */
+    @get:JsonInclude @JsonProperty("duration_ms") val durationMs: Long?,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `command_execution`.
- */
+/** The item type. Always `command_execution`. */
 enum class CommandExecutionItemResourceTypeEnum(@JsonValue val value: String) {
     COMMAND_EXECUTION("command_execution");
 
@@ -362,46 +292,34 @@ enum class CommandExecutionItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * One execution of the platform-provided computer-use capability.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** One execution of the platform-provided computer-use capability. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseCallItemResource(
-    /**
-     * The item type. Always `computer_use_call`.
-     */
+    /** The item type. Always `computer_use_call`. */
     val type: ComputerUseCallItemResourceTypeEnum,
-    /**
-     * The ID of the activity item.
-     */
+    /** The ID of the activity item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * A model-generated description of the activity, when available.
-     */
+    /** A model-generated description of the activity, when available. */
     @get:JsonInclude val title: String?,
-    /**
-     * The execution status of the activity.
-     */
+    /** The execution status of the activity. */
     val status: FunctionCallStatusResource,
     /**
-     * The last screenshot emitted by the model. Null when screenshot inclusion is disabled or the call emitted no
-     * screenshot.
+     * The last screenshot emitted by the model. Null when screenshot inclusion is disabled or the
+     * call emitted no screenshot.
      */
-    @get:JsonInclude val output: ComputerScreenshotResource?
+    @get:JsonInclude val output: ComputerScreenshotResource?,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `computer_use_call`.
- */
+/** The item type. Always `computer_use_call`. */
 enum class ComputerUseCallItemResourceTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE_CALL("computer_use_call");
 
@@ -410,53 +328,35 @@ enum class ComputerUseCallItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A request to spawn a subagent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to spawn a subagent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateSubagentCallItemResource(
-    /**
-     * The item type. Always `create_subagent_call`.
-     */
+    /** The item type. Always `create_subagent_call`. */
     val type: CreateSubagentCallItemResourceTypeEnum,
-    /**
-     * The ID of the tool call item.
-     */
+    /** The ID of the tool call item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The status of the tool call.
-     */
+    /** The status of the tool call. */
     val status: FunctionCallStatusResource,
-    /**
-     * The ID of the agent that requested the subagent.
-     */
+    /** The ID of the agent that requested the subagent. */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * The task given to the spawned agent.
-     */
+    /** The task given to the spawned agent. */
     val content: List<AgentContentResource>,
-    /**
-     * The model requested for the spawned agent.
-     */
+    /** The model requested for the spawned agent. */
     @get:JsonInclude val model: String?,
-    /**
-     * The reasoning effort requested for the spawned agent.
-     */
-    @get:JsonInclude @JsonProperty("reasoning_effort") val reasoningEffort: String?
+    /** The reasoning effort requested for the spawned agent. */
+    @get:JsonInclude @JsonProperty("reasoning_effort") val reasoningEffort: String?,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `create_subagent_call`.
- */
+/** The item type. Always `create_subagent_call`. */
 enum class CreateSubagentCallItemResourceTypeEnum(@JsonValue val value: String) {
     CREATE_SUBAGENT_CALL("create_subagent_call");
 
@@ -465,29 +365,23 @@ enum class CreateSubagentCallItemResourceTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Encrypted content exchanged between agents.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Encrypted content exchanged between agents. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EncryptedContentResource(
-    /**
-     * The content type. Always `encrypted_content`.
-     */
+    /** The content type. Always `encrypted_content`. */
     val type: EncryptedContentResourceTypeEnum,
-    /**
-     * The encrypted content payload.
-     */
-    @JsonProperty("encrypted_content") val encryptedContent: String
+    /** The encrypted content payload. */
+    @JsonProperty("encrypted_content") val encryptedContent: String,
 ) : SdkResource(), AgentContentResource
 
-/**
- * The content type. Always `encrypted_content`.
- */
+/** The content type. Always `encrypted_content`. */
 enum class EncryptedContentResourceTypeEnum(@JsonValue val value: String) {
     ENCRYPTED_CONTENT("encrypted_content");
 
@@ -496,49 +390,33 @@ enum class EncryptedContentResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function call produced by the agent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function call produced by the agent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionCallItemResource(
-    /**
-     * The item type. Always `function_call`.
-     */
+    /** The item type. Always `function_call`. */
     val type: FunctionCallItemResourceTypeEnum,
-    /**
-     * The ID of the function call item.
-     */
+    /** The ID of the function call item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The ID used to submit the function result.
-     */
+    /** The ID used to submit the function result. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The name of the function to call.
-     */
+    /** The name of the function to call. */
     val name: String,
-    /**
-     * The arguments to pass to the function.
-     */
+    /** The arguments to pass to the function. */
     @get:JsonInclude val arguments: Any?,
-    /**
-     * The status of the function call.
-     */
-    val status: FunctionCallStatusResource
+    /** The status of the function call. */
+    val status: FunctionCallStatusResource,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `function_call`.
- */
+/** The item type. Always `function_call`. */
 enum class FunctionCallItemResourceTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL("function_call");
 
@@ -547,45 +425,31 @@ enum class FunctionCallItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A request to interrupt a subagent's current turn. The subagent remains available.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A request to interrupt a subagent's current turn. The subagent remains available. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InterruptSubagentCallItemResource(
-    /**
-     * The item type. Always `interrupt_subagent_call`.
-     */
+    /** The item type. Always `interrupt_subagent_call`. */
     val type: InterruptSubagentCallItemResourceTypeEnum,
-    /**
-     * The ID of the tool call item.
-     */
+    /** The ID of the tool call item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The status of the tool call.
-     */
+    /** The status of the tool call. */
     val status: FunctionCallStatusResource,
-    /**
-     * The ID of the agent requesting the interrupt.
-     */
+    /** The ID of the agent requesting the interrupt. */
     @JsonProperty("sender_agent_id") val senderAgentId: String,
-    /**
-     * The ID of the agent to interrupt.
-     */
-    @JsonProperty("recipient_agent_id") val recipientAgentId: String
+    /** The ID of the agent to interrupt. */
+    @JsonProperty("recipient_agent_id") val recipientAgentId: String,
 ) : SdkResource(), SessionTurnItemResource, AgentOutputItemResource
 
-/**
- * The item type. Always `interrupt_subagent_call`.
- */
+/** The item type. Always `interrupt_subagent_call`. */
 enum class InterruptSubagentCallItemResourceTypeEnum(@JsonValue val value: String) {
     INTERRUPT_SUBAGENT_CALL("interrupt_subagent_call");
 
@@ -594,7 +458,8 @@ enum class InterruptSubagentCallItemResourceTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

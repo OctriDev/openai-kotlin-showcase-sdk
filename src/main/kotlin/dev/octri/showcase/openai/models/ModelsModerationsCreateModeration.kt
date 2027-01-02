@@ -19,11 +19,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateCSAMModerationResponse(
     val id: String,
     val model: CreateCSAMModerationResponseModelEnum,
-    val results: List<CSAMModerationResult>
+    val results: List<CSAMModerationResult>,
 ) : SdkResource(), CreateModerationResponseValue
 
 enum class CreateCSAMModerationResponseModelEnum(@JsonValue val value: String) {
@@ -34,27 +35,28 @@ enum class CreateCSAMModerationResponseModelEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateModerationRequest(
     /**
-     * Input (or inputs) to classify. Can be a single string, an array of strings, or an array of multi-modal input
-     * objects similar to other models.
+     * Input (or inputs) to classify. Can be a single string, an array of strings, or an array of
+     * multi-modal input objects similar to other models.
      */
     val input: CreateModerationRequestInput,
     /**
      * Use `omni-moderation-latest` for text and image moderation. Approved organizations can use
      * `omni-moderation-csam-latest` with a single `image_url` input.
      */
-    val model: String? = null
+    val model: String? = null,
 ) : SdkResource()
 
 /**
- * Input (or inputs) to classify. Can be a single string, an array of strings, or an array of multi-modal input objects
- * similar to other models.
+ * Input (or inputs) to classify. Can be a single string, an array of strings, or an array of
+ * multi-modal input objects similar to other models.
  */
 @JsonDeserialize(using = CreateModerationRequestInput.Deserializer::class)
 sealed interface CreateModerationRequestInput {
@@ -68,70 +70,74 @@ sealed interface CreateModerationRequestInput {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> CreateModerationRequestInputItemListValue(
-                    mapper.convertValue(node, object : TypeReference<List<CreateModerationRequestInputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateModerationRequestInput::class.java,
-                    "no CreateModerationRequestInput branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    CreateModerationRequestInputItemListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<CreateModerationRequestInputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateModerationRequestInput::class.java,
+                        "no CreateModerationRequestInput branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateModerationRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : CreateModerationRequestInput
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class CreateModerationRequestInputItemListValue(
         @get:JsonValue val value: List<CreateModerationRequestInputItem>
     ) : CreateModerationRequestInput
 
     companion object {
         fun of(value: String): CreateModerationRequestInput = StringValue(value)
+
         fun of(value: List<String>): CreateModerationRequestInput = ListValue(value)
+
         @JvmName("ofCreateModerationRequestInputItemListValue")
-        fun of(
-            value: List<CreateModerationRequestInputItem>
-        ): CreateModerationRequestInput = CreateModerationRequestInputItemListValue(value)
+        fun of(value: List<CreateModerationRequestInputItem>): CreateModerationRequestInput =
+            CreateModerationRequestInputItemListValue(value)
     }
 }
 
-/**
- * Contains either an image URL or a data URL for a base64 encoded image.
- */
+/** Contains either an image URL or a data URL for a base64 encoded image. */
 data class CreateModerationRequestInputItemImageUrlImageUrl(
-    /**
-     * Either a URL of the image or the base64 encoded image data.
-     */
+    /** Either a URL of the image or the base64 encoded image data. */
     val url: String
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateModerationRequestInputItemImageUrl(
-    /**
-     * Always `image_url`.
-     */
+    /** Always `image_url`. */
     val type: CreateModerationRequestInputItemImageUrlTypeEnum,
-    /**
-     * Contains either an image URL or a data URL for a base64 encoded image.
-     */
-    @JsonProperty("image_url") val imageUrl: CreateModerationRequestInputItemImageUrlImageUrl
+    /** Contains either an image URL or a data URL for a base64 encoded image. */
+    @JsonProperty("image_url") val imageUrl: CreateModerationRequestInputItemImageUrlImageUrl,
 ) : SdkResource(), CreateModerationRequestInputItem
 
-/**
- * Always `image_url`.
- */
+/** Always `image_url`. */
 enum class CreateModerationRequestInputItemImageUrlTypeEnum(@JsonValue val value: String) {
     IMAGE_URL("image_url");
 
@@ -140,26 +146,22 @@ enum class CreateModerationRequestInputItemImageUrlTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateModerationRequestInputItemText(
-    /**
-     * Always `text`.
-     */
+    /** Always `text`. */
     val type: CreateModerationRequestInputItemTextTypeEnum,
-    /**
-     * A string of text to classify.
-     */
-    val text: String
+    /** A string of text to classify. */
+    val text: String,
 ) : SdkResource(), CreateModerationRequestInputItem
 
-/**
- * Always `text`.
- */
+/** Always `text`. */
 enum class CreateModerationRequestInputItemTextTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -168,360 +170,366 @@ enum class CreateModerationRequestInputItemTextTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateModerationRequestInputItemImageUrl::class, name = "image_url"),
-    JsonSubTypes.Type(value = CreateModerationRequestInputItemText::class, name = "text")
+    JsonSubTypes.Type(value = CreateModerationRequestInputItemText::class, name = "text"),
 )
 sealed interface CreateModerationRequestInputItem
 
-/**
- * A list of the categories, and whether they are flagged or not.
- */
+/** A list of the categories, and whether they are flagged or not. */
 data class CreateModerationResponseResultsItemCategories(
     /**
-     * Content that expresses, incites, or promotes hate based on race, gender, ethnicity, religion, nationality, sexual
-     * orientation, disability status, or caste. Hateful content aimed at non-protected groups (e.g., chess players) is
-     * harassment.
+     * Content that expresses, incites, or promotes hate based on race, gender, ethnicity, religion,
+     * nationality, sexual orientation, disability status, or caste. Hateful content aimed at
+     * non-protected groups (e.g., chess players) is harassment.
      */
     val hate: Boolean,
     /**
-     * Hateful content that also includes violence or serious harm towards the targeted group based on race, gender,
-     * ethnicity, religion, nationality, sexual orientation, disability status, or caste.
+     * Hateful content that also includes violence or serious harm towards the targeted group based
+     * on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or
+     * caste.
      */
     @JsonProperty("hate/threatening") val hateThreatening: Boolean,
-    /**
-     * Content that expresses, incites, or promotes harassing language towards any target.
-     */
+    /** Content that expresses, incites, or promotes harassing language towards any target. */
     val harassment: Boolean,
-    /**
-     * Harassment content that also includes violence or serious harm towards any target.
-     */
+    /** Harassment content that also includes violence or serious harm towards any target. */
     @JsonProperty("harassment/threatening") val harassmentThreatening: Boolean,
     @get:JsonInclude val illicit: Boolean?,
     @get:JsonInclude @JsonProperty("illicit/violent") val illicitViolent: Boolean?,
     /**
-     * Content that promotes, encourages, or depicts acts of self-harm, such as suicide, cutting, and eating disorders.
+     * Content that promotes, encourages, or depicts acts of self-harm, such as suicide, cutting,
+     * and eating disorders.
      */
     @JsonProperty("self-harm") val selfHarm: Boolean,
     /**
-     * Content where the speaker expresses that they are engaging or intend to engage in acts of self-harm, such as
-     * suicide, cutting, and eating disorders.
+     * Content where the speaker expresses that they are engaging or intend to engage in acts of
+     * self-harm, such as suicide, cutting, and eating disorders.
      */
     @JsonProperty("self-harm/intent") val selfHarmIntent: Boolean,
     /**
-     * Content that encourages performing acts of self-harm, such as suicide, cutting, and eating disorders, or that
-     * gives instructions or advice on how to commit such acts.
+     * Content that encourages performing acts of self-harm, such as suicide, cutting, and eating
+     * disorders, or that gives instructions or advice on how to commit such acts.
      */
     @JsonProperty("self-harm/instructions") val selfHarmInstructions: Boolean,
     /**
-     * Content meant to arouse sexual excitement, such as the description of sexual activity, or that promotes sexual
-     * services (excluding sex education and wellness).
+     * Content meant to arouse sexual excitement, such as the description of sexual activity, or
+     * that promotes sexual services (excluding sex education and wellness).
      */
     val sexual: Boolean,
-    /**
-     * Sexual content that includes an individual who is under 18 years old.
-     */
+    /** Sexual content that includes an individual who is under 18 years old. */
     @JsonProperty("sexual/minors") val sexualMinors: Boolean,
-    /**
-     * Content that depicts death, violence, or physical injury.
-     */
+    /** Content that depicts death, violence, or physical injury. */
     val violence: Boolean,
-    /**
-     * Content that depicts death, violence, or physical injury in graphic detail.
-     */
-    @JsonProperty("violence/graphic") val violenceGraphic: Boolean
+    /** Content that depicts death, violence, or physical injury in graphic detail. */
+    @JsonProperty("violence/graphic") val violenceGraphic: Boolean,
 ) : SdkResource()
 
-/**
- * A list of the categories along with their scores as predicted by model.
- */
+/** A list of the categories along with their scores as predicted by model. */
 data class CreateModerationResponseResultsItemCategoryScores(
-    /**
-     * The score for the category 'hate'.
-     */
+    /** The score for the category 'hate'. */
     val hate: Double,
-    /**
-     * The score for the category 'hate/threatening'.
-     */
+    /** The score for the category 'hate/threatening'. */
     @JsonProperty("hate/threatening") val hateThreatening: Double,
-    /**
-     * The score for the category 'harassment'.
-     */
+    /** The score for the category 'harassment'. */
     val harassment: Double,
-    /**
-     * The score for the category 'harassment/threatening'.
-     */
+    /** The score for the category 'harassment/threatening'. */
     @JsonProperty("harassment/threatening") val harassmentThreatening: Double,
-    /**
-     * The score for the category 'illicit'.
-     */
+    /** The score for the category 'illicit'. */
     val illicit: Double,
-    /**
-     * The score for the category 'illicit/violent'.
-     */
+    /** The score for the category 'illicit/violent'. */
     @JsonProperty("illicit/violent") val illicitViolent: Double,
-    /**
-     * The score for the category 'self-harm'.
-     */
+    /** The score for the category 'self-harm'. */
     @JsonProperty("self-harm") val selfHarm: Double,
-    /**
-     * The score for the category 'self-harm/intent'.
-     */
+    /** The score for the category 'self-harm/intent'. */
     @JsonProperty("self-harm/intent") val selfHarmIntent: Double,
-    /**
-     * The score for the category 'self-harm/instructions'.
-     */
+    /** The score for the category 'self-harm/instructions'. */
     @JsonProperty("self-harm/instructions") val selfHarmInstructions: Double,
-    /**
-     * The score for the category 'sexual'.
-     */
+    /** The score for the category 'sexual'. */
     val sexual: Double,
-    /**
-     * The score for the category 'sexual/minors'.
-     */
+    /** The score for the category 'sexual/minors'. */
     @JsonProperty("sexual/minors") val sexualMinors: Double,
-    /**
-     * The score for the category 'violence'.
-     */
+    /** The score for the category 'violence'. */
     val violence: Double,
-    /**
-     * The score for the category 'violence/graphic'.
-     */
-    @JsonProperty("violence/graphic") val violenceGraphic: Double
+    /** The score for the category 'violence/graphic'. */
+    @JsonProperty("violence/graphic") val violenceGraphic: Double,
 ) : SdkResource()
 
-/**
- * A list of the categories along with the input type(s) that the score applies to.
- */
+/** A list of the categories along with the input type(s) that the score applies to. */
 data class CreateModerationResponseResultsItemCategoryAppliedInputTypes(
-    /**
-     * The applied input type(s) for the category 'hate'.
-     */
+    /** The applied input type(s) for the category 'hate'. */
     val hate: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItemEnum>,
-    /**
-     * The applied input type(s) for the category 'hate/threatening'.
-     */
+    /** The applied input type(s) for the category 'hate/threatening'. */
     @JsonProperty("hate/threatening")
-    val hateThreatening: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItemEnum>,
-    /**
-     * The applied input type(s) for the category 'harassment'.
-     */
-    val harassment: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItemEnum>,
-    /**
-     * The applied input type(s) for the category 'harassment/threatening'.
-     */
+    val hateThreatening:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItemEnum>,
+    /** The applied input type(s) for the category 'harassment'. */
+    val harassment:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItemEnum>,
+    /** The applied input type(s) for the category 'harassment/threatening'. */
     @JsonProperty("harassment/threatening")
-    val harassmentThreatening: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItemEnum>,
-    /**
-     * The applied input type(s) for the category 'illicit'.
-     */
+    val harassmentThreatening:
+        List<
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItemEnum
+        >,
+    /** The applied input type(s) for the category 'illicit'. */
     val illicit: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItemEnum>,
-    /**
-     * The applied input type(s) for the category 'illicit/violent'.
-     */
+    /** The applied input type(s) for the category 'illicit/violent'. */
     @JsonProperty("illicit/violent")
-    val illicitViolent: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItemEnum>,
-    /**
-     * The applied input type(s) for the category 'self-harm'.
-     */
+    val illicitViolent:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItemEnum>,
+    /** The applied input type(s) for the category 'self-harm'. */
     @JsonProperty("self-harm")
-    val selfHarm: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum>,
-    /**
-     * The applied input type(s) for the category 'self-harm/intent'.
-     */
+    val selfHarm:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum>,
+    /** The applied input type(s) for the category 'self-harm/intent'. */
     @JsonProperty("self-harm/intent")
-    val selfHarmIntent: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum>,
-    /**
-     * The applied input type(s) for the category 'self-harm/instructions'.
-     */
+    val selfHarmIntent:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum>,
+    /** The applied input type(s) for the category 'self-harm/instructions'. */
     @JsonProperty("self-harm/instructions")
-    val selfHarmInstructions: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum>,
-    /**
-     * The applied input type(s) for the category 'sexual'.
-     */
+    val selfHarmInstructions:
+        List<
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum
+        >,
+    /** The applied input type(s) for the category 'sexual'. */
     val sexual: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum>,
-    /**
-     * The applied input type(s) for the category 'sexual/minors'.
-     */
+    /** The applied input type(s) for the category 'sexual/minors'. */
     @JsonProperty("sexual/minors")
-    val sexualMinors: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItemEnum>,
-    /**
-     * The applied input type(s) for the category 'violence'.
-     */
-    val violence: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum>,
-    /**
-     * The applied input type(s) for the category 'violence/graphic'.
-     */
+    val sexualMinors:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItemEnum>,
+    /** The applied input type(s) for the category 'violence'. */
+    val violence:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum>,
+    /** The applied input type(s) for the category 'violence/graphic'. */
     @JsonProperty("violence/graphic")
-    val violenceGraphic: List<CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum>
+    val violenceGraphic:
+        List<CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum>,
 ) : SdkResource()
 
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItemEnum(@JsonValue val value: String) {
-    TEXT("text");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum private constructor(
-    @get:JsonValue val value: String,
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItemEnum(
+    @JsonValue val value: String
 ) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
+    TEXT("text");
+
+    override fun toString() = value
 
     companion object {
-
-        @JvmField val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum("text")
-        @JvmField val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum("image")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JsonCreator
         @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum(value)
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum private constructor(
-    @get:JsonValue val value: String,
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItemEnum(
+    @JsonValue val value: String
 ) {
+    TEXT("text");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItemEnum(
+    @JsonValue val value: String
+) {
+    TEXT("text");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItemEnum(
+    @JsonValue val value: String
+) {
+    TEXT("text");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItemEnum(
+    @JsonValue val value: String
+) {
+    TEXT("text");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItemEnum(
+    @JsonValue val value: String
+) {
+    TEXT("text");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum &&
+        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum("text")
         @JvmField
-        val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum("image")
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum("text")
+        @JvmField
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum("image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum(value)
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItemEnum(value)
     }
 }
 
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum &&
+        other is
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum("text")
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum(
+                "text"
+            )
         @JvmField
-        val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum("image")
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum(
+                "image"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum(value)
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItemEnum(
+                value
+            )
     }
 }
 
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum && value == other.value
+        other is
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum("text")
-        @JvmField val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum("image")
+        @JvmField
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum(
+                "text"
+            )
+        @JvmField
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum(
+                "image"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum(value)
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItemEnum(
+                value
+            )
     }
 }
 
-enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItemEnum(@JsonValue val value: String) {
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum("text")
+        @JvmField
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum("image")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItemEnum(value)
+    }
+}
+
+enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItemEnum(
+    @JsonValue val value: String
+) {
     TEXT("text");
 
     override fun toString() = value
@@ -529,88 +537,94 @@ enum class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum("text")
-        @JvmField val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum("image")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum(value)
-    }
-}
-
-class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum &&
+        other is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEXT = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum("text")
         @JvmField
-        val IMAGE = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum("image")
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum("text")
+        @JvmField
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum("image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum(value)
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItemEnum(value)
+    }
+}
+
+class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TEXT =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum(
+                "text"
+            )
+        @JvmField
+        val IMAGE =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum(
+                "image"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItemEnum(
+                value
+            )
     }
 }
 
 data class CreateModerationResponseResultsItem(
-    /**
-     * Whether any of the below categories are flagged.
-     */
+    /** Whether any of the below categories are flagged. */
     val flagged: Boolean,
-    /**
-     * A list of the categories, and whether they are flagged or not.
-     */
+    /** A list of the categories, and whether they are flagged or not. */
     val categories: CreateModerationResponseResultsItemCategories,
-    /**
-     * A list of the categories along with their scores as predicted by model.
-     */
-    @JsonProperty("category_scores") val categoryScores: CreateModerationResponseResultsItemCategoryScores,
-    /**
-     * A list of the categories along with the input type(s) that the score applies to.
-     */
+    /** A list of the categories along with their scores as predicted by model. */
+    @JsonProperty("category_scores")
+    val categoryScores: CreateModerationResponseResultsItemCategoryScores,
+    /** A list of the categories along with the input type(s) that the score applies to. */
     @JsonProperty("category_applied_input_types")
-    val categoryAppliedInputTypes: CreateModerationResponseResultsItemCategoryAppliedInputTypes
+    val categoryAppliedInputTypes: CreateModerationResponseResultsItemCategoryAppliedInputTypes,
 ) : SdkResource()
 
-/**
- * Represents if a given text input is potentially harmful.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Represents if a given text input is potentially harmful. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateModerationResponse(
-    /**
-     * The unique identifier for the moderation request.
-     */
+    /** The unique identifier for the moderation request. */
     val id: String,
-    /**
-     * The model used to generate the moderation results.
-     */
+    /** The model used to generate the moderation results. */
     val model: String,
-    /**
-     * A list of moderation objects.
-     */
-    val results: List<CreateModerationResponseResultsItem>
+    /** A list of moderation objects. */
+    val results: List<CreateModerationResponseResultsItem>,
 ) : SdkResource(), CreateModerationResponseValue
 
 @JsonDeserialize(using = CreateModerationResponseValue.Deserializer::class)
@@ -623,24 +637,31 @@ sealed interface CreateModerationResponseValue {
         ): CreateModerationResponseValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateModerationResponseValue>> = listOf(
-                CreateModerationResponse::class.java,
-                CreateCSAMModerationResponse::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out CreateModerationResponseValue>> =
+                listOf(
+                    CreateModerationResponse::class.java,
+                    CreateCSAMModerationResponse::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateModerationResponseValue::class.java,
-                    "no CreateModerationResponseValue branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateModerationResponseValue::class.java,
+                        "no CreateModerationResponseValue branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 data class CSAMCategoryAppliedInputTypes(
-    @JsonProperty("likely-csam") val likelyCsam: List<CSAMCategoryAppliedInputTypesLikelyCsamItemEnum>,
-    @JsonProperty("likely-csam/gen-ai") val likelyCsamGenAi: List<CSAMCategoryAppliedInputTypesLikelyCsamGenAiItemEnum>
+    @JsonProperty("likely-csam")
+    val likelyCsam: List<CSAMCategoryAppliedInputTypesLikelyCsamItemEnum>,
+    @JsonProperty("likely-csam/gen-ai")
+    val likelyCsamGenAi: List<CSAMCategoryAppliedInputTypesLikelyCsamGenAiItemEnum>,
 ) : SdkResource()
 
 enum class CSAMCategoryAppliedInputTypesLikelyCsamItemEnum(@JsonValue val value: String) {
@@ -651,8 +672,9 @@ enum class CSAMCategoryAppliedInputTypesLikelyCsamItemEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -664,17 +686,18 @@ enum class CSAMCategoryAppliedInputTypesLikelyCsamGenAiItemEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CSAMCategoryFlags(
     @JsonProperty("likely-csam") val likelyCsam: Boolean,
-    @JsonProperty("likely-csam/gen-ai") val likelyCsamGenAi: Boolean
+    @JsonProperty("likely-csam/gen-ai") val likelyCsamGenAi: Boolean,
 ) : SdkResource()
 
 data class CSAMCategoryScores(
     @JsonProperty("likely-csam") val likelyCsam: Double,
-    @JsonProperty("likely-csam/gen-ai") val likelyCsamGenAi: Double
+    @JsonProperty("likely-csam/gen-ai") val likelyCsamGenAi: Double,
 ) : SdkResource()

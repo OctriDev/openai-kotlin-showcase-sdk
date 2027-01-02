@@ -17,13 +17,14 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionAssistantMessageParam(
     val role: LiveDecisionAssistantMessageParamRoleEnum,
     val content: LiveDecisionAssistantMessageParamContent,
     val id: String? = null,
     val type: LiveDecisionAssistantMessageParamTypeEnum? = null,
-    val phase: LiveMessagePhase? = null
+    val phase: LiveMessagePhase? = null,
 ) : SdkResource(), LiveDecisionInputItemParam
 
 enum class LiveDecisionAssistantMessageParamRoleEnum(@JsonValue val value: String) {
@@ -34,8 +35,9 @@ enum class LiveDecisionAssistantMessageParamRoleEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -47,16 +49,17 @@ enum class LiveDecisionAssistantMessageParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveMessagePhase private constructor(
-    @get:JsonValue val value: String,
-) {
+class LiveMessagePhase private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is LiveMessagePhase && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,7 +68,8 @@ class LiveMessagePhase private constructor(
         @JvmField val FINAL_ANSWER = LiveMessagePhase("final_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveMessagePhase(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveMessagePhase(value)
     }
 }
 
@@ -80,31 +84,42 @@ sealed interface LiveDecisionAssistantMessageParamContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionAssistantMessageParamContentItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionAssistantMessageParamContentItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionAssistantMessageParamContent::class.java,
-                    "no LiveDecisionAssistantMessageParamContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionAssistantMessageParamContent::class.java,
+                        "no LiveDecisionAssistantMessageParamContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionAssistantMessageParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionAssistantMessageParamContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionAssistantMessageParamContentItem>
     ) : LiveDecisionAssistantMessageParamContent
 
     companion object {
         fun of(value: String): LiveDecisionAssistantMessageParamContent = StringValue(value)
+
         fun of(
             value: List<LiveDecisionAssistantMessageParamContentItem>
         ): LiveDecisionAssistantMessageParamContent = ListValue(value)
@@ -115,33 +130,38 @@ sealed interface LiveDecisionAssistantMessageParamContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionAssistantMessageParamContentItem.Unknown::class
+    defaultImpl = LiveDecisionAssistantMessageParamContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionOutputTextParam::class, name = "output_text"),
-    JsonSubTypes.Type(value = LiveDecisionRefusalParam::class, name = "refusal")
+    JsonSubTypes.Type(value = LiveDecisionRefusalParam::class, name = "refusal"),
 )
 sealed interface LiveDecisionAssistantMessageParamContentItem {
     /**
-     * A [LiveDecisionAssistantMessageParamContentItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [LiveDecisionAssistantMessageParamContentItem] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionAssistantMessageParamContentItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveDecisionAssistantMessageParamContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionOutputTextParam(
     val type: LiveDecisionOutputTextParamTypeEnum,
-    /**
-     * The text content.
-     */
-    val text: String
-) : SdkResource(), LiveDecisionAssistantMessageParamContentItem, LiveDecisionStoredAssistantMessageParamContentItem
+    /** The text content. */
+    val text: String,
+) :
+    SdkResource(),
+    LiveDecisionAssistantMessageParamContentItem,
+    LiveDecisionStoredAssistantMessageParamContentItem
 
 enum class LiveDecisionOutputTextParamTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
@@ -151,19 +171,22 @@ enum class LiveDecisionOutputTextParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionRefusalParam(
     val type: LiveDecisionRefusalParamTypeEnum,
-    /**
-     * The refusal text.
-     */
-    val refusal: String
-) : SdkResource(), LiveDecisionAssistantMessageParamContentItem, LiveDecisionStoredAssistantMessageParamContentItem
+    /** The refusal text. */
+    val refusal: String,
+) :
+    SdkResource(),
+    LiveDecisionAssistantMessageParamContentItem,
+    LiveDecisionStoredAssistantMessageParamContentItem
 
 enum class LiveDecisionRefusalParamTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
@@ -173,7 +196,8 @@ enum class LiveDecisionRefusalParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

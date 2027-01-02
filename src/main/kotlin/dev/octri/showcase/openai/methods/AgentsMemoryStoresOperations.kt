@@ -22,9 +22,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsCreateMemoryStoreOperation {
     /**
-     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to attach string key-value
-     * data; both fields can be omitted. A successful response includes the store's generated identifier and creation
-     * timestamp.
+     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to
+     * attach string key-value data; both fields can be omitted. A successful response includes the
+     * store's generated identifier and creation timestamp.
      *
      * Create a memory store.
      */
@@ -32,17 +32,20 @@ internal object AgentsCreateMemoryStoreOperation {
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource {
         return createMemoryStoreWithRawResponse(clientConfig, name, metadata, options).data
     }
 
-    /** [createMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 0, max = 1048576))
@@ -53,21 +56,23 @@ internal object AgentsCreateMemoryStoreOperation {
                 "POST",
                 "/agents/memory_stores",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createMemoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -75,30 +80,32 @@ internal object AgentsCreateMemoryStoreOperation {
 
 internal object AgentsListMemoryStoresOperation {
     /**
-     * Lists memory stores available in the project. Use `limit` to control the number of stores on a page and `page` to
-     * continue from the cursor returned by the previous response. The response includes pagination metadata indicating
-     * whether more stores are available.
+     * Lists memory stores available in the project. Use `limit` to control the number of stores on
+     * a page and `page` to continue from the cursor returned by the previous response. The response
+     * includes pagination metadata indicating whether more stores are available.
      *
      * List memory stores.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     suspend fun listMemoryStores(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreList {
         return listMemoryStoresWithRawResponse(clientConfig, limit, page, options).data
     }
 
-    /** [listMemoryStores], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMemoryStores], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listMemoryStoresWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -113,37 +120,41 @@ internal object AgentsListMemoryStoresOperation {
                 "GET",
                 "/agents/memory_stores",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listMemoryStores",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists memory stores available in the project. Use `limit` to control the number of stores on a page and `page` to
-     * continue from the cursor returned by the previous response. The response includes pagination metadata indicating
-     * whether more stores are available.
+     * Lists memory stores available in the project. Use `limit` to control the number of stores on
+     * a page and `page` to continue from the cursor returned by the previous response. The response
+     * includes pagination metadata indicating whether more stores are available.
      *
      * List memory stores.
      *
-     * @param page Pass the next cursor from the previous page, even if that page was
-     *   empty.
+     * @param page Pass the next cursor from the previous page, even if that page was empty.
      */
     fun listMemoryStoresPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MemoryStoreResource> =
         sdkItems(listMemoryStoresPages(clientConfig, limit, page, options))
 
@@ -152,38 +163,46 @@ internal object AgentsListMemoryStoresOperation {
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MemoryStoreList, MemoryStoreResource>> = sdkPages(page) { position ->
-        val answer = listMemoryStores(clientConfig, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MemoryStoreList, MemoryStoreResource>> =
+        sdkPages(page) { position ->
+            val answer = listMemoryStores(clientConfig, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsRetrieveMemoryStoreOperation {
     /**
-     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details you need. The
-     * response includes its identifier, creation timestamp, name, and metadata.
+     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details
+     * you need. The response includes its identifier, creation timestamp, name, and metadata.
      *
      * Retrieve a memory store.
      */
     suspend fun retrieveMemoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource {
         return retrieveMemoryStoreWithRawResponse(clientConfig, storeId, options).data
     }
 
-    /** [retrieveMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         return SdkClient.request<MemoryStoreResource>(
             SdkClient.RequestSpec(
@@ -192,15 +211,16 @@ internal object AgentsRetrieveMemoryStoreOperation {
                 config = clientConfig,
                 operationId = "retrieveMemoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -208,9 +228,9 @@ internal object AgentsRetrieveMemoryStoreOperation {
 
 internal object AgentsUpdateMemoryStoreOperation {
     /**
-     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change; the body does not
-     * require either field. The response includes the store's current identifier, creation timestamp, name, and
-     * metadata.
+     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change;
+     * the body does not require either field. The response includes the store's current identifier,
+     * creation timestamp, name, and metadata.
      *
      * Update a memory store.
      */
@@ -219,20 +239,27 @@ internal object AgentsUpdateMemoryStoreOperation {
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource {
         return updateMemoryStoreWithRawResponse(clientConfig, storeId, name, metadata, options).data
     }
 
-    /** [updateMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMemoryStore], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 0, max = 1048576))
@@ -243,21 +270,23 @@ internal object AgentsUpdateMemoryStoreOperation {
                 "POST",
                 "/agents/memory_stores/${SdkClient.encodePathSegment(storeId, name = "store_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "updateMemoryStore",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -265,9 +294,9 @@ internal object AgentsUpdateMemoryStoreOperation {
 
 internal object AgentsCreateMemoryNoteOperation {
     /**
-     * Creates a note in a memory store with its content and path. Provide both `path` and `content`; the path
-     * identifies where the note belongs within the store. The response includes the new note's identifier, revision,
-     * and creation and update timestamps.
+     * Creates a note in a memory store with its content and path. Provide both `path` and
+     * `content`; the path identifies where the note belongs within the store. The response includes
+     * the new note's identifier, revision, and creation and update timestamps.
      *
      * Create a memory note.
      */
@@ -276,20 +305,27 @@ internal object AgentsCreateMemoryNoteOperation {
         storeId: String,
         path: String,
         content: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource {
         return createMemoryNoteWithRawResponse(clientConfig, storeId, path, content, options).data
     }
 
-    /** [createMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         path: String,
         content: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("path", path, Validation.LengthOpts(min = 0, max = 1048576))
 
@@ -304,15 +340,16 @@ internal object AgentsCreateMemoryNoteOperation {
                 body = SdkClient.bodyMap("path" to path, "content" to content),
                 operationId = "createMemoryNote",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -320,9 +357,9 @@ internal object AgentsCreateMemoryNoteOperation {
 
 internal object AgentsListMemoryNotesOperation {
     /**
-     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to continue listing notes
-     * from a note identifier. Set `limit` to control the page size; the response includes identifiers and an indicator
-     * of whether more notes are available.
+     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to
+     * continue listing notes from a note identifier. Set `limit` to control the page size; the
+     * response includes identifiers and an indicator of whether more notes are available.
      *
      * List memory notes.
      */
@@ -331,20 +368,27 @@ internal object AgentsListMemoryNotesOperation {
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteList {
         return listMemoryNotesWithRawResponse(clientConfig, storeId, limit, after, options).data
     }
 
-    /** [listMemoryNotes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMemoryNotes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listMemoryNotesWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteList> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -360,26 +404,31 @@ internal object AgentsListMemoryNotesOperation {
                 "/agents/memory_stores/${SdkClient.encodePathSegment(storeId, name = "store_id")}" +
                     "/notes",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listMemoryNotes",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to continue listing notes
-     * from a note identifier. Set `limit` to control the page size; the response includes identifiers and an indicator
-     * of whether more notes are available.
+     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to
+     * continue listing notes from a note identifier. Set `limit` to control the page size; the
+     * response includes identifiers and an indicator of whether more notes are available.
      *
      * List memory notes.
      */
@@ -388,7 +437,7 @@ internal object AgentsListMemoryNotesOperation {
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MemoryNoteMetadataResource> =
         sdkItems(listMemoryNotesPages(clientConfig, storeId, limit, after, options))
 
@@ -398,20 +447,22 @@ internal object AgentsListMemoryNotesOperation {
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MemoryNoteList, MemoryNoteMetadataResource>> = sdkPages(after) { position ->
-        val answer = listMemoryNotes(clientConfig, storeId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MemoryNoteList, MemoryNoteMetadataResource>> =
+        sdkPages(after) { position ->
+            val answer = listMemoryNotes(clientConfig, storeId, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object AgentsRetrieveMemoryNoteOperation {
     /**
-     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to select the note you need.
-     * The response includes its path, content, revision, and creation and update timestamps.
+     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to
+     * select the note you need. The response includes its path, content, revision, and creation and
+     * update timestamps.
      *
      * Retrieve a memory note.
      */
@@ -419,19 +470,26 @@ internal object AgentsRetrieveMemoryNoteOperation {
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource {
         return retrieveMemoryNoteWithRawResponse(clientConfig, storeId, noteId, options).data
     }
 
-    /** [retrieveMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("note_id", noteId, Validation.LengthOpts(min = 0, max = 1048576))
 
@@ -443,15 +501,16 @@ internal object AgentsRetrieveMemoryNoteOperation {
                 config = clientConfig,
                 operationId = "retrieveMemoryNote",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -459,8 +518,9 @@ internal object AgentsRetrieveMemoryNoteOperation {
 
 internal object AgentsUpdateMemoryNoteOperation {
     /**
-     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so the update can be
-     * applied against the version you retrieved. The response includes the updated note and its new revision.
+     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so
+     * the update can be applied against the version you retrieved. The response includes the
+     * updated note and its new revision.
      *
      * Update a memory note.
      */
@@ -470,27 +530,46 @@ internal object AgentsUpdateMemoryNoteOperation {
         noteId: String,
         content: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource {
-        return updateMemoryNoteWithRawResponse(clientConfig, storeId, noteId, content, expectedRevision, options).data
+        return updateMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                noteId,
+                content,
+                expectedRevision,
+                options,
+            )
+            .data
     }
 
-    /** [updateMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
         content: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("note_id", noteId, Validation.LengthOpts(min = 0, max = 1048576))
 
         Validation.validateLength("content", content, Validation.LengthOpts(min = 0, max = 1048576))
 
-        Validation.validateRange("expected_revision", expectedRevision, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "expected_revision",
+            expectedRevision,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<MemoryNoteResource>(
             SdkClient.RequestSpec(
@@ -498,18 +577,23 @@ internal object AgentsUpdateMemoryNoteOperation {
                 "/agents/memory_stores/${SdkClient.encodePathSegment(storeId, name = "store_id")}" +
                     "/notes/${SdkClient.encodePathSegment(noteId, name = "note_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("content" to content, "expected_revision" to expectedRevision),
+                body =
+                    SdkClient.bodyMap(
+                        "content" to content,
+                        "expected_revision" to expectedRevision,
+                    ),
                 operationId = "updateMemoryNote",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }
@@ -517,9 +601,9 @@ internal object AgentsUpdateMemoryNoteOperation {
 
 internal object AgentsDeleteMemoryNoteOperation {
     /**
-     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision to delete and prevent
-     * deleting a note that has changed since you last retrieved it. The response confirms deletion and identifies the
-     * affected note.
+     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision
+     * to delete and prevent deleting a note that has changed since you last retrieved it. The
+     * response confirms deletion and identifies the affected note.
      *
      * Delete a memory note.
      */
@@ -528,24 +612,42 @@ internal object AgentsDeleteMemoryNoteOperation {
         storeId: String,
         noteId: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedMemoryResource {
-        return deleteMemoryNoteWithRawResponse(clientConfig, storeId, noteId, expectedRevision, options).data
+        return deleteMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                noteId,
+                expectedRevision,
+                options,
+            )
+            .data
     }
 
-    /** [deleteMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMemoryNote], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedMemoryResource> {
-        Validation.validateLength("store_id", storeId, Validation.LengthOpts(min = 0, max = 1048576))
+        Validation.validateLength(
+            "store_id",
+            storeId,
+            Validation.LengthOpts(min = 0, max = 1048576),
+        )
 
         Validation.validateLength("note_id", noteId, Validation.LengthOpts(min = 0, max = 1048576))
 
-        Validation.validateRange("expected_revision", expectedRevision, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "expected_revision",
+            expectedRevision,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<DeletedMemoryResource>(
             SdkClient.RequestSpec(
@@ -553,19 +655,19 @@ internal object AgentsDeleteMemoryNoteOperation {
                 "/agents/memory_stores/${SdkClient.encodePathSegment(storeId, name = "store_id")}" +
                     "/notes/${SdkClient.encodePathSegment(noteId, name = "note_id")}",
                 config = clientConfig,
-                query = mapOf("expected_revision" to
-                        SdkClient.queryValue(expectedRevision)),
+                query = mapOf("expected_revision" to SdkClient.queryValue(expectedRevision)),
                 operationId = "deleteMemoryNote",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse2::class.java,
-                    "401" to ErrorResponse2::class.java,
-                    "404" to ErrorResponse2::class.java,
-                    "409" to ErrorResponse2::class.java,
-                    "429" to ErrorResponse2::class.java,
-                    "500" to ErrorResponse2::class.java,
-                    "503" to ErrorResponse2::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse2::class.java,
+                        "401" to ErrorResponse2::class.java,
+                        "404" to ErrorResponse2::class.java,
+                        "409" to ErrorResponse2::class.java,
+                        "429" to ErrorResponse2::class.java,
+                        "500" to ErrorResponse2::class.java,
+                        "503" to ErrorResponse2::class.java,
+                    ),
             )
         )
     }

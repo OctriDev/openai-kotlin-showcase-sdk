@@ -6,17 +6,13 @@ package dev.octri.showcase.openai.models
 import dev.octri.showcase.openai.SdkResource
 
 data class LiveDecisionsSettingsInputParam(
-    /**
-     * Native Decision API questions evaluated together, in order.
-     */
+    /** Native Decision API questions evaluated together, in order. */
     val questions: List<LiveDecisionQuestion>,
-    val model: String
+    val model: String,
 ) : SdkResource()
 
 data class LiveDecisionsSettingsUpdateParam(
     val model: String? = null,
-    /**
-     * Native Decision API questions evaluated together, in order.
-     */
-    val questions: List<LiveDecisionQuestion>? = null
+    /** Native Decision API questions evaluated together, in order. */
+    val questions: List<LiveDecisionQuestion>? = null,
 ) : SdkResource()

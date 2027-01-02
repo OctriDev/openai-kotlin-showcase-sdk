@@ -16,9 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The message content, as an array of content parts.
- */
+/** The message content, as an array of content parts. */
 @JsonDeserialize(using = UserMessageItemParamContent.Deserializer::class)
 sealed interface UserMessageItemParamContent {
     /** Chooses the branch this payload is shaped like. */
@@ -30,51 +28,66 @@ sealed interface UserMessageItemParamContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<UserMessageItemParamContentItem>>() {})
-                )
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UserMessageItemParamContent::class.java,
-                    "no UserMessageItemParamContent branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<UserMessageItemParamContentItem>>() {},
+                        )
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UserMessageItemParamContent::class.java,
+                        "no UserMessageItemParamContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<UserMessageItemParamContentItem>) : UserMessageItemParamContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<UserMessageItemParamContentItem>) :
+        UserMessageItemParamContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UserMessageItemParamContent
 
     companion object {
-        fun of(value: List<UserMessageItemParamContentItem>): UserMessageItemParamContent = ListValue(value)
+        fun of(value: List<UserMessageItemParamContentItem>): UserMessageItemParamContent =
+            ListValue(value)
+
         fun of(value: String): UserMessageItemParamContent = StringValue(value)
     }
 }
 
-/**
- * A piece of message content, such as text, an image, or a file.
- */
+/** A piece of message content, such as text, an image, or a file. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = UserMessageItemParamContentItem.Unknown::class
+    defaultImpl = UserMessageItemParamContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputTextContentParam::class, name = "input_text"),
     JsonSubTypes.Type(value = InputImageContentParamAutoParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = InputFileContentParam::class, name = "input_file")
+    JsonSubTypes.Type(value = InputFileContentParam::class, name = "input_file"),
 )
 sealed interface UserMessageItemParamContentItem {
-    /** A [UserMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UserMessageItemParamContentItem {
+    /**
+     * A [UserMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UserMessageItemParamContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

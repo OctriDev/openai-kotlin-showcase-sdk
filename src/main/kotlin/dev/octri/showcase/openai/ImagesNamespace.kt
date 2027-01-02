@@ -19,41 +19,53 @@ import kotlin.Deprecated
 
 class ImagesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply `prompt` and
-     * provide `images`, or continue a stored edit with `previous_request_id`; you can send the request as JSON or
-     * multipart form data. Use `output_format`, `mask`, or `markup` to control the result and the edit area.
+     * Creates an edited or extended image from source images and a prompt using a GPT Image model.
+     * Supply `prompt` and provide `images`, or continue a stored edit with `previous_request_id`;
+     * you can send the request as JSON or multipart form data. Use `output_format`, `mask`, or
+     * `markup` to control the result and the edit area.
      *
-     * Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
-     * Image models.
+     * Creates an edited or extended image given one or more source images and a prompt. This
+     * endpoint supports GPT Image models.
      */
     suspend fun createEdit(
         body: dev.octri.showcase.openai.methods.Images.CreateImageEditBody,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImagesResponse {
-        return dev.octri.showcase.openai.methods.Images.createImageEdit(clientConfig, body, contentType, options)
+        return dev.octri.showcase.openai.methods.Images.createImageEdit(
+            clientConfig,
+            body,
+            contentType,
+            options,
+        )
     }
 
     /**
-     * Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply `prompt` and
-     * provide `images`, or continue a stored edit with `previous_request_id`; you can send the request as JSON or
-     * multipart form data. Use `output_format`, `mask`, or `markup` to control the result and the edit area.
+     * Creates an edited or extended image from source images and a prompt using a GPT Image model.
+     * Supply `prompt` and provide `images`, or continue a stored edit with `previous_request_id`;
+     * you can send the request as JSON or multipart form data. Use `output_format`, `mask`, or
+     * `markup` to control the result and the edit area.
      *
-     * Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
-     * Image models.
+     * Creates an edited or extended image given one or more source images and a prompt. This
+     * endpoint supports GPT Image models.
      */
     fun createEditStream(
         body: dev.octri.showcase.openai.methods.Images.CreateImageEditStreamBody,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<ImageEditStreamEvent> {
-        return dev.octri.showcase.openai.methods.Images.createImageEditStream(clientConfig, body, contentType, options)
+        return dev.octri.showcase.openai.methods.Images.createImageEditStream(
+            clientConfig,
+            body,
+            contentType,
+            options,
+        )
     }
 
     /**
-     * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`, then use options such
-     * as `size`, `quality`, and `output_format` to shape the generated image. Set `partial_images` to receive partial
-     * results in a streaming response.
+     * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`,
+     * then use options such as `size`, `quality`, and `output_format` to shape the generated image.
+     * Set `partial_images` to receive partial results in a streaming response.
      *
      * Creates an image given a prompt using a GPT Image model. Learn more.
      */
@@ -77,7 +89,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         style: String? = null,
         safetyIdentifier: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImagesResponse {
         return dev.octri.showcase.openai.methods.Images.createImage(
             clientConfig,
@@ -100,14 +112,14 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             style,
             safetyIdentifier,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`, then use options such
-     * as `size`, `quality`, and `output_format` to shape the generated image. Set `partial_images` to receive partial
-     * results in a streaming response.
+     * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`,
+     * then use options such as `size`, `quality`, and `output_format` to shape the generated image.
+     * Set `partial_images` to receive partial results in a streaming response.
      *
      * Creates an image given a prompt using a GPT Image model. Learn more.
      */
@@ -130,7 +142,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         style: String? = null,
         safetyIdentifier: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<ImageGenStreamEvent> {
         return dev.octri.showcase.openai.methods.Images.createImageStream(
             clientConfig,
@@ -152,21 +164,21 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             style,
             safetyIdentifier,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Creates image variations from an uploaded source image using the legacy image-variations operation. This
-     * operation is closing down and will be removed on May 12, 2026. Use POST /images/edits with `gpt-image-2.6-flare`,
-     * a source image, and a prompt to create a variation instead.
+     * Creates image variations from an uploaded source image using the legacy image-variations
+     * operation. This operation is closing down and will be removed on May 12, 2026. Use POST
+     * /images/edits with `gpt-image-2.6-flare`, a source image, and a prompt to create a variation
+     * instead.
      *
-     * Image variations retired on May 12, 2026. Requests return HTTP 410. Use image edits with `gpt-image-2.6-flare`, a
-     * source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image. The schemas
-     * below describe the historical contract.
+     * Image variations retired on May 12, 2026. Requests return HTTP 410. Use image edits with
+     * `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode
+     * `data[0].b64_json` to save the image. The schemas below describe the historical contract.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -177,7 +189,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
         responseFormat: String? = null,
         size: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImagesResponse {
         return dev.octri.showcase.openai.methods.Images.createImageVariation(
             clientConfig,
@@ -187,40 +199,46 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             responseFormat,
             size,
             user,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ImagesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ImagesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply `prompt`
-         * and provide `images`, or continue a stored edit with `previous_request_id`; you can send the request as JSON
-         * or multipart form data. Use `output_format`, `mask`, or `markup` to control the result and the edit area.
+         * Creates an edited or extended image from source images and a prompt using a GPT Image
+         * model. Supply `prompt` and provide `images`, or continue a stored edit with
+         * `previous_request_id`; you can send the request as JSON or multipart form data. Use
+         * `output_format`, `mask`, or `markup` to control the result and the edit area.
          *
-         * Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
-         * Image models.
+         * Creates an edited or extended image given one or more source images and a prompt. This
+         * endpoint supports GPT Image models.
          */
         suspend fun createEdit(
             body: dev.octri.showcase.openai.methods.Images.CreateImageEditBody,
             contentType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ImagesResponse> {
             return dev.octri.showcase.openai.methods.Images.createImageEditWithRawResponse(
                 clientConfig,
                 body,
                 contentType,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`, then use options
-         * such as `size`, `quality`, and `output_format` to shape the generated image. Set `partial_images` to receive
-         * partial results in a streaming response.
+         * Creates an image from a text prompt using a GPT Image model. Supply `model` and `prompt`,
+         * then use options such as `size`, `quality`, and `output_format` to shape the generated
+         * image. Set `partial_images` to receive partial results in a streaming response.
          *
          * Creates an image given a prompt using a GPT Image model. Learn more.
          */
@@ -244,7 +262,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             style: String? = null,
             safetyIdentifier: String? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ImagesResponse> {
             return dev.octri.showcase.openai.methods.Images.createImageWithRawResponse(
                 clientConfig,
@@ -267,21 +285,21 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
                 style,
                 safetyIdentifier,
                 user,
-                options
+                options,
             )
         }
 
         /**
-         * Creates image variations from an uploaded source image using the legacy image-variations operation. This
-         * operation is closing down and will be removed on May 12, 2026. Use POST /images/edits with
-         * `gpt-image-2.6-flare`, a source image, and a prompt to create a variation instead.
+         * Creates image variations from an uploaded source image using the legacy image-variations
+         * operation. This operation is closing down and will be removed on May 12, 2026. Use POST
+         * /images/edits with `gpt-image-2.6-flare`, a source image, and a prompt to create a
+         * variation instead.
          *
          * Image variations retired on May 12, 2026. Requests return HTTP 410. Use image edits with
-         * `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode `data[0].b64_json` to
-         * save the image. The schemas below describe the historical contract.
+         * `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode
+         * `data[0].b64_json` to save the image. The schemas below describe the historical contract.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -292,7 +310,7 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
             responseFormat: String? = null,
             size: String? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ImagesResponse> {
             return dev.octri.showcase.openai.methods.Images.createImageVariationWithRawResponse(
                 clientConfig,
@@ -302,9 +320,8 @@ class ImagesNamespace(private val clientConfig: ClientConfig) {
                 responseFormat,
                 size,
                 user,
-                options
+                options,
             )
         }
-
     }
 }

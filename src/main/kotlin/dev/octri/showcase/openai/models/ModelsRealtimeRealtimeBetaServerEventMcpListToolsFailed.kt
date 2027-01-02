@@ -8,27 +8,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Returned when listing MCP tools has failed for an item.
- */
+/** Returned when listing MCP tools has failed for an item. */
 data class RealtimeBetaServerEventMCPListToolsFailed(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `mcp_list_tools.failed`.
-     */
+    /** The event type, must be `mcp_list_tools.failed`. */
     val type: RealtimeBetaServerEventMCPListToolsFailedTypeEnum,
-    /**
-     * The ID of the MCP list tools item.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The ID of the MCP list tools item. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource()
 
-/**
- * The event type, must be `mcp_list_tools.failed`.
- */
+/** The event type, must be `mcp_list_tools.failed`. */
 enum class RealtimeBetaServerEventMCPListToolsFailedTypeEnum(@JsonValue val value: String) {
     MCP_LIST_TOOLS_FAILED("mcp_list_tools.failed");
 
@@ -37,32 +27,23 @@ enum class RealtimeBetaServerEventMCPListToolsFailedTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when listing MCP tools is in progress for an item.
- */
+/** Returned when listing MCP tools is in progress for an item. */
 data class RealtimeBetaServerEventMCPListToolsInProgress(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `mcp_list_tools.in_progress`.
-     */
+    /** The event type, must be `mcp_list_tools.in_progress`. */
     val type: RealtimeBetaServerEventMCPListToolsInProgressTypeEnum,
-    /**
-     * The ID of the MCP list tools item.
-     */
-    @JsonProperty("item_id") val itemId: String
+    /** The ID of the MCP list tools item. */
+    @JsonProperty("item_id") val itemId: String,
 ) : SdkResource()
 
-/**
- * The event type, must be `mcp_list_tools.in_progress`.
- */
+/** The event type, must be `mcp_list_tools.in_progress`. */
 enum class RealtimeBetaServerEventMCPListToolsInProgressTypeEnum(@JsonValue val value: String) {
     MCP_LIST_TOOLS_IN_PROGRESS("mcp_list_tools.in_progress");
 
@@ -71,74 +52,64 @@ enum class RealtimeBetaServerEventMCPListToolsInProgressTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem(
-    /**
-     * The name of the rate limit (`requests`, `tokens`).
-     */
+    /** The name of the rate limit (`requests`, `tokens`). */
     val name: RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum? = null,
-    /**
-     * The maximum allowed value for the rate limit.
-     */
+    /** The maximum allowed value for the rate limit. */
     val limit: Long? = null,
-    /**
-     * The remaining value before the limit is reached.
-     */
+    /** The remaining value before the limit is reached. */
     val remaining: Long? = null,
-    /**
-     * Seconds until the rate limit resets.
-     */
-    @JsonProperty("reset_seconds") val resetSeconds: Double? = null
+    /** Seconds until the rate limit resets. */
+    @JsonProperty("reset_seconds") val resetSeconds: Double? = null,
 ) : SdkResource()
 
-/**
- * The name of the rate limit (`requests`, `tokens`).
- */
-class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The name of the rate limit (`requests`, `tokens`). */
+class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum && value == other.value
+        other is RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REQUESTS = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum("requests")
-        @JvmField val TOKENS = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum("tokens")
+        @JvmField
+        val REQUESTS = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum("requests")
+        @JvmField
+        val TOKENS = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum("tokens")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemNameEnum(value)
     }
 }
 
 /**
- * Emitted at the beginning of a Response to indicate the updated rate limits. When a Response is created some tokens
- * will be "reserved" for the output tokens, the rate limits shown here reflect that reservation, which is then adjusted
- * accordingly once the Response is completed.
+ * Emitted at the beginning of a Response to indicate the updated rate limits. When a Response is
+ * created some tokens will be "reserved" for the output tokens, the rate limits shown here reflect
+ * that reservation, which is then adjusted accordingly once the Response is completed.
  */
 data class RealtimeBetaServerEventRateLimitsUpdated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `rate_limits.updated`.
-     */
+    /** The event type, must be `rate_limits.updated`. */
     val type: RealtimeBetaServerEventRateLimitsUpdatedTypeEnum,
-    /**
-     * List of rate limit information.
-     */
-    @JsonProperty("rate_limits") val rateLimits: List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>
+    /** List of rate limit information. */
+    @JsonProperty("rate_limits")
+    val rateLimits: List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>,
 ) : SdkResource()
 
-/**
- * The event type, must be `rate_limits.updated`.
- */
+/** The event type, must be `rate_limits.updated`. */
 enum class RealtimeBetaServerEventRateLimitsUpdatedTypeEnum(@JsonValue val value: String) {
     RATE_LIMITS_UPDATED("rate_limits.updated");
 
@@ -147,48 +118,31 @@ enum class RealtimeBetaServerEventRateLimitsUpdatedTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when the model-generated audio is updated.
- */
+/** Returned when the model-generated audio is updated. */
 data class RealtimeBetaServerEventResponseAudioDelta(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_audio.delta`.
-     */
+    /** The event type, must be `response.output_audio.delta`. */
     val type: RealtimeBetaServerEventResponseAudioDeltaTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * Base64-encoded audio data delta.
-     */
-    val delta: String
+    /** Base64-encoded audio data delta. */
+    val delta: String,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.output_audio.delta`.
- */
+/** The event type, must be `response.output_audio.delta`. */
 enum class RealtimeBetaServerEventResponseAudioDeltaTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_AUDIO_DELTA("response.output_audio.delta");
 
@@ -197,45 +151,32 @@ enum class RealtimeBetaServerEventResponseAudioDeltaTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when the model-generated audio is done. Also emitted when a Response is interrupted, incomplete, or
- * cancelled.
+ * Returned when the model-generated audio is done. Also emitted when a Response is interrupted,
+ * incomplete, or cancelled.
  */
 data class RealtimeBetaServerEventResponseAudioDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_audio.done`.
-     */
+    /** The event type, must be `response.output_audio.done`. */
     val type: RealtimeBetaServerEventResponseAudioDoneTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
-    @JsonProperty("content_index") val contentIndex: Long
+    /** The index of the content part in the item's content array. */
+    @JsonProperty("content_index") val contentIndex: Long,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.output_audio.done`.
- */
+/** The event type, must be `response.output_audio.done`. */
 enum class RealtimeBetaServerEventResponseAudioDoneTypeEnum(@JsonValue val value: String) {
     RESPONSE_OUTPUT_AUDIO_DONE("response.output_audio.done");
 
@@ -244,49 +185,34 @@ enum class RealtimeBetaServerEventResponseAudioDoneTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Returned when the model-generated transcription of audio output is updated.
- */
+/** Returned when the model-generated transcription of audio output is updated. */
 data class RealtimeBetaServerEventResponseAudioTranscriptDelta(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_audio_transcript.delta`.
-     */
+    /** The event type, must be `response.output_audio_transcript.delta`. */
     val type: RealtimeBetaServerEventResponseAudioTranscriptDeltaTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The transcript delta.
-     */
-    val delta: String
+    /** The transcript delta. */
+    val delta: String,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.output_audio_transcript.delta`.
- */
-enum class RealtimeBetaServerEventResponseAudioTranscriptDeltaTypeEnum(@JsonValue val value: String) {
+/** The event type, must be `response.output_audio_transcript.delta`. */
+enum class RealtimeBetaServerEventResponseAudioTranscriptDeltaTypeEnum(
+    @JsonValue val value: String
+) {
     RESPONSE_OUTPUT_AUDIO_TRANSCRIPT_DELTA("response.output_audio_transcript.delta");
 
     override fun toString() = value
@@ -294,50 +220,37 @@ enum class RealtimeBetaServerEventResponseAudioTranscriptDeltaTypeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when the model-generated transcription of audio output is done streaming. Also emitted when a Response is
- * interrupted, incomplete, or cancelled.
+ * Returned when the model-generated transcription of audio output is done streaming. Also emitted
+ * when a Response is interrupted, incomplete, or cancelled.
  */
 data class RealtimeBetaServerEventResponseAudioTranscriptDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.output_audio_transcript.done`.
-     */
+    /** The event type, must be `response.output_audio_transcript.done`. */
     val type: RealtimeBetaServerEventResponseAudioTranscriptDoneTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The final transcript of the audio.
-     */
-    val transcript: String
+    /** The final transcript of the audio. */
+    val transcript: String,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.output_audio_transcript.done`.
- */
-enum class RealtimeBetaServerEventResponseAudioTranscriptDoneTypeEnum(@JsonValue val value: String) {
+/** The event type, must be `response.output_audio_transcript.done`. */
+enum class RealtimeBetaServerEventResponseAudioTranscriptDoneTypeEnum(
+    @JsonValue val value: String
+) {
     RESPONSE_OUTPUT_AUDIO_TRANSCRIPT_DONE("response.output_audio_transcript.done");
 
     override fun toString() = value
@@ -345,42 +258,32 @@ enum class RealtimeBetaServerEventResponseAudioTranscriptDoneTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The content part that was added.
- */
+/** The content part that was added. */
 data class RealtimeBetaServerEventResponseContentPartAddedPart(
-    /**
-     * The content type ("text", "audio").
-     */
+    /** The content type ("text", "audio"). */
     val type: RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum? = null,
-    /**
-     * The text content (if type is "text").
-     */
+    /** The text content (if type is "text"). */
     val text: String? = null,
-    /**
-     * Base64-encoded audio data (if type is "audio").
-     */
+    /** Base64-encoded audio data (if type is "audio"). */
     val audio: String? = null,
-    /**
-     * The transcript of the audio (if type is "audio").
-     */
-    val transcript: String? = null
+    /** The transcript of the audio (if type is "audio"). */
+    val transcript: String? = null,
 ) : SdkResource()
 
-/**
- * The content type ("text", "audio").
- */
-class RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The content type ("text", "audio"). */
+class RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,47 +292,34 @@ class RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum private constr
         @JvmField val TEXT = RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum("text")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeBetaServerEventResponseContentPartAddedPartTypeEnum(value)
     }
 }
 
 /**
- * Returned when a new content part is added to an assistant message item during response generation.
+ * Returned when a new content part is added to an assistant message item during response
+ * generation.
  */
 data class RealtimeBetaServerEventResponseContentPartAdded(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.content_part.added`.
-     */
+    /** The event type, must be `response.content_part.added`. */
     val type: RealtimeBetaServerEventResponseContentPartAddedTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item to which the content part was added.
-     */
+    /** The ID of the item to which the content part was added. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The content part that was added.
-     */
-    val part: RealtimeBetaServerEventResponseContentPartAddedPart
+    /** The content part that was added. */
+    val part: RealtimeBetaServerEventResponseContentPartAddedPart,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.content_part.added`.
- */
+/** The event type, must be `response.content_part.added`. */
 enum class RealtimeBetaServerEventResponseContentPartAddedTypeEnum(@JsonValue val value: String) {
     RESPONSE_CONTENT_PART_ADDED("response.content_part.added");
 
@@ -438,42 +328,32 @@ enum class RealtimeBetaServerEventResponseContentPartAddedTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The content part that is done.
- */
+/** The content part that is done. */
 data class RealtimeBetaServerEventResponseContentPartDonePart(
-    /**
-     * The content type ("text", "audio").
-     */
+    /** The content type ("text", "audio"). */
     val type: RealtimeBetaServerEventResponseContentPartDonePartTypeEnum? = null,
-    /**
-     * The text content (if type is "text").
-     */
+    /** The text content (if type is "text"). */
     val text: String? = null,
-    /**
-     * Base64-encoded audio data (if type is "audio").
-     */
+    /** Base64-encoded audio data (if type is "audio"). */
     val audio: String? = null,
-    /**
-     * The transcript of the audio (if type is "audio").
-     */
-    val transcript: String? = null
+    /** The transcript of the audio (if type is "audio"). */
+    val transcript: String? = null,
 ) : SdkResource()
 
-/**
- * The content type ("text", "audio").
- */
-class RealtimeBetaServerEventResponseContentPartDonePartTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The content type ("text", "audio"). */
+class RealtimeBetaServerEventResponseContentPartDonePartTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeBetaServerEventResponseContentPartDonePartTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -482,48 +362,34 @@ class RealtimeBetaServerEventResponseContentPartDonePartTypeEnum private constru
         @JvmField val TEXT = RealtimeBetaServerEventResponseContentPartDonePartTypeEnum("text")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeBetaServerEventResponseContentPartDonePartTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeBetaServerEventResponseContentPartDonePartTypeEnum(value)
     }
 }
 
 /**
- * Returned when a content part is done streaming in an assistant message item. Also emitted when a Response is
- * interrupted, incomplete, or cancelled.
+ * Returned when a content part is done streaming in an assistant message item. Also emitted when a
+ * Response is interrupted, incomplete, or cancelled.
  */
 data class RealtimeBetaServerEventResponseContentPartDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.content_part.done`.
-     */
+    /** The event type, must be `response.content_part.done`. */
     val type: RealtimeBetaServerEventResponseContentPartDoneTypeEnum,
-    /**
-     * The ID of the response.
-     */
+    /** The ID of the response. */
     @JsonProperty("response_id") val responseId: String,
-    /**
-     * The ID of the item.
-     */
+    /** The ID of the item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the output item in the response.
-     */
+    /** The index of the output item in the response. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the content part in the item's content array.
-     */
+    /** The index of the content part in the item's content array. */
     @JsonProperty("content_index") val contentIndex: Long,
-    /**
-     * The content part that is done.
-     */
-    val part: RealtimeBetaServerEventResponseContentPartDonePart
+    /** The content part that is done. */
+    val part: RealtimeBetaServerEventResponseContentPartDonePart,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.content_part.done`.
- */
+/** The event type, must be `response.content_part.done`. */
 enum class RealtimeBetaServerEventResponseContentPartDoneTypeEnum(@JsonValue val value: String) {
     RESPONSE_CONTENT_PART_DONE("response.content_part.done");
 
@@ -532,33 +398,26 @@ enum class RealtimeBetaServerEventResponseContentPartDoneTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a new Response is created. The first event of response creation, where the response is in an initial
- * state of `in_progress`.
+ * Returned when a new Response is created. The first event of response creation, where the response
+ * is in an initial state of `in_progress`.
  */
 data class RealtimeBetaServerEventResponseCreated(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.created`.
-     */
+    /** The event type, must be `response.created`. */
     val type: RealtimeBetaServerEventResponseCreatedTypeEnum,
-    /**
-     * The response resource.
-     */
-    val response: RealtimeBetaResponse
+    /** The response resource. */
+    val response: RealtimeBetaResponse,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.created`.
- */
+/** The event type, must be `response.created`. */
 enum class RealtimeBetaServerEventResponseCreatedTypeEnum(@JsonValue val value: String) {
     RESPONSE_CREATED("response.created");
 
@@ -567,33 +426,27 @@ enum class RealtimeBetaServerEventResponseCreatedTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Returned when a Response is done streaming. Always emitted, no matter the final state. The Response object included
- * in the `response.done` event will include all output Items in the Response but will omit the raw audio data.
+ * Returned when a Response is done streaming. Always emitted, no matter the final state. The
+ * Response object included in the `response.done` event will include all output Items in the
+ * Response but will omit the raw audio data.
  */
 data class RealtimeBetaServerEventResponseDone(
-    /**
-     * The unique ID of the server event.
-     */
+    /** The unique ID of the server event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The event type, must be `response.done`.
-     */
+    /** The event type, must be `response.done`. */
     val type: RealtimeBetaServerEventResponseDoneTypeEnum,
-    /**
-     * The response resource.
-     */
-    val response: RealtimeBetaResponse
+    /** The response resource. */
+    val response: RealtimeBetaResponse,
 ) : SdkResource()
 
-/**
- * The event type, must be `response.done`.
- */
+/** The event type, must be `response.done`. */
 enum class RealtimeBetaServerEventResponseDoneTypeEnum(@JsonValue val value: String) {
     RESPONSE_DONE("response.done");
 
@@ -602,7 +455,8 @@ enum class RealtimeBetaServerEventResponseDoneTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

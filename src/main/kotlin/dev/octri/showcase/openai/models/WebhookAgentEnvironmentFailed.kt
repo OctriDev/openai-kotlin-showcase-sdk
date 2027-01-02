@@ -9,34 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Sent when setup fails for a prewarmed OpenAI-hosted environment before it is attached to a session.
+ * Sent when setup fails for a prewarmed OpenAI-hosted environment before it is attached to a
+ * session.
  */
 data class WebhookAgentEnvironmentFailed(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.environment.failed`.
-     */
+    /** The event type. Always `agent.environment.failed`. */
     val type: WebhookAgentEnvironmentFailedTypeEnum,
-    /**
-     * Identifies the environment whose lifecycle changed.
-     */
-    val data: AgentEnvironmentEvent
+    /** Identifies the environment whose lifecycle changed. */
+    val data: AgentEnvironmentEvent,
 ) : SdkResource()
 
-/**
- * The event type. Always `agent.environment.failed`.
- */
+/** The event type. Always `agent.environment.failed`. */
 enum class WebhookAgentEnvironmentFailedTypeEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT_FAILED("agent.environment.failed");
 
@@ -45,7 +34,8 @@ enum class WebhookAgentEnvironmentFailedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

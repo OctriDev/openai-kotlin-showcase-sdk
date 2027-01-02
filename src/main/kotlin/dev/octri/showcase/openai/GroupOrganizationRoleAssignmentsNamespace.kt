@@ -11,185 +11,178 @@ import dev.octri.showcase.openai.models.RoleListResource
 import kotlinx.coroutines.flow.Flow
 
 class GroupOrganizationRoleAssignmentsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Lists the organization roles assigned to a group within the organization.
-     */
+    /** Lists the organization roles assigned to a group within the organization. */
     suspend fun listGroupRoleAssignments(
         groupId: String,
         limit: Long? = null,
         after: String? = null,
         order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleListResource {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.listGroupRoleAssignments(
-            clientConfig,
-            groupId,
-            limit,
-            after,
-            order,
-            options
-        )
-    }
-
-    /**
-     * Lists the organization roles assigned to a group within the organization.
-     */
-    fun listGroupRoleAssignmentsPaginated(
-        groupId: String,
-        limit: Long? = null,
-        after: String? = null,
-        order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<AssignedRoleDetails> {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.listGroupRoleAssignmentsPaginated(
-            clientConfig,
-            groupId,
-            limit,
-            after,
-            order,
-            options
-        )
-    }
-
-    /**
-     * Lists the organization roles assigned to a group within the organization.
-     */
-    fun listGroupRoleAssignmentsPages(
-        groupId: String,
-        limit: Long? = null,
-        after: String? = null,
-        order: ListGroupRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.listGroupRoleAssignmentsPages(
-            clientConfig,
-            groupId,
-            limit,
-            after,
-            order,
-            options
-        )
-    }
-
-    /**
-     * Assigns an organization role to a group within the organization.
-     */
-    suspend fun assignGroupRole(groupId: String, roleId: String, options: RequestOptions? = null): GroupRoleAssignment {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.assignGroupRole(
-            clientConfig,
-            groupId,
-            roleId,
-            options
-        )
-    }
-
-    /**
-     * Retrieves an organization role assigned to a group.
-     */
-    suspend fun retrieveGroupRole(
-        groupId: String,
-        roleId: String,
-        options: RequestOptions? = null
-    ): AssignedRoleDetails {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.retrieveGroupRole(
-            clientConfig,
-            groupId,
-            roleId,
-            options
-        )
-    }
-
-    /**
-     * Unassigns an organization role from a group within the organization.
-     */
-    suspend fun unassignGroupRole(
-        groupId: String,
-        roleId: String,
-        options: RequestOptions? = null
-    ): DeletedRoleAssignmentResource {
-        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.unassignGroupRole(
-            clientConfig,
-            groupId,
-            roleId,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /**
-     * The operations of [GroupOrganizationRoleAssignmentsNamespace], returning the [SdkResponse] envelope around each
-     * result.
-     */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Lists the organization roles assigned to a group within the organization.
-         */
-        suspend fun listGroupRoleAssignments(
-            groupId: String,
-            limit: Long? = null,
-            after: String? = null,
-            order: ListGroupRoleAssignmentsOrder? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<RoleListResource> {
-            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.listGroupRoleAssignmentsWithRawResponse(
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+            .listGroupRoleAssignments(
                 clientConfig,
                 groupId,
                 limit,
                 after,
                 order,
-                options
+                options,
             )
+    }
+
+    /** Lists the organization roles assigned to a group within the organization. */
+    fun listGroupRoleAssignmentsPaginated(
+        groupId: String,
+        limit: Long? = null,
+        after: String? = null,
+        order: ListGroupRoleAssignmentsOrder? = null,
+        options: RequestOptions? = null,
+    ): Flow<AssignedRoleDetails> {
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+            .listGroupRoleAssignmentsPaginated(
+                clientConfig,
+                groupId,
+                limit,
+                after,
+                order,
+                options,
+            )
+    }
+
+    /** Lists the organization roles assigned to a group within the organization. */
+    fun listGroupRoleAssignmentsPages(
+        groupId: String,
+        limit: Long? = null,
+        after: String? = null,
+        order: ListGroupRoleAssignmentsOrder? = null,
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> {
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+            .listGroupRoleAssignmentsPages(
+                clientConfig,
+                groupId,
+                limit,
+                after,
+                order,
+                options,
+            )
+    }
+
+    /** Assigns an organization role to a group within the organization. */
+    suspend fun assignGroupRole(
+        groupId: String,
+        roleId: String,
+        options: RequestOptions? = null,
+    ): GroupRoleAssignment {
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.assignGroupRole(
+            clientConfig,
+            groupId,
+            roleId,
+            options,
+        )
+    }
+
+    /** Retrieves an organization role assigned to a group. */
+    suspend fun retrieveGroupRole(
+        groupId: String,
+        roleId: String,
+        options: RequestOptions? = null,
+    ): AssignedRoleDetails {
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.retrieveGroupRole(
+            clientConfig,
+            groupId,
+            roleId,
+            options,
+        )
+    }
+
+    /** Unassigns an organization role from a group within the organization. */
+    suspend fun unassignGroupRole(
+        groupId: String,
+        roleId: String,
+        options: RequestOptions? = null,
+    ): DeletedRoleAssignmentResource {
+        return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.unassignGroupRole(
+            clientConfig,
+            groupId,
+            roleId,
+            options,
+        )
+    }
+
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [GroupOrganizationRoleAssignmentsNamespace], returning the [SdkResponse]
+     * envelope around each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /** Lists the organization roles assigned to a group within the organization. */
+        suspend fun listGroupRoleAssignments(
+            groupId: String,
+            limit: Long? = null,
+            after: String? = null,
+            order: ListGroupRoleAssignmentsOrder? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<RoleListResource> {
+            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+                .listGroupRoleAssignmentsWithRawResponse(
+                    clientConfig,
+                    groupId,
+                    limit,
+                    after,
+                    order,
+                    options,
+                )
         }
 
-        /**
-         * Assigns an organization role to a group within the organization.
-         */
+        /** Assigns an organization role to a group within the organization. */
         suspend fun assignGroupRole(
             groupId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GroupRoleAssignment> {
-            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.assignGroupRoleWithRawResponse(
-                clientConfig,
-                groupId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+                .assignGroupRoleWithRawResponse(
+                    clientConfig,
+                    groupId,
+                    roleId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves an organization role assigned to a group.
-         */
+        /** Retrieves an organization role assigned to a group. */
         suspend fun retrieveGroupRole(
             groupId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AssignedRoleDetails> {
-            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.retrieveGroupRoleWithRawResponse(
-                clientConfig,
-                groupId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+                .retrieveGroupRoleWithRawResponse(
+                    clientConfig,
+                    groupId,
+                    roleId,
+                    options,
+                )
         }
 
-        /**
-         * Unassigns an organization role from a group within the organization.
-         */
+        /** Unassigns an organization role from a group within the organization. */
         suspend fun unassignGroupRole(
             groupId: String,
             roleId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedRoleAssignmentResource> {
-            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments.unassignGroupRoleWithRawResponse(
-                clientConfig,
-                groupId,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.openai.methods.GroupOrganizationRoleAssignments
+                .unassignGroupRoleWithRawResponse(
+                    clientConfig,
+                    groupId,
+                    roleId,
+                    options,
+                )
         }
-
     }
 }

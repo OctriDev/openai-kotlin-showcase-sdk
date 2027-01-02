@@ -9,23 +9,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class DeleteFineTuningCheckpointPermissionResponse(
-    /**
-     * The ID of the fine-tuned model checkpoint permission that was deleted.
-     */
+    /** The ID of the fine-tuned model checkpoint permission that was deleted. */
     val id: String,
-    /**
-     * The object type, which is always "checkpoint.permission".
-     */
+    /** The object type, which is always "checkpoint.permission". */
     @JsonProperty("object") val `object`: DeleteFineTuningCheckpointPermissionResponseObjectEnum,
-    /**
-     * Whether the fine-tuned model checkpoint permission was successfully deleted.
-     */
-    val deleted: Boolean
+    /** Whether the fine-tuned model checkpoint permission was successfully deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always "checkpoint.permission".
- */
+/** The object type, which is always "checkpoint.permission". */
 enum class DeleteFineTuningCheckpointPermissionResponseObjectEnum(@JsonValue val value: String) {
     CHECKPOINT_PERMISSION("checkpoint.permission");
 
@@ -34,7 +26,8 @@ enum class DeleteFineTuningCheckpointPermissionResponseObjectEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

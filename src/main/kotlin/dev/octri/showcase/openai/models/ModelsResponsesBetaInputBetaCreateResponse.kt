@@ -15,11 +15,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * Text, image, file, audio, or video inputs used to generate a response. You can include audio in user messages and in
- * function and custom tool outputs. For each `input_audio` part, supply exactly one of `audio_url` (a base64 data URL)
- * or `file_id` (an uploaded audio file). Remote audio URLs are not supported. For video, set the same `execution` on
- * `video_read` and each new `input_video_reference`. Use `file_id` for server execution or `video_id` for client
- * execution.
+ * Text, image, file, audio, or video inputs used to generate a response. You can include audio in
+ * user messages and in function and custom tool outputs. For each `input_audio` part, supply
+ * exactly one of `audio_url` (a base64 data URL) or `file_id` (an uploaded audio file). Remote
+ * audio URLs are not supported. For video, set the same `execution` on `video_read` and each new
+ * `input_video_reference`. Use `file_id` for server execution or `video_id` for client execution.
  */
 @JsonDeserialize(using = BetaInputParam.Deserializer::class)
 sealed interface BetaInputParam {
@@ -33,37 +33,54 @@ sealed interface BetaInputParam {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<BetaInputItem>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<BetaInputItem>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> BetaResponsesAudioInputItemListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaResponsesAudioInputItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, BetaInputParam::class.java, "no BetaInputParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    BetaResponsesAudioInputItemListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaResponsesAudioInputItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaInputParam::class.java,
+                        "no BetaInputParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaInputParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<BetaInputItem>) : BetaInputParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BetaResponsesAudioInputItemListValue(
         @get:JsonValue val value: List<BetaResponsesAudioInputItem>
     ) : BetaInputParam
 
     companion object {
         fun of(value: String): BetaInputParam = StringValue(value)
+
         fun of(value: List<BetaInputItem>): BetaInputParam = ListValue(value)
+
         @JvmName("ofBetaResponsesAudioInputItemListValue")
-        fun of(value: List<BetaResponsesAudioInputItem>): BetaInputParam = BetaResponsesAudioInputItemListValue(value)
+        fun of(value: List<BetaResponsesAudioInputItem>): BetaInputParam =
+            BetaResponsesAudioInputItemListValue(value)
     }
 }

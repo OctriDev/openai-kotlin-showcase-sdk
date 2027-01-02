@@ -19,7 +19,7 @@ import dev.octri.showcase.openai.SdkResource
 
 data class LiveDecisionScoreLevelParam(
     val label: String,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = LiveDecisionScoreQuestionParamInstructions.Deserializer::class)
@@ -33,31 +33,42 @@ sealed interface LiveDecisionScoreQuestionParamInstructions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<LiveDecisionScoreQuestionParamInstructionsItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<LiveDecisionScoreQuestionParamInstructionsItem>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveDecisionScoreQuestionParamInstructions::class.java,
-                    "no LiveDecisionScoreQuestionParamInstructions branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveDecisionScoreQuestionParamInstructions::class.java,
+                        "no LiveDecisionScoreQuestionParamInstructions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : LiveDecisionScoreQuestionParamInstructions
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        LiveDecisionScoreQuestionParamInstructions
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<LiveDecisionScoreQuestionParamInstructionsItem>
     ) : LiveDecisionScoreQuestionParamInstructions
 
     companion object {
         fun of(value: String): LiveDecisionScoreQuestionParamInstructions = StringValue(value)
+
         fun of(
             value: List<LiveDecisionScoreQuestionParamInstructionsItem>
         ): LiveDecisionScoreQuestionParamInstructions = ListValue(value)
@@ -68,22 +79,25 @@ sealed interface LiveDecisionScoreQuestionParamInstructions {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveDecisionScoreQuestionParamInstructionsItem.Unknown::class
+    defaultImpl = LiveDecisionScoreQuestionParamInstructionsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveDecisionInputTextParam::class, name = "input_text"),
     JsonSubTypes.Type(value = LiveDecisionInputImageParam::class, name = "input_image"),
-    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json")
+    JsonSubTypes.Type(value = LiveDecisionInputJsonParam::class, name = "input_json"),
 )
 sealed interface LiveDecisionScoreQuestionParamInstructionsItem {
     /**
-     * A [LiveDecisionScoreQuestionParamInstructionsItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [LiveDecisionScoreQuestionParamInstructionsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveDecisionScoreQuestionParamInstructionsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : LiveDecisionScoreQuestionParamInstructionsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

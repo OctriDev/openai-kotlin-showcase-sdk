@@ -16,9 +16,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Multi-modal input and output contents.
- */
+/** Multi-modal input and output contents. */
 @JsonDeserialize(using = Content.Deserializer::class)
 sealed interface Content {
     /** Chooses the branch this payload is shaped like. */
@@ -29,30 +27,39 @@ sealed interface Content {
         ): Content {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out Content>> = listOf(
-                ReturnedInputContent::class.java,
-                OutputContent::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out Content>> =
+                listOf(
+                    ReturnedInputContent::class.java,
+                    OutputContent::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, Content::class.java, "no Content branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        Content::class.java,
+                        "no Content branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 /**
- * Declares the format of the audio that will be appended to a buffer. Encoded chunks must concatenate into a single
- * valid file; raw chunks must concatenate into valid samples in the declared format.
+ * Declares the format of the audio that will be appended to a buffer. Encoded chunks must
+ * concatenate into a single valid file; raw chunks must concatenate into valid samples in the
+ * declared format.
  */
 data class ContentPartBufferAudio(
     val type: ContentPartBufferAudioTypeEnum,
     /**
-     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use `audio/pcm` with an integer
-     * `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono, signed 16-bit little-endian.
+     * Audio format. For WAV, MP3, M4A, WebM, and Ogg, omit `sample_rate`. For raw PCM, use
+     * `audio/pcm` with an integer `sample_rate` from 8,000 to 48,000 Hz. Raw PCM must be mono,
+     * signed 16-bit little-endian.
      */
-    val format: InputAudioFormat
+    val format: InputAudioFormat,
 ) : SdkResource()
 
 enum class ContentPartBufferAudioTypeEnum(@JsonValue val value: String) {
@@ -63,25 +70,9 @@ enum class ContentPartBufferAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = OutputContent.Unknown::class)
-@JsonSubTypes(
-    JsonSubTypes.Type(value = OutputTextContent::class, name = "output_text"),
-    JsonSubTypes.Type(value = RefusalContent::class, name = "refusal"),
-    JsonSubTypes.Type(value = ReasoningTextContent::class, name = "reasoning_text")
-)
-sealed interface OutputContent : Content {
-    /** A [OutputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : OutputContent {
-        /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -89,22 +80,48 @@ sealed interface OutputContent : Content {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ReturnedInputContent.Unknown::class
+    defaultImpl = OutputContent.Unknown::class,
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = OutputTextContent::class, name = "output_text"),
+    JsonSubTypes.Type(value = RefusalContent::class, name = "refusal"),
+    JsonSubTypes.Type(value = ReasoningTextContent::class, name = "reasoning_text"),
+)
+sealed interface OutputContent : Content {
+    /** A [OutputContent] whose `type` names no branch this SDK knows, kept as received. */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : OutputContent {
+        /** The tag the server sent. */
+        val tag: String
+            get() = raw.path("type").asText()
+    }
+}
+
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ReturnedInputContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputTextContent::class, name = "input_text"),
     JsonSubTypes.Type(value = InputImageContent::class, name = "input_image"),
     JsonSubTypes.Type(value = InputFileContent::class, name = "input_file"),
     JsonSubTypes.Type(value = InputAudioContent::class, name = "input_audio"),
-    JsonSubTypes.Type(value = InputVideoReference::class, name = "input_video_reference")
+    JsonSubTypes.Type(value = InputVideoReference::class, name = "input_video_reference"),
 )
 sealed interface ReturnedInputContent : Content {
     /** A [ReturnedInputContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ReturnedInputContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ReturnedInputContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

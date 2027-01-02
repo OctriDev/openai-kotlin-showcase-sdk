@@ -89,129 +89,99 @@ import dev.octri.showcase.openai.models.UpdateSessionAgentParam
 import kotlinx.coroutines.flow.Flow
 
 object Agents {
-    /**
-     * A page of Agents API resources, with IDs for retrieving additional pages.
-     */
+    /** A page of Agents API resources, with IDs for retrieving additional pages. */
     data class ListAgentAutomationsResponse(
-        /**
-         * The object type, which is always `list`.
-         */
+        /** The object type, which is always `list`. */
         @JsonProperty("object") val `object`: ListAgentAutomationsResponseObjectEnum,
-        /**
-         * The resources returned in this page, in the requested sort order.
-         */
+        /** The resources returned in this page, in the requested sort order. */
         val data: List<AutomationResource>,
-        /**
-         * The ID of the first resource in `data`, or `null` if the page is empty.
-         */
+        /** The ID of the first resource in `data`, or `null` if the page is empty. */
         @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
         /**
-         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same
-         * order and filters.
+         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as
+         * `after` with the same order and filters.
          */
         @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-        /**
-         * Whether there are more resources to retrieve after this page.
-         */
-        @JsonProperty("has_more") val hasMore: Boolean
+        /** Whether there are more resources to retrieve after this page. */
+        @JsonProperty("has_more") val hasMore: Boolean,
     ) : SdkResource()
 
-    /**
-     * A page of Agents API resources, with IDs for retrieving additional pages.
-     */
+    /** A page of Agents API resources, with IDs for retrieving additional pages. */
     data class ListAgentAutomationInvocationsResponse(
-        /**
-         * The object type, which is always `list`.
-         */
+        /** The object type, which is always `list`. */
         @JsonProperty("object") val `object`: ListAgentAutomationInvocationsResponseObjectEnum,
-        /**
-         * The resources returned in this page, in the requested sort order.
-         */
+        /** The resources returned in this page, in the requested sort order. */
         val data: List<AutomationInvocationResource>,
-        /**
-         * The ID of the first resource in `data`, or `null` if the page is empty.
-         */
+        /** The ID of the first resource in `data`, or `null` if the page is empty. */
         @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
         /**
-         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same
-         * order and filters.
+         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as
+         * `after` with the same order and filters.
          */
         @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-        /**
-         * Whether there are more resources to retrieve after this page.
-         */
-        @JsonProperty("has_more") val hasMore: Boolean
+        /** Whether there are more resources to retrieve after this page. */
+        @JsonProperty("has_more") val hasMore: Boolean,
     ) : SdkResource()
 
-    /**
-     * A page of Agents API resources, with IDs for retrieving additional pages.
-     */
+    /** A page of Agents API resources, with IDs for retrieving additional pages. */
     data class ListAgentSessionSubagentsResponse(
-        /**
-         * The object type, which is always `list`.
-         */
+        /** The object type, which is always `list`. */
         @JsonProperty("object") val `object`: ListAgentSessionSubagentsResponseObjectEnum,
-        /**
-         * The resources returned in this page, in the requested sort order.
-         */
+        /** The resources returned in this page, in the requested sort order. */
         val data: List<SubagentResource>,
-        /**
-         * The ID of the first resource in `data`, or `null` if the page is empty.
-         */
+        /** The ID of the first resource in `data`, or `null` if the page is empty. */
         @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
         /**
-         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same
-         * order and filters.
+         * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as
+         * `after` with the same order and filters.
          */
         @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-        /**
-         * Whether there are more resources to retrieve after this page.
-         */
-        @JsonProperty("has_more") val hasMore: Boolean
+        /** Whether there are more resources to retrieve after this page. */
+        @JsonProperty("has_more") val hasMore: Boolean,
     ) : SdkResource()
 
     /**
-     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose `type` as `periodic`
-     * or `once` and provide the corresponding schedule fields; a periodic automation uses `expression` and `timezone`,
-     * while a one-time automation uses `run_at`.
+     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose
+     * `type` as `periodic` or `once` and provide the corresponding schedule fields; a periodic
+     * automation uses `expression` and `timezone`, while a one-time automation uses `run_at`.
      */
     suspend fun createAgentAutomation(
         clientConfig: ClientConfig,
         body: CreateAutomationParams,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationOperation.createAgentAutomation(
-            clientConfig,
-            body,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationOperation
+            .createAgentAutomation(
+                clientConfig,
+                body,
+                options,
+            )
 
     /**
-     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose `type` as `periodic`
-     * or `once` and provide the corresponding schedule fields; a periodic automation uses `expression` and `timezone`,
-     * while a one-time automation uses `run_at`.
+     * Creates and saves a scheduled or one-time automation without invoking it immediately. Choose
+     * `type` as `periodic` or `once` and provide the corresponding schedule fields; a periodic
+     * automation uses `expression` and `timezone`, while a one-time automation uses `run_at`.
      */
     suspend fun createAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         body: CreateAutomationParams,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationOperation.createAgentAutomationWithRawResponse(
-            clientConfig,
-            body,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationOperation
+            .createAgentAutomationWithRawResponse(
+                clientConfig,
+                body,
+                options,
+            )
 
-    /**
-     * Lists project-owned automations, optionally filtered by target session.
-     */
+    /** Lists project-owned automations, optionally filtered by target session. */
     suspend fun listAgentAutomations(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAgentAutomationsResponse =
         dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation.listAgentAutomations(
             clientConfig,
@@ -222,28 +192,28 @@ object Agents {
             options,
         )
 
-    /**
-     * Lists project-owned automations, optionally filtered by target session.
-     */
+    /** Lists project-owned automations, optionally filtered by target session. */
     suspend fun listAgentAutomationsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAgentAutomationsResponse> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation.listAgentAutomationsWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            sessionId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation
+            .listAgentAutomationsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                sessionId,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists project-owned automations, optionally filtered by target session.
+     * Iterates through all pages: Lists project-owned automations, optionally filtered by target
+     * session.
      */
     fun listAgentAutomationsPaginated(
         clientConfig: ClientConfig,
@@ -251,45 +221,45 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation.listAgentAutomationsPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            sessionId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation
+            .listAgentAutomationsPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                sessionId,
+                options,
+            )
 
-    /**
-     * Lists project-owned automations, optionally filtered by target session.
-     */
+    /** Lists project-owned automations, optionally filtered by target session. */
     fun listAgentAutomationsPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
         sessionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAgentAutomationsResponse, AutomationResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation.listAgentAutomationsPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            sessionId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationsOperation
+            .listAgentAutomationsPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                sessionId,
+                options,
+            )
 
     /**
-     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select the automation whose
-     * configuration and current status you need.
+     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select
+     * the automation whose configuration and current status you need.
      */
     suspend fun getAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource =
         dev.octri.showcase.openai.methods.AgentsGetAgentAutomationOperation.getAgentAutomation(
             clientConfig,
@@ -298,24 +268,25 @@ object Agents {
         )
 
     /**
-     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select the automation whose
-     * configuration and current status you need.
+     * Retrieves a saved automation and its schedule for the project. Use `automation_id` to select
+     * the automation whose configuration and current status you need.
      */
     suspend fun getAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationOperation.getAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationOperation
+            .getAgentAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to select the automation;
-     * timing fields must match its stored type, and supplied `target` or `metadata` values replace the entire
-     * corresponding field.
+     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to
+     * select the automation; timing fields must match its stored type, and supplied `target` or
+     * `metadata` values replace the entire corresponding field.
      */
     suspend fun updateAgentAutomation(
         clientConfig: ClientConfig,
@@ -326,24 +297,25 @@ object Agents {
         expression: String? = null,
         timezone: String? = null,
         runAt: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource =
-        dev.octri.showcase.openai.methods.AgentsUpdateAgentAutomationOperation.updateAgentAutomation(
-            clientConfig,
-            automationId,
-            name,
-            target,
-            metadata,
-            expression,
-            timezone,
-            runAt,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateAgentAutomationOperation
+            .updateAgentAutomation(
+                clientConfig,
+                automationId,
+                name,
+                target,
+                metadata,
+                expression,
+                timezone,
+                runAt,
+                options,
+            )
 
     /**
-     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to select the automation;
-     * timing fields must match its stored type, and supplied `target` or `metadata` values replace the entire
-     * corresponding field.
+     * Updates the supplied configuration fields on a saved automation. Use `automation_id` to
+     * select the automation; timing fields must match its stored type, and supplied `target` or
+     * `metadata` values replace the entire corresponding field.
      */
     suspend fun updateAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
@@ -354,58 +326,64 @@ object Agents {
         expression: String? = null,
         timezone: String? = null,
         runAt: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateAgentAutomationOperation.updateAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            name,
-            target,
-            metadata,
-            expression,
-            timezone,
-            runAt,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateAgentAutomationOperation
+            .updateAgentAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                name,
+                target,
+                metadata,
+                expression,
+                timezone,
+                runAt,
+                options,
+            )
 
     /**
-     * Deletes a saved automation and prevents its future invocations without deleting the target session. Use
-     * `automation_id` to identify the automation to remove; this does not stop a session that is already active.
+     * Deletes a saved automation and prevents its future invocations without deleting the target
+     * session. Use `automation_id` to identify the automation to remove; this does not stop a
+     * session that is already active.
      */
     suspend fun deleteAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedAutomationResource =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentAutomationOperation.deleteAgentAutomation(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentAutomationOperation
+            .deleteAgentAutomation(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Deletes a saved automation and prevents its future invocations without deleting the target session. Use
-     * `automation_id` to identify the automation to remove; this does not stop a session that is already active.
+     * Deletes a saved automation and prevents its future invocations without deleting the target
+     * session. Use `automation_id` to identify the automation to remove; this does not stop a
+     * session that is already active.
      */
     suspend fun deleteAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedAutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentAutomationOperation.deleteAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentAutomationOperation
+            .deleteAgentAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Pauses future scheduled delivery for an automation without stopping a session that is already active. Use
-     * `automation_id` to select the automation whose scheduled invocations you want to pause.
+     * Pauses future scheduled delivery for an automation without stopping a session that is already
+     * active. Use `automation_id` to select the automation whose scheduled invocations you want to
+     * pause.
      */
     suspend fun pauseAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource =
         dev.octri.showcase.openai.methods.AgentsPauseAgentAutomationOperation.pauseAgentAutomation(
             clientConfig,
@@ -414,85 +392,94 @@ object Agents {
         )
 
     /**
-     * Pauses future scheduled delivery for an automation without stopping a session that is already active. Use
-     * `automation_id` to select the automation whose scheduled invocations you want to pause.
+     * Pauses future scheduled delivery for an automation without stopping a session that is already
+     * active. Use `automation_id` to select the automation whose scheduled invocations you want to
+     * pause.
      */
     suspend fun pauseAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsPauseAgentAutomationOperation.pauseAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsPauseAgentAutomationOperation
+            .pauseAgentAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the automation; a one-time
-     * automation with no pending invocation must have a future `run_at` value to resume.
+     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the
+     * automation; a one-time automation with no pending invocation must have a future `run_at`
+     * value to resume.
      */
     suspend fun resumeAgentAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationResource =
-        dev.octri.showcase.openai.methods.AgentsResumeAgentAutomationOperation.resumeAgentAutomation(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsResumeAgentAutomationOperation
+            .resumeAgentAutomation(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the automation; a one-time
-     * automation with no pending invocation must have a future `run_at` value to resume.
+     * Resumes scheduled delivery for a paused automation. Use `automation_id` to choose the
+     * automation; a one-time automation with no pending invocation must have a future `run_at`
+     * value to resume.
      */
     suspend fun resumeAgentAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationResource> =
-        dev.octri.showcase.openai.methods.AgentsResumeAgentAutomationOperation.resumeAgentAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsResumeAgentAutomationOperation
+            .resumeAgentAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Triggers a manual invocation of a saved automation and queues its delivery without changing the saved schedule.
-     * Use `automation_id` to select the automation; inspect the returned invocation record to follow its delivery
-     * status.
+     * Triggers a manual invocation of a saved automation and queues its delivery without changing
+     * the saved schedule. Use `automation_id` to select the automation; inspect the returned
+     * invocation record to follow its delivery status.
      */
     suspend fun createAgentAutomationInvocation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationInvocationResource =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationInvocationOperation.createAgentAutomationInvocation(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationInvocationOperation
+            .createAgentAutomationInvocation(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Triggers a manual invocation of a saved automation and queues its delivery without changing the saved schedule.
-     * Use `automation_id` to select the automation; inspect the returned invocation record to follow its delivery
-     * status.
+     * Triggers a manual invocation of a saved automation and queues its delivery without changing
+     * the saved schedule. Use `automation_id` to select the automation; inspect the returned
+     * invocation record to follow its delivery status.
      */
     suspend fun createAgentAutomationInvocationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationInvocationResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationInvocationOperation.createAgentAutomationInvocationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentAutomationInvocationOperation
+            .createAgentAutomationInvocationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
-     * `after` with a prior page's `last_id` to retrieve later records, and use `order` to choose the sort direction.
+     * Lists delivery records for a project-owned automation, including manual and scheduled
+     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and
+     * use `order` to choose the sort direction.
      */
     suspend fun listAgentAutomationInvocations(
         clientConfig: ClientConfig,
@@ -500,20 +487,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAgentAutomationInvocationsResponse =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation.listAgentAutomationInvocations(
-            clientConfig,
-            automationId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation
+            .listAgentAutomationInvocations(
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
-     * `after` with a prior page's `last_id` to retrieve later records, and use `order` to choose the sort direction.
+     * Lists delivery records for a project-owned automation, including manual and scheduled
+     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and
+     * use `order` to choose the sort direction.
      */
     suspend fun listAgentAutomationInvocationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -521,21 +510,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAgentAutomationInvocationsResponse> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation.listAgentAutomationInvocationsWithRawResponse(
-            clientConfig,
-            automationId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation
+            .listAgentAutomationInvocationsWithRawResponse(
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists delivery records for a project-owned automation, including manual and scheduled
-     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and use `order` to
-     * choose the sort direction.
+     * Iterates through all pages: Lists delivery records for a project-owned automation, including
+     * manual and scheduled invocation attempts. Use `after` with a prior page's `last_id` to
+     * retrieve later records, and use `order` to choose the sort direction.
      */
     fun listAgentAutomationInvocationsPaginated(
         clientConfig: ClientConfig,
@@ -543,20 +533,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AutomationInvocationResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation.listAgentAutomationInvocationsPaginated(
-            clientConfig,
-            automationId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation
+            .listAgentAutomationInvocationsPaginated(
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
-     * `after` with a prior page's `last_id` to retrieve later records, and use `order` to choose the sort direction.
+     * Lists delivery records for a project-owned automation, including manual and scheduled
+     * invocation attempts. Use `after` with a prior page's `last_id` to retrieve later records, and
+     * use `order` to choose the sort direction.
      */
     fun listAgentAutomationInvocationsPages(
         clientConfig: ClientConfig,
@@ -564,53 +556,59 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAgentAutomationInvocationsResponse, AutomationInvocationResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation.listAgentAutomationInvocationsPages(
-            clientConfig,
-            automationId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentAutomationInvocationsOperation
+            .listAgentAutomationInvocationsPages(
+                clientConfig,
+                automationId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and `invocation_id` to
-     * identify the automation invocation whose delivery status and outcome you need.
+     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and
+     * `invocation_id` to identify the automation invocation whose delivery status and outcome you
+     * need.
      */
     suspend fun getAgentAutomationInvocation(
         clientConfig: ClientConfig,
         automationId: String,
         invocationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AutomationInvocationResource =
-        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationInvocationOperation.getAgentAutomationInvocation(
-            clientConfig,
-            automationId,
-            invocationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationInvocationOperation
+            .getAgentAutomationInvocation(
+                clientConfig,
+                automationId,
+                invocationId,
+                options,
+            )
 
     /**
-     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and `invocation_id` to
-     * identify the automation invocation whose delivery status and outcome you need.
+     * Retrieves a delivery record for a project-owned automation. Supply `automation_id` and
+     * `invocation_id` to identify the automation invocation whose delivery status and outcome you
+     * need.
      */
     suspend fun getAgentAutomationInvocationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
         invocationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AutomationInvocationResource> =
-        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationInvocationOperation.getAgentAutomationInvocationWithRawResponse(
-            clientConfig,
-            automationId,
-            invocationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsGetAgentAutomationInvocationOperation
+            .getAgentAutomationInvocationWithRawResponse(
+                clientConfig,
+                automationId,
+                invocationId,
+                options,
+            )
 
     /**
-     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the
+     * prewarming beta.
      */
     suspend fun listAgentEnvironments(
         clientConfig: ClientConfig,
@@ -618,19 +616,21 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentEnvironmentListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation.listAgentEnvironments(
-            clientConfig,
-            limit,
-            order,
-            after,
-            type,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation
+            .listAgentEnvironments(
+                clientConfig,
+                limit,
+                order,
+                after,
+                type,
+                options,
+            )
 
     /**
-     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the
+     * prewarming beta.
      */
     suspend fun listAgentEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -638,20 +638,21 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentEnvironmentListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation.listAgentEnvironmentsWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            type,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation
+            .listAgentEnvironmentsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                type,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists OpenAI-hosted environments owned by the authenticated principal. Requires
-     * access to the prewarming beta.
+     * Iterates through all pages: Lists OpenAI-hosted environments owned by the authenticated
+     * principal. Requires access to the prewarming beta.
      */
     fun listAgentEnvironmentsPaginated(
         clientConfig: ClientConfig,
@@ -659,19 +660,21 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PublicEnvironmentResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation.listAgentEnvironmentsPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            type,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation
+            .listAgentEnvironmentsPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                type,
+                options,
+            )
 
     /**
-     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+     * Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the
+     * prewarming beta.
      */
     fun listAgentEnvironmentsPages(
         clientConfig: ClientConfig,
@@ -679,86 +682,94 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         type: EnvironmentTypeParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation.listAgentEnvironmentsPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            type,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentsOperation
+            .listAgentEnvironmentsPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                type,
+                options,
+            )
 
     /**
-     * Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
+     * Creates an OpenAI-hosted environment before creating a session. Requires access to the
+     * prewarming beta.
      */
     suspend fun createAgentEnvironment(
         clientConfig: ClientConfig,
         environment: CreateEnvironmentParam,
         idempotencyKey: String? = null,
         vaultIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicEnvironmentResource =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentOperation.createAgentEnvironment(
-            clientConfig,
-            environment,
-            idempotencyKey,
-            vaultIds,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentOperation
+            .createAgentEnvironment(
+                clientConfig,
+                environment,
+                idempotencyKey,
+                vaultIds,
+                options,
+            )
 
     /**
-     * Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
+     * Creates an OpenAI-hosted environment before creating a session. Requires access to the
+     * prewarming beta.
      */
     suspend fun createAgentEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         environment: CreateEnvironmentParam,
         idempotencyKey: String? = null,
         vaultIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicEnvironmentResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentOperation.createAgentEnvironmentWithRawResponse(
-            clientConfig,
-            environment,
-            idempotencyKey,
-            vaultIds,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentOperation
+            .createAgentEnvironmentWithRawResponse(
+                clientConfig,
+                environment,
+                idempotencyKey,
+                vaultIds,
+                options,
+            )
 
     /**
-     * Retrieves an execution environment's connection status and safe installed metadata. See [environment
-     * lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle).
+     * Retrieves an execution environment's connection status and safe installed metadata. See
+     * [environment lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle).
      */
     suspend fun retrieveAgentEnvironment(
         clientConfig: ClientConfig,
         environmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PublicEnvironmentResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentOperation.retrieveAgentEnvironment(
-            clientConfig,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentOperation
+            .retrieveAgentEnvironment(
+                clientConfig,
+                environmentId,
+                options,
+            )
 
     /**
-     * Retrieves an execution environment's connection status and safe installed metadata. See [environment
-     * lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle).
+     * Retrieves an execution environment's connection status and safe installed metadata. See
+     * [environment lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle).
      */
     suspend fun retrieveAgentEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PublicEnvironmentResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentOperation.retrieveAgentEnvironmentWithRawResponse(
-            clientConfig,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentOperation
+            .retrieveAgentEnvironmentWithRawResponse(
+                clientConfig,
+                environmentId,
+                options,
+            )
 
     /**
-     * Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-     * pagination. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+     * Lists live files on a connected execution environment with optional directory filtering and
+     * opaque cursor pagination. See
+     * [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
      */
     suspend fun listAgentEnvironmentFiles(
         clientConfig: ClientConfig,
@@ -767,21 +778,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentFileListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation.listAgentEnvironmentFiles(
-            clientConfig,
-            environmentId,
-            path,
-            limit,
-            order,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation
+            .listAgentEnvironmentFiles(
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
 
     /**
-     * Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-     * pagination. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+     * Lists live files on a connected execution environment with optional directory filtering and
+     * opaque cursor pagination. See
+     * [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
      */
     suspend fun listAgentEnvironmentFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -790,22 +803,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentFileListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation.listAgentEnvironmentFilesWithRawResponse(
-            clientConfig,
-            environmentId,
-            path,
-            limit,
-            order,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation
+            .listAgentEnvironmentFilesWithRawResponse(
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists live files on a connected execution environment with optional directory
-     * filtering and opaque cursor pagination. See [environment
-     * files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+     * Iterates through all pages: Lists live files on a connected execution environment with
+     * optional directory filtering and opaque cursor pagination. See
+     * [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
      */
     fun listAgentEnvironmentFilesPaginated(
         clientConfig: ClientConfig,
@@ -814,21 +828,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnvironmentFileResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation.listAgentEnvironmentFilesPaginated(
-            clientConfig,
-            environmentId,
-            path,
-            limit,
-            order,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation
+            .listAgentEnvironmentFilesPaginated(
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
 
     /**
-     * Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-     * pagination. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+     * Lists live files on a connected execution environment with optional directory filtering and
+     * opaque cursor pagination. See
+     * [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
      */
     fun listAgentEnvironmentFilesPages(
         clientConfig: ClientConfig,
@@ -837,67 +853,71 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EnvironmentFileListResource, EnvironmentFileResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation.listAgentEnvironmentFilesPages(
-            clientConfig,
-            environmentId,
-            path,
-            limit,
-            order,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentFilesOperation
+            .listAgentEnvironmentFilesPages(
+                clientConfig,
+                environmentId,
+                path,
+                limit,
+                order,
+                page,
+                options,
+            )
 
     /**
-     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing any regular file
-     * already at the destination path. Supply either `type` `inline` with `data`, or `type` `file_id` with `file_id`,
-     * and provide an absolute `path` inside `/workspace`. Upload between turns and wait for uploads to succeed before
-     * sending input; the next turn waits for accepted files to be installed, and an installation failure fails the
-     * session.
+     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing
+     * any regular file already at the destination path. Supply either `type` `inline` with `data`,
+     * or `type` `file_id` with `file_id`, and provide an absolute `path` inside `/workspace`.
+     * Upload between turns and wait for uploads to succeed before sending input; the next turn
+     * waits for accepted files to be installed, and an installation failure fails the session.
      */
     suspend fun createAgentEnvironmentFile(
         clientConfig: ClientConfig,
         environmentId: String,
         body: HostedEnvironmentFileParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentFileResource =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentFileOperation.createAgentEnvironmentFile(
-            clientConfig,
-            environmentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentFileOperation
+            .createAgentEnvironmentFile(
+                clientConfig,
+                environmentId,
+                body,
+                options,
+            )
 
     /**
-     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing any regular file
-     * already at the destination path. Supply either `type` `inline` with `data`, or `type` `file_id` with `file_id`,
-     * and provide an absolute `path` inside `/workspace`. Upload between turns and wait for uploads to succeed before
-     * sending input; the next turn waits for accepted files to be installed, and an installation failure fails the
-     * session.
+     * Creates a file in an agent environment from inline base64 data or a Files API file, replacing
+     * any regular file already at the destination path. Supply either `type` `inline` with `data`,
+     * or `type` `file_id` with `file_id`, and provide an absolute `path` inside `/workspace`.
+     * Upload between turns and wait for uploads to succeed before sending input; the next turn
+     * waits for accepted files to be installed, and an installation failure fails the session.
      */
     suspend fun createAgentEnvironmentFileWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
         body: HostedEnvironmentFileParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentFileResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentFileOperation.createAgentEnvironmentFileWithRawResponse(
-            clientConfig,
-            environmentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentFileOperation
+            .createAgentEnvironmentFileWithRawResponse(
+                clientConfig,
+                environmentId,
+                body,
+                options,
+            )
 
     /**
-     * Creates a history store. Use `name` to label the store and `metadata` to attach string key-value pairs; both
-     * fields can be omitted. A successful response includes the store ID and creation time.
+     * Creates a history store. Use `name` to label the store and `metadata` to attach string
+     * key-value pairs; both fields can be omitted. A successful response includes the store ID and
+     * creation time.
      */
     suspend fun createHistoryStore(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsCreateHistoryStoreOperation.createHistoryStore(
             clientConfig,
@@ -907,31 +927,34 @@ object Agents {
         )
 
     /**
-     * Creates a history store. Use `name` to label the store and `metadata` to attach string key-value pairs; both
-     * fields can be omitted. A successful response includes the store ID and creation time.
+     * Creates a history store. Use `name` to label the store and `metadata` to attach string
+     * key-value pairs; both fields can be omitted. A successful response includes the store ID and
+     * creation time.
      */
     suspend fun createHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateHistoryStoreOperation.createHistoryStoreWithRawResponse(
-            clientConfig,
-            name,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateHistoryStoreOperation
+            .createHistoryStoreWithRawResponse(
+                clientConfig,
+                name,
+                metadata,
+                options,
+            )
 
     /**
-     * Lists history stores, returning a page of results. Use `limit` to control the page size and `page` to continue
-     * from the cursor returned for the previous page; pass that cursor even if the previous page was empty.
+     * Lists history stores, returning a page of results. Use `limit` to control the page size and
+     * `page` to continue from the cursor returned for the previous page; pass that cursor even if
+     * the previous page was empty.
      */
     suspend fun listHistoryStores(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreList =
         dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation.listHistoryStores(
             clientConfig,
@@ -941,49 +964,53 @@ object Agents {
         )
 
     /**
-     * Lists history stores, returning a page of results. Use `limit` to control the page size and `page` to continue
-     * from the cursor returned for the previous page; pass that cursor even if the previous page was empty.
+     * Lists history stores, returning a page of results. Use `limit` to control the page size and
+     * `page` to continue from the cursor returned for the previous page; pass that cursor even if
+     * the previous page was empty.
      */
     suspend fun listHistoryStoresWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreList> =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation.listHistoryStoresWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation
+            .listHistoryStoresWithRawResponse(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists history stores, returning a page of results. Use `limit` to control the page
-     * size and `page` to continue from the cursor returned for the previous page; pass that cursor even if the previous
-     * page was empty.
+     * Iterates through all pages: Lists history stores, returning a page of results. Use `limit` to
+     * control the page size and `page` to continue from the cursor returned for the previous page;
+     * pass that cursor even if the previous page was empty.
      */
     fun listHistoryStoresPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HistoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation.listHistoryStoresPaginated(
-            clientConfig,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation
+            .listHistoryStoresPaginated(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Lists history stores, returning a page of results. Use `limit` to control the page size and `page` to continue
-     * from the cursor returned for the previous page; pass that cursor even if the previous page was empty.
+     * Lists history stores, returning a page of results. Use `limit` to control the page size and
+     * `page` to continue from the cursor returned for the previous page; pass that cursor even if
+     * the previous page was empty.
      */
     fun listHistoryStoresPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HistoryStoreList, HistoryStoreResource>> =
         dev.octri.showcase.openai.methods.AgentsListHistoryStoresOperation.listHistoryStoresPages(
             clientConfig,
@@ -993,13 +1020,13 @@ object Agents {
         )
 
     /**
-     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response includes its
-     * creation time, name, and metadata.
+     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response
+     * includes its creation time, name, and metadata.
      */
     suspend fun retrieveHistoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsRetrieveHistoryStoreOperation.retrieveHistoryStore(
             clientConfig,
@@ -1008,30 +1035,32 @@ object Agents {
         )
 
     /**
-     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response includes its
-     * creation time, name, and metadata.
+     * Retrieves a history store by its identifier. Use `store_id` to select the store; the response
+     * includes its creation time, name, and metadata.
      */
     suspend fun retrieveHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveHistoryStoreOperation.retrieveHistoryStoreWithRawResponse(
-            clientConfig,
-            storeId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveHistoryStoreOperation
+            .retrieveHistoryStoreWithRawResponse(
+                clientConfig,
+                storeId,
+                options,
+            )
 
     /**
-     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you omit is not part of
-     * the update. The response returns the store with its current name and metadata.
+     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you
+     * omit is not part of the update. The response returns the store with its current name and
+     * metadata.
      */
     suspend fun updateHistoryStore(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsUpdateHistoryStoreOperation.updateHistoryStore(
             clientConfig,
@@ -1042,32 +1071,34 @@ object Agents {
         )
 
     /**
-     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you omit is not part of
-     * the update. The response returns the store with its current name and metadata.
+     * Updates a history store's name or metadata. Supply `name`, `metadata`, or both; any field you
+     * omit is not part of the update. The response returns the store with its current name and
+     * metadata.
      */
     suspend fun updateHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateHistoryStoreOperation.updateHistoryStoreWithRawResponse(
-            clientConfig,
-            storeId,
-            name,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateHistoryStoreOperation
+            .updateHistoryStoreWithRawResponse(
+                clientConfig,
+                storeId,
+                name,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the store to remove. The
-     * response confirms whether the store was deleted and includes its ID.
+     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the
+     * store to remove. The response confirms whether the store was deleted and includes its ID.
      */
     suspend fun deleteHistoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHistoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsDeleteHistoryStoreOperation.deleteHistoryStore(
             clientConfig,
@@ -1076,110 +1107,116 @@ object Agents {
         )
 
     /**
-     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the store to remove. The
-     * response confirms whether the store was deleted and includes its ID.
+     * Deletes a history store without deleting its source sessions. Use `store_id` to identify the
+     * store to remove. The response confirms whether the store was deleted and includes its ID.
      */
     suspend fun deleteHistoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedHistoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteHistoryStoreOperation.deleteHistoryStoreWithRawResponse(
-            clientConfig,
-            storeId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteHistoryStoreOperation
+            .deleteHistoryStoreWithRawResponse(
+                clientConfig,
+                storeId,
+                options,
+            )
 
     /**
-     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the `page` cursor from
-     * the previous response to continue through results. The response includes pagination metadata to indicate whether
-     * more sessions are available.
+     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the
+     * `page` cursor from the previous response to continue through results. The response includes
+     * pagination metadata to indicate whether more sessions are available.
      */
     suspend fun listHistoryStoreSessions(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HistoryStoreSessionList =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation.listHistoryStoreSessions(
-            clientConfig,
-            storeId,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation
+            .listHistoryStoreSessions(
+                clientConfig,
+                storeId,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the `page` cursor from
-     * the previous response to continue through results. The response includes pagination metadata to indicate whether
-     * more sessions are available.
+     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the
+     * `page` cursor from the previous response to continue through results. The response includes
+     * pagination metadata to indicate whether more sessions are available.
      */
     suspend fun listHistoryStoreSessionsWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HistoryStoreSessionList> =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation.listHistoryStoreSessionsWithRawResponse(
-            clientConfig,
-            storeId,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation
+            .listHistoryStoreSessionsWithRawResponse(
+                clientConfig,
+                storeId,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists sessions enrolled in a history store. Use `store_id` to select the store, and
-     * pass the `page` cursor from the previous response to continue through results. The response includes pagination
-     * metadata to indicate whether more sessions are available.
+     * Iterates through all pages: Lists sessions enrolled in a history store. Use `store_id` to
+     * select the store, and pass the `page` cursor from the previous response to continue through
+     * results. The response includes pagination metadata to indicate whether more sessions are
+     * available.
      */
     fun listHistoryStoreSessionsPaginated(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionResource> =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation.listHistoryStoreSessionsPaginated(
-            clientConfig,
-            storeId,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation
+            .listHistoryStoreSessionsPaginated(
+                clientConfig,
+                storeId,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the `page` cursor from
-     * the previous response to continue through results. The response includes pagination metadata to indicate whether
-     * more sessions are available.
+     * Lists sessions enrolled in a history store. Use `store_id` to select the store, and pass the
+     * `page` cursor from the previous response to continue through results. The response includes
+     * pagination metadata to indicate whether more sessions are available.
      */
     fun listHistoryStoreSessionsPages(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HistoryStoreSessionList, SessionResource>> =
-        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation.listHistoryStoreSessionsPages(
-            clientConfig,
-            storeId,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListHistoryStoreSessionsOperation
+            .listHistoryStoreSessionsPages(
+                clientConfig,
+                storeId,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to attach string key-value
-     * data; both fields can be omitted. A successful response includes the store's generated identifier and creation
-     * timestamp.
+     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to
+     * attach string key-value data; both fields can be omitted. A successful response includes the
+     * store's generated identifier and creation timestamp.
      */
     suspend fun createMemoryStore(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsCreateMemoryStoreOperation.createMemoryStore(
             clientConfig,
@@ -1189,33 +1226,34 @@ object Agents {
         )
 
     /**
-     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to attach string key-value
-     * data; both fields can be omitted. A successful response includes the store's generated identifier and creation
-     * timestamp.
+     * Creates a memory store in the project. Supply `name` to label the store and `metadata` to
+     * attach string key-value data; both fields can be omitted. A successful response includes the
+     * store's generated identifier and creation timestamp.
      */
     suspend fun createMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateMemoryStoreOperation.createMemoryStoreWithRawResponse(
-            clientConfig,
-            name,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateMemoryStoreOperation
+            .createMemoryStoreWithRawResponse(
+                clientConfig,
+                name,
+                metadata,
+                options,
+            )
 
     /**
-     * Lists memory stores available in the project. Use `limit` to control the number of stores on a page and `page` to
-     * continue from the cursor returned by the previous response. The response includes pagination metadata indicating
-     * whether more stores are available.
+     * Lists memory stores available in the project. Use `limit` to control the number of stores on
+     * a page and `page` to continue from the cursor returned by the previous response. The response
+     * includes pagination metadata indicating whether more stores are available.
      */
     suspend fun listMemoryStores(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreList =
         dev.octri.showcase.openai.methods.AgentsListMemoryStoresOperation.listMemoryStores(
             clientConfig,
@@ -1225,33 +1263,35 @@ object Agents {
         )
 
     /**
-     * Lists memory stores available in the project. Use `limit` to control the number of stores on a page and `page` to
-     * continue from the cursor returned by the previous response. The response includes pagination metadata indicating
-     * whether more stores are available.
+     * Lists memory stores available in the project. Use `limit` to control the number of stores on
+     * a page and `page` to continue from the cursor returned by the previous response. The response
+     * includes pagination metadata indicating whether more stores are available.
      */
     suspend fun listMemoryStoresWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreList> =
-        dev.octri.showcase.openai.methods.AgentsListMemoryStoresOperation.listMemoryStoresWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListMemoryStoresOperation
+            .listMemoryStoresWithRawResponse(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists memory stores available in the project. Use `limit` to control the number of
-     * stores on a page and `page` to continue from the cursor returned by the previous response. The response includes
-     * pagination metadata indicating whether more stores are available.
+     * Iterates through all pages: Lists memory stores available in the project. Use `limit` to
+     * control the number of stores on a page and `page` to continue from the cursor returned by the
+     * previous response. The response includes pagination metadata indicating whether more stores
+     * are available.
      */
     fun listMemoryStoresPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MemoryStoreResource> =
         dev.octri.showcase.openai.methods.AgentsListMemoryStoresOperation.listMemoryStoresPaginated(
             clientConfig,
@@ -1261,15 +1301,15 @@ object Agents {
         )
 
     /**
-     * Lists memory stores available in the project. Use `limit` to control the number of stores on a page and `page` to
-     * continue from the cursor returned by the previous response. The response includes pagination metadata indicating
-     * whether more stores are available.
+     * Lists memory stores available in the project. Use `limit` to control the number of stores on
+     * a page and `page` to continue from the cursor returned by the previous response. The response
+     * includes pagination metadata indicating whether more stores are available.
      */
     fun listMemoryStoresPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<MemoryStoreList, MemoryStoreResource>> =
         dev.octri.showcase.openai.methods.AgentsListMemoryStoresOperation.listMemoryStoresPages(
             clientConfig,
@@ -1279,13 +1319,13 @@ object Agents {
         )
 
     /**
-     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details you need. The
-     * response includes its identifier, creation timestamp, name, and metadata.
+     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details
+     * you need. The response includes its identifier, creation timestamp, name, and metadata.
      */
     suspend fun retrieveMemoryStore(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsRetrieveMemoryStoreOperation.retrieveMemoryStore(
             clientConfig,
@@ -1294,31 +1334,32 @@ object Agents {
         )
 
     /**
-     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details you need. The
-     * response includes its identifier, creation timestamp, name, and metadata.
+     * Retrieves a memory store by its identifier. Use `store_id` to select the store whose details
+     * you need. The response includes its identifier, creation timestamp, name, and metadata.
      */
     suspend fun retrieveMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveMemoryStoreOperation.retrieveMemoryStoreWithRawResponse(
-            clientConfig,
-            storeId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveMemoryStoreOperation
+            .retrieveMemoryStoreWithRawResponse(
+                clientConfig,
+                storeId,
+                options,
+            )
 
     /**
-     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change; the body does not
-     * require either field. The response includes the store's current identifier, creation timestamp, name, and
-     * metadata.
+     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change;
+     * the body does not require either field. The response includes the store's current identifier,
+     * creation timestamp, name, and metadata.
      */
     suspend fun updateMemoryStore(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryStoreResource =
         dev.octri.showcase.openai.methods.AgentsUpdateMemoryStoreOperation.updateMemoryStore(
             clientConfig,
@@ -1329,36 +1370,37 @@ object Agents {
         )
 
     /**
-     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change; the body does not
-     * require either field. The response includes the store's current identifier, creation timestamp, name, and
-     * metadata.
+     * Updates a memory store's name, metadata, or both. Supply only the fields you want to change;
+     * the body does not require either field. The response includes the store's current identifier,
+     * creation timestamp, name, and metadata.
      */
     suspend fun updateMemoryStoreWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         name: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryStoreResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateMemoryStoreOperation.updateMemoryStoreWithRawResponse(
-            clientConfig,
-            storeId,
-            name,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateMemoryStoreOperation
+            .updateMemoryStoreWithRawResponse(
+                clientConfig,
+                storeId,
+                name,
+                metadata,
+                options,
+            )
 
     /**
-     * Creates a note in a memory store with its content and path. Provide both `path` and `content`; the path
-     * identifies where the note belongs within the store. The response includes the new note's identifier, revision,
-     * and creation and update timestamps.
+     * Creates a note in a memory store with its content and path. Provide both `path` and
+     * `content`; the path identifies where the note belongs within the store. The response includes
+     * the new note's identifier, revision, and creation and update timestamps.
      */
     suspend fun createMemoryNote(
         clientConfig: ClientConfig,
         storeId: String,
         path: String,
         content: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource =
         dev.octri.showcase.openai.methods.AgentsCreateMemoryNoteOperation.createMemoryNote(
             clientConfig,
@@ -1369,36 +1411,37 @@ object Agents {
         )
 
     /**
-     * Creates a note in a memory store with its content and path. Provide both `path` and `content`; the path
-     * identifies where the note belongs within the store. The response includes the new note's identifier, revision,
-     * and creation and update timestamps.
+     * Creates a note in a memory store with its content and path. Provide both `path` and
+     * `content`; the path identifies where the note belongs within the store. The response includes
+     * the new note's identifier, revision, and creation and update timestamps.
      */
     suspend fun createMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         path: String,
         content: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateMemoryNoteOperation.createMemoryNoteWithRawResponse(
-            clientConfig,
-            storeId,
-            path,
-            content,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateMemoryNoteOperation
+            .createMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                path,
+                content,
+                options,
+            )
 
     /**
-     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to continue listing notes
-     * from a note identifier. Set `limit` to control the page size; the response includes identifiers and an indicator
-     * of whether more notes are available.
+     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to
+     * continue listing notes from a note identifier. Set `limit` to control the page size; the
+     * response includes identifiers and an indicator of whether more notes are available.
      */
     suspend fun listMemoryNotes(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteList =
         dev.octri.showcase.openai.methods.AgentsListMemoryNotesOperation.listMemoryNotes(
             clientConfig,
@@ -1409,36 +1452,38 @@ object Agents {
         )
 
     /**
-     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to continue listing notes
-     * from a note identifier. Set `limit` to control the page size; the response includes identifiers and an indicator
-     * of whether more notes are available.
+     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to
+     * continue listing notes from a note identifier. Set `limit` to control the page size; the
+     * response includes identifiers and an indicator of whether more notes are available.
      */
     suspend fun listMemoryNotesWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteList> =
-        dev.octri.showcase.openai.methods.AgentsListMemoryNotesOperation.listMemoryNotesWithRawResponse(
-            clientConfig,
-            storeId,
-            limit,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListMemoryNotesOperation
+            .listMemoryNotesWithRawResponse(
+                clientConfig,
+                storeId,
+                limit,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists note metadata for a memory store. Use `store_id` to select the store and
-     * `after` to continue listing notes from a note identifier. Set `limit` to control the page size; the response
-     * includes identifiers and an indicator of whether more notes are available.
+     * Iterates through all pages: Lists note metadata for a memory store. Use `store_id` to select
+     * the store and `after` to continue listing notes from a note identifier. Set `limit` to
+     * control the page size; the response includes identifiers and an indicator of whether more
+     * notes are available.
      */
     fun listMemoryNotesPaginated(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MemoryNoteMetadataResource> =
         dev.octri.showcase.openai.methods.AgentsListMemoryNotesOperation.listMemoryNotesPaginated(
             clientConfig,
@@ -1449,16 +1494,16 @@ object Agents {
         )
 
     /**
-     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to continue listing notes
-     * from a note identifier. Set `limit` to control the page size; the response includes identifiers and an indicator
-     * of whether more notes are available.
+     * Lists note metadata for a memory store. Use `store_id` to select the store and `after` to
+     * continue listing notes from a note identifier. Set `limit` to control the page size; the
+     * response includes identifiers and an indicator of whether more notes are available.
      */
     fun listMemoryNotesPages(
         clientConfig: ClientConfig,
         storeId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<MemoryNoteList, MemoryNoteMetadataResource>> =
         dev.octri.showcase.openai.methods.AgentsListMemoryNotesOperation.listMemoryNotesPages(
             clientConfig,
@@ -1469,14 +1514,15 @@ object Agents {
         )
 
     /**
-     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to select the note you need.
-     * The response includes its path, content, revision, and creation and update timestamps.
+     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to
+     * select the note you need. The response includes its path, content, revision, and creation and
+     * update timestamps.
      */
     suspend fun retrieveMemoryNote(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource =
         dev.octri.showcase.openai.methods.AgentsRetrieveMemoryNoteOperation.retrieveMemoryNote(
             clientConfig,
@@ -1486,25 +1532,28 @@ object Agents {
         )
 
     /**
-     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to select the note you need.
-     * The response includes its path, content, revision, and creation and update timestamps.
+     * Retrieves a memory note from a store by its identifier. Use `store_id` and `note_id` to
+     * select the note you need. The response includes its path, content, revision, and creation and
+     * update timestamps.
      */
     suspend fun retrieveMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveMemoryNoteOperation.retrieveMemoryNoteWithRawResponse(
-            clientConfig,
-            storeId,
-            noteId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveMemoryNoteOperation
+            .retrieveMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                noteId,
+                options,
+            )
 
     /**
-     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so the update can be
-     * applied against the version you retrieved. The response includes the updated note and its new revision.
+     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so
+     * the update can be applied against the version you retrieved. The response includes the
+     * updated note and its new revision.
      */
     suspend fun updateMemoryNote(
         clientConfig: ClientConfig,
@@ -1512,7 +1561,7 @@ object Agents {
         noteId: String,
         content: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MemoryNoteResource =
         dev.octri.showcase.openai.methods.AgentsUpdateMemoryNoteOperation.updateMemoryNote(
             clientConfig,
@@ -1524,8 +1573,9 @@ object Agents {
         )
 
     /**
-     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so the update can be
-     * applied against the version you retrieved. The response includes the updated note and its new revision.
+     * Updates the content of a memory note. Supply `content` and the current `expected_revision` so
+     * the update can be applied against the version you retrieved. The response includes the
+     * updated note and its new revision.
      */
     suspend fun updateMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
@@ -1533,28 +1583,29 @@ object Agents {
         noteId: String,
         content: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MemoryNoteResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateMemoryNoteOperation.updateMemoryNoteWithRawResponse(
-            clientConfig,
-            storeId,
-            noteId,
-            content,
-            expectedRevision,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateMemoryNoteOperation
+            .updateMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                noteId,
+                content,
+                expectedRevision,
+                options,
+            )
 
     /**
-     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision to delete and prevent
-     * deleting a note that has changed since you last retrieved it. The response confirms deletion and identifies the
-     * affected note.
+     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision
+     * to delete and prevent deleting a note that has changed since you last retrieved it. The
+     * response confirms deletion and identifies the affected note.
      */
     suspend fun deleteMemoryNote(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedMemoryResource =
         dev.octri.showcase.openai.methods.AgentsDeleteMemoryNoteOperation.deleteMemoryNote(
             clientConfig,
@@ -1565,28 +1616,29 @@ object Agents {
         )
 
     /**
-     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision to delete and prevent
-     * deleting a note that has changed since you last retrieved it. The response confirms deletion and identifies the
-     * affected note.
+     * Deletes a memory note from a store. Supply `expected_revision` to specify the note revision
+     * to delete and prevent deleting a note that has changed since you last retrieved it. The
+     * response confirms deletion and identifies the affected note.
      */
     suspend fun deleteMemoryNoteWithRawResponse(
         clientConfig: ClientConfig,
         storeId: String,
         noteId: String,
         expectedRevision: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedMemoryResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteMemoryNoteOperation.deleteMemoryNoteWithRawResponse(
-            clientConfig,
-            storeId,
-            noteId,
-            expectedRevision,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteMemoryNoteOperation
+            .deleteMemoryNoteWithRawResponse(
+                clientConfig,
+                storeId,
+                noteId,
+                expectedRevision,
+                options,
+            )
 
     /**
-     * Lists subagents in a session, including nested and closed subagents. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists subagents in a session, including nested and closed subagents. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagents(
         clientConfig: ClientConfig,
@@ -1594,20 +1646,21 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListAgentSessionSubagentsResponse =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation.listAgentSessionSubagents(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation
+            .listAgentSessionSubagents(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists subagents in a session, including nested and closed subagents. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists subagents in a session, including nested and closed subagents. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1615,20 +1668,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListAgentSessionSubagentsResponse> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation.listAgentSessionSubagentsWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation
+            .listAgentSessionSubagentsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists subagents in a session, including nested and closed subagents. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Iterates through all pages: Lists subagents in a session, including nested and closed
+     * subagents. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentsPaginated(
         clientConfig: ClientConfig,
@@ -1636,20 +1691,21 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SubagentResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation.listAgentSessionSubagentsPaginated(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation
+            .listAgentSessionSubagentsPaginated(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists subagents in a session, including nested and closed subagents. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists subagents in a session, including nested and closed subagents. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentsPages(
         clientConfig: ClientConfig,
@@ -1657,54 +1713,57 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListAgentSessionSubagentsResponse, SubagentResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation.listAgentSessionSubagentsPages(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentsOperation
+            .listAgentSessionSubagentsPages(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Retrieves a subagent belonging to this session. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Retrieves a subagent belonging to this session. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun retrieveAgentSessionSubagent(
         clientConfig: ClientConfig,
         sessionId: String,
         subagentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubagentResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentOperation.retrieveAgentSessionSubagent(
-            clientConfig,
-            sessionId,
-            subagentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentOperation
+            .retrieveAgentSessionSubagent(
+                clientConfig,
+                sessionId,
+                subagentId,
+                options,
+            )
 
     /**
-     * Retrieves a subagent belonging to this session. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Retrieves a subagent belonging to this session. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun retrieveAgentSessionSubagentWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         subagentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubagentResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentOperation.retrieveAgentSessionSubagentWithRawResponse(
-            clientConfig,
-            sessionId,
-            subagentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentOperation
+            .retrieveAgentSessionSubagentWithRawResponse(
+                clientConfig,
+                sessionId,
+                subagentId,
+                options,
+            )
 
     /**
-     * Lists this subagent's own items across all of its turns. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists this subagent's own items across all of its turns. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentItems(
         clientConfig: ClientConfig,
@@ -1713,21 +1772,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation.listAgentSessionSubagentItems(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation
+            .listAgentSessionSubagentItems(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists this subagent's own items across all of its turns. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists this subagent's own items across all of its turns. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1736,21 +1796,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation.listAgentSessionSubagentItemsWithRawResponse(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation
+            .listAgentSessionSubagentItemsWithRawResponse(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists this subagent's own items across all of its turns. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Iterates through all pages: Lists this subagent's own items across all of its turns. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentItemsPaginated(
         clientConfig: ClientConfig,
@@ -1759,21 +1820,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation.listAgentSessionSubagentItemsPaginated(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation
+            .listAgentSessionSubagentItemsPaginated(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists this subagent's own items across all of its turns. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists this subagent's own items across all of its turns. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentItemsPages(
         clientConfig: ClientConfig,
@@ -1782,21 +1844,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation.listAgentSessionSubagentItemsPages(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentItemsOperation
+            .listAgentSessionSubagentItemsPages(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists all turns of this subagent, including turns after a resume. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists all turns of this subagent, including turns after a resume. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentTurns(
         clientConfig: ClientConfig,
@@ -1805,21 +1868,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionTurnListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation.listAgentSessionSubagentTurns(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation
+            .listAgentSessionSubagentTurns(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists all turns of this subagent, including turns after a resume. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists all turns of this subagent, including turns after a resume. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentTurnsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1828,21 +1892,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionTurnListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation.listAgentSessionSubagentTurnsWithRawResponse(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation
+            .listAgentSessionSubagentTurnsWithRawResponse(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists all turns of this subagent, including turns after a resume. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Iterates through all pages: Lists all turns of this subagent, including turns after a resume.
+     * See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentTurnsPaginated(
         clientConfig: ClientConfig,
@@ -1851,21 +1917,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TurnResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation.listAgentSessionSubagentTurnsPaginated(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation
+            .listAgentSessionSubagentTurnsPaginated(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists all turns of this subagent, including turns after a resume. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists all turns of this subagent, including turns after a resume. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentTurnsPages(
         clientConfig: ClientConfig,
@@ -1874,59 +1941,62 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionTurnListResource, TurnResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation.listAgentSessionSubagentTurnsPages(
-            clientConfig,
-            sessionId,
-            subagentId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnsOperation
+            .listAgentSessionSubagentTurnsPages(
+                clientConfig,
+                sessionId,
+                subagentId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Retrieves a turn belonging to this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Retrieves a turn belonging to this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun retrieveAgentSessionSubagentTurn(
         clientConfig: ClientConfig,
         sessionId: String,
         subagentId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TurnResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentTurnOperation.retrieveAgentSessionSubagentTurn(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentTurnOperation
+            .retrieveAgentSessionSubagentTurn(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                options,
+            )
 
     /**
-     * Retrieves a turn belonging to this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Retrieves a turn belonging to this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun retrieveAgentSessionSubagentTurnWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         subagentId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TurnResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentTurnOperation.retrieveAgentSessionSubagentTurnWithRawResponse(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionSubagentTurnOperation
+            .retrieveAgentSessionSubagentTurnWithRawResponse(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                options,
+            )
 
     /**
-     * Lists items belonging to one turn of this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists items belonging to one turn of this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentTurnItems(
         clientConfig: ClientConfig,
@@ -1936,22 +2006,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation.listAgentSessionSubagentTurnItems(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation
+            .listAgentSessionSubagentTurnItems(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items belonging to one turn of this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists items belonging to one turn of this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     suspend fun listAgentSessionSubagentTurnItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1961,22 +2032,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation.listAgentSessionSubagentTurnItemsWithRawResponse(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation
+            .listAgentSessionSubagentTurnItemsWithRawResponse(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists items belonging to one turn of this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Iterates through all pages: Lists items belonging to one turn of this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentTurnItemsPaginated(
         clientConfig: ClientConfig,
@@ -1986,22 +2058,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation.listAgentSessionSubagentTurnItemsPaginated(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation
+            .listAgentSessionSubagentTurnItemsPaginated(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items belonging to one turn of this subagent. See [subagent
-     * workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+     * Lists items belonging to one turn of this subagent. See
+     * [subagent workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
      */
     fun listAgentSessionSubagentTurnItemsPages(
         clientConfig: ClientConfig,
@@ -2011,29 +2084,30 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation.listAgentSessionSubagentTurnItemsPages(
-            clientConfig,
-            sessionId,
-            subagentId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionSubagentTurnItemsOperation
+            .listAgentSessionSubagentTurnItemsPages(
+                clientConfig,
+                sessionId,
+                subagentId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists reusable agents in the current project. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Lists reusable agents in the current project. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun listAgents(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentListResource =
         dev.octri.showcase.openai.methods.AgentsListAgentsOperation.listAgents(
             clientConfig,
@@ -2044,15 +2118,15 @@ object Agents {
         )
 
     /**
-     * Lists reusable agents in the current project. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Lists reusable agents in the current project. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun listAgentsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentListResource> =
         dev.octri.showcase.openai.methods.AgentsListAgentsOperation.listAgentsWithRawResponse(
             clientConfig,
@@ -2063,15 +2137,15 @@ object Agents {
         )
 
     /**
-     * Iterates through all pages: Lists reusable agents in the current project. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Iterates through all pages: Lists reusable agents in the current project. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     fun listAgentsPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AgentResource> =
         dev.octri.showcase.openai.methods.AgentsListAgentsOperation.listAgentsPaginated(
             clientConfig,
@@ -2082,15 +2156,15 @@ object Agents {
         )
 
     /**
-     * Lists reusable agents in the current project. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Lists reusable agents in the current project. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     fun listAgentsPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AgentListResource, AgentResource>> =
         dev.octri.showcase.openai.methods.AgentsListAgentsOperation.listAgentsPages(
             clientConfig,
@@ -2101,8 +2175,8 @@ object Agents {
         )
 
     /**
-     * Creates a reusable agent without storing credentials. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Creates a reusable agent without storing credentials. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun createAgent(
         clientConfig: ClientConfig,
@@ -2118,7 +2192,7 @@ object Agents {
         tools: List<PersistedAgentToolConfigParam>? = null,
         multiAgent: MultiAgentConfigCurrentParam? = null,
         compaction: CompactionParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource =
         dev.octri.showcase.openai.methods.AgentsCreateAgentOperation.createAgent(
             clientConfig,
@@ -2138,8 +2212,8 @@ object Agents {
         )
 
     /**
-     * Creates a reusable agent without storing credentials. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Creates a reusable agent without storing credentials. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun createAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -2155,7 +2229,7 @@ object Agents {
         tools: List<PersistedAgentToolConfigParam>? = null,
         multiAgent: MultiAgentConfigCurrentParam? = null,
         compaction: CompactionParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> =
         dev.octri.showcase.openai.methods.AgentsCreateAgentOperation.createAgentWithRawResponse(
             clientConfig,
@@ -2175,13 +2249,13 @@ object Agents {
         )
 
     /**
-     * Retrieves a reusable agent by ID. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Retrieves a reusable agent by ID. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun retrieveAgent(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource =
         dev.octri.showcase.openai.methods.AgentsRetrieveAgentOperation.retrieveAgent(
             clientConfig,
@@ -2190,13 +2264,13 @@ object Agents {
         )
 
     /**
-     * Retrieves a reusable agent by ID. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Retrieves a reusable agent by ID. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun retrieveAgentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> =
         dev.octri.showcase.openai.methods.AgentsRetrieveAgentOperation.retrieveAgentWithRawResponse(
             clientConfig,
@@ -2205,8 +2279,8 @@ object Agents {
         )
 
     /**
-     * Updates a reusable agent. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Updates a reusable agent. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun updateAgent(
         clientConfig: ClientConfig,
@@ -2223,7 +2297,7 @@ object Agents {
         metadata: Map<String, String>? = null,
         name: String? = null,
         tools: List<PersistedAgentToolConfigParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentResource =
         dev.octri.showcase.openai.methods.AgentsUpdateAgentOperation.updateAgent(
             clientConfig,
@@ -2244,8 +2318,8 @@ object Agents {
         )
 
     /**
-     * Updates a reusable agent. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Updates a reusable agent. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun updateAgentWithRawResponse(
         clientConfig: ClientConfig,
@@ -2262,7 +2336,7 @@ object Agents {
         metadata: Map<String, String>? = null,
         name: String? = null,
         tools: List<PersistedAgentToolConfigParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentResource> =
         dev.octri.showcase.openai.methods.AgentsUpdateAgentOperation.updateAgentWithRawResponse(
             clientConfig,
@@ -2283,13 +2357,13 @@ object Agents {
         )
 
     /**
-     * Deletes a reusable agent. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Deletes a reusable agent. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun deleteAgent(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedAgentResource =
         dev.octri.showcase.openai.methods.AgentsDeleteAgentOperation.deleteAgent(
             clientConfig,
@@ -2298,13 +2372,13 @@ object Agents {
         )
 
     /**
-     * Deletes a reusable agent. See [agent
-     * configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
+     * Deletes a reusable agent. See
+     * [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
      */
     suspend fun deleteAgentWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedAgentResource> =
         dev.octri.showcase.openai.methods.AgentsDeleteAgentOperation.deleteAgentWithRawResponse(
             clientConfig,
@@ -2313,86 +2387,90 @@ object Agents {
         )
 
     /**
-     * Lists reusable environment templates without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Lists reusable environment templates without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun listAgentEnvironmentTemplates(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation.listAgentEnvironmentTemplates(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation
+            .listAgentEnvironmentTemplates(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists reusable environment templates without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Lists reusable environment templates without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun listAgentEnvironmentTemplatesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation.listAgentEnvironmentTemplatesWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation
+            .listAgentEnvironmentTemplatesWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists reusable environment templates without returning confidential values. See
-     * [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Iterates through all pages: Lists reusable environment templates without returning
+     * confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     fun listAgentEnvironmentTemplatesPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnvironmentTemplateResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation.listAgentEnvironmentTemplatesPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation
+            .listAgentEnvironmentTemplatesPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists reusable environment templates without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Lists reusable environment templates without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     fun listAgentEnvironmentTemplatesPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation.listAgentEnvironmentTemplatesPages(
-            clientConfig,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentEnvironmentTemplatesOperation
+            .listAgentEnvironmentTemplatesPages(
+                clientConfig,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Creates reusable environment configuration without returning confidential setup commands or environment values.
-     * See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Creates reusable environment configuration without returning confidential setup commands or
+     * environment values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun createAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
@@ -2406,27 +2484,28 @@ object Agents {
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentTemplateOperation.createAgentEnvironmentTemplate(
-            clientConfig,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            name,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentTemplateOperation
+            .createAgentEnvironmentTemplate(
+                clientConfig,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                name,
+                options,
+            )
 
     /**
-     * Creates reusable environment configuration without returning confidential setup commands or environment values.
-     * See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Creates reusable environment configuration without returning confidential setup commands or
+     * environment values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun createAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -2440,56 +2519,59 @@ object Agents {
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentTemplateOperation.createAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            name,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentEnvironmentTemplateOperation
+            .createAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                name,
+                options,
+            )
 
     /**
-     * Retrieves reusable environment configuration without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Retrieves reusable environment configuration without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun retrieveAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentTemplateOperation.retrieveAgentEnvironmentTemplate(
-            clientConfig,
-            environmentTemplateId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentTemplateOperation
+            .retrieveAgentEnvironmentTemplate(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
 
     /**
-     * Retrieves reusable environment configuration without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Retrieves reusable environment configuration without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun retrieveAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentTemplateOperation.retrieveAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            environmentTemplateId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentEnvironmentTemplateOperation
+            .retrieveAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
 
     /**
-     * Updates reusable environment configuration without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Updates reusable environment configuration without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun updateAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
@@ -2504,27 +2586,28 @@ object Agents {
         skills: List<HostedSkillParam>? = null,
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnvironmentTemplateResource =
-        dev.octri.showcase.openai.methods.AgentsUpdateAgentEnvironmentTemplateOperation.updateAgentEnvironmentTemplate(
-            clientConfig,
-            environmentTemplateId,
-            name,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateAgentEnvironmentTemplateOperation
+            .updateAgentEnvironmentTemplate(
+                clientConfig,
+                environmentTemplateId,
+                name,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                options,
+            )
 
     /**
-     * Updates reusable environment configuration without returning confidential values. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Updates reusable environment configuration without returning confidential values. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun updateAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -2539,57 +2622,60 @@ object Agents {
         skills: List<HostedSkillParam>? = null,
         plugins: List<HostedPluginParam>? = null,
         files: List<HostedEnvironmentFileParam>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnvironmentTemplateResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateAgentEnvironmentTemplateOperation.updateAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            environmentTemplateId,
-            name,
-            packages,
-            setupCommands,
-            network,
-            desktop,
-            env,
-            capabilityDirectories,
-            skills,
-            plugins,
-            files,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateAgentEnvironmentTemplateOperation
+            .updateAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                environmentTemplateId,
+                name,
+                packages,
+                setupCommands,
+                network,
+                desktop,
+                env,
+                capabilityDirectories,
+                skills,
+                plugins,
+                files,
+                options,
+            )
 
     /**
-     * Deletes reusable environment configuration and all confidential template inputs. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Deletes reusable environment configuration and all confidential template inputs. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun deleteAgentEnvironmentTemplate(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedEnvironmentTemplateResource =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentEnvironmentTemplateOperation.deleteAgentEnvironmentTemplate(
-            clientConfig,
-            environmentTemplateId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentEnvironmentTemplateOperation
+            .deleteAgentEnvironmentTemplate(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
 
     /**
-     * Deletes reusable environment configuration and all confidential template inputs. See [reusing a hosted
-     * setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
+     * Deletes reusable environment configuration and all confidential template inputs. See
+     * [reusing a hosted setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
      */
     suspend fun deleteAgentEnvironmentTemplateWithRawResponse(
         clientConfig: ClientConfig,
         environmentTemplateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedEnvironmentTemplateResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentEnvironmentTemplateOperation.deleteAgentEnvironmentTemplateWithRawResponse(
-            clientConfig,
-            environmentTemplateId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentEnvironmentTemplateOperation
+            .deleteAgentEnvironmentTemplateWithRawResponse(
+                clientConfig,
+                environmentTemplateId,
+                options,
+            )
 
     /**
-     * Lists managed agent sessions using ID-based pagination and the requested sort order. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Lists managed agent sessions using ID-based pagination and the requested sort order. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun listAgentSessions(
         clientConfig: ClientConfig,
@@ -2598,7 +2684,7 @@ object Agents {
         after: String? = null,
         agentId: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionListResource =
         dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation.listAgentSessions(
             clientConfig,
@@ -2611,8 +2697,8 @@ object Agents {
         )
 
     /**
-     * Lists managed agent sessions using ID-based pagination and the requested sort order. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Lists managed agent sessions using ID-based pagination and the requested sort order. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun listAgentSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2621,21 +2707,23 @@ object Agents {
         after: String? = null,
         agentId: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation.listAgentSessionsWithRawResponse(
-            clientConfig,
-            limit,
-            order,
-            after,
-            agentId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation
+            .listAgentSessionsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                agentId,
+                metadata,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists managed agent sessions using ID-based pagination and the requested sort order.
-     * See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Iterates through all pages: Lists managed agent sessions using ID-based pagination and the
+     * requested sort order. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     fun listAgentSessionsPaginated(
         clientConfig: ClientConfig,
@@ -2644,21 +2732,22 @@ object Agents {
         after: String? = null,
         agentId: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation.listAgentSessionsPaginated(
-            clientConfig,
-            limit,
-            order,
-            after,
-            agentId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation
+            .listAgentSessionsPaginated(
+                clientConfig,
+                limit,
+                order,
+                after,
+                agentId,
+                metadata,
+                options,
+            )
 
     /**
-     * Lists managed agent sessions using ID-based pagination and the requested sort order. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Lists managed agent sessions using ID-based pagination and the requested sort order. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     fun listAgentSessionsPages(
         clientConfig: ClientConfig,
@@ -2667,7 +2756,7 @@ object Agents {
         after: String? = null,
         agentId: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionListResource, SessionResource>> =
         dev.octri.showcase.openai.methods.AgentsListAgentSessionsOperation.listAgentSessionsPages(
             clientConfig,
@@ -2680,8 +2769,9 @@ object Agents {
         )
 
     /**
-     * Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
-     * when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
+     * Creates a managed agent session, optionally submits initial input, and returns the session or
+     * streams its events when stream is true. See
+     * [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
      */
     suspend fun createAgentSession(
         clientConfig: ClientConfig,
@@ -2699,7 +2789,7 @@ object Agents {
         promptCacheOptions: PromptCacheOptionsParam2? = null,
         stream: Boolean? = null,
         streamOptions: SessionStreamOptionsParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionResource =
         dev.octri.showcase.openai.methods.AgentsCreateAgentSessionOperation.createAgentSession(
             clientConfig,
@@ -2721,8 +2811,9 @@ object Agents {
         )
 
     /**
-     * Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
-     * when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
+     * Creates a managed agent session, optionally submits initial input, and returns the session or
+     * streams its events when stream is true. See
+     * [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
      */
     suspend fun createAgentSessionWithRawResponse(
         clientConfig: ClientConfig,
@@ -2740,30 +2831,32 @@ object Agents {
         promptCacheOptions: PromptCacheOptionsParam2? = null,
         stream: Boolean? = null,
         streamOptions: SessionStreamOptionsParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionResource> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionOperation.createAgentSessionWithRawResponse(
-            clientConfig,
-            environment,
-            events,
-            expiresAfter,
-            review,
-            spendControl,
-            metadata,
-            agent,
-            agentId,
-            vaultIds,
-            input,
-            accessPrograms,
-            promptCacheOptions,
-            stream,
-            streamOptions,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionOperation
+            .createAgentSessionWithRawResponse(
+                clientConfig,
+                environment,
+                events,
+                expiresAfter,
+                review,
+                spendControl,
+                metadata,
+                agent,
+                agentId,
+                vaultIds,
+                input,
+                accessPrograms,
+                promptCacheOptions,
+                stream,
+                streamOptions,
+                options,
+            )
 
     /**
-     * Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
-     * when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
+     * Creates a managed agent session, optionally submits initial input, and returns the session or
+     * streams its events when stream is true. See
+     * [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
      */
     fun createAgentSessionStream(
         clientConfig: ClientConfig,
@@ -2780,34 +2873,35 @@ object Agents {
         accessPrograms: AccessProgramsParam2? = null,
         promptCacheOptions: PromptCacheOptionsParam2? = null,
         streamOptions: SessionStreamOptionsParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<SessionEvent> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionStreamOperation.createAgentSessionStream(
-            clientConfig,
-            environment,
-            events,
-            expiresAfter,
-            review,
-            spendControl,
-            metadata,
-            agent,
-            agentId,
-            vaultIds,
-            input,
-            accessPrograms,
-            promptCacheOptions,
-            streamOptions,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionStreamOperation
+            .createAgentSessionStream(
+                clientConfig,
+                environment,
+                events,
+                expiresAfter,
+                review,
+                spendControl,
+                metadata,
+                agent,
+                agentId,
+                vaultIds,
+                input,
+                accessPrograms,
+                promptCacheOptions,
+                streamOptions,
+                options,
+            )
 
     /**
-     * Retrieves the current state of a managed agent session. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Retrieves the current state of a managed agent session. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun retrieveAgentSession(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionResource =
         dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionOperation.retrieveAgentSession(
             clientConfig,
@@ -2816,24 +2910,26 @@ object Agents {
         )
 
     /**
-     * Retrieves the current state of a managed agent session. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Retrieves the current state of a managed agent session. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun retrieveAgentSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionOperation.retrieveAgentSessionWithRawResponse(
-            clientConfig,
-            sessionId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionOperation
+            .retrieveAgentSessionWithRawResponse(
+                clientConfig,
+                sessionId,
+                options,
+            )
 
     /**
-     * Updates session tools, vaults, metadata, model, reasoning effort, service tier, or the default prompt cache
-     * lifetime. Model settings apply to subsequent turns. Omitted fields are unchanged. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Updates session tools, vaults, metadata, model, reasoning effort, service tier, or the
+     * default prompt cache lifetime. Model settings apply to subsequent turns. Omitted fields are
+     * unchanged. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun updateAgentSession(
         clientConfig: ClientConfig,
@@ -2846,7 +2942,7 @@ object Agents {
         spendControl: SessionBudgetControlParams? = null,
         agent: UpdateSessionAgentParam? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionResource =
         dev.octri.showcase.openai.methods.AgentsUpdateAgentSessionOperation.updateAgentSession(
             clientConfig,
@@ -2863,9 +2959,10 @@ object Agents {
         )
 
     /**
-     * Updates session tools, vaults, metadata, model, reasoning effort, service tier, or the default prompt cache
-     * lifetime. Model settings apply to subsequent turns. Omitted fields are unchanged. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Updates session tools, vaults, metadata, model, reasoning effort, service tier, or the
+     * default prompt cache lifetime. Model settings apply to subsequent turns. Omitted fields are
+     * unchanged. See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun updateAgentSessionWithRawResponse(
         clientConfig: ClientConfig,
@@ -2878,33 +2975,35 @@ object Agents {
         spendControl: SessionBudgetControlParams? = null,
         agent: UpdateSessionAgentParam? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionResource> =
-        dev.octri.showcase.openai.methods.AgentsUpdateAgentSessionOperation.updateAgentSessionWithRawResponse(
-            clientConfig,
-            sessionId,
-            expiresAfter,
-            accessPrograms,
-            promptCacheOptions,
-            vaultIds,
-            review,
-            spendControl,
-            agent,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsUpdateAgentSessionOperation
+            .updateAgentSessionWithRawResponse(
+                clientConfig,
+                sessionId,
+                expiresAfter,
+                accessPrograms,
+                promptCacheOptions,
+                vaultIds,
+                review,
+                spendControl,
+                agent,
+                metadata,
+                options,
+            )
 
     /**
-     * Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has
-     * ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active
-     * turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may
-     * continue asynchronously. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Removes a managed agent session from the public API and returns a deletion confirmation. If
+     * backend execution has ended, deletion can cancel a still-open public turn and abandon
+     * unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion,
+     * cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously.
+     * See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun deleteAgentSession(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSessionResource =
         dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionOperation.deleteAgentSession(
             clientConfig,
@@ -2913,26 +3012,28 @@ object Agents {
         )
 
     /**
-     * Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has
-     * ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active
-     * turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may
-     * continue asynchronously. See [managing
-     * sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+     * Removes a managed agent session from the public API and returns a deletion confirmation. If
+     * backend execution has ended, deletion can cancel a still-open public turn and abandon
+     * unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion,
+     * cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously.
+     * See
+     * [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
      */
     suspend fun deleteAgentSessionWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedSessionResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionOperation.deleteAgentSessionWithRawResponse(
-            clientConfig,
-            sessionId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionOperation
+            .deleteAgentSessionWithRawResponse(
+                clientConfig,
+                sessionId,
+                options,
+            )
 
     /**
-     * Lists immutable artifacts published by completed hosted session turns. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Lists immutable artifacts published by completed hosted session turns. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun listAgentSessionArtifacts(
         clientConfig: ClientConfig,
@@ -2941,21 +3042,22 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         environmentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionArtifactListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation.listAgentSessionArtifacts(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation
+            .listAgentSessionArtifacts(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                environmentId,
+                options,
+            )
 
     /**
-     * Lists immutable artifacts published by completed hosted session turns. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Lists immutable artifacts published by completed hosted session turns. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun listAgentSessionArtifactsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2964,21 +3066,23 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         environmentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionArtifactListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation.listAgentSessionArtifactsWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation
+            .listAgentSessionArtifactsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                environmentId,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists immutable artifacts published by completed hosted session turns. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Iterates through all pages: Lists immutable artifacts published by completed hosted session
+     * turns. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     fun listAgentSessionArtifactsPaginated(
         clientConfig: ClientConfig,
@@ -2987,21 +3091,22 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         environmentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionArtifactResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation.listAgentSessionArtifactsPaginated(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation
+            .listAgentSessionArtifactsPaginated(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                environmentId,
+                options,
+            )
 
     /**
-     * Lists immutable artifacts published by completed hosted session turns. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Lists immutable artifacts published by completed hosted session turns. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     fun listAgentSessionArtifactsPages(
         clientConfig: ClientConfig,
@@ -3010,187 +3115,199 @@ object Agents {
         order: ListOrderParam? = null,
         after: String? = null,
         environmentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionArtifactListResource, SessionArtifactResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation.listAgentSessionArtifactsPages(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            environmentId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionArtifactsOperation
+            .listAgentSessionArtifactsPages(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                environmentId,
+                options,
+            )
 
     /**
-     * Retrieves immutable metadata for one durable session artifact. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Retrieves immutable metadata for one durable session artifact. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun retrieveAgentSessionArtifact(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionArtifactResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactOperation.retrieveAgentSessionArtifact(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactOperation
+            .retrieveAgentSessionArtifact(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Retrieves immutable metadata for one durable session artifact. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Retrieves immutable metadata for one durable session artifact. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun retrieveAgentSessionArtifactWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionArtifactResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactOperation.retrieveAgentSessionArtifactWithRawResponse(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactOperation
+            .retrieveAgentSessionArtifactWithRawResponse(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Deletes an immutable session artifact without deleting its live environment file or original Files API object.
-     * See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Deletes an immutable session artifact without deleting its live environment file or original
+     * Files API object. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun deleteAgentSessionArtifact(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSessionArtifactResource =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionArtifactOperation.deleteAgentSessionArtifact(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionArtifactOperation
+            .deleteAgentSessionArtifact(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Deletes an immutable session artifact without deleting its live environment file or original Files API object.
-     * See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Deletes an immutable session artifact without deleting its live environment file or original
+     * Files API object. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun deleteAgentSessionArtifactWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedSessionArtifactResource> =
-        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionArtifactOperation.deleteAgentSessionArtifactWithRawResponse(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsDeleteAgentSessionArtifactOperation
+            .deleteAgentSessionArtifactWithRawResponse(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Downloads immutable session artifact bytes after the execution environment expires. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Downloads immutable session artifact bytes after the execution environment expires. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun retrieveAgentSessionArtifactContent(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactContentOperation.retrieveAgentSessionArtifactContent(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactContentOperation
+            .retrieveAgentSessionArtifactContent(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Downloads immutable session artifact bytes after the execution environment expires. See [session
-     * artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
+     * Downloads immutable session artifact bytes after the execution environment expires. See
+     * [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
      */
     suspend fun retrieveAgentSessionArtifactContentWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         artifactId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactContentOperation.retrieveAgentSessionArtifactContentWithRawResponse(
-            clientConfig,
-            sessionId,
-            artifactId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionArtifactContentOperation
+            .retrieveAgentSessionArtifactContentWithRawResponse(
+                clientConfig,
+                sessionId,
+                artifactId,
+                options,
+            )
 
     /**
-     * Streams live events for an agent session. See [session
-     * events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
+     * Streams live events for an agent session. See
+     * [session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
      */
     fun listAgentSessionEvents(
         clientConfig: ClientConfig,
         sessionId: String,
         includeObfuscation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<SessionEvent> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionEventsOperation.listAgentSessionEvents(
-            clientConfig,
-            sessionId,
-            includeObfuscation,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionEventsOperation
+            .listAgentSessionEvents(
+                clientConfig,
+                sessionId,
+                includeObfuscation,
+                options,
+            )
 
     /**
-     * Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
-     * Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and
-     * abandoning unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved.
-     * HTTP 202 confirms acceptance, not durable completion. See [session
-     * events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
+     * Submits message, cancellation, tool-result, or computer-use approval-response events to a
+     * managed agent session. Cancellation can recover a still-open turn whose backend execution has
+     * ended by marking it cancelled and abandoning unpublished outputs. Saved results, published
+     * files, and existing terminal outcomes are preserved. HTTP 202 confirms acceptance, not
+     * durable completion. See
+     * [session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
      */
     suspend fun createAgentSessionEvents(
         clientConfig: ClientConfig,
         sessionId: String,
         events: List<SessionInputParam>,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionEventsOperation.createAgentSessionEvents(
-            clientConfig,
-            sessionId,
-            events,
-            idempotencyKey,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionEventsOperation
+            .createAgentSessionEvents(
+                clientConfig,
+                sessionId,
+                events,
+                idempotencyKey,
+                options,
+            )
 
     /**
-     * Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
-     * Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and
-     * abandoning unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved.
-     * HTTP 202 confirms acceptance, not durable completion. See [session
-     * events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
+     * Submits message, cancellation, tool-result, or computer-use approval-response events to a
+     * managed agent session. Cancellation can recover a still-open turn whose backend execution has
+     * ended by marking it cancelled and abandoning unpublished outputs. Saved results, published
+     * files, and existing terminal outcomes are preserved. HTTP 202 confirms acceptance, not
+     * durable completion. See
+     * [session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
      */
     suspend fun createAgentSessionEventsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         events: List<SessionInputParam>,
         idempotencyKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionEventsOperation.createAgentSessionEventsWithRawResponse(
-            clientConfig,
-            sessionId,
-            events,
-            idempotencyKey,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsCreateAgentSessionEventsOperation
+            .createAgentSessionEventsWithRawResponse(
+                clientConfig,
+                sessionId,
+                events,
+                idempotencyKey,
+                options,
+            )
 
     /**
-     * Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
-     * its own item history. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items produced by the session's root agent, including its interactions with subagents.
+     * Each subagent has its own item history. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     suspend fun listAgentSessionItems(
         clientConfig: ClientConfig,
@@ -3198,21 +3315,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation.listAgentSessionItems(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation
+            .listAgentSessionItems(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
-     * its own item history. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items produced by the session's root agent, including its interactions with subagents.
+     * Each subagent has its own item history. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     suspend fun listAgentSessionItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3220,21 +3338,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation.listAgentSessionItemsWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation
+            .listAgentSessionItemsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists items produced by the session's root agent, including its interactions with
-     * subagents. Each subagent has its own item history. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Iterates through all pages: Lists items produced by the session's root agent, including its
+     * interactions with subagents. Each subagent has its own item history. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     fun listAgentSessionItemsPaginated(
         clientConfig: ClientConfig,
@@ -3242,21 +3361,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation.listAgentSessionItemsPaginated(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation
+            .listAgentSessionItemsPaginated(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
-     * its own item history. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items produced by the session's root agent, including its interactions with subagents.
+     * Each subagent has its own item history. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     fun listAgentSessionItemsPages(
         clientConfig: ClientConfig,
@@ -3264,20 +3384,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation.listAgentSessionItemsPages(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionItemsOperation
+            .listAgentSessionItemsPages(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use `limit`,
-     * `order`, and `after` to control page size, sort order, and the cursor for retrieving subsequent results.
+     * Lists evaluations for a session outcome in turn order, including evaluations that are still
+     * pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor
+     * for retrieving subsequent results.
      */
     suspend fun listAgentSessionOutcomeEvaluations(
         clientConfig: ClientConfig,
@@ -3286,21 +3408,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutcomeEvaluationListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation.listAgentSessionOutcomeEvaluations(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation
+            .listAgentSessionOutcomeEvaluations(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use `limit`,
-     * `order`, and `after` to control page size, sort order, and the cursor for retrieving subsequent results.
+     * Lists evaluations for a session outcome in turn order, including evaluations that are still
+     * pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor
+     * for retrieving subsequent results.
      */
     suspend fun listAgentSessionOutcomeEvaluationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3309,22 +3433,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutcomeEvaluationListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation.listAgentSessionOutcomeEvaluationsWithRawResponse(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation
+            .listAgentSessionOutcomeEvaluationsWithRawResponse(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists evaluations for a session outcome in turn order, including evaluations that are
-     * still pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor for retrieving
-     * subsequent results.
+     * Iterates through all pages: Lists evaluations for a session outcome in turn order, including
+     * evaluations that are still pending. Use `limit`, `order`, and `after` to control page size,
+     * sort order, and the cursor for retrieving subsequent results.
      */
     fun listAgentSessionOutcomeEvaluationsPaginated(
         clientConfig: ClientConfig,
@@ -3333,21 +3458,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OutcomeEvaluationResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation.listAgentSessionOutcomeEvaluationsPaginated(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation
+            .listAgentSessionOutcomeEvaluationsPaginated(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use `limit`,
-     * `order`, and `after` to control page size, sort order, and the cursor for retrieving subsequent results.
+     * Lists evaluations for a session outcome in turn order, including evaluations that are still
+     * pending. Use `limit`, `order`, and `after` to control page size, sort order, and the cursor
+     * for retrieving subsequent results.
      */
     fun listAgentSessionOutcomeEvaluationsPages(
         clientConfig: ClientConfig,
@@ -3356,62 +3483,66 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OutcomeEvaluationListResource, OutcomeEvaluationResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation.listAgentSessionOutcomeEvaluationsPages(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionOutcomeEvaluationsOperation
+            .listAgentSessionOutcomeEvaluationsPages(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Retrieves a single evaluation for a session outcome, including its latest status. Use the `session_id`,
-     * `outcome_id`, and `evaluation_id` path values to identify the evaluation.
+     * Retrieves a single evaluation for a session outcome, including its latest status. Use the
+     * `session_id`, `outcome_id`, and `evaluation_id` path values to identify the evaluation.
      */
     suspend fun getAgentSessionOutcomeEvaluation(
         clientConfig: ClientConfig,
         sessionId: String,
         outcomeId: String,
         evaluationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OutcomeEvaluationResource =
-        dev.octri.showcase.openai.methods.AgentsGetAgentSessionOutcomeEvaluationOperation.getAgentSessionOutcomeEvaluation(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            evaluationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsGetAgentSessionOutcomeEvaluationOperation
+            .getAgentSessionOutcomeEvaluation(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                evaluationId,
+                options,
+            )
 
     /**
-     * Retrieves a single evaluation for a session outcome, including its latest status. Use the `session_id`,
-     * `outcome_id`, and `evaluation_id` path values to identify the evaluation.
+     * Retrieves a single evaluation for a session outcome, including its latest status. Use the
+     * `session_id`, `outcome_id`, and `evaluation_id` path values to identify the evaluation.
      */
     suspend fun getAgentSessionOutcomeEvaluationWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         outcomeId: String,
         evaluationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OutcomeEvaluationResource> =
-        dev.octri.showcase.openai.methods.AgentsGetAgentSessionOutcomeEvaluationOperation.getAgentSessionOutcomeEvaluationWithRawResponse(
-            clientConfig,
-            sessionId,
-            outcomeId,
-            evaluationId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsGetAgentSessionOutcomeEvaluationOperation
+            .getAgentSessionOutcomeEvaluationWithRawResponse(
+                clientConfig,
+                sessionId,
+                outcomeId,
+                evaluationId,
+                options,
+            )
 
     /**
-     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-     * skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
-     * traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to
-     * continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns
-     * a `trace_too_large` error.
+     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
+     * Unpublished traces are skipped. Each page returns data available when read; it does not wait
+     * for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response
+     * limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace
+     * exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a
+     * `trace_too_large` error.
      */
     suspend fun listAgentSessionTraces(
         clientConfig: ClientConfig,
@@ -3419,23 +3550,25 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionTraceListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation.listAgentSessionTraces(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation
+            .listAgentSessionTraces(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-     * skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
-     * traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to
-     * continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns
-     * a `trace_too_large` error.
+     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
+     * Unpublished traces are skipped. Each page returns data available when read; it does not wait
+     * for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response
+     * limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace
+     * exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a
+     * `trace_too_large` error.
      */
     suspend fun listAgentSessionTracesWithRawResponse(
         clientConfig: ClientConfig,
@@ -3443,23 +3576,25 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionTraceListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation.listAgentSessionTracesWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation
+            .listAgentSessionTracesWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
-     * Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces.
-     * Pages may contain fewer traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass
-     * `last_id` as `after` to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by
-     * itself, the API returns a `trace_too_large` error.
+     * Iterates through all pages: Lists published root-turn traces as OTLP JSON, ordered by turn
+     * creation time and ID. Unpublished traces are skipped. Each page returns data available when
+     * read; it does not wait for late traces. Pages may contain fewer traces than requested to fit
+     * the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to continue. If
+     * the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API
+     * returns a `trace_too_large` error.
      */
     fun listAgentSessionTracesPaginated(
         clientConfig: ClientConfig,
@@ -3467,23 +3602,25 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnTraceResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation.listAgentSessionTracesPaginated(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation
+            .listAgentSessionTracesPaginated(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-     * skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
-     * traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to
-     * continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns
-     * a `trace_too_large` error.
+     * Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID.
+     * Unpublished traces are skipped. Each page returns data available when read; it does not wait
+     * for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response
+     * limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace
+     * exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a
+     * `trace_too_large` error.
      */
     fun listAgentSessionTracesPages(
         clientConfig: ClientConfig,
@@ -3491,20 +3628,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionTraceListResource, SessionTurnTraceResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation.listAgentSessionTracesPages(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTracesOperation
+            .listAgentSessionTracesPages(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected
+     * order. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     suspend fun listAgentSessionTurns(
         clientConfig: ClientConfig,
@@ -3512,20 +3651,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionTurnListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation.listAgentSessionTurns(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation
+            .listAgentSessionTurns(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected
+     * order. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     suspend fun listAgentSessionTurnsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3533,21 +3674,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionTurnListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation.listAgentSessionTurnsWithRawResponse(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation
+            .listAgentSessionTurnsWithRawResponse(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists turns by creation time and turn ID. The after cursor is exclusive in the
-     * selected order. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Iterates through all pages: Lists turns by creation time and turn ID. The after cursor is
+     * exclusive in the selected order. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     fun listAgentSessionTurnsPaginated(
         clientConfig: ClientConfig,
@@ -3555,20 +3697,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TurnResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation.listAgentSessionTurnsPaginated(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation
+            .listAgentSessionTurnsPaginated(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Lists turns by creation time and turn ID. The after cursor is exclusive in the selected
+     * order. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     fun listAgentSessionTurnsPages(
         clientConfig: ClientConfig,
@@ -3576,56 +3720,59 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionTurnListResource, TurnResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation.listAgentSessionTurnsPages(
-            clientConfig,
-            sessionId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnsOperation
+            .listAgentSessionTurnsPages(
+                clientConfig,
+                sessionId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
-     * session. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does
+     * not belong to the session. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     suspend fun retrieveAgentSessionTurn(
         clientConfig: ClientConfig,
         sessionId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TurnResource =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionTurnOperation.retrieveAgentSessionTurn(
-            clientConfig,
-            sessionId,
-            turnId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionTurnOperation
+            .retrieveAgentSessionTurn(
+                clientConfig,
+                sessionId,
+                turnId,
+                options,
+            )
 
     /**
-     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
-     * session. See [session
-     * turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
+     * Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does
+     * not belong to the session. See
+     * [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
      */
     suspend fun retrieveAgentSessionTurnWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         turnId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TurnResource> =
-        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionTurnOperation.retrieveAgentSessionTurnWithRawResponse(
-            clientConfig,
-            sessionId,
-            turnId,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsRetrieveAgentSessionTurnOperation
+            .retrieveAgentSessionTurnWithRawResponse(
+                clientConfig,
+                sessionId,
+                turnId,
+                options,
+            )
 
     /**
-     * Lists items belonging to one root-agent turn, including its interactions with subagents. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items belonging to one root-agent turn, including its interactions with subagents. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     suspend fun listAgentSessionTurnItems(
         clientConfig: ClientConfig,
@@ -3634,21 +3781,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SessionItemListResource =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation.listAgentSessionTurnItems(
-            clientConfig,
-            sessionId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation
+            .listAgentSessionTurnItems(
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items belonging to one root-agent turn, including its interactions with subagents. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items belonging to one root-agent turn, including its interactions with subagents. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     suspend fun listAgentSessionTurnItemsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3657,21 +3805,23 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SessionItemListResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation.listAgentSessionTurnItemsWithRawResponse(
-            clientConfig,
-            sessionId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation
+            .listAgentSessionTurnItemsWithRawResponse(
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists items belonging to one root-agent turn, including its interactions with
-     * subagents. See [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Iterates through all pages: Lists items belonging to one root-agent turn, including its
+     * interactions with subagents. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     fun listAgentSessionTurnItemsPaginated(
         clientConfig: ClientConfig,
@@ -3680,21 +3830,22 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SessionTurnItemResource> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation.listAgentSessionTurnItemsPaginated(
-            clientConfig,
-            sessionId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation
+            .listAgentSessionTurnItemsPaginated(
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 
     /**
-     * Lists items belonging to one root-agent turn, including its interactions with subagents. See [inspecting agent
-     * output](https://developers.openai.com/api/docs/guides/agents-api/observability).
+     * Lists items belonging to one root-agent turn, including its interactions with subagents. See
+     * [inspecting agent output](https://developers.openai.com/api/docs/guides/agents-api/observability).
      */
     fun listAgentSessionTurnItemsPages(
         clientConfig: ClientConfig,
@@ -3703,15 +3854,16 @@ object Agents {
         limit: Long? = null,
         order: ListOrderParam? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SessionItemListResource, SessionTurnItemResource>> =
-        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation.listAgentSessionTurnItemsPages(
-            clientConfig,
-            sessionId,
-            turnId,
-            limit,
-            order,
-            after,
-            options,
-        )
+        dev.octri.showcase.openai.methods.AgentsListAgentSessionTurnItemsOperation
+            .listAgentSessionTurnItemsPages(
+                clientConfig,
+                sessionId,
+                turnId,
+                limit,
+                order,
+                after,
+                options,
+            )
 }

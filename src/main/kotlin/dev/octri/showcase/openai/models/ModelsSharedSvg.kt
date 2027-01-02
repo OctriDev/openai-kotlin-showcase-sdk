@@ -14,24 +14,21 @@ data class SvgParam(
     val model: String? = null,
     val reasoning: SvgReasoningParam? = null,
     /** The fields to send as null, such as `SvgParam::reasoning`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SvgParam, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<SvgParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Reasoning effort for SVG authoring. When omitted, uses the author model's default in both Images and Responses.
+ * Reasoning effort for SVG authoring. When omitted, uses the author model's default in both Images
+ * and Responses.
  */
-data class SvgReasoningParam(
-    val effort: ReasoningEffortEnum? = null
-) : SdkResource()
+data class SvgReasoningParam(val effort: ReasoningEffortEnum? = null) : SdkResource()
 
 data class SvgUsage(
     val model: String,
     @JsonProperty("input_tokens") val inputTokens: Long,
     @JsonProperty("output_tokens") val outputTokens: Long,
     @JsonProperty("total_tokens") val totalTokens: Long,
-    @JsonProperty("reasoning_tokens") val reasoningTokens: Long
+    @JsonProperty("reasoning_tokens") val reasoningTokens: Long,
 ) : SdkResource()

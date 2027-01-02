@@ -28,8 +28,8 @@ object ProjectUserRoleAssignments {
      * @param projectId The ID of the project to inspect.
      * @param userId The ID of the user to inspect.
      * @param limit A limit on the number of project role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing project roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing project roles.
      * @param order Sort order for the returned project roles.
      */
     suspend fun listProjectUserRoleAssignments(
@@ -39,22 +39,23 @@ object ProjectUserRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleListResource {
         return listProjectUserRoleAssignmentsWithRawResponse(
-            clientConfig,
-            projectId,
-            userId,
-            limit,
-            after,
-            order,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listProjectUserRoleAssignments], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listProjectUserRoleAssignments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listProjectUserRoleAssignmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -63,7 +64,7 @@ object ProjectUserRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 1000.0))
@@ -75,19 +76,21 @@ object ProjectUserRoleAssignments {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/users" +
                     "/${SdkClient.encodePathSegment(userId, name = "user_id")}/roles",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "after" to SdkClient.queryValue(after),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listProjectUserRoleAssignments",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -98,8 +101,8 @@ object ProjectUserRoleAssignments {
      * @param projectId The ID of the project to inspect.
      * @param userId The ID of the user to inspect.
      * @param limit A limit on the number of project role assignments to return.
-     * @param after Cursor for pagination. Provide the value from the previous
-     *   response's `next` field to continue listing project roles.
+     * @param after Cursor for pagination. Provide the value from the previous response's `next`
+     *   field to continue listing project roles.
      * @param order Sort order for the returned project roles.
      */
     fun listProjectUserRoleAssignmentsPaginated(
@@ -109,9 +112,19 @@ object ProjectUserRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AssignedRoleDetails> =
-        sdkItems(listProjectUserRoleAssignmentsPages(clientConfig, projectId, userId, limit, after, order, options))
+        sdkItems(
+            listProjectUserRoleAssignmentsPages(
+                clientConfig,
+                projectId,
+                userId,
+                limit,
+                after,
+                order,
+                options,
+            )
+        )
 
     /** The pages of [listProjectUserRoleAssignmentsPaginated], each with the answer it came in. */
     fun listProjectUserRoleAssignmentsPages(
@@ -121,14 +134,24 @@ object ProjectUserRoleAssignments {
         limit: Long? = null,
         after: String? = null,
         order: ListProjectUserRoleAssignmentsOrder? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> = sdkPages(after) { position ->
-        val answer = listProjectUserRoleAssignments(clientConfig, projectId, userId, limit, position, order, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RoleListResource, AssignedRoleDetails>> =
+        sdkPages(after) { position ->
+            val answer =
+                listProjectUserRoleAssignments(
+                    clientConfig,
+                    projectId,
+                    userId,
+                    limit,
+                    position,
+                    order,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.next?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
      * Assigns a project role to a user within a project.
@@ -142,18 +165,28 @@ object ProjectUserRoleAssignments {
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UserRoleAssignment {
-        return assignProjectUserRoleWithRawResponse(clientConfig, projectId, userId, roleId, options).data
+        return assignProjectUserRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                userId,
+                roleId,
+                options,
+            )
+            .data
     }
 
-    /** [assignProjectUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [assignProjectUserRole], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun assignProjectUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UserRoleAssignment> {
         return SdkClient.request<UserRoleAssignment>(
             SdkClient.RequestSpec(
@@ -164,19 +197,20 @@ object ProjectUserRoleAssignments {
                 body = SdkClient.bodyMap("role_id" to roleId),
                 operationId = "assignProjectUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and `role_id` to identify the
-     * assignment and inspect its permissions and assignment details.
+     * Retrieves a project role assignment for a user. Use `project_id`, `user_id`, and `role_id` to
+     * identify the assignment and inspect its permissions and assignment details.
      *
      * Retrieves a project role assigned to a user.
      *
@@ -189,20 +223,28 @@ object ProjectUserRoleAssignments {
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AssignedRoleDetails {
-        return retrieveProjectUserRoleWithRawResponse(clientConfig, projectId, userId, roleId, options).data
+        return retrieveProjectUserRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                userId,
+                roleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveProjectUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveProjectUserRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveProjectUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AssignedRoleDetails> {
         return SdkClient.request<AssignedRoleDetails>(
             SdkClient.RequestSpec(
@@ -213,12 +255,13 @@ object ProjectUserRoleAssignments {
                 config = clientConfig,
                 operationId = "retrieveProjectUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -227,8 +270,7 @@ object ProjectUserRoleAssignments {
      * Unassigns a project role from a user within a project.
      *
      * @param projectId The ID of the project to modify.
-     * @param userId The ID of the user whose project role assignment should be
-     *   removed.
+     * @param userId The ID of the user whose project role assignment should be removed.
      * @param roleId The ID of the project role to remove from the user.
      */
     suspend fun unassignProjectUserRole(
@@ -236,20 +278,28 @@ object ProjectUserRoleAssignments {
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedRoleAssignmentResource {
-        return unassignProjectUserRoleWithRawResponse(clientConfig, projectId, userId, roleId, options).data
+        return unassignProjectUserRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                userId,
+                roleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [unassignProjectUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [unassignProjectUserRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun unassignProjectUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         userId: String,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedRoleAssignmentResource> {
         return SdkClient.request<DeletedRoleAssignmentResource>(
             SdkClient.RequestSpec(
@@ -260,14 +310,14 @@ object ProjectUserRoleAssignments {
                 config = clientConfig,
                 operationId = "unassignProjectUserRole",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

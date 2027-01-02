@@ -12,73 +12,56 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Emitted when a reasoning summary part is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary part is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnReasoningSummaryPartDone(
-    /**
-     * The type of the object. Always `agent.session.turn.reasoning_summary_part.done`.
-     */
+    /** The type of the object. Always `agent.session.turn.reasoning_summary_part.done`. */
     val type: SessionEventAgentSessionTurnReasoningSummaryPartDoneTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the reasoning item.
-     */
+    /** The ID of the reasoning item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary part.
-     */
+    /** The index of the summary part. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The completed summary part.
-     */
+    /** The completed summary part. */
     val part: SummaryTextResource,
-    /**
-     * Present as `incomplete` when summary generation was interrupted.
-     */
-    @get:JsonInclude val status: SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusIncompleteEnum?,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Present as `incomplete` when summary generation was interrupted. */
+    @get:JsonInclude
+    val status: SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusIncompleteEnum?,
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.reasoning_summary_part.done`.
- */
-enum class SessionEventAgentSessionTurnReasoningSummaryPartDoneTypeEnum(@JsonValue val value: String) {
-    AGENT_SESSION_TURN_REASONING_SUMMARY_PART_DONE("agent.session.turn.reasoning_summary_part.done");
+/** The type of the object. Always `agent.session.turn.reasoning_summary_part.done`. */
+enum class SessionEventAgentSessionTurnReasoningSummaryPartDoneTypeEnum(
+    @JsonValue val value: String
+) {
+    AGENT_SESSION_TURN_REASONING_SUMMARY_PART_DONE(
+        "agent.session.turn.reasoning_summary_part.done"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of an interrupted reasoning summary part.
- */
-enum class SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusIncompleteEnum(@JsonValue val value: String) {
+/** The status of an interrupted reasoning summary part. */
+enum class SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusIncompleteEnum(
+    @JsonValue val value: String
+) {
     INCOMPLETE("incomplete");
 
     override fun toString() = value
@@ -86,159 +69,115 @@ enum class SessionEventAgentSessionTurnReasoningSummaryPartDoneStatusIncompleteE
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when text is appended to a reasoning summary.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when text is appended to a reasoning summary. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnReasoningSummaryTextDelta(
-    /**
-     * The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`.
-     */
+    /** The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`. */
     val type: SessionEventAgentSessionTurnReasoningSummaryTextDeltaTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the reasoning item.
-     */
+    /** The ID of the reasoning item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary content part.
-     */
+    /** The index of the summary content part. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The summary text that was appended.
-     */
+    /** The summary text that was appended. */
     val delta: String,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`.
- */
-enum class SessionEventAgentSessionTurnReasoningSummaryTextDeltaTypeEnum(@JsonValue val value: String) {
-    AGENT_SESSION_TURN_REASONING_SUMMARY_TEXT_DELTA("agent.session.turn.reasoning_summary_text.delta");
+/** The type of the object. Always `agent.session.turn.reasoning_summary_text.delta`. */
+enum class SessionEventAgentSessionTurnReasoningSummaryTextDeltaTypeEnum(
+    @JsonValue val value: String
+) {
+    AGENT_SESSION_TURN_REASONING_SUMMARY_TEXT_DELTA(
+        "agent.session.turn.reasoning_summary_text.delta"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a reasoning summary content part is complete.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a reasoning summary content part is complete. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventAgentSessionTurnReasoningSummaryTextDone(
-    /**
-     * The type of the object. Always `agent.session.turn.reasoning_summary_text.done`.
-     */
+    /** The type of the object. Always `agent.session.turn.reasoning_summary_text.done`. */
     val type: SessionEventAgentSessionTurnReasoningSummaryTextDoneTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The ID of the turn associated with the event, when applicable.
-     */
+    /** The ID of the turn associated with the event, when applicable. */
     @get:JsonInclude @JsonProperty("turn_id") val turnId: String?,
-    /**
-     * The ID of the reasoning item.
-     */
+    /** The ID of the reasoning item. */
     @JsonProperty("item_id") val itemId: String,
-    /**
-     * The index of the item in the turn output.
-     */
+    /** The index of the item in the turn output. */
     @JsonProperty("output_index") val outputIndex: Long,
-    /**
-     * The index of the summary content part.
-     */
+    /** The index of the summary content part. */
     @JsonProperty("summary_index") val summaryIndex: Long,
-    /**
-     * The complete reasoning summary text.
-     */
+    /** The complete reasoning summary text. */
     val text: String,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `agent.session.turn.reasoning_summary_text.done`.
- */
-enum class SessionEventAgentSessionTurnReasoningSummaryTextDoneTypeEnum(@JsonValue val value: String) {
-    AGENT_SESSION_TURN_REASONING_SUMMARY_TEXT_DONE("agent.session.turn.reasoning_summary_text.done");
+/** The type of the object. Always `agent.session.turn.reasoning_summary_text.done`. */
+enum class SessionEventAgentSessionTurnReasoningSummaryTextDoneTypeEnum(
+    @JsonValue val value: String
+) {
+    AGENT_SESSION_TURN_REASONING_SUMMARY_TEXT_DONE(
+        "agent.session.turn.reasoning_summary_text.done"
+    );
 
     override fun toString() = value
 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a turn or session fails.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a turn or session fails. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionEventError(
-    /**
-     * The type of the object. Always `error`.
-     */
+    /** The type of the object. Always `error`. */
     val type: SessionEventErrorTypeEnum,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     @JsonProperty("event_id") val eventId: String,
-    /**
-     * The ID of the session associated with the event.
-     */
+    /** The ID of the session associated with the event. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The error that occurred.
-     */
+    /** The error that occurred. */
     val error: SessionErrorResource,
-    /**
-     * Random alphanumeric padding. Present when stream obfuscation is enabled.
-     */
-    val obfuscation: String? = null
+    /** Random alphanumeric padding. Present when stream obfuscation is enabled. */
+    val obfuscation: String? = null,
 ) : SdkResource(), SessionEvent
 
-/**
- * The type of the object. Always `error`.
- */
+/** The type of the object. Always `error`. */
 enum class SessionEventErrorTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -247,7 +186,8 @@ enum class SessionEventErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

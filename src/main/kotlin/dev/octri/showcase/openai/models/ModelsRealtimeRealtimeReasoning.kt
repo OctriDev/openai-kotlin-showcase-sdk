@@ -7,12 +7,11 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
- */
+/** Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`. */
 data class RealtimeReasoning(
     /**
-     * Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
+     * Constrains effort on reasoning for reasoning-capable Realtime models such as
+     * `gpt-realtime-2.1`.
      */
     val effort: RealtimeReasoningEffort? = null
 ) : SdkResource()
@@ -20,11 +19,12 @@ data class RealtimeReasoning(
 /**
  * Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
  */
-class RealtimeReasoningEffort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RealtimeReasoningEffort && value == other.value
+class RealtimeReasoningEffort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeReasoningEffort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,6 +36,7 @@ class RealtimeReasoningEffort private constructor(
         @JvmField val XHIGH = RealtimeReasoningEffort("xhigh")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeReasoningEffort(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeReasoningEffort(value)
     }
 }

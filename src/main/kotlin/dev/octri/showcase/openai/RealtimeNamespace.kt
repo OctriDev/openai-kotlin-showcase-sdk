@@ -29,23 +29,28 @@ import dev.octri.showcase.openai.models.VoiceIdsOrCustomVoice
 
 class RealtimeNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the peer connection.
-     * Provide an SDP offer in the `sdp` field and optionally include `session` configuration to apply before creating
-     * the session.
+     * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the
+     * peer connection. Provide an SDP offer in the `sdp` field and optionally include `session`
+     * configuration to apply before creating the session.
      *
-     * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+     * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the
+     * peer connection.
      */
     suspend fun createCall(
         body: dev.octri.showcase.openai.methods.Realtime.CreateRealtimeCallBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
-        return dev.octri.showcase.openai.methods.Realtime.createRealtimeCall(clientConfig, body, options)
+        return dev.octri.showcase.openai.methods.Realtime.createRealtimeCall(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Accepts an incoming SIP call and configures the Realtime session that handles it. Use `call_id` from the
-     * `realtime.call.incoming` webhook and provide the session configuration to apply before bridging the caller to the
-     * model.
+     * Accepts an incoming SIP call and configures the Realtime session that handles it. Use
+     * `call_id` from the `realtime.call.incoming` webhook and provide the session configuration to
+     * apply before bridging the caller to the model.
      *
      * Accept an incoming SIP call and configure the realtime session that will handle it.
      */
@@ -55,7 +60,8 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
         outputModalities: List<RealtimeSessionCreateRequestGAOutputModalitiesItemEnum>? = null,
         model: String? = null,
         instructions: String? = null,
-        audio: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestGAAudio? = null,
+        audio: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestGAAudio? =
+            null,
         include: List<RealtimeSessionCreateRequestGAIncludeItemEnum>? = null,
         tracing: RealtimeSessionCreateRequestGATracing? = null,
         tools: List<RealtimeSessionCreateRequestGAToolsItem>? = null,
@@ -65,7 +71,7 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
         maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.openai.methods.Realtime.acceptRealtimeCall(
             clientConfig,
@@ -84,82 +90,110 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
             maxOutputTokens,
             truncation,
             prompt,
-            options
+            options,
+        )
+    }
+
+    /** End an active Realtime API call, whether it was initiated over SIP or WebRTC. */
+    suspend fun hangupCall(callId: String, options: RequestOptions? = null): Unit {
+        return dev.octri.showcase.openai.methods.Realtime.hangupRealtimeCall(
+            clientConfig,
+            callId,
+            options,
+        )
+    }
+
+    /** Transfer an active SIP call to a new destination using the SIP REFER verb. */
+    suspend fun referCall(
+        callId: String,
+        targetUri: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.openai.methods.Realtime.referRealtimeCall(
+            clientConfig,
+            callId,
+            targetUri,
+            options,
+        )
+    }
+
+    /** Decline an incoming SIP call by returning a SIP status code to the caller. */
+    suspend fun rejectCall(
+        callId: String,
+        statusCode: Long? = null,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.openai.methods.Realtime.rejectRealtimeCall(
+            clientConfig,
+            callId,
+            statusCode,
+            options,
         )
     }
 
     /**
-     * End an active Realtime API call, whether it was initiated over SIP or WebRTC.
-     */
-    suspend fun hangupCall(callId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.openai.methods.Realtime.hangupRealtimeCall(clientConfig, callId, options)
-    }
-
-    /**
-     * Transfer an active SIP call to a new destination using the SIP REFER verb.
-     */
-    suspend fun referCall(callId: String, targetUri: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.openai.methods.Realtime.referRealtimeCall(clientConfig, callId, targetUri, options)
-    }
-
-    /**
-     * Decline an incoming SIP call by returning a SIP status code to the caller.
-     */
-    suspend fun rejectCall(callId: String, statusCode: Long? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.openai.methods.Realtime.rejectRealtimeCall(clientConfig, callId, statusCode, options)
-    }
-
-    /**
-     * Create a Realtime client secret with an associated session configuration. Client secrets are short-lived tokens
-     * that can be passed to a client app, such as a web frontend or mobile client, which grants access to the Realtime
-     * API without leaking your main API key. You can configure a custom TTL for each client secret. You can also attach
-     * session configuration options to the client secret, which will be applied to any sessions created using that
-     * client secret, but these can…
+     * Create a Realtime client secret with an associated session configuration. Client secrets are
+     * short-lived tokens that can be passed to a client app, such as a web frontend or mobile
+     * client, which grants access to the Realtime API without leaking your main API key. You can
+     * configure a custom TTL for each client secret. You can also attach session configuration
+     * options to the client secret, which will be applied to any sessions created using that client
+     * secret, but these can…
      */
     suspend fun createClientSecret(
-        expiresAfter: dev.octri.showcase.openai.methods.Realtime.RealtimeCreateClientSecretRequestExpiresAfter? = null,
+        expiresAfter:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeCreateClientSecretRequestExpiresAfter? =
+            null,
         session: RealtimeCreateClientSecretRequestSession? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeCreateClientSecretResponse {
         return dev.octri.showcase.openai.methods.Realtime.createRealtimeClientSecret(
             clientConfig,
             expiresAfter,
             session,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an ephemeral API token and Realtime session configuration for authenticating browser clients. Configure
-     * session settings such as `modalities`, `turn_detection`, and `tools`; set the session type to `realtime` and the
-     * model to `gpt-realtime-2.1` for this legacy route. For new integrations, use `POST /v1/realtime/client_secrets`
-     * instead.
+     * Creates an ephemeral API token and Realtime session configuration for authenticating browser
+     * clients. Configure session settings such as `modalities`, `turn_detection`, and `tools`; set
+     * the session type to `realtime` and the model to `gpt-realtime-2.1` for this legacy route. For
+     * new integrations, use `POST /v1/realtime/client_secrets` instead.
      *
-     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type` to
-     * `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy route uses the older session format. Create an
-     * ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same
-     * session parameters as the `session.update` client event. It responds with a session object, plus a
-     * `client_secret` key which contains a usable…
+     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set
+     * `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy route
+     * uses the older session format. Create an ephemeral API token for use in client-side
+     * applications with the Realtime API. Can be configured with the same session parameters as the
+     * `session.update` client event. It responds with a session object, plus a `client_secret` key
+     * which contains a usable…
      */
     suspend fun createSession(
-        clientSecret: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestClientSecret,
+        clientSecret:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestClientSecret,
         modalities: List<RealtimeSessionCreateRequestModalitiesItemEnum>? = null,
         instructions: String? = null,
         voice: VoiceIdsOrCustomVoice? = null,
         inputAudioFormat: String? = null,
         outputAudioFormat: String? = null,
-        inputAudioTranscription: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestInputAudioTranscription? =
+        inputAudioTranscription:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestInputAudioTranscription? =
             null,
         speed: Double? = null,
         tracing: RealtimeSessionCreateRequestTracing? = null,
-        turnDetection: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestTurnDetection? = null,
-        tools: List<dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestToolsItem>? = null,
+        turnDetection:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestTurnDetection? =
+            null,
+        tools:
+            List<
+                dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestToolsItem
+            >? =
+            null,
         toolChoice: String? = null,
         temperature: Double? = null,
         maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens? = null,
         truncation: RealtimeTruncation? = null,
         prompt: Prompt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeSessionCreateResponse {
         return dev.octri.showcase.openai.methods.Realtime.createRealtimeSession(
             clientConfig,
@@ -179,26 +213,29 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
             maxResponseOutputTokens,
             truncation,
             prompt,
-            options
+            options,
         )
     }
 
     /**
-     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type` to
-     * `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`. This legacy route uses
-     * the older session format. The example uses WebSocket transcription after a committed turn. Create an ephemeral
-     * API token for use in client-side applications with the Realtime API specifically for realtime transcriptions. Can
+     * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set
+     * `session.type` to `transcription` and `session.audio.input.transcription.model` to
+     * `gpt-live-transcribe`. This legacy route uses the older session format. The example uses
+     * WebSocket transcription after a committed turn. Create an ephemeral API token for use in
+     * client-side applications with the Realtime API specifically for realtime transcriptions. Can
      * be configured with the same…
      */
     suspend fun createTranscriptionSession(
-        turnDetection: dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestTurnDetection? =
+        turnDetection:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestTurnDetection? =
             null,
-        inputAudioNoiseReduction: dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
+        inputAudioNoiseReduction:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
             null,
         inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
         inputAudioTranscription: AudioTranscription? = null,
         include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeTranscriptionSessionCreateResponse {
         return dev.octri.showcase.openai.methods.Realtime.createRealtimeTranscriptionSession(
             clientConfig,
@@ -207,58 +244,67 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
             inputAudioFormat,
             inputAudioTranscription,
             include,
-            options
+            options,
         )
     }
 
     /**
-     * Create a Realtime translation client secret with an associated translation session configuration. Client secrets
-     * are short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants
-     * access to the Realtime Translation API without leaking your main API key. You can configure a custom TTL for each
-     * client secret. Returns the created client secret and the effective translation session object. The client secret
-     * is a string that looks…
+     * Create a Realtime translation client secret with an associated translation session
+     * configuration. Client secrets are short-lived tokens that can be passed to a client app, such
+     * as a web frontend or mobile client, which grants access to the Realtime Translation API
+     * without leaking your main API key. You can configure a custom TTL for each client secret.
+     * Returns the created client secret and the effective translation session object. The client
+     * secret is a string that looks…
      */
     suspend fun createTranslationClientSecret(
         session: RealtimeTranslationSessionCreateRequest,
-        expiresAfter: dev.octri.showcase.openai.methods.Realtime.RealtimeTranslationClientSecretCreateRequestExpiresAfter? =
+        expiresAfter:
+            dev.octri.showcase.openai.methods.Realtime.RealtimeTranslationClientSecretCreateRequestExpiresAfter? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RealtimeTranslationClientSecretCreateResponse {
         return dev.octri.showcase.openai.methods.Realtime.createRealtimeTranslationClientSecret(
             clientConfig,
             session,
             expiresAfter,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [RealtimeNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [RealtimeNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the peer connection.
-         * Provide an SDP offer in the `sdp` field and optionally include `session` configuration to apply before
-         * creating the session.
+         * Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the
+         * peer connection. Provide an SDP offer in the `sdp` field and optionally include `session`
+         * configuration to apply before creating the session.
          *
-         * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+         * Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete
+         * the peer connection.
          */
         suspend fun createCall(
             body: dev.octri.showcase.openai.methods.Realtime.CreateRealtimeCallBody,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<String> {
             return dev.octri.showcase.openai.methods.Realtime.createRealtimeCallWithRawResponse(
                 clientConfig,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Accepts an incoming SIP call and configures the Realtime session that handles it. Use `call_id` from the
-         * `realtime.call.incoming` webhook and provide the session configuration to apply before bridging the caller to
-         * the model.
+         * Accepts an incoming SIP call and configures the Realtime session that handles it. Use
+         * `call_id` from the `realtime.call.incoming` webhook and provide the session configuration
+         * to apply before bridging the caller to the model.
          *
          * Accept an incoming SIP call and configure the realtime session that will handle it.
          */
@@ -268,7 +314,8 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
             outputModalities: List<RealtimeSessionCreateRequestGAOutputModalitiesItemEnum>? = null,
             model: String? = null,
             instructions: String? = null,
-            audio: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestGAAudio? = null,
+            audio: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestGAAudio? =
+                null,
             include: List<RealtimeSessionCreateRequestGAIncludeItemEnum>? = null,
             tracing: RealtimeSessionCreateRequestGATracing? = null,
             tools: List<RealtimeSessionCreateRequestGAToolsItem>? = null,
@@ -278,7 +325,7 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
             maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens? = null,
             truncation: RealtimeTruncation? = null,
             prompt: Prompt? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.openai.methods.Realtime.acceptRealtimeCallWithRawResponse(
                 clientConfig,
@@ -297,101 +344,111 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
                 maxOutputTokens,
                 truncation,
                 prompt,
-                options
+                options,
             )
         }
 
-        /**
-         * End an active Realtime API call, whether it was initiated over SIP or WebRTC.
-         */
+        /** End an active Realtime API call, whether it was initiated over SIP or WebRTC. */
         suspend fun hangupCall(callId: String, options: RequestOptions? = null): SdkResponse<Unit> {
             return dev.octri.showcase.openai.methods.Realtime.hangupRealtimeCallWithRawResponse(
                 clientConfig,
                 callId,
-                options
+                options,
             )
         }
 
-        /**
-         * Transfer an active SIP call to a new destination using the SIP REFER verb.
-         */
-        suspend fun referCall(callId: String, targetUri: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        /** Transfer an active SIP call to a new destination using the SIP REFER verb. */
+        suspend fun referCall(
+            callId: String,
+            targetUri: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.openai.methods.Realtime.referRealtimeCallWithRawResponse(
                 clientConfig,
                 callId,
                 targetUri,
-                options
+                options,
             )
         }
 
-        /**
-         * Decline an incoming SIP call by returning a SIP status code to the caller.
-         */
+        /** Decline an incoming SIP call by returning a SIP status code to the caller. */
         suspend fun rejectCall(
             callId: String,
             statusCode: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.openai.methods.Realtime.rejectRealtimeCallWithRawResponse(
                 clientConfig,
                 callId,
                 statusCode,
-                options
+                options,
             )
         }
 
         /**
-         * Create a Realtime client secret with an associated session configuration. Client secrets are short-lived
-         * tokens that can be passed to a client app, such as a web frontend or mobile client, which grants access to
-         * the Realtime API without leaking your main API key. You can configure a custom TTL for each client secret.
-         * You can also attach session configuration options to the client secret, which will be applied to any sessions
-         * created using that client secret, but these can…
+         * Create a Realtime client secret with an associated session configuration. Client secrets
+         * are short-lived tokens that can be passed to a client app, such as a web frontend or
+         * mobile client, which grants access to the Realtime API without leaking your main API key.
+         * You can configure a custom TTL for each client secret. You can also attach session
+         * configuration options to the client secret, which will be applied to any sessions created
+         * using that client secret, but these can…
          */
         suspend fun createClientSecret(
-            expiresAfter: dev.octri.showcase.openai.methods.Realtime.RealtimeCreateClientSecretRequestExpiresAfter? =
+            expiresAfter:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeCreateClientSecretRequestExpiresAfter? =
                 null,
             session: RealtimeCreateClientSecretRequestSession? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RealtimeCreateClientSecretResponse> {
-            return dev.octri.showcase.openai.methods.Realtime.createRealtimeClientSecretWithRawResponse(
-                clientConfig,
-                expiresAfter,
-                session,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Realtime
+                .createRealtimeClientSecretWithRawResponse(
+                    clientConfig,
+                    expiresAfter,
+                    session,
+                    options,
+                )
         }
 
         /**
-         * Creates an ephemeral API token and Realtime session configuration for authenticating browser clients.
-         * Configure session settings such as `modalities`, `turn_detection`, and `tools`; set the session type to
-         * `realtime` and the model to `gpt-realtime-2.1` for this legacy route. For new integrations, use `POST
-         * /v1/realtime/client_secrets` instead.
+         * Creates an ephemeral API token and Realtime session configuration for authenticating
+         * browser clients. Configure session settings such as `modalities`, `turn_detection`, and
+         * `tools`; set the session type to `realtime` and the model to `gpt-realtime-2.1` for this
+         * legacy route. For new integrations, use `POST /v1/realtime/client_secrets` instead.
          *
-         * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type`
-         * to `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy route uses the older session format.
-         * Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured
-         * with the same session parameters as the `session.update` client event. It responds with a session object,
-         * plus a `client_secret` key which contains a usable…
+         * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`.
+         * Set `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`. This legacy
+         * route uses the older session format. Create an ephemeral API token for use in client-side
+         * applications with the Realtime API. Can be configured with the same session parameters as
+         * the `session.update` client event. It responds with a session object, plus a
+         * `client_secret` key which contains a usable…
          */
         suspend fun createSession(
-            clientSecret: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestClientSecret,
+            clientSecret:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestClientSecret,
             modalities: List<RealtimeSessionCreateRequestModalitiesItemEnum>? = null,
             instructions: String? = null,
             voice: VoiceIdsOrCustomVoice? = null,
             inputAudioFormat: String? = null,
             outputAudioFormat: String? = null,
-            inputAudioTranscription: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestInputAudioTranscription? =
+            inputAudioTranscription:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestInputAudioTranscription? =
                 null,
             speed: Double? = null,
             tracing: RealtimeSessionCreateRequestTracing? = null,
-            turnDetection: dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestTurnDetection? = null,
-            tools: List<dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestToolsItem>? = null,
+            turnDetection:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestTurnDetection? =
+                null,
+            tools:
+                List<
+                    dev.octri.showcase.openai.methods.Realtime.RealtimeSessionCreateRequestToolsItem
+                >? =
+                null,
             toolChoice: String? = null,
             temperature: Double? = null,
             maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens? = null,
             truncation: RealtimeTruncation? = null,
             prompt: Prompt? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RealtimeSessionCreateResponse> {
             return dev.octri.showcase.openai.methods.Realtime.createRealtimeSessionWithRawResponse(
                 clientConfig,
@@ -411,58 +468,64 @@ class RealtimeNamespace(private val clientConfig: ClientConfig) {
                 maxResponseOutputTokens,
                 truncation,
                 prompt,
-                options
+                options,
             )
         }
 
         /**
-         * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`. Set `session.type`
-         * to `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`. This legacy route
-         * uses the older session format. The example uses WebSocket transcription after a committed turn. Create an
-         * ephemeral API token for use in client-side applications with the Realtime API specifically for realtime
-         * transcriptions. Can be configured with the same…
+         * For new integrations, use Realtime client secrets via `POST /v1/realtime/client_secrets`.
+         * Set `session.type` to `transcription` and `session.audio.input.transcription.model` to
+         * `gpt-live-transcribe`. This legacy route uses the older session format. The example uses
+         * WebSocket transcription after a committed turn. Create an ephemeral API token for use in
+         * client-side applications with the Realtime API specifically for realtime transcriptions.
+         * Can be configured with the same…
          */
         suspend fun createTranscriptionSession(
-            turnDetection: dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestTurnDetection? =
+            turnDetection:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestTurnDetection? =
                 null,
-            inputAudioNoiseReduction: dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
+            inputAudioNoiseReduction:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? =
                 null,
             inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormatEnum? = null,
             inputAudioTranscription: AudioTranscription? = null,
             include: List<RealtimeTranscriptionSessionCreateRequestIncludeItemEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RealtimeTranscriptionSessionCreateResponse> {
-            return dev.octri.showcase.openai.methods.Realtime.createRealtimeTranscriptionSessionWithRawResponse(
-                clientConfig,
-                turnDetection,
-                inputAudioNoiseReduction,
-                inputAudioFormat,
-                inputAudioTranscription,
-                include,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Realtime
+                .createRealtimeTranscriptionSessionWithRawResponse(
+                    clientConfig,
+                    turnDetection,
+                    inputAudioNoiseReduction,
+                    inputAudioFormat,
+                    inputAudioTranscription,
+                    include,
+                    options,
+                )
         }
 
         /**
-         * Create a Realtime translation client secret with an associated translation session configuration. Client
-         * secrets are short-lived tokens that can be passed to a client app, such as a web frontend or mobile client,
-         * which grants access to the Realtime Translation API without leaking your main API key. You can configure a
-         * custom TTL for each client secret. Returns the created client secret and the effective translation session
-         * object. The client secret is a string that looks…
+         * Create a Realtime translation client secret with an associated translation session
+         * configuration. Client secrets are short-lived tokens that can be passed to a client app,
+         * such as a web frontend or mobile client, which grants access to the Realtime Translation
+         * API without leaking your main API key. You can configure a custom TTL for each client
+         * secret. Returns the created client secret and the effective translation session object.
+         * The client secret is a string that looks…
          */
         suspend fun createTranslationClientSecret(
             session: RealtimeTranslationSessionCreateRequest,
-            expiresAfter: dev.octri.showcase.openai.methods.Realtime.RealtimeTranslationClientSecretCreateRequestExpiresAfter? =
+            expiresAfter:
+                dev.octri.showcase.openai.methods.Realtime.RealtimeTranslationClientSecretCreateRequestExpiresAfter? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RealtimeTranslationClientSecretCreateResponse> {
-            return dev.octri.showcase.openai.methods.Realtime.createRealtimeTranslationClientSecretWithRawResponse(
-                clientConfig,
-                session,
-                expiresAfter,
-                options
-            )
+            return dev.octri.showcase.openai.methods.Realtime
+                .createRealtimeTranslationClientSecretWithRawResponse(
+                    clientConfig,
+                    session,
+                    expiresAfter,
+                    options,
+                )
         }
-
     }
 }

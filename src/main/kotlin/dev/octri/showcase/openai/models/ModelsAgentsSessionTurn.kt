@@ -14,40 +14,25 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A message exchanged between agent threads.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A message exchanged between agent threads. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentMessageItemResource(
-    /**
-     * The ID of the message.
-     */
+    /** The ID of the message. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The item type. Always `agent_message`.
-     */
+    /** The item type. Always `agent_message`. */
     val type: AgentMessageItemResourceTypeEnum,
-    /**
-     * The ID or name of the sending agent.
-     */
+    /** The ID or name of the sending agent. */
     @JsonProperty("sender_agent_id") val senderAgentId: String,
-    /**
-     * The ID or name of the receiving agent.
-     */
+    /** The ID or name of the receiving agent. */
     @JsonProperty("recipient_agent_id") val recipientAgentId: String,
-    /**
-     * The content exchanged between the agents.
-     */
-    val content: List<AgentContentResource>
+    /** The content exchanged between the agents. */
+    val content: List<AgentContentResource>,
 ) : SdkResource(), SessionTurnItemResource
 
-/**
- * The item type. Always `agent_message`.
- */
+/** The item type. Always `agent_message`. */
 enum class AgentMessageItemResourceTypeEnum(@JsonValue val value: String) {
     AGENT_MESSAGE("agent_message");
 
@@ -56,33 +41,25 @@ enum class AgentMessageItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A credential-free record of an admitted response, not proof of completion.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A credential-free record of an admitted response, not proof of completion. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerUseApprovalRequestResultItemResource(
-    /**
-     * The stable history item ID.
-     */
+    /** The stable history item ID. */
     val id: String,
     val type: ComputerUseApprovalRequestResultItemResourceTypeEnum,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The registered request answered by this item.
-     */
+    /** The registered request answered by this item. */
     @JsonProperty("request_id") val requestId: String,
-    /**
-     * The admitted response, without submitted credential values.
-     */
-    val response: ComputerUseApprovalResponseKindResource
+    /** The admitted response, without submitted credential values. */
+    val response: ComputerUseApprovalResponseKindResource,
 ) : SdkResource(), SessionTurnItemResource
 
 enum class ComputerUseApprovalRequestResultItemResourceTypeEnum(@JsonValue val value: String) {
@@ -93,49 +70,33 @@ enum class ComputerUseApprovalRequestResultItemResourceTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The result supplied for a function call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The result supplied for a function call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FunctionCallOutputItemResource(
-    /**
-     * The ID of the function call output item.
-     */
+    /** The ID of the function call output item. */
     val id: String,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The item type. Always `function_call_output`.
-     */
+    /** The item type. Always `function_call_output`. */
     val type: FunctionCallOutputItemResourceTypeEnum,
-    /**
-     * The ID of the function call that produced this output.
-     */
+    /** The ID of the function call that produced this output. */
     @JsonProperty("call_id") val callId: String,
-    /**
-     * The status of the function call.
-     */
+    /** The status of the function call. */
     val status: FunctionCallStatusResource,
-    /**
-     * The function result, if the call succeeded.
-     */
+    /** The function result, if the call succeeded. */
     @get:JsonInclude val output: FunctionCallOutputResource?,
-    /**
-     * The error message, if the call failed.
-     */
-    @get:JsonInclude val error: String?
+    /** The error message, if the call failed. */
+    @get:JsonInclude val error: String?,
 ) : SdkResource(), SessionTurnItemResource
 
-/**
- * The item type. Always `function_call_output`.
- */
+/** The item type. Always `function_call_output`. */
 enum class FunctionCallOutputItemResourceTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -144,49 +105,36 @@ enum class FunctionCallOutputItemResourceTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A user or assistant message recorded in a session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A user or assistant message recorded in a session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageItemResource(
-    /**
-     * The item type. Always `message`.
-     */
+    /** The item type. Always `message`. */
     val type: MessageItemResourceTypeEnum,
-    /**
-     * The ID of this item, or null for legacy user messages whose ID was not recorded.
-     */
+    /** The ID of this item, or null for legacy user messages whose ID was not recorded. */
     @get:JsonInclude val id: String?,
-    /**
-     * The ID of the turn that contains this item.
-     */
+    /** The ID of the turn that contains this item. */
     @JsonProperty("turn_id") val turnId: String,
-    /**
-     * The role of the message author.
-     */
+    /** The role of the message author. */
     val role: SessionMessageRoleResource,
     /**
-     * The content of the message. User messages contain input text or images; assistant messages contain output text.
+     * The content of the message. User messages contain input text or images; assistant messages
+     * contain output text.
      */
     val content: List<MessageContentResource>,
-    /**
-     * The status of the message. User messages are always `completed`.
-     */
+    /** The status of the message. User messages are always `completed`. */
     val status: OutputItemStatusResource,
-    /**
-     * The phase of an assistant message. Null for user messages.
-     */
-    @get:JsonInclude val phase: MessagePhaseResource?
+    /** The phase of an assistant message. Null for user messages. */
+    @get:JsonInclude val phase: MessagePhaseResource?,
 ) : SdkResource(), SessionTurnItemResource
 
-/**
- * The item type. Always `message`.
- */
+/** The item type. Always `message`. */
 enum class MessageItemResourceTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -195,19 +143,19 @@ enum class MessageItemResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The author of a session message.
- */
-class SessionMessageRoleResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionMessageRoleResource && value == other.value
+/** The author of a session message. */
+class SessionMessageRoleResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionMessageRoleResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,78 +164,86 @@ class SessionMessageRoleResource private constructor(
         @JvmField val ASSISTANT = SessionMessageRoleResource("assistant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionMessageRoleResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionMessageRoleResource(value)
     }
 }
 
-/**
- * A customer-safe error describing why a session request failed.
- */
+/** A customer-safe error describing why a session request failed. */
 data class SessionTurnErrorResource(
-    /**
-     * A stable, machine-readable failure category.
-     */
+    /** A stable, machine-readable failure category. */
     val code: SessionTurnErrorCodeResource,
-    /**
-     * A customer-safe explanation of the failure.
-     */
-    val message: String
+    /** A customer-safe explanation of the failure. */
+    val message: String,
 ) : SdkResource()
 
-/**
- * Stable public categories for session request failures.
- */
-class SessionTurnErrorCodeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SessionTurnErrorCodeResource && value == other.value
+/** Stable public categories for session request failures. */
+class SessionTurnErrorCodeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SessionTurnErrorCodeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTEXT_LENGTH_EXCEEDED = SessionTurnErrorCodeResource("context_length_exceeded")
+        @JvmField
+        val CONTEXT_LENGTH_EXCEEDED = SessionTurnErrorCodeResource("context_length_exceeded")
         @JvmField val MAX_OUTPUT_TOKENS = SessionTurnErrorCodeResource("max_output_tokens")
-        @JvmField val SESSION_BUDGET_EXCEEDED = SessionTurnErrorCodeResource("session_budget_exceeded")
+        @JvmField
+        val SESSION_BUDGET_EXCEEDED = SessionTurnErrorCodeResource("session_budget_exceeded")
         @JvmField val USAGE_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("usage_limit_exceeded")
-        @JvmField val API_KEY_SPEND_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("api_key_spend_limit_exceeded")
-        @JvmField val PROJECT_SPEND_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("project_spend_limit_exceeded")
         @JvmField
-        val ORGANIZATION_SPEND_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("organization_spend_limit_exceeded")
+        val API_KEY_SPEND_LIMIT_EXCEEDED =
+            SessionTurnErrorCodeResource("api_key_spend_limit_exceeded")
         @JvmField
-        val ORGANIZATION_USAGE_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("organization_usage_limit_exceeded")
+        val PROJECT_SPEND_LIMIT_EXCEEDED =
+            SessionTurnErrorCodeResource("project_spend_limit_exceeded")
+        @JvmField
+        val ORGANIZATION_SPEND_LIMIT_EXCEEDED =
+            SessionTurnErrorCodeResource("organization_spend_limit_exceeded")
+        @JvmField
+        val ORGANIZATION_USAGE_LIMIT_EXCEEDED =
+            SessionTurnErrorCodeResource("organization_usage_limit_exceeded")
         @JvmField val BILLING_NOT_ACTIVE = SessionTurnErrorCodeResource("billing_not_active")
-        @JvmField val CREDIT_BALANCE_EXHAUSTED = SessionTurnErrorCodeResource("credit_balance_exhausted")
+        @JvmField
+        val CREDIT_BALANCE_EXHAUSTED = SessionTurnErrorCodeResource("credit_balance_exhausted")
         @JvmField val RATE_LIMIT_EXCEEDED = SessionTurnErrorCodeResource("rate_limit_exceeded")
         @JvmField val FLEX_UNAVAILABLE = SessionTurnErrorCodeResource("flex_unavailable")
         @JvmField val SERVER_OVERLOADED = SessionTurnErrorCodeResource("server_overloaded")
         @JvmField val CYBER_POLICY = SessionTurnErrorCodeResource("cyber_policy")
-        @JvmField val MISALIGNMENT_POLICY_VIOLATION = SessionTurnErrorCodeResource("misalignment_policy_violation")
-        @JvmField val AUDIO_INPUT_UNAVAILABLE = SessionTurnErrorCodeResource("audio_input_unavailable")
+        @JvmField
+        val MISALIGNMENT_POLICY_VIOLATION =
+            SessionTurnErrorCodeResource("misalignment_policy_violation")
+        @JvmField
+        val AUDIO_INPUT_UNAVAILABLE = SessionTurnErrorCodeResource("audio_input_unavailable")
         @JvmField val CONNECTION_FAILED = SessionTurnErrorCodeResource("connection_failed")
         @JvmField val SERVER_ERROR = SessionTurnErrorCodeResource("server_error")
         @JvmField val AUTHENTICATION_ERROR = SessionTurnErrorCodeResource("authentication_error")
         @JvmField val INVALID_REQUEST = SessionTurnErrorCodeResource("invalid_request")
         @JvmField val RESOURCE_NOT_FOUND = SessionTurnErrorCodeResource("resource_not_found")
         @JvmField val SANDBOX_ERROR = SessionTurnErrorCodeResource("sandbox_error")
-        @JvmField val EXECUTOR_VERSION_INCOMPATIBLE = SessionTurnErrorCodeResource("executor_version_incompatible")
-        @JvmField val ACTIVE_TURN_NOT_STEERABLE = SessionTurnErrorCodeResource("active_turn_not_steerable")
+        @JvmField
+        val EXECUTOR_VERSION_INCOMPATIBLE =
+            SessionTurnErrorCodeResource("executor_version_incompatible")
+        @JvmField
+        val ACTIVE_TURN_NOT_STEERABLE = SessionTurnErrorCodeResource("active_turn_not_steerable")
         @JvmField val REQUEST_TIMEOUT = SessionTurnErrorCodeResource("request_timeout")
         @JvmField val INTERNAL_ERROR = SessionTurnErrorCodeResource("internal_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionTurnErrorCodeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionTurnErrorCodeResource(value)
     }
 }
 
-/**
- * An item associated with a session turn.
- */
+/** An item associated with a session turn. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = SessionTurnItemResource.Unknown::class
+    defaultImpl = SessionTurnItemResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MessageItemResource::class, name = "message"),
@@ -297,61 +253,65 @@ class SessionTurnErrorCodeResource private constructor(
     JsonSubTypes.Type(value = AgentMessageItemResource::class, name = "agent_message"),
     JsonSubTypes.Type(value = McpCallItemResource::class, name = "mcp_call"),
     JsonSubTypes.Type(value = ComputerUseCallItemResource::class, name = "computer_use_call"),
-    JsonSubTypes.Type(value = BrowserAuthenticationRequestItemResource::class, name = "computer_use_approval_request"),
+    JsonSubTypes.Type(
+        value = BrowserAuthenticationRequestItemResource::class,
+        name = "computer_use_approval_request",
+    ),
     JsonSubTypes.Type(
         value = ComputerUseApprovalRequestResultItemResource::class,
-        name = "computer_use_approval_request_result"
+        name = "computer_use_approval_request_result",
     ),
     JsonSubTypes.Type(value = WebSearchCallItemResource::class, name = "web_search_call"),
     JsonSubTypes.Type(value = CommandExecutionItemResource::class, name = "command_execution"),
     JsonSubTypes.Type(value = CreateSubagentCallItemResource::class, name = "create_subagent_call"),
-    JsonSubTypes.Type(value = SendSubagentInputCallItemResource::class, name = "send_subagent_input_call"),
+    JsonSubTypes.Type(
+        value = SendSubagentInputCallItemResource::class,
+        name = "send_subagent_input_call",
+    ),
     JsonSubTypes.Type(value = ResumeSubagentCallItemResource::class, name = "resume_subagent_call"),
-    JsonSubTypes.Type(value = WaitForSubagentsCallItemResource::class, name = "wait_for_subagents_call"),
-    JsonSubTypes.Type(value = InterruptSubagentCallItemResource::class, name = "interrupt_subagent_call"),
-    JsonSubTypes.Type(value = CloseSubagentCallItemResource::class, name = "close_subagent_call")
+    JsonSubTypes.Type(
+        value = WaitForSubagentsCallItemResource::class,
+        name = "wait_for_subagents_call",
+    ),
+    JsonSubTypes.Type(
+        value = InterruptSubagentCallItemResource::class,
+        name = "interrupt_subagent_call",
+    ),
+    JsonSubTypes.Type(value = CloseSubagentCallItemResource::class, name = "close_subagent_call"),
 )
 sealed interface SessionTurnItemResource {
-    /** A [SessionTurnItemResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionTurnItemResource {
+    /**
+     * A [SessionTurnItemResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionTurnItemResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A page of Agents API resources, with IDs for retrieving additional pages.
- */
+/** A page of Agents API resources, with IDs for retrieving additional pages. */
 data class SessionTurnListResource(
-    /**
-     * The object type, which is always `list`.
-     */
+    /** The object type, which is always `list`. */
     @JsonProperty("object") val `object`: SessionTurnListResourceObjectEnum,
-    /**
-     * The resources returned in this page, in the requested sort order.
-     */
+    /** The resources returned in this page, in the requested sort order. */
     val data: List<TurnResource>,
-    /**
-     * The ID of the first resource in `data`, or `null` if the page is empty.
-     */
+    /** The ID of the first resource in `data`, or `null` if the page is empty. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
     /**
-     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
-     * and filters.
+     * The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after`
+     * with the same order and filters.
      */
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
-    /**
-     * Whether there are more resources to retrieve after this page.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean
+    /** Whether there are more resources to retrieve after this page. */
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always `list`.
- */
+/** The object type, which is always `list`. */
 enum class SessionTurnListResourceObjectEnum(@JsonValue val value: String) {
     LIST("list");
 
@@ -360,38 +320,29 @@ enum class SessionTurnListResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SessionTurnTraceResource(
-    /**
-     * The root turn ID. Use this ID as the pagination anchor.
-     */
+    /** The root turn ID. Use this ID as the pagination anchor. */
     val id: String,
-    /**
-     * The object type, which is always `agent.session.trace`.
-     */
+    /** The object type, which is always `agent.session.trace`. */
     @JsonProperty("object") val `object`: SessionTurnTraceResourceObjectEnum,
-    /**
-     * The session that owns this trace.
-     */
+    /** The session that owns this trace. */
     @JsonProperty("session_id") val sessionId: String,
-    /**
-     * The Unix timestamp in seconds when the root turn was created.
-     */
+    /** The Unix timestamp in seconds when the root turn was created. */
     @JsonProperty("created_at") val createdAt: Long,
     /**
-     * An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later
-     * trace updates are not awaited.
+     * An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published
+     * data is returned; later trace updates are not awaited.
      */
-    val otlp: Map<String, Any>
+    val otlp: Map<String, Any>,
 ) : SdkResource()
 
-/**
- * The object type, which is always `agent.session.trace`.
- */
+/** The object type, which is always `agent.session.trace`. */
 enum class SessionTurnTraceResourceObjectEnum(@JsonValue val value: String) {
     AGENT_SESSION_TRACE("agent.session.trace");
 
@@ -400,7 +351,8 @@ enum class SessionTurnTraceResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

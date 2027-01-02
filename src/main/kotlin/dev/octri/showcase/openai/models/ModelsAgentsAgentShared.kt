@@ -18,68 +18,63 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * A plaintext or encrypted content part exchanged between agents.
- */
+/** A plaintext or encrypted content part exchanged between agents. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentContentResource.Unknown::class
+    defaultImpl = AgentContentResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = OutputTextResource::class, name = "output_text"),
-    JsonSubTypes.Type(value = EncryptedContentResource::class, name = "encrypted_content")
+    JsonSubTypes.Type(value = EncryptedContentResource::class, name = "encrypted_content"),
 )
 sealed interface AgentContentResource {
     /** A [AgentContentResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentContentResource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentContentResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * An agent's default execution environment or an override for a single session.
- */
+/** An agent's default execution environment or an override for a single session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentEnvironmentParam.Unknown::class
+    defaultImpl = AgentEnvironmentParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AgentEnvironmentParamNone::class, name = "none"),
-    JsonSubTypes.Type(value = AgentEnvironmentParamOpenaiHosted::class, name = "openai_hosted")
+    JsonSubTypes.Type(value = AgentEnvironmentParamOpenaiHosted::class, name = "openai_hosted"),
 )
 sealed interface AgentEnvironmentParam {
     /** A [AgentEnvironmentParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentEnvironmentParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentEnvironmentParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Run without a sandbox.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Run without a sandbox. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentEnvironmentParamNone(
-    /**
-     * The type of the object. Always `none`.
-     */
+    /** The type of the object. Always `none`. */
     val type: AgentEnvironmentParamNoneTypeEnum
 ) : SdkResource(), AgentEnvironmentParam
 
-/**
- * The type of the object. Always `none`.
- */
+/** The type of the object. Always `none`. */
 enum class AgentEnvironmentParamNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -88,74 +83,57 @@ enum class AgentEnvironmentParamNoneTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Provision a new OpenAI-hosted sandbox for each session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Provision a new OpenAI-hosted sandbox for each session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentEnvironmentParamOpenaiHosted(
-    /**
-     * The type of the object. Always `openai_hosted`.
-     */
+    /** The type of the object. Always `openai_hosted`. */
     val type: AgentEnvironmentParamOpenaiHostedTypeEnum,
-    /**
-     * Packages to install in the environment. Defaults to empty package lists.
-     */
+    /** Packages to install in the environment. Defaults to empty package lists. */
     val packages: EnvironmentPackagesParam? = null,
-    /**
-     * Ordered, confidential setup commands. Command bodies are never returned.
-     */
+    /** Ordered, confidential setup commands. Command bodies are never returned. */
     @JsonProperty("setup_commands") val setupCommands: List<SetupCommandParam>? = null,
     /**
-     * Network access policy for the environment. If omitted, the API version determines whether network access is
-     * enabled or disabled.
+     * Network access policy for the environment. If omitted, the API version determines whether
+     * network access is enabled or disabled.
      */
     val network: NetworkPolicyParam? = null,
     /**
-     * Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+     * Desktop provisioning. Omission or null inherits the template setting, or defaults to
+     * disabled.
      */
     val desktop: DesktopParam? = null,
-    /**
-     * Environment variables made available to the agent.
-     */
+    /** Environment variables made available to the agent. */
     val env: Map<String, String>? = null,
-    /**
-     * Directories that contain capabilities exposed to the agent. Defaults to an empty list.
-     */
+    /** Directories that contain capabilities exposed to the agent. Defaults to an empty list. */
     @JsonProperty("capability_directories") val capabilityDirectories: List<String>? = null,
-    /**
-     * Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list. */
     val skills: List<HostedSkillParam>? = null,
-    /**
-     * Plugins provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Plugins provided as inline ZIP archives. Defaults to an empty list. */
     val plugins: List<HostedPluginParam>? = null,
-    /**
-     * Files available before the agent starts. Defaults to an empty list.
-     */
+    /** Files available before the agent starts. Defaults to an empty list. */
     val files: List<HostedEnvironmentFileParam>? = null,
     /**
      * The container size. Omit or pass null to inherit the saved size or use the project default.
      */
     @JsonProperty("container_size") val containerSize: ContainerSizeParam? = null,
     /**
-     * The fields to send as null, such as `AgentEnvironmentParamOpenaiHosted::packages`. Any other null is left out.
+     * The fields to send as null, such as `AgentEnvironmentParamOpenaiHosted::packages`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<AgentEnvironmentParamOpenaiHosted, Any?>> = emptySet()
+    val clear: Set<KProperty1<AgentEnvironmentParamOpenaiHosted, Any?>> = emptySet(),
 ) : SdkResource(), AgentEnvironmentParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `openai_hosted`.
- */
+/** The type of the object. Always `openai_hosted`. */
 enum class AgentEnvironmentParamOpenaiHostedTypeEnum(@JsonValue val value: String) {
     OPENAI_HOSTED("openai_hosted");
 
@@ -164,19 +142,18 @@ enum class AgentEnvironmentParamOpenaiHostedTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The CPU and memory tier for a new OpenAI-hosted session environment.
- */
-class ContainerSizeParam private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The CPU and memory tier for a new OpenAI-hosted session environment. */
+class ContainerSizeParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ContainerSizeParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -186,48 +163,46 @@ class ContainerSizeParam private constructor(
         @JvmField val LARGE = ContainerSizeParam("large")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerSizeParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerSizeParam(value)
     }
 }
 
-/**
- * The agent's default environment, without private setup commands, variables or file contents.
- */
+/** The agent's default environment, without private setup commands, variables or file contents. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentEnvironmentResource.Unknown::class
+    defaultImpl = AgentEnvironmentResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AgentEnvironmentResourceNone::class, name = "none"),
-    JsonSubTypes.Type(value = AgentEnvironmentResourceOpenaiHosted::class, name = "openai_hosted")
+    JsonSubTypes.Type(value = AgentEnvironmentResourceOpenaiHosted::class, name = "openai_hosted"),
 )
 sealed interface AgentEnvironmentResource {
-    /** A [AgentEnvironmentResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentEnvironmentResource {
+    /**
+     * A [AgentEnvironmentResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentEnvironmentResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Sessions run without a sandbox.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sessions run without a sandbox. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentEnvironmentResourceNone(
-    /**
-     * The type of the object. Always `none`.
-     */
+    /** The type of the object. Always `none`. */
     val type: AgentEnvironmentResourceNoneTypeEnum
 ) : SdkResource(), AgentEnvironmentResource
 
-/**
- * The type of the object. Always `none`.
- */
+/** The type of the object. Always `none`. */
 enum class AgentEnvironmentResourceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -236,49 +211,33 @@ enum class AgentEnvironmentResourceNoneTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Sessions start in a fresh OpenAI-hosted sandbox.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sessions start in a fresh OpenAI-hosted sandbox. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentEnvironmentResourceOpenaiHosted(
-    /**
-     * The type of the object. Always `openai_hosted`.
-     */
+    /** The type of the object. Always `openai_hosted`. */
     val type: AgentEnvironmentResourceOpenaiHostedTypeEnum,
-    /**
-     * The CPU and memory tier, or null to use the project default.
-     */
+    /** The CPU and memory tier, or null to use the project default. */
     @get:JsonInclude @JsonProperty("container_size") val containerSize: ContainerSizeResource?,
-    /**
-     * Packages installed before setup commands run.
-     */
+    /** Packages installed before setup commands run. */
     val packages: EnvironmentPackagesResource,
-    /**
-     * Network access after setup, or null to use the session default.
-     */
+    /** Network access after setup, or null to use the session default. */
     @get:JsonInclude val network: NetworkPolicyResource?,
-    /**
-     * Desktop provisioning, when configured.
-     */
+    /** Desktop provisioning, when configured. */
     @get:JsonInclude val desktop: DesktopResource?,
-    /**
-     * All setup commands for an agent published by OpenAI, or null for a project agent.
-     */
+    /** All setup commands for an agent published by OpenAI, or null for a project agent. */
     @get:JsonInclude @JsonProperty("setup_commands") val setupCommands: List<SetupCommandResource>?,
-    /**
-     * Skill references in order, or null if any skill uses a private inline archive.
-     */
-    val skills: List<AgentEnvironmentSkillResource>? = null
+    /** Skill references in order, or null if any skill uses a private inline archive. */
+    val skills: List<AgentEnvironmentSkillResource>? = null,
 ) : SdkResource(), AgentEnvironmentResource
 
-/**
- * The type of the object. Always `openai_hosted`.
- */
+/** The type of the object. Always `openai_hosted`. */
 enum class AgentEnvironmentResourceOpenaiHostedTypeEnum(@JsonValue val value: String) {
     OPENAI_HOSTED("openai_hosted");
 
@@ -287,19 +246,19 @@ enum class AgentEnvironmentResourceOpenaiHostedTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The effective CPU and memory tier of an OpenAI-hosted environment.
- */
-class ContainerSizeResource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContainerSizeResource && value == other.value
+/** The effective CPU and memory tier of an OpenAI-hosted environment. */
+class ContainerSizeResource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContainerSizeResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -309,55 +268,53 @@ class ContainerSizeResource private constructor(
         @JvmField val LARGE = ContainerSizeResource("large")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContainerSizeResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContainerSizeResource(value)
     }
 }
 
-/**
- * A skill resolved when the session starts.
- */
+/** A skill resolved when the session starts. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentEnvironmentSkillResource.Unknown::class
+    defaultImpl = AgentEnvironmentSkillResource.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = AgentEnvironmentSkillResourceSkillReference::class, name = "skill_reference")
+    JsonSubTypes.Type(
+        value = AgentEnvironmentSkillResourceSkillReference::class,
+        name = "skill_reference",
+    )
 )
 sealed interface AgentEnvironmentSkillResource {
-    /** A [AgentEnvironmentSkillResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentEnvironmentSkillResource {
+    /**
+     * A [AgentEnvironmentSkillResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentEnvironmentSkillResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A project skill or a skill published by OpenAI.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A project skill or a skill published by OpenAI. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentEnvironmentSkillResourceSkillReference(
-    /**
-     * The type of the object. Always `skill_reference`.
-     */
+    /** The type of the object. Always `skill_reference`. */
     val type: AgentEnvironmentSkillResourceSkillReferenceTypeEnum,
-    /**
-     * The referenced skill ID.
-     */
+    /** The referenced skill ID. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * A version number, `latest`, or null to use the default version.
-     */
-    @get:JsonInclude val version: String?
+    /** A version number, `latest`, or null to use the default version. */
+    @get:JsonInclude val version: String?,
 ) : SdkResource(), AgentEnvironmentSkillResource
 
-/**
- * The type of the object. Always `skill_reference`.
- */
+/** The type of the object. Always `skill_reference`. */
 enum class AgentEnvironmentSkillResourceSkillReferenceTypeEnum(@JsonValue val value: String) {
     SKILL_REFERENCE("skill_reference");
 
@@ -366,19 +323,18 @@ enum class AgentEnvironmentSkillResourceSkillReferenceTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An output item produced by an agent.
- */
+/** An output item produced by an agent. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentOutputItemResource.Unknown::class
+    defaultImpl = AgentOutputItemResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AssistantMessageItemResource::class, name = "message"),
@@ -386,100 +342,80 @@ enum class AgentEnvironmentSkillResourceSkillReferenceTypeEnum(@JsonValue val va
     JsonSubTypes.Type(value = FunctionCallItemResource::class, name = "function_call"),
     JsonSubTypes.Type(value = McpCallItemResource::class, name = "mcp_call"),
     JsonSubTypes.Type(value = ComputerUseCallItemResource::class, name = "computer_use_call"),
-    JsonSubTypes.Type(value = BrowserAuthenticationRequestItemResource::class, name = "computer_use_approval_request"),
+    JsonSubTypes.Type(
+        value = BrowserAuthenticationRequestItemResource::class,
+        name = "computer_use_approval_request",
+    ),
     JsonSubTypes.Type(value = WebSearchCallItemResource::class, name = "web_search_call"),
     JsonSubTypes.Type(value = CommandExecutionItemResource::class, name = "command_execution"),
     JsonSubTypes.Type(value = CreateSubagentCallItemResource::class, name = "create_subagent_call"),
-    JsonSubTypes.Type(value = SendSubagentInputCallItemResource::class, name = "send_subagent_input_call"),
+    JsonSubTypes.Type(
+        value = SendSubagentInputCallItemResource::class,
+        name = "send_subagent_input_call",
+    ),
     JsonSubTypes.Type(value = ResumeSubagentCallItemResource::class, name = "resume_subagent_call"),
-    JsonSubTypes.Type(value = WaitForSubagentsCallItemResource::class, name = "wait_for_subagents_call"),
-    JsonSubTypes.Type(value = InterruptSubagentCallItemResource::class, name = "interrupt_subagent_call"),
-    JsonSubTypes.Type(value = CloseSubagentCallItemResource::class, name = "close_subagent_call")
+    JsonSubTypes.Type(
+        value = WaitForSubagentsCallItemResource::class,
+        name = "wait_for_subagents_call",
+    ),
+    JsonSubTypes.Type(
+        value = InterruptSubagentCallItemResource::class,
+        name = "interrupt_subagent_call",
+    ),
+    JsonSubTypes.Type(value = CloseSubagentCallItemResource::class, name = "close_subagent_call"),
 )
 sealed interface AgentOutputItemResource {
-    /** A [AgentOutputItemResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentOutputItemResource {
+    /**
+     * A [AgentOutputItemResource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentOutputItemResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A reusable agent saved in your project or published by OpenAI.
- */
+/** A reusable agent saved in your project or published by OpenAI. */
 data class AgentResource(
-    /**
-     * The ID of the reusable agent.
-     */
+    /** The ID of the reusable agent. */
     val id: String,
-    /**
-     * The object type. Always `agent`.
-     */
+    /** The object type. Always `agent`. */
     @JsonProperty("object") val `object`: AgentResourceObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the agent was created.
-     */
+    /** The Unix timestamp, in seconds, when the agent was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The Unix timestamp, in seconds, when the agent was last updated.
-     */
+    /** The Unix timestamp, in seconds, when the agent was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * A human-readable name for the agent, or null if it is unnamed.
-     */
+    /** A human-readable name for the agent, or null if it is unnamed. */
     @get:JsonInclude val name: String?,
-    /**
-     * Custom string key-value pairs attached to the agent.
-     */
+    /** Custom string key-value pairs attached to the agent. */
     val metadata: Map<String, String>,
-    /**
-     * The requested model name used for inference.
-     */
+    /** The requested model name used for inference. */
     val model: String,
-    /**
-     * The resolved reasoning configuration, including the model default for an omitted effort.
-     */
+    /** The resolved reasoning configuration, including the model default for an omitted effort. */
     val reasoning: ReasoningResource,
-    /**
-     * The resolved configuration for text generated by the agent.
-     */
+    /** The resolved configuration for text generated by the agent. */
     val text: TextResource,
-    /**
-     * The resolved service-tier policy used for model requests.
-     */
+    /** The resolved service-tier policy used for model requests. */
     @JsonProperty("service_tier") val serviceTier: ServiceTierResource,
-    /**
-     * Custom instructions appended to the agent's default base instructions.
-     */
+    /** Custom instructions appended to the agent's default base instructions. */
     @get:JsonInclude val instructions: String?,
-    /**
-     * Tools available to the agent.
-     */
+    /** Tools available to the agent. */
     val tools: List<PersistedAgentToolResource>,
-    /**
-     * The resolved configuration for creating and coordinating subagents.
-     */
+    /** The resolved configuration for creating and coordinating subagents. */
     @JsonProperty("multi_agent") val multiAgent: MultiAgentConfigResource,
-    /**
-     * The agent's default environment, or null if no default is saved.
-     */
+    /** The agent's default environment, or null if no default is saved. */
     @JsonProperty("default_environment") val defaultEnvironment: AgentEnvironmentResource? = null,
-    /**
-     * The effective context compaction settings.
-     */
+    /** The effective context compaction settings. */
     val compaction: CompactionResource? = null,
-    /**
-     * The effective experimental settings for the agent.
-     */
-    val experimental: ExperimentalConfigResource? = null
+    /** The effective experimental settings for the agent. */
+    val experimental: ExperimentalConfigResource? = null,
 ) : SdkResource()
 
-/**
- * The object type. Always `agent`.
- */
+/** The object type. Always `agent`. */
 enum class AgentResourceObjectEnum(@JsonValue val value: String) {
     AGENT("agent");
 
@@ -488,19 +424,18 @@ enum class AgentResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The service-tier policy configured for an agent.
- */
-class ServiceTierResource private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The service-tier policy configured for an agent. */
+class ServiceTierResource private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ServiceTierResource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -513,55 +448,54 @@ class ServiceTierResource private constructor(
         @JvmField val ULTRAFAST = ServiceTierResource("ultrafast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ServiceTierResource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ServiceTierResource(value)
     }
 }
 
-/**
- * A tool available to the agent.
- */
+/** A tool available to the agent. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = AgentToolConfigParam.Unknown::class
+    defaultImpl = AgentToolConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AgentToolConfigParamFunction::class, name = "function"),
     JsonSubTypes.Type(value = AgentToolConfigParamToolSearch::class, name = "tool_search"),
-    JsonSubTypes.Type(value = AgentToolConfigParamProgrammaticToolCalling::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = AgentToolConfigParamProgrammaticToolCalling::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = AgentToolConfigParamMcp::class, name = "mcp"),
     JsonSubTypes.Type(value = AgentToolConfigParamWebSearch::class, name = "web_search"),
     JsonSubTypes.Type(value = AgentToolConfigParamComputerUse::class, name = "computer_use"),
     JsonSubTypes.Type(value = AgentToolConfigParamAutomations::class, name = "automations"),
     JsonSubTypes.Type(value = AgentToolConfigParamMemory::class, name = "memory"),
-    JsonSubTypes.Type(value = AgentToolConfigParamHistory::class, name = "history")
+    JsonSubTypes.Type(value = AgentToolConfigParamHistory::class, name = "history"),
 )
 sealed interface AgentToolConfigParam {
     /** A [AgentToolConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : AgentToolConfigParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : AgentToolConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Lets the agent manage its own scheduled wakeups.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Lets the agent manage its own scheduled wakeups. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentToolConfigParamAutomations(
-    /**
-     * The type of the object. Always `automations`.
-     */
+    /** The type of the object. Always `automations`. */
     val type: AgentToolConfigParamAutomationsTypeEnum
 ) : SdkResource(), AgentToolConfigParam
 
-/**
- * The type of the object. Always `automations`.
- */
+/** The type of the object. Always `automations`. */
 enum class AgentToolConfigParamAutomationsTypeEnum(@JsonValue val value: String) {
     AUTOMATIONS("automations");
 
@@ -570,29 +504,23 @@ enum class AgentToolConfigParamAutomationsTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Browser use in an OpenAI-hosted session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Browser use in an OpenAI-hosted session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentToolConfigParamComputerUse(
-    /**
-     * The type of the object. Always `computer_use`.
-     */
+    /** The type of the object. Always `computer_use`. */
     val type: AgentToolConfigParamComputerUseTypeEnum,
-    /**
-     * Whether computer tool outputs include screenshots. Defaults to `false`.
-     */
-    @JsonProperty("include_screenshots") val includeScreenshots: Boolean? = null
+    /** Whether computer tool outputs include screenshots. Defaults to `false`. */
+    @JsonProperty("include_screenshots") val includeScreenshots: Boolean? = null,
 ) : SdkResource(), AgentToolConfigParam
 
-/**
- * The type of the object. Always `computer_use`.
- */
+/** The type of the object. Always `computer_use`. */
 enum class AgentToolConfigParamComputerUseTypeEnum(@JsonValue val value: String) {
     COMPUTER_USE("computer_use");
 
@@ -601,45 +529,33 @@ enum class AgentToolConfigParamComputerUseTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function defined by the application.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function defined by the application. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentToolConfigParamFunction(
-    /**
-     * The type of the object. Always `function`.
-     */
+    /** The type of the object. Always `function`. */
     val type: AgentToolConfigParamFunctionTypeEnum,
-    /**
-     * The name of the function.
-     */
+    /** The name of the function. */
     val name: String,
-    /**
-     * A description of what the function does.
-     */
+    /** A description of what the function does. */
     val description: String,
-    /**
-     * A JSON Schema object describing the function's arguments.
-     */
+    /** A JSON Schema object describing the function's arguments. */
     val parameters: Map<String, Any>,
     /**
      * Whether this function is deferred and discovered through tool search. Defaults to `false`.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Whether the agent continues without waiting for the function result. Defaults to `false`.
-     */
-    val async: Boolean? = null
+    /** Whether the agent continues without waiting for the function result. Defaults to `false`. */
+    val async: Boolean? = null,
 ) : SdkResource(), AgentToolConfigParam
 
-/**
- * The type of the object. Always `function`.
- */
+/** The type of the object. Always `function`. */
 enum class AgentToolConfigParamFunctionTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -648,7 +564,8 @@ enum class AgentToolConfigParamFunctionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

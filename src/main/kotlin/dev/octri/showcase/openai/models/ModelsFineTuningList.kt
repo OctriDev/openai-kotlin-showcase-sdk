@@ -13,7 +13,7 @@ data class ListFineTuningCheckpointPermissionResponse(
     @JsonProperty("object") val `object`: ListFineTuningCheckpointPermissionResponseObjectEnum,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class ListFineTuningCheckpointPermissionResponseObjectEnum(@JsonValue val value: String) {
@@ -24,8 +24,9 @@ enum class ListFineTuningCheckpointPermissionResponseObjectEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -34,7 +35,7 @@ data class ListFineTuningJobCheckpointsResponse(
     @JsonProperty("object") val `object`: ListFineTuningJobCheckpointsResponseObjectEnum,
     @JsonProperty("has_more") val hasMore: Boolean,
     @JsonProperty("first_id") val firstId: String? = null,
-    @JsonProperty("last_id") val lastId: String? = null
+    @JsonProperty("last_id") val lastId: String? = null,
 ) : SdkResource()
 
 enum class ListFineTuningJobCheckpointsResponseObjectEnum(@JsonValue val value: String) {
@@ -45,15 +46,16 @@ enum class ListFineTuningJobCheckpointsResponseObjectEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListFineTuningJobEventsResponse(
     val data: List<FineTuningJobEvent>,
     @JsonProperty("object") val `object`: ListFineTuningJobEventsResponseObjectEnum,
-    @JsonProperty("has_more") val hasMore: Boolean
+    @JsonProperty("has_more") val hasMore: Boolean,
 ) : SdkResource()
 
 enum class ListFineTuningJobEventsResponseObjectEnum(@JsonValue val value: String) {
@@ -64,15 +66,16 @@ enum class ListFineTuningJobEventsResponseObjectEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListPaginatedFineTuningJobsResponse(
     val data: List<FineTuningJob>,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @JsonProperty("object") val `object`: ListPaginatedFineTuningJobsResponseObjectEnum
+    @JsonProperty("object") val `object`: ListPaginatedFineTuningJobsResponseObjectEnum,
 ) : SdkResource()
 
 enum class ListPaginatedFineTuningJobsResponseObjectEnum(@JsonValue val value: String) {
@@ -83,7 +86,8 @@ enum class ListPaginatedFineTuningJobsResponseObjectEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -27,32 +27,40 @@ internal object ProjectsListProjectServiceAccountsOperation {
      * Returns a list of service accounts in the project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     suspend fun listProjectServiceAccounts(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountListResponse {
-        return listProjectServiceAccountsWithRawResponse(clientConfig, projectId, limit, after, options).data
+        return listProjectServiceAccountsWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listProjectServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listProjectServiceAccounts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listProjectServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceAccountListResponse> {
         return SdkClient.request<ProjectServiceAccountListResponse>(
             SdkClient.RequestSpec(
@@ -60,15 +68,20 @@ internal object ProjectsListProjectServiceAccountsOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/service_accounts",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listProjectServiceAccounts",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -77,19 +90,19 @@ internal object ProjectsListProjectServiceAccountsOperation {
      * Returns a list of service accounts in the project.
      *
      * @param projectId The ID of the project.
-     * @param limit A limit on the number of objects to be returned. Limit can range
-     *   between 1 and 100, and the default is 20.
-     * @param after A cursor for use in pagination. `after` is an object ID that
-     *   defines your place in the list. For instance, if you make a list request and
-     *   receive 100 objects, ending with obj_foo, your subsequent call can include
-     *   after=obj_foo in order to fetch the next page of the list.
+     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and
+     *   100, and the default is 20.
+     * @param after A cursor for use in pagination. `after` is an object ID that defines your place
+     *   in the list. For instance, if you make a list request and receive 100 objects, ending with
+     *   obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of
+     *   the list.
      */
     fun listProjectServiceAccountsPaginated(
         clientConfig: ClientConfig,
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectServiceAccount> =
         sdkItems(listProjectServiceAccountsPages(clientConfig, projectId, limit, after, options))
 
@@ -99,32 +112,35 @@ internal object ProjectsListProjectServiceAccountsOperation {
         projectId: String,
         limit: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> = sdkPages(after) { position ->
-        val answer = listProjectServiceAccounts(clientConfig, projectId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> =
+        sdkPages(after) { position ->
+            val answer =
+                listProjectServiceAccounts(clientConfig, projectId, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object ProjectsCreateProjectServiceAccountOperation {
     /**
-     * Creates a service account in the specified project, optionally with default project membership and an initial API
-     * key. Supply `name`; set `create_service_account_only` to true to create the account without default roles or an
-     * API key. The response includes the service account details and an API key value when one is created.
+     * Creates a service account in the specified project, optionally with default project
+     * membership and an initial API key. Supply `name`; set `create_service_account_only` to true
+     * to create the account without default roles or an API key. The response includes the service
+     * account details and an API key value when one is created.
      *
-     * Creates a new service account in the project. By default, this also returns an unredacted API key for the service
-     * account.
+     * Creates a new service account in the project. By default, this also returns an unredacted API
+     * key for the service account.
      *
      * @param projectId The ID of the project.
      * @param name The name of the service account being created.
-     * @param expiresInSeconds Number of seconds until the initial API key expires.
-     *   If omitted or null, the key does not expire unless the effective organization
-     *   or project policy requires an expiration. When a policy sets a maximum
-     *   lifetime, this value must be provided and must not exceed that limit. A
-     *   non-null value cannot be used when `create_service_account_only` is true.
+     * @param expiresInSeconds Number of seconds until the initial API key expires. If omitted or
+     *   null, the key does not expire unless the effective organization or project policy requires
+     *   an expiration. When a policy sets a maximum lifetime, this value must be provided and must
+     *   not exceed that limit. A non-null value cannot be used when `create_service_account_only`
+     *   is true.
      */
     suspend fun createProjectServiceAccount(
         clientConfig: ClientConfig,
@@ -133,22 +149,23 @@ internal object ProjectsCreateProjectServiceAccountOperation {
         spendLimit: PropertiesSpendLimit? = null,
         createServiceAccountOnly: Boolean? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountCreateResponse {
         return createProjectServiceAccountWithRawResponse(
-            clientConfig,
-            projectId,
-            name,
-            spendLimit,
-            createServiceAccountOnly,
-            expiresInSeconds,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                name,
+                spendLimit,
+                createServiceAccountOnly,
+                expiresInSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createProjectServiceAccountWithRawResponse(
         clientConfig: ClientConfig,
@@ -157,7 +174,7 @@ internal object ProjectsCreateProjectServiceAccountOperation {
         spendLimit: PropertiesSpendLimit? = null,
         createServiceAccountOnly: Boolean? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceAccountCreateResponse> {
         return SdkClient.request<ProjectServiceAccountCreateResponse>(
             SdkClient.RequestSpec(
@@ -165,20 +182,23 @@ internal object ProjectsCreateProjectServiceAccountOperation {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/service_accounts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "spend_limit" to SdkClient.omitIfNull(spendLimit),
-                    "create_service_account_only" to
-                            SdkClient.omitIfNull(createServiceAccountOnly), "expires_in_seconds" to
-                            SdkClient.omitIfNull(expiresInSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "spend_limit" to SdkClient.omitIfNull(spendLimit),
+                        "create_service_account_only" to
+                            SdkClient.omitIfNull(createServiceAccountOnly),
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                    ),
                 operationId = "createProjectServiceAccount",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -186,8 +206,8 @@ internal object ProjectsCreateProjectServiceAccountOperation {
 
 internal object ProjectsRetrieveProjectServiceAccountOperation {
     /**
-     * Retrieves a service account from a project. Use the project and service account identifiers to select the account
-     * whose role, name, and creation details you need.
+     * Retrieves a service account from a project. Use the project and service account identifiers
+     * to select the account whose role, name, and creation details you need.
      *
      * Retrieves a service account in the project.
      *
@@ -198,20 +218,26 @@ internal object ProjectsRetrieveProjectServiceAccountOperation {
         clientConfig: ClientConfig,
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccount {
-        return retrieveProjectServiceAccountWithRawResponse(clientConfig, projectId, serviceAccountId, options).data
+        return retrieveProjectServiceAccountWithRawResponse(
+                clientConfig,
+                projectId,
+                serviceAccountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveProjectServiceAccountWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceAccount> {
         return SdkClient.request<ProjectServiceAccount>(
             SdkClient.RequestSpec(
@@ -222,12 +248,13 @@ internal object ProjectsRetrieveProjectServiceAccountOperation {
                 config = clientConfig,
                 operationId = "retrieveProjectServiceAccount",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -235,8 +262,9 @@ internal object ProjectsRetrieveProjectServiceAccountOperation {
 
 internal object ProjectsUpdateProjectServiceAccountOperation {
     /**
-     * Updates a service account in a project. Send `name`, `role`, or both to change the account; `role` accepts
-     * `member` or `owner`. The response contains the updated service account details.
+     * Updates a service account in a project. Send `name`, `role`, or both to change the account;
+     * `role` accepts `member` or `owner`. The response contains the updated service account
+     * details.
      *
      * Updates a service account in the project.
      *
@@ -251,21 +279,22 @@ internal object ProjectsUpdateProjectServiceAccountOperation {
         serviceAccountId: String,
         name: String? = null,
         role: UpdateProjectServiceAccountBodyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccount {
         return updateProjectServiceAccountWithRawResponse(
-            clientConfig,
-            projectId,
-            serviceAccountId,
-            name,
-            role,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                serviceAccountId,
+                name,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectServiceAccountWithRawResponse(
         clientConfig: ClientConfig,
@@ -273,7 +302,7 @@ internal object ProjectsUpdateProjectServiceAccountOperation {
         serviceAccountId: String,
         name: String? = null,
         role: UpdateProjectServiceAccountBodyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceAccount> {
         return SdkClient.request<ProjectServiceAccount>(
             SdkClient.RequestSpec(
@@ -282,15 +311,20 @@ internal object ProjectsUpdateProjectServiceAccountOperation {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/service_accounts" +
                     "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name), "role" to SdkClient.omitIfNull(role)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "role" to SdkClient.omitIfNull(role),
+                    ),
                 operationId = "updateProjectServiceAccount",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -298,8 +332,8 @@ internal object ProjectsUpdateProjectServiceAccountOperation {
 
 internal object ProjectsDeleteProjectServiceAccountOperation {
     /**
-     * Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
-     * project is archived (archived projects have no service accounts).
+     * Deletes a service account from the project. Returns confirmation of service account deletion,
+     * or an error if the project is archived (archived projects have no service accounts).
      *
      * @param projectId The ID of the project.
      * @param serviceAccountId The ID of the service account.
@@ -308,20 +342,26 @@ internal object ProjectsDeleteProjectServiceAccountOperation {
         clientConfig: ClientConfig,
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectServiceAccountDeleteResponse {
-        return deleteProjectServiceAccountWithRawResponse(clientConfig, projectId, serviceAccountId, options).data
+        return deleteProjectServiceAccountWithRawResponse(
+                clientConfig,
+                projectId,
+                serviceAccountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteProjectServiceAccount], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteProjectServiceAccountWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         serviceAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectServiceAccountDeleteResponse> {
         return SdkClient.request<ProjectServiceAccountDeleteResponse>(
             SdkClient.RequestSpec(
@@ -332,12 +372,13 @@ internal object ProjectsDeleteProjectServiceAccountOperation {
                 config = clientConfig,
                 operationId = "deleteProjectServiceAccount",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
@@ -345,9 +386,9 @@ internal object ProjectsDeleteProjectServiceAccountOperation {
 
 internal object ProjectsCreateProjectsServiceAccountApiKeyOperation {
     /**
-     * Creates an API key for a service account in a project. Use the optional body fields to name the key, set its
-     * expiration, assign scopes, or configure a monthly hard spend limit. The response includes the unredacted key
-     * value alongside its identifier and creation time.
+     * Creates an API key for a service account in a project. Use the optional body fields to name
+     * the key, set its expiration, assign scopes, or configure a monthly hard spend limit. The
+     * response includes the unredacted key value alongside its identifier and creation time.
      *
      * Creates an API key for a service account in the project.
      *
@@ -364,23 +405,24 @@ internal object ProjectsCreateProjectsServiceAccountApiKeyOperation {
         scopes: List<String>? = null,
         expiresInSeconds: Long? = null,
         spendLimit: CreateSpendLimitParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ServiceAccountApiKeyBody {
         return createProjectsServiceAccountApiKeyWithRawResponse(
-            clientConfig,
-            projectId,
-            serviceAccountId,
-            name,
-            scopes,
-            expiresInSeconds,
-            spendLimit,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                serviceAccountId,
+                name,
+                scopes,
+                expiresInSeconds,
+                spendLimit,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createProjectsServiceAccountApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createProjectsServiceAccountApiKey], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createProjectsServiceAccountApiKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -390,7 +432,7 @@ internal object ProjectsCreateProjectsServiceAccountApiKeyOperation {
         scopes: List<String>? = null,
         expiresInSeconds: Long? = null,
         spendLimit: CreateSpendLimitParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ServiceAccountApiKeyBody> {
         return SdkClient.request<ServiceAccountApiKeyBody>(
             SdkClient.RequestSpec(
@@ -400,19 +442,22 @@ internal object ProjectsCreateProjectsServiceAccountApiKeyOperation {
                     "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}" +
                     "/api_keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "expires_in_seconds" to
-                            SdkClient.omitIfNull(expiresInSeconds), "spend_limit" to SdkClient.omitIfNull(spendLimit)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                        "spend_limit" to SdkClient.omitIfNull(spendLimit),
+                    ),
                 operationId = "createProjectsServiceAccountApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }

@@ -10,77 +10,48 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Permission state for a single hosted tool on a project.
- */
+/** Permission state for a single hosted tool on a project. */
 data class HostedToolPermission(
-    /**
-     * Whether the hosted tool is enabled for the project.
-     */
+    /** Whether the hosted tool is enabled for the project. */
     val enabled: Boolean
 ) : SdkResource()
 
 data class HostedToolPermissionUpdate(
-    /**
-     * Whether to enable the hosted tool for the project.
-     */
+    /** Whether to enable the hosted tool for the project. */
     val enabled: Boolean
 ) : SdkResource()
 
-/**
- * Represents hosted tool permissions for a project.
- */
+/** Represents hosted tool permissions for a project. */
 data class ProjectHostedToolPermissions(
-    /**
-     * Permission state for a single hosted tool on a project.
-     */
+    /** Permission state for a single hosted tool on a project. */
     @JsonProperty("file_search") val fileSearch: HostedToolPermission,
-    /**
-     * Permission state for a single hosted tool on a project.
-     */
+    /** Permission state for a single hosted tool on a project. */
     @JsonProperty("web_search") val webSearch: HostedToolPermission,
-    /**
-     * Permission state for a single hosted tool on a project.
-     */
+    /** Permission state for a single hosted tool on a project. */
     @JsonProperty("image_generation") val imageGeneration: HostedToolPermission,
-    /**
-     * Permission state for a single hosted tool on a project.
-     */
+    /** Permission state for a single hosted tool on a project. */
     val mcp: HostedToolPermission,
-    /**
-     * Permission state for a single hosted tool on a project.
-     */
-    @JsonProperty("code_interpreter") val codeInterpreter: HostedToolPermission
+    /** Permission state for a single hosted tool on a project. */
+    @JsonProperty("code_interpreter") val codeInterpreter: HostedToolPermission,
 ) : SdkResource()
 
 data class ProjectHostedToolPermissionsUpdateRequest(
-    /**
-     * The file search permission update.
-     */
+    /** The file search permission update. */
     @JsonProperty("file_search") val fileSearch: HostedToolPermissionUpdate? = null,
-    /**
-     * The web search permission update.
-     */
+    /** The web search permission update. */
     @JsonProperty("web_search") val webSearch: HostedToolPermissionUpdate? = null,
-    /**
-     * The image generation permission update.
-     */
+    /** The image generation permission update. */
     @JsonProperty("image_generation") val imageGeneration: HostedToolPermissionUpdate? = null,
-    /**
-     * The MCP permission update.
-     */
+    /** The MCP permission update. */
     val mcp: HostedToolPermissionUpdate? = null,
-    /**
-     * The code interpreter permission update.
-     */
+    /** The code interpreter permission update. */
     @JsonProperty("code_interpreter") val codeInterpreter: HostedToolPermissionUpdate? = null,
     /**
-     * The fields to send as null, such as `ProjectHostedToolPermissionsUpdateRequest::fileSearch`. Any other null is
-     * left out.
+     * The fields to send as null, such as `ProjectHostedToolPermissionsUpdateRequest::fileSearch`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ProjectHostedToolPermissionsUpdateRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<ProjectHostedToolPermissionsUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

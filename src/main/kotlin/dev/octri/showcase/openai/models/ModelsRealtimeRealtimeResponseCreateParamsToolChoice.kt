@@ -19,7 +19,8 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * How the model chooses tools. Provide one of the string modes or force a specific function/MCP tool.
+ * How the model chooses tools. Provide one of the string modes or force a specific function/MCP
+ * tool.
  */
 @JsonDeserialize(using = RealtimeResponseCreateParamsToolChoice.Deserializer::class)
 sealed interface RealtimeResponseCreateParamsToolChoice {
@@ -31,54 +32,58 @@ sealed interface RealtimeResponseCreateParamsToolChoice {
         ): RealtimeResponseCreateParamsToolChoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out RealtimeResponseCreateParamsToolChoice>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function" -> ToolChoiceFunction::class.java
-                "mcp" -> ToolChoiceMCP::class.java
-                else -> null
-            }
+            val taggedType: Class<out RealtimeResponseCreateParamsToolChoice>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function" -> ToolChoiceFunction::class.java
+                    "mcp" -> ToolChoiceMCP::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out RealtimeResponseCreateParamsToolChoice>> = listOf(
-                ToolChoiceOptions::class.java,
-                ToolChoiceFunction::class.java,
-                ToolChoiceMCP::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out RealtimeResponseCreateParamsToolChoice>> =
+                listOf(
+                    ToolChoiceOptions::class.java,
+                    ToolChoiceFunction::class.java,
+                    ToolChoiceMCP::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [RealtimeResponseCreateParamsToolChoice] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeResponseCreateParamsToolChoice {
+    /**
+     * A [RealtimeResponseCreateParamsToolChoice] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeResponseCreateParamsToolChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeFunctionTool::class, name = "function"),
-    JsonSubTypes.Type(value = MCPTool::class, name = "mcp")
+    JsonSubTypes.Type(value = MCPTool::class, name = "mcp"),
 )
 sealed interface RealtimeResponseCreateParamsToolsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputAudio(
     val type: RealtimeResponseInputAudioTypeEnum,
-    /**
-     * Base64 audio bytes in the session input audio format.
-     */
+    /** Base64 audio bytes in the session input audio format. */
     val audio: String,
-    /**
-     * Optional text to associate with the input audio.
-     */
-    val transcript: String? = null
+    /** Optional text to associate with the input audio. */
+    val transcript: String? = null,
 ) : SdkResource(), RealtimeResponseInputMessageUserContentItem
 
 enum class RealtimeResponseInputAudioTypeEnum(@JsonValue val value: String) {
@@ -89,22 +94,22 @@ enum class RealtimeResponseInputAudioTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function call supplied as input to a Realtime response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function call supplied as input to a Realtime response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputFunctionCall(
     val type: RealtimeResponseInputFunctionCallTypeEnum,
     @JsonProperty("call_id") val callId: String,
     val name: String,
     val arguments: String,
     val id: String? = null,
-    val status: RealtimeResponseInputFunctionCallStatusEnum? = null
+    val status: RealtimeResponseInputFunctionCallStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputItem
 
 enum class RealtimeResponseInputFunctionCallTypeEnum(@JsonValue val value: String) {
@@ -115,17 +120,19 @@ enum class RealtimeResponseInputFunctionCallTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class RealtimeResponseInputFunctionCallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeResponseInputFunctionCallStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeResponseInputFunctionCallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,20 +141,20 @@ class RealtimeResponseInputFunctionCallStatusEnum private constructor(
         @JvmField val INCOMPLETE = RealtimeResponseInputFunctionCallStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeResponseInputFunctionCallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeResponseInputFunctionCallStatusEnum(value)
     }
 }
 
-/**
- * The result of a function call supplied as input to a Realtime response.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The result of a function call supplied as input to a Realtime response. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputFunctionCallOutput(
     val type: RealtimeResponseInputFunctionCallOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
     val output: String,
     val id: String? = null,
-    val status: RealtimeResponseInputFunctionCallOutputStatusEnum? = null
+    val status: RealtimeResponseInputFunctionCallOutputStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputItem
 
 enum class RealtimeResponseInputFunctionCallOutputTypeEnum(@JsonValue val value: String) {
@@ -158,17 +165,19 @@ enum class RealtimeResponseInputFunctionCallOutputTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class RealtimeResponseInputFunctionCallOutputStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeResponseInputFunctionCallOutputStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeResponseInputFunctionCallOutputStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -177,18 +186,18 @@ class RealtimeResponseInputFunctionCallOutputStatusEnum private constructor(
         @JvmField val INCOMPLETE = RealtimeResponseInputFunctionCallOutputStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeResponseInputFunctionCallOutputStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeResponseInputFunctionCallOutputStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputImage(
     val type: RealtimeResponseInputImageTypeEnum,
-    /**
-     * A base64 data URL with an image MIME type; use PNG or JPEG.
-     */
+    /** A base64 data URL with an image MIME type; use PNG or JPEG. */
     @JsonProperty("image_url") val imageUrl: String,
-    val detail: RealtimeResponseInputImageDetailEnum? = null
+    val detail: RealtimeResponseInputImageDetailEnum? = null,
 ) : SdkResource(), RealtimeResponseInputMessageUserContentItem
 
 enum class RealtimeResponseInputImageTypeEnum(@JsonValue val value: String) {
@@ -199,16 +208,18 @@ enum class RealtimeResponseInputImageTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class RealtimeResponseInputImageDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RealtimeResponseInputImageDetailEnum && value == other.value
+class RealtimeResponseInputImageDetailEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RealtimeResponseInputImageDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -218,13 +229,12 @@ class RealtimeResponseInputImageDetailEnum private constructor(
         @JvmField val AUTO = RealtimeResponseInputImageDetailEnum("auto")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeResponseInputImageDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeResponseInputImageDetailEnum(value)
     }
 }
 
-/**
- * An existing item reference or a new message or function call item for a Realtime response.
- */
+/** An existing item reference or a new message or function call item for a Realtime response. */
 @JsonDeserialize(using = RealtimeResponseInputItem.Deserializer::class)
 sealed interface RealtimeResponseInputItem {
     /** Chooses the branch this payload is shaped like. */
@@ -235,101 +245,111 @@ sealed interface RealtimeResponseInputItem {
         ): RealtimeResponseInputItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out RealtimeResponseInputItem>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call" -> RealtimeResponseInputFunctionCall::class.java
-                "function_call_output" -> RealtimeResponseInputFunctionCallOutput::class.java
-                "item_reference" -> RealtimeResponseItemReference::class.java
-                "message" -> RealtimeResponseInputMessage::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out RealtimeResponseInputItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call" -> RealtimeResponseInputFunctionCall::class.java
+                    "function_call_output" -> RealtimeResponseInputFunctionCallOutput::class.java
+                    "item_reference" -> RealtimeResponseItemReference::class.java
+                    "message" -> RealtimeResponseInputMessage::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out RealtimeResponseInputItem>> = listOf(
-                RealtimeResponseInputFunctionCall::class.java,
-                RealtimeResponseInputFunctionCallOutput::class.java,
-                RealtimeResponseItemReference::class.java,
-                RealtimeResponseInputMessage::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out RealtimeResponseInputItem>> =
+                listOf(
+                    RealtimeResponseInputFunctionCall::class.java,
+                    RealtimeResponseInputFunctionCallOutput::class.java,
+                    RealtimeResponseItemReference::class.java,
+                    RealtimeResponseInputMessage::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [RealtimeResponseInputItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeResponseInputItem {
+    /**
+     * A [RealtimeResponseInputItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeResponseInputItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A message supplied as input to a Realtime response. The role determines the allowed content.
- */
+/** A message supplied as input to a Realtime response. The role determines the allowed content. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "role",
     visible = true,
-    defaultImpl = RealtimeResponseInputMessage.Unknown::class
+    defaultImpl = RealtimeResponseInputMessage.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeResponseInputMessageSystem::class, name = "system"),
     JsonSubTypes.Type(value = RealtimeResponseInputMessageDeveloper::class, name = "developer"),
     JsonSubTypes.Type(value = RealtimeResponseInputMessageUser::class, name = "user"),
-    JsonSubTypes.Type(value = RealtimeResponseInputMessageAssistant::class, name = "assistant")
+    JsonSubTypes.Type(value = RealtimeResponseInputMessageAssistant::class, name = "assistant"),
 )
 sealed interface RealtimeResponseInputMessage : RealtimeResponseInputItem {
-    /** A [RealtimeResponseInputMessage] whose `role` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeResponseInputMessage {
+    /**
+     * A [RealtimeResponseInputMessage] whose `role` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeResponseInputMessage {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("role").asText()
+        val tag: String
+            get() = raw.path("role").asText()
     }
 }
 
 data class RealtimeResponseInputMessageAssistantContentItem(
     val type: RealtimeResponseInputMessageAssistantContentItemTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource()
 
-class RealtimeResponseInputMessageAssistantContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeResponseInputMessageAssistantContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeResponseInputMessageAssistantContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OUTPUT_TEXT = RealtimeResponseInputMessageAssistantContentItemTypeEnum("output_text")
+        @JvmField
+        val OUTPUT_TEXT = RealtimeResponseInputMessageAssistantContentItemTypeEnum("output_text")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeResponseInputMessageAssistantContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeResponseInputMessageAssistantContentItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputMessageAssistant(
     val type: RealtimeResponseInputMessageFieldsTypeEnum,
     val role: RealtimeResponseInputMessageAssistantRoleEnum,
     val content: List<RealtimeResponseInputMessageAssistantContentItem>,
-    /**
-     * An optional client ID. The value `root` is reserved.
-     */
+    /** An optional client ID. The value `root` is reserved. */
     val id: String? = null,
-    /**
-     * Optional input status. Omission or null defaults to completed.
-     */
-    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null
+    /** Optional input status. Omission or null defaults to completed. */
+    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputMessage
 
 enum class RealtimeResponseInputMessageFieldsTypeEnum(@JsonValue val value: String) {
@@ -340,8 +360,9 @@ enum class RealtimeResponseInputMessageFieldsTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -353,20 +374,20 @@ enum class RealtimeResponseInputMessageAssistantRoleEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional input status. Omission or null defaults to completed.
- */
-class RealtimeResponseInputMessageFieldsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Optional input status. Omission or null defaults to completed. */
+class RealtimeResponseInputMessageFieldsStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeResponseInputMessageFieldsStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -375,23 +396,21 @@ class RealtimeResponseInputMessageFieldsStatusEnum private constructor(
         @JvmField val INCOMPLETE = RealtimeResponseInputMessageFieldsStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeResponseInputMessageFieldsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeResponseInputMessageFieldsStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputMessageDeveloper(
     val type: RealtimeResponseInputMessageFieldsTypeEnum,
     val role: RealtimeResponseInputMessageDeveloperRoleEnum,
     val content: List<RealtimeResponseInputText>,
-    /**
-     * An optional client ID. The value `root` is reserved.
-     */
+    /** An optional client ID. The value `root` is reserved. */
     val id: String? = null,
-    /**
-     * Optional input status. Omission or null defaults to completed.
-     */
-    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null
+    /** Optional input status. Omission or null defaults to completed. */
+    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputMessage
 
 enum class RealtimeResponseInputMessageDeveloperRoleEnum(@JsonValue val value: String) {
@@ -402,8 +421,9 @@ enum class RealtimeResponseInputMessageDeveloperRoleEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -411,29 +431,22 @@ data class RealtimeResponseInputMessageFields(
     val type: RealtimeResponseInputMessageFieldsTypeEnum,
     val role: String,
     val content: List<Any>,
-    /**
-     * An optional client ID. The value `root` is reserved.
-     */
+    /** An optional client ID. The value `root` is reserved. */
     val id: String? = null,
-    /**
-     * Optional input status. Omission or null defaults to completed.
-     */
-    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null
+    /** Optional input status. Omission or null defaults to completed. */
+    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputMessageSystem(
     val type: RealtimeResponseInputMessageFieldsTypeEnum,
     val role: RealtimeResponseInputMessageSystemRoleEnum,
     val content: List<RealtimeResponseInputText>,
-    /**
-     * An optional client ID. The value `root` is reserved.
-     */
+    /** An optional client ID. The value `root` is reserved. */
     val id: String? = null,
-    /**
-     * Optional input status. Omission or null defaults to completed.
-     */
-    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null
+    /** Optional input status. Omission or null defaults to completed. */
+    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputMessage
 
 enum class RealtimeResponseInputMessageSystemRoleEnum(@JsonValue val value: String) {
@@ -444,24 +457,22 @@ enum class RealtimeResponseInputMessageSystemRoleEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputMessageUser(
     val type: RealtimeResponseInputMessageFieldsTypeEnum,
     val role: RealtimeResponseInputMessageUserRoleEnum,
     val content: List<RealtimeResponseInputMessageUserContentItem>,
-    /**
-     * An optional client ID. The value `root` is reserved.
-     */
+    /** An optional client ID. The value `root` is reserved. */
     val id: String? = null,
-    /**
-     * Optional input status. Omission or null defaults to completed.
-     */
-    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null
+    /** Optional input status. Omission or null defaults to completed. */
+    val status: RealtimeResponseInputMessageFieldsStatusEnum? = null,
 ) : SdkResource(), RealtimeResponseInputMessage
 
 enum class RealtimeResponseInputMessageUserRoleEnum(@JsonValue val value: String) {
@@ -472,8 +483,9 @@ enum class RealtimeResponseInputMessageUserRoleEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -481,30 +493,34 @@ enum class RealtimeResponseInputMessageUserRoleEnum(@JsonValue val value: String
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RealtimeResponseInputMessageUserContentItem.Unknown::class
+    defaultImpl = RealtimeResponseInputMessageUserContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RealtimeResponseInputText::class, name = "input_text"),
     JsonSubTypes.Type(value = RealtimeResponseInputAudio::class, name = "input_audio"),
-    JsonSubTypes.Type(value = RealtimeResponseInputImage::class, name = "input_image")
+    JsonSubTypes.Type(value = RealtimeResponseInputImage::class, name = "input_image"),
 )
 sealed interface RealtimeResponseInputMessageUserContentItem {
     /**
-     * A [RealtimeResponseInputMessageUserContentItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [RealtimeResponseInputMessageUserContentItem] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeResponseInputMessageUserContentItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeResponseInputMessageUserContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseInputText(
     val type: RealtimeResponseInputTextTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), RealtimeResponseInputMessageUserContentItem
 
 enum class RealtimeResponseInputTextTypeEnum(@JsonValue val value: String) {
@@ -515,30 +531,26 @@ enum class RealtimeResponseInputTextTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Reference an existing item in this Realtime session as response.create input. Item references are only accepted in
- * the response input array, not as new conversation items.
+ * Reference an existing item in this Realtime session as response.create input. Item references are
+ * only accepted in the response input array, not as new conversation items.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeResponseItemReference(
-    /**
-     * The type of this item. Always `item_reference`.
-     */
+    /** The type of this item. Always `item_reference`. */
     val type: RealtimeResponseItemReferenceTypeEnum,
-    /**
-     * The ID of an existing item in the same Realtime session.
-     */
-    val id: String
+    /** The ID of an existing item in the same Realtime session. */
+    val id: String,
 ) : SdkResource(), RealtimeResponseInputItem
 
-/**
- * The type of this item. Always `item_reference`.
- */
+/** The type of this item. Always `item_reference`. */
 enum class RealtimeResponseItemReferenceTypeEnum(@JsonValue val value: String) {
     ITEM_REFERENCE("item_reference");
 
@@ -547,14 +559,15 @@ enum class RealtimeResponseItemReferenceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Maximum number of output tokens for a single assistant response, inclusive of tool calls, that was used in this
- * response.
+ * Maximum number of output tokens for a single assistant response, inclusive of tool calls, that
+ * was used in this response.
  */
 @JsonDeserialize(using = RealtimeResponseMaxOutputTokens.Deserializer::class)
 sealed interface RealtimeResponseMaxOutputTokens {
@@ -567,24 +580,31 @@ sealed interface RealtimeResponseMaxOutputTokens {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RealtimeResponseMaxOutputTokens::class.java,
-                    "no RealtimeResponseMaxOutputTokens branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RealtimeResponseMaxOutputTokens::class.java,
+                        "no RealtimeResponseMaxOutputTokens branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : RealtimeResponseMaxOutputTokens
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RealtimeResponseMaxOutputTokens
 
     companion object {
         fun of(value: Long): RealtimeResponseMaxOutputTokens = LongValue(value)
+
         fun of(value: String): RealtimeResponseMaxOutputTokens = StringValue(value)
     }
 }

@@ -11,26 +11,29 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * A function or custom tool that belongs to a namespace.
- */
+/** A function or custom tool that belongs to a namespace. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaNamespaceToolParamToolsItem.Unknown::class
+    defaultImpl = BetaNamespaceToolParamToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaFunctionToolParam::class, name = "function"),
-    JsonSubTypes.Type(value = BetaCustomToolParam::class, name = "custom")
+    JsonSubTypes.Type(value = BetaCustomToolParam::class, name = "custom"),
 )
 sealed interface BetaNamespaceToolParamToolsItem {
-    /** A [BetaNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaNamespaceToolParamToolsItem {
+    /**
+     * A [BetaNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaNamespaceToolParamToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

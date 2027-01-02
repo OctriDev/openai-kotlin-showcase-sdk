@@ -8,35 +8,21 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Sent when an agent environment expires and can no longer resume from a snapshot.
- */
+/** Sent when an agent environment expires and can no longer resume from a snapshot. */
 data class WebhookAgentEnvironmentExpired(
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * The object type. Always `event`.
-     */
+    /** The object type. Always `event`. */
     @JsonProperty("object") val `object`: WebhookAgentSessionEnvelopeObjectEnum,
-    /**
-     * The Unix timestamp, in seconds, when the event was created.
-     */
+    /** The Unix timestamp, in seconds, when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The event type. Always `agent.environment.expired`.
-     */
+    /** The event type. Always `agent.environment.expired`. */
     val type: WebhookAgentEnvironmentExpiredTypeEnum,
-    /**
-     * Identifies the environment whose lifecycle changed.
-     */
-    val data: AgentEnvironmentEvent
+    /** Identifies the environment whose lifecycle changed. */
+    val data: AgentEnvironmentEvent,
 ) : SdkResource()
 
-/**
- * The object type. Always `event`.
- */
+/** The object type. Always `event`. */
 enum class WebhookAgentSessionEnvelopeObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -45,14 +31,13 @@ enum class WebhookAgentSessionEnvelopeObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The event type. Always `agent.environment.expired`.
- */
+/** The event type. Always `agent.environment.expired`. */
 enum class WebhookAgentEnvironmentExpiredTypeEnum(@JsonValue val value: String) {
     AGENT_ENVIRONMENT_EXPIRED("agent.environment.expired");
 
@@ -61,7 +46,8 @@ enum class WebhookAgentEnvironmentExpiredTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -19,28 +19,30 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
 /**
- * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
- * `decisions` to delegate to the corresponding API.
+ * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+ * `responses` or `decisions` to delegate to the corresponding API.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = DelegationRequest.Unknown::class
+    defaultImpl = DelegationRequest.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveClientDelegationParam::class, name = "client"),
     JsonSubTypes.Type(value = LiveResponsesDelegationParamRequest::class, name = "responses"),
-    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions")
+    JsonSubTypes.Type(value = LiveDecisionsDelegationParam::class, name = "decisions"),
 )
 sealed interface DelegationRequest {
     /** A [DelegationRequest] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : DelegationRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : DelegationRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -51,32 +53,31 @@ typealias Input = List<LiveInitialItem>
 typealias Instructions = String
 
 /**
- * Delegate tasks to your application. The Live session emits delegation events that your backend handles.
+ * Delegate tasks to your application. The Live session emits delegation events that your backend
+ * handles.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveClientDelegationParam(
-    /**
-     * The delegation owner. Always `client` for tasks handled by your application.
-     */
+    /** The delegation owner. Always `client` for tasks handled by your application. */
     val type: LiveClientDelegationParamTypeEnum,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
-    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null
-) : SdkResource(),
-Delegation,
-LiveSessionCreateParamsDelegation,
-LiveSessionUpdateParamsDelegation,
-LiveSessionResourceParamDelegation,
-DelegationRequest
+    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
+) :
+    SdkResource(),
+    Delegation,
+    LiveSessionCreateParamsDelegation,
+    LiveSessionUpdateParamsDelegation,
+    LiveSessionResourceParamDelegation,
+    DelegationRequest
 
-/**
- * The delegation owner. Always `client` for tasks handled by your application.
- */
+/** The delegation owner. Always `client` for tasks handled by your application. */
 enum class LiveClientDelegationParamTypeEnum(@JsonValue val value: String) {
     CLIENT("client");
 
@@ -85,22 +86,30 @@ enum class LiveClientDelegationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveDecisionsDelegationParam(
     val type: LiveDecisionsDelegationParamTypeEnum,
     val decisions: LiveDecisionsSettingsInputParam,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400. Updates apply to subsequent delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400. Updates apply to subsequent delegations.
      */
-    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null
-) : SdkResource(), Delegation, LiveSessionCreateParamsDelegation, LiveSessionResourceParamDelegation, DelegationRequest
+    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
+) :
+    SdkResource(),
+    Delegation,
+    LiveSessionCreateParamsDelegation,
+    LiveSessionResourceParamDelegation,
+    DelegationRequest
 
 enum class LiveDecisionsDelegationParamTypeEnum(@JsonValue val value: String) {
     DECISIONS("decisions");
@@ -110,37 +119,33 @@ enum class LiveDecisionsDelegationParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Delegate tasks to a Responses model managed by the Live session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Delegate tasks to a Responses model managed by the Live session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveResponsesDelegationParamRequest(
-    /**
-     * The delegation owner. Always `responses` for tasks handled by the Responses API.
-     */
+    /** The delegation owner. Always `responses` for tasks handled by the Responses API. */
     val type: LiveResponsesDelegationParamRequestTypeEnum,
     /**
      * Backend model, prompt, and tools used when the Live session delegates a task to Responses.
      */
     val responses: LiveResponsesDelegationSettingsInputParamRequest,
     /**
-     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may still
-     * speak before this delay. Any commentary or thinking appended to the session cancels all pending acknowledgements,
-     * including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request immediately) for
-     * other sessions. Omission in a session update preserves the current value. Updates apply to subsequent
-     * delegations.
+     * Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation.
+     * The model may still speak before this delay. Any commentary or thinking appended to the
+     * session cancels all pending acknowledgements, including those for other delegations. Defaults
+     * to 400 for Decisions sessions and 0 (request immediately) for other sessions. Omission in a
+     * session update preserves the current value. Updates apply to subsequent delegations.
      */
-    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null
+    @JsonProperty("acknowledgement_delay_ms") val acknowledgementDelayMs: Long? = null,
 ) : SdkResource(), DelegationRequest
 
-/**
- * The delegation owner. Always `responses` for tasks handled by the Responses API.
- */
+/** The delegation owner. Always `responses` for tasks handled by the Responses API. */
 enum class LiveResponsesDelegationParamRequestTypeEnum(@JsonValue val value: String) {
     RESPONSES("responses");
 
@@ -149,8 +154,9 @@ enum class LiveResponsesDelegationParamRequestTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -169,14 +175,20 @@ sealed interface SafetyIdentifier {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, SafetyIdentifier::class.java, "no SafetyIdentifier branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SafetyIdentifier::class.java,
+                        "no SafetyIdentifier branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SafetyIdentifier
 
     companion object {
@@ -184,13 +196,9 @@ sealed interface SafetyIdentifier {
     }
 }
 
-/**
- * The newly created Live session. Use its ID for session controls and sideband connections.
- */
+/** The newly created Live session. Use its ID for session controls and sideband connections. */
 data class Session(
-    /**
-     * Opaque session identifier. Preserve the returned value unchanged, including its prefix.
-     */
+    /** Opaque session identifier. Preserve the returned value unchanged, including its prefix. */
     val id: String
 ) : SdkResource()
 

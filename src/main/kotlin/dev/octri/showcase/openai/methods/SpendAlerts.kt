@@ -29,18 +29,19 @@ import kotlinx.coroutines.flow.Flow
 object SpendAlerts {
 
     /**
-     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order` to
-     * choose the sort direction. The response includes alert records and pagination cursors.
+     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+     * pages, and `order` to choose the sort direction. The response includes alert records and
+     * pagination cursors.
      *
      * Lists project spend alerts.
      *
      * @param projectId The ID of the project to inspect.
      * @param limit A limit on the number of spend alerts to return. Defaults to 20.
      * @param order Sort order for the returned spend alerts.
-     * @param after Cursor for pagination. Provide the ID of the last spend alert
-     *   from the previous response to fetch the next page.
-     * @param before Cursor for pagination. Provide the ID of the first spend alert
-     *   from the previous response to fetch the previous page.
+     * @param after Cursor for pagination. Provide the ID of the last spend alert from the previous
+     *   response to fetch the next page.
+     * @param before Cursor for pagination. Provide the ID of the first spend alert from the
+     *   previous response to fetch the previous page.
      */
     suspend fun listProjectSpendAlerts(
         clientConfig: ClientConfig,
@@ -49,12 +50,24 @@ object SpendAlerts {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlertListResource {
-        return listProjectSpendAlertsWithRawResponse(clientConfig, projectId, limit, order, after, before, options).data
+        return listProjectSpendAlertsWithRawResponse(
+                clientConfig,
+                projectId,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
-    /** [listProjectSpendAlerts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectSpendAlerts], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listProjectSpendAlertsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -62,7 +75,7 @@ object SpendAlerts {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendAlertListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -74,36 +87,39 @@ object SpendAlerts {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/spend_alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listProjectSpendAlerts",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between pages, and `order` to
-     * choose the sort direction. The response includes alert records and pagination cursors.
+     * Lists spend alerts configured for a project. Use `after` or `before` to navigate between
+     * pages, and `order` to choose the sort direction. The response includes alert records and
+     * pagination cursors.
      *
      * Lists project spend alerts.
      *
      * @param projectId The ID of the project to inspect.
      * @param limit A limit on the number of spend alerts to return. Defaults to 20.
      * @param order Sort order for the returned spend alerts.
-     * @param after Cursor for pagination. Provide the ID of the last spend alert
-     *   from the previous response to fetch the next page.
-     * @param before Cursor for pagination. Provide the ID of the first spend alert
-     *   from the previous response to fetch the previous page.
+     * @param after Cursor for pagination. Provide the ID of the last spend alert from the previous
+     *   response to fetch the next page.
+     * @param before Cursor for pagination. Provide the ID of the first spend alert from the
+     *   previous response to fetch the previous page.
      */
     fun listProjectSpendAlertsPaginated(
         clientConfig: ClientConfig,
@@ -112,9 +128,19 @@ object SpendAlerts {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ProjectSpendAlert> =
-        sdkItems(listProjectSpendAlertsPages(clientConfig, projectId, limit, order, after, before, options))
+        sdkItems(
+            listProjectSpendAlertsPages(
+                clientConfig,
+                projectId,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
+        )
 
     /** The pages of [listProjectSpendAlertsPaginated], each with the answer it came in. */
     fun listProjectSpendAlertsPages(
@@ -124,19 +150,30 @@ object SpendAlerts {
         order: ListProjectSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>> = sdkPages(after) { position ->
-        val answer = listProjectSpendAlerts(clientConfig, projectId, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>> =
+        sdkPages(after) { position ->
+            val answer =
+                listProjectSpendAlerts(
+                    clientConfig,
+                    projectId,
+                    limit,
+                    order,
+                    position,
+                    before,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a spend alert for a project to monitor spending against a threshold. Provide the threshold, currency,
-     * evaluation interval, and email notification settings; the supported currency is USD and the interval is monthly.
-     * The response contains the created alert and its identifier.
+     * Creates a spend alert for a project to monitor spending against a threshold. Provide the
+     * threshold, currency, evaluation interval, and email notification settings; the supported
+     * currency is USD and the interval is monthly. The response contains the created alert and its
+     * identifier.
      *
      * Creates a project spend alert.
      *
@@ -153,21 +190,23 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlert {
         return createProjectSpendAlertWithRawResponse(
-            clientConfig,
-            projectId,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createProjectSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -176,9 +215,13 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendAlert> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<ProjectSpendAlert>(
             SdkClient.RequestSpec(
@@ -186,26 +229,28 @@ object SpendAlerts {
                 "/organization/projects" +
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/spend_alerts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to notificationChannel
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to notificationChannel,
+                    ),
                 operationId = "createProjectSpendAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a spend alert configured for a project. Use the project and alert identifiers to select the alert whose
-     * threshold and notification settings you need.
+     * Retrieves a spend alert configured for a project. Use the project and alert identifiers to
+     * select the alert whose threshold and notification settings you need.
      *
      * Retrieves a project spend alert.
      *
@@ -216,19 +261,21 @@ object SpendAlerts {
         clientConfig: ClientConfig,
         projectId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlert {
-        return retrieveProjectSpendAlertWithRawResponse(clientConfig, projectId, alertId, options).data
+        return retrieveProjectSpendAlertWithRawResponse(clientConfig, projectId, alertId, options)
+            .data
     }
 
     /**
-     * [retrieveProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveProjectSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendAlert> {
         return SdkClient.request<ProjectSpendAlert>(
             SdkClient.RequestSpec(
@@ -239,18 +286,20 @@ object SpendAlerts {
                 config = clientConfig,
                 operationId = "retrieveProjectSpendAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval, and
-     * notification channel in the update request. The response contains the updated alert configuration.
+     * Updates a spend alert configured for a project. Provide the alert's threshold, currency,
+     * evaluation interval, and notification channel in the update request. The response contains
+     * the updated alert configuration.
      *
      * Updates a project spend alert.
      *
@@ -269,22 +318,24 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlert {
         return updateProjectSpendAlertWithRawResponse(
-            clientConfig,
-            projectId,
-            alertId,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                alertId,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateProjectSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -294,9 +345,13 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendAlert> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<ProjectSpendAlert>(
             SdkClient.RequestSpec(
@@ -305,26 +360,28 @@ object SpendAlerts {
                     "/${SdkClient.encodePathSegment(projectId, name = "project_id")}/spend_alerts" +
                     "/${SdkClient.encodePathSegment(alertId, name = "alert_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to notificationChannel
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to notificationChannel,
+                    ),
                 operationId = "updateProjectSpendAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a spend alert from a project. Provide the project and alert identifiers to select the alert to remove.
-     * The response confirms deletion and identifies the deleted alert.
+     * Deletes a spend alert from a project. Provide the project and alert identifiers to select the
+     * alert to remove. The response confirms deletion and identifies the deleted alert.
      *
      * Deletes a project spend alert.
      *
@@ -335,19 +392,21 @@ object SpendAlerts {
         clientConfig: ClientConfig,
         projectId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectSpendAlertDeletedResource {
-        return deleteProjectSpendAlertWithRawResponse(clientConfig, projectId, alertId, options).data
+        return deleteProjectSpendAlertWithRawResponse(clientConfig, projectId, alertId, options)
+            .data
     }
 
     /**
-     * [deleteProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteProjectSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteProjectSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectSpendAlertDeletedResource> {
         return SdkClient.request<ProjectSpendAlertDeletedResource>(
             SdkClient.RequestSpec(
@@ -358,27 +417,29 @@ object SpendAlerts {
                 config = clientConfig,
                 operationId = "deleteProjectSpendAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or `before`
-     * to fetch the previous page, and use `limit` and `order` to control the results.
+     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the
+     * next page or `before` to fetch the previous page, and use `limit` and `order` to control the
+     * results.
      *
      * Lists organization spend alerts.
      *
      * @param limit A limit on the number of spend alerts to return. Defaults to 20.
      * @param order Sort order for the returned spend alerts.
-     * @param after Cursor for pagination. Provide the ID of the last spend alert
-     *   from the previous response to fetch the next page.
-     * @param before Cursor for pagination. Provide the ID of the first spend alert
-     *   from the previous response to fetch the previous page.
+     * @param after Cursor for pagination. Provide the ID of the last spend alert from the previous
+     *   response to fetch the next page.
+     * @param before Cursor for pagination. Provide the ID of the first spend alert from the
+     *   previous response to fetch the previous page.
      */
     suspend fun listOrganizationSpendAlerts(
         clientConfig: ClientConfig,
@@ -386,14 +447,22 @@ object SpendAlerts {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlertListResource {
-        return listOrganizationSpendAlertsWithRawResponse(clientConfig, limit, order, after, before, options).data
+        return listOrganizationSpendAlertsWithRawResponse(
+                clientConfig,
+                limit,
+                order,
+                after,
+                before,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationSpendAlerts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationSpendAlerts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOrganizationSpendAlertsWithRawResponse(
         clientConfig: ClientConfig,
@@ -401,7 +470,7 @@ object SpendAlerts {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendAlertListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -412,35 +481,38 @@ object SpendAlerts {
                 "GET",
                 "/organization/spend_alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after),
-                    "before" to SdkClient.queryValue(before)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                        "before" to SdkClient.queryValue(before),
+                    ),
                 operationId = "listOrganizationSpendAlerts",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the next page or `before`
-     * to fetch the previous page, and use `limit` and `order` to control the results.
+     * Lists organization spend alerts in a cursor-paginated collection. Use `after` to fetch the
+     * next page or `before` to fetch the previous page, and use `limit` and `order` to control the
+     * results.
      *
      * Lists organization spend alerts.
      *
      * @param limit A limit on the number of spend alerts to return. Defaults to 20.
      * @param order Sort order for the returned spend alerts.
-     * @param after Cursor for pagination. Provide the ID of the last spend alert
-     *   from the previous response to fetch the next page.
-     * @param before Cursor for pagination. Provide the ID of the first spend alert
-     *   from the previous response to fetch the previous page.
+     * @param after Cursor for pagination. Provide the ID of the last spend alert from the previous
+     *   response to fetch the next page.
+     * @param before Cursor for pagination. Provide the ID of the first spend alert from the
+     *   previous response to fetch the previous page.
      */
     fun listOrganizationSpendAlertsPaginated(
         clientConfig: ClientConfig,
@@ -448,9 +520,11 @@ object SpendAlerts {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSpendAlert> =
-        sdkItems(listOrganizationSpendAlertsPages(clientConfig, limit, order, after, before, options))
+        sdkItems(
+            listOrganizationSpendAlertsPages(clientConfig, limit, order, after, before, options)
+        )
 
     /** The pages of [listOrganizationSpendAlertsPaginated], each with the answer it came in. */
     fun listOrganizationSpendAlertsPages(
@@ -459,18 +533,20 @@ object SpendAlerts {
         order: ListOrganizationSpendAlertsOrder? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>> = sdkPages(after) { position ->
-        val answer = listOrganizationSpendAlerts(clientConfig, limit, order, position, before, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>> =
+        sdkPages(after) { position ->
+            val answer =
+                listOrganizationSpendAlerts(clientConfig, limit, order, position, before, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation interval, and email
-     * notification settings; the alert uses USD and a monthly interval.
+     * Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation
+     * interval, and email notification settings; the alert uses USD and a monthly interval.
      *
      * Creates an organization spend alert.
      *
@@ -485,21 +561,22 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlert {
         return createOrganizationSpendAlertWithRawResponse(
-            clientConfig,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOrganizationSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -507,31 +584,40 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendAlert> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<OrganizationSpendAlert>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization/spend_alerts",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to notificationChannel
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to notificationChannel,
+                    ),
                 operationId = "createOrganizationSpendAlert",
                 options = options,
-                errors = mapOf("400" to ErrorResponse::class.java, "403" to PermissionErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a specific spend alert configured at the organization level. Supply the alert's `alert_id` to fetch its
-     * threshold, currency, evaluation interval, and notification settings.
+     * Retrieves a specific spend alert configured at the organization level. Supply the alert's
+     * `alert_id` to fetch its threshold, currency, evaluation interval, and notification settings.
      *
      * Retrieves an organization spend alert.
      *
@@ -540,19 +626,19 @@ object SpendAlerts {
     suspend fun retrieveOrganizationSpendAlert(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlert {
         return retrieveOrganizationSpendAlertWithRawResponse(clientConfig, alertId, options).data
     }
 
     /**
-     * [retrieveOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveOrganizationSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendAlert> {
         return SdkClient.request<OrganizationSpendAlert>(
             SdkClient.RequestSpec(
@@ -562,14 +648,18 @@ object SpendAlerts {
                 config = clientConfig,
                 operationId = "retrieveOrganizationSpendAlert",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a spend alert configured at the organization level. Provide the alert's threshold amount, currency,
-     * evaluation interval, and notification settings in the request body.
+     * Updates a spend alert configured at the organization level. Provide the alert's threshold
+     * amount, currency, evaluation interval, and notification settings in the request body.
      *
      * Updates an organization spend alert.
      *
@@ -586,22 +676,23 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlert {
         return updateOrganizationSpendAlertWithRawResponse(
-            clientConfig,
-            alertId,
-            thresholdAmount,
-            currency,
-            interval,
-            notificationChannel,
-            options
-        ).data
+                clientConfig,
+                alertId,
+                thresholdAmount,
+                currency,
+                interval,
+                notificationChannel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOrganizationSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -610,9 +701,13 @@ object SpendAlerts {
         currency: CreateSpendAlertBodyCurrencyEnum,
         interval: CreateSpendAlertBodyIntervalEnum,
         notificationChannel: SpendAlertNotificationChannel,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendAlert> {
-        Validation.validateRange("threshold_amount", thresholdAmount, Validation.RangeOpts(min = 0.0))
+        Validation.validateRange(
+            "threshold_amount",
+            thresholdAmount,
+            Validation.RangeOpts(min = 0.0),
+        )
 
         return SdkClient.request<OrganizationSpendAlert>(
             SdkClient.RequestSpec(
@@ -620,26 +715,28 @@ object SpendAlerts {
                 "/organization/spend_alerts" +
                     "/${SdkClient.encodePathSegment(alertId, name = "alert_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "threshold_amount" to thresholdAmount,
-                    "currency" to currency,
-                    "interval" to interval,
-                    "notification_channel" to notificationChannel
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "threshold_amount" to thresholdAmount,
+                        "currency" to currency,
+                        "interval" to interval,
+                        "notification_channel" to notificationChannel,
+                    ),
                 operationId = "updateOrganizationSpendAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "403" to PermissionErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to identify which
-     * organization spend alert to remove.
+     * Deletes a specific spend alert from the organization. Supply the alert's `alert_id` to
+     * identify which organization spend alert to remove.
      *
      * Deletes an organization spend alert.
      *
@@ -648,19 +745,19 @@ object SpendAlerts {
     suspend fun deleteOrganizationSpendAlert(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSpendAlertDeletedResource {
         return deleteOrganizationSpendAlertWithRawResponse(clientConfig, alertId, options).data
     }
 
     /**
-     * [deleteOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteOrganizationSpendAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOrganizationSpendAlertWithRawResponse(
         clientConfig: ClientConfig,
         alertId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSpendAlertDeletedResource> {
         return SdkClient.request<OrganizationSpendAlertDeletedResource>(
             SdkClient.RequestSpec(
@@ -670,9 +767,12 @@ object SpendAlerts {
                 config = clientConfig,
                 operationId = "deleteOrganizationSpendAlert",
                 options = options,
-                errors = mapOf("403" to PermissionErrorResponse::class.java, "404" to ErrorResponse::class.java)
+                errors =
+                    mapOf(
+                        "403" to PermissionErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

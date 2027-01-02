@@ -13,9 +13,10 @@ import kotlinx.coroutines.flow.Flow
 
 class BatchNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates and executes a batch of requests from an uploaded input file. Provide the uploaded `input_file_id`, the
-     * shared `endpoint`, and the supported `completion_window`; the input file must use JSONL format. Processing is
-     * asynchronous, so use the returned batch ID to retrieve its status and results.
+     * Creates and executes a batch of requests from an uploaded input file. Provide the uploaded
+     * `input_file_id`, the shared `endpoint`, and the supported `completion_window`; the input file
+     * must use JSONL format. Processing is asynchronous, so use the returned batch ID to retrieve
+     * its status and results.
      *
      * Creates and executes a batch from an uploaded file of requests
      */
@@ -25,7 +26,7 @@ class BatchNamespace(private val clientConfig: ClientConfig) {
         completionWindow: CreateBatchRequestCompletionWindowEnum,
         metadata: Metadata? = null,
         outputExpiresAfter: BatchFileExpirationAfter? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Batch {
         return dev.octri.showcase.openai.methods.BatchMethods.createBatch(
             clientConfig,
@@ -34,74 +35,112 @@ class BatchNamespace(private val clientConfig: ClientConfig) {
             completionWindow,
             metadata,
             outputExpiresAfter,
-            options
+            options,
         )
     }
 
     /**
-     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to control
-     * the number of results per page. The response includes pagination cursors and indicates whether more batches are
-     * available.
+     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor
+     * and `limit` to control the number of results per page. The response includes pagination
+     * cursors and indicates whether more batches are available.
      *
      * List your organization's batches.
      */
-    suspend fun list(after: String? = null, limit: Long? = null, options: RequestOptions? = null): ListBatchesResponse {
-        return dev.octri.showcase.openai.methods.BatchMethods.listBatch(clientConfig, after, limit, options)
+    suspend fun list(
+        after: String? = null,
+        limit: Long? = null,
+        options: RequestOptions? = null,
+    ): ListBatchesResponse {
+        return dev.octri.showcase.openai.methods.BatchMethods.listBatch(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to control
-     * the number of results per page. The response includes pagination cursors and indicates whether more batches are
-     * available.
+     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor
+     * and `limit` to control the number of results per page. The response includes pagination
+     * cursors and indicates whether more batches are available.
      *
      * List your organization's batches.
      */
-    fun listPaginated(after: String? = null, limit: Long? = null, options: RequestOptions? = null): Flow<Batch> {
-        return dev.octri.showcase.openai.methods.BatchMethods.listBatchPaginated(clientConfig, after, limit, options)
+    fun listPaginated(
+        after: String? = null,
+        limit: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Batch> {
+        return dev.octri.showcase.openai.methods.BatchMethods.listBatchPaginated(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to control
-     * the number of results per page. The response includes pagination cursors and indicates whether more batches are
-     * available.
+     * Lists batches created by your organization. Use `after` to continue from a batch ID cursor
+     * and `limit` to control the number of results per page. The response includes pagination
+     * cursors and indicates whether more batches are available.
      *
      * List your organization's batches.
      */
     fun listPages(
         after: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ListBatchesResponse, Batch>> {
-        return dev.octri.showcase.openai.methods.BatchMethods.listBatchPages(clientConfig, after, limit, options)
+        return dev.octri.showcase.openai.methods.BatchMethods.listBatchPages(
+            clientConfig,
+            after,
+            limit,
+            options,
+        )
     }
 
     /**
-     * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status, processing timestamps,
-     * endpoint, and input file details.
+     * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status, processing
+     * timestamps, endpoint, and input file details.
      *
      * Retrieves a batch.
      */
     suspend fun retrieve(batchId: String, options: RequestOptions? = null): Batch {
-        return dev.octri.showcase.openai.methods.BatchMethods.retrieveBatch(clientConfig, batchId, options)
+        return dev.octri.showcase.openai.methods.BatchMethods.retrieveBatch(
+            clientConfig,
+            batchId,
+            options,
+        )
     }
 
     /**
-     * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
-     * `cancelled`, where it will have partial results (if any) available in the output file.
+     * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes,
+     * before changing to `cancelled`, where it will have partial results (if any) available in the
+     * output file.
      */
     suspend fun cancel(batchId: String, options: RequestOptions? = null): Batch {
-        return dev.octri.showcase.openai.methods.BatchMethods.cancelBatch(clientConfig, batchId, options)
+        return dev.octri.showcase.openai.methods.BatchMethods.cancelBatch(
+            clientConfig,
+            batchId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BatchNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BatchNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates and executes a batch of requests from an uploaded input file. Provide the uploaded `input_file_id`,
-         * the shared `endpoint`, and the supported `completion_window`; the input file must use JSONL format.
-         * Processing is asynchronous, so use the returned batch ID to retrieve its status and results.
+         * Creates and executes a batch of requests from an uploaded input file. Provide the
+         * uploaded `input_file_id`, the shared `endpoint`, and the supported `completion_window`;
+         * the input file must use JSONL format. Processing is asynchronous, so use the returned
+         * batch ID to retrieve its status and results.
          *
          * Creates and executes a batch from an uploaded file of requests
          */
@@ -111,7 +150,7 @@ class BatchNamespace(private val clientConfig: ClientConfig) {
             completionWindow: CreateBatchRequestCompletionWindowEnum,
             metadata: Metadata? = null,
             outputExpiresAfter: BatchFileExpirationAfter? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Batch> {
             return dev.octri.showcase.openai.methods.BatchMethods.createBatchWithRawResponse(
                 clientConfig,
@@ -120,33 +159,33 @@ class BatchNamespace(private val clientConfig: ClientConfig) {
                 completionWindow,
                 metadata,
                 outputExpiresAfter,
-                options
+                options,
             )
         }
 
         /**
-         * Lists batches created by your organization. Use `after` to continue from a batch ID cursor and `limit` to
-         * control the number of results per page. The response includes pagination cursors and indicates whether more
-         * batches are available.
+         * Lists batches created by your organization. Use `after` to continue from a batch ID
+         * cursor and `limit` to control the number of results per page. The response includes
+         * pagination cursors and indicates whether more batches are available.
          *
          * List your organization's batches.
          */
         suspend fun list(
             after: String? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListBatchesResponse> {
             return dev.octri.showcase.openai.methods.BatchMethods.listBatchWithRawResponse(
                 clientConfig,
                 after,
                 limit,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status, processing timestamps,
-         * endpoint, and input file details.
+         * Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's status,
+         * processing timestamps, endpoint, and input file details.
          *
          * Retrieves a batch.
          */
@@ -154,21 +193,21 @@ class BatchNamespace(private val clientConfig: ClientConfig) {
             return dev.octri.showcase.openai.methods.BatchMethods.retrieveBatchWithRawResponse(
                 clientConfig,
                 batchId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing
-         * to `cancelled`, where it will have partial results (if any) available in the output file.
+         * Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10
+         * minutes, before changing to `cancelled`, where it will have partial results (if any)
+         * available in the output file.
          */
         suspend fun cancel(batchId: String, options: RequestOptions? = null): SdkResponse<Batch> {
             return dev.octri.showcase.openai.methods.BatchMethods.cancelBatchWithRawResponse(
                 clientConfig,
                 batchId,
-                options
+                options,
             )
         }
-
     }
 }

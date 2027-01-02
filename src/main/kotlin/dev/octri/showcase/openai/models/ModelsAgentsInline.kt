@@ -13,51 +13,43 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * The encoded ZIP archive for an inline skill or plugin.
- */
+/** The encoded ZIP archive for an inline skill or plugin. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = InlineCapabilitySourceParam.Unknown::class
+    defaultImpl = InlineCapabilitySourceParam.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = InlineCapabilitySourceParamBase64::class, name = "base64")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = InlineCapabilitySourceParamBase64::class, name = "base64"))
 sealed interface InlineCapabilitySourceParam {
-    /** A [InlineCapabilitySourceParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : InlineCapabilitySourceParam {
+    /**
+     * A [InlineCapabilitySourceParam] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : InlineCapabilitySourceParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Provides ZIP bytes encoded with standard base64.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Provides ZIP bytes encoded with standard base64. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InlineCapabilitySourceParamBase64(
-    /**
-     * The type of the object. Always `base64`.
-     */
+    /** The type of the object. Always `base64`. */
     val type: InlineCapabilitySourceParamBase64TypeEnum,
-    /**
-     * The archive media type, always `application/zip`.
-     */
+    /** The archive media type, always `application/zip`. */
     @JsonProperty("media_type") val mediaType: InlineCapabilitySourceParamBase64MediaTypeEnum,
-    /**
-     * Standard-base64 encoded ZIP archive bytes.
-     */
-    val data: String
+    /** Standard-base64 encoded ZIP archive bytes. */
+    val data: String,
 ) : SdkResource(), InlineCapabilitySourceParam
 
-/**
- * The type of the object. Always `base64`.
- */
+/** The type of the object. Always `base64`. */
 enum class InlineCapabilitySourceParamBase64TypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -66,14 +58,13 @@ enum class InlineCapabilitySourceParamBase64TypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The archive media type, always `application/zip`.
- */
+/** The archive media type, always `application/zip`. */
 enum class InlineCapabilitySourceParamBase64MediaTypeEnum(@JsonValue val value: String) {
     APPLICATION_ZIP("application/zip");
 
@@ -82,7 +73,8 @@ enum class InlineCapabilitySourceParamBase64MediaTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

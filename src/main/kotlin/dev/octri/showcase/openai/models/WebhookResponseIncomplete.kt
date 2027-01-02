@@ -8,45 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Event data payload.
- */
+/** Event data payload. */
 data class WebhookResponseIncompleteData(
-    /**
-     * The unique ID of the model response.
-     */
+    /** The unique ID of the model response. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when a background response has been interrupted.
- */
+/** Sent when a background response has been interrupted. */
 data class WebhookResponseIncomplete(
-    /**
-     * The Unix timestamp (in seconds) of when the model response was interrupted.
-     */
+    /** The Unix timestamp (in seconds) of when the model response was interrupted. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The unique ID of the event.
-     */
+    /** The unique ID of the event. */
     val id: String,
-    /**
-     * Event data payload.
-     */
+    /** Event data payload. */
     val data: WebhookResponseIncompleteData,
-    /**
-     * The type of the event. Always `response.incomplete`.
-     */
+    /** The type of the event. Always `response.incomplete`. */
     val type: WebhookResponseIncompleteTypeEnum,
-    /**
-     * The object of the event. Always `event`.
-     */
-    @JsonProperty("object") val `object`: WebhookResponseIncompleteObjectEnum? = null
+    /** The object of the event. Always `event`. */
+    @JsonProperty("object") val `object`: WebhookResponseIncompleteObjectEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the event. Always `response.incomplete`.
- */
+/** The type of the event. Always `response.incomplete`. */
 enum class WebhookResponseIncompleteTypeEnum(@JsonValue val value: String) {
     RESPONSE_INCOMPLETE("response.incomplete");
 
@@ -55,14 +37,13 @@ enum class WebhookResponseIncompleteTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The object of the event. Always `event`.
- */
+/** The object of the event. Always `event`. */
 enum class WebhookResponseIncompleteObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -71,7 +52,8 @@ enum class WebhookResponseIncompleteObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -18,17 +18,24 @@ import kotlinx.coroutines.flow.Flow
 
 class ChatkitNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from using
-     * the issued client secret.
+     * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new
+     * requests from using the issued client secret.
      */
-    suspend fun cancelSession(sessionId: String, options: RequestOptions? = null): ChatSessionResource {
-        return dev.octri.showcase.openai.methods.Chatkit.cancelChatkitSession(clientConfig, sessionId, options)
+    suspend fun cancelSession(
+        sessionId: String,
+        options: RequestOptions? = null,
+    ): ChatSessionResource {
+        return dev.octri.showcase.openai.methods.Chatkit.cancelChatkitSession(
+            clientConfig,
+            sessionId,
+            options,
+        )
     }
 
     /**
-     * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and `user`; optionally
-     * configure session expiration, request limits, or ChatKit features. The response includes an ephemeral client
-     * secret and the resolved session configuration.
+     * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and
+     * `user`; optionally configure session expiration, request limits, or ChatKit features. The
+     * response includes an ephemeral client secret and the resolved session configuration.
      *
      * Create a ChatKit session.
      */
@@ -38,7 +45,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
         expiresAfter: ExpiresAfterParam? = null,
         rateLimits: RateLimitsParam? = null,
         chatkitConfiguration: ChatkitConfigurationParam? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChatSessionResource {
         return dev.octri.showcase.openai.methods.Chatkit.createChatkitSession(
             clientConfig,
@@ -47,14 +54,14 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             expiresAfter,
             rateLimits,
             chatkitConfiguration,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the result
-     * set, and `limit` and `order` to control page size and sort direction. The response includes cursor item IDs and a
-     * `has_more` flag for continuing pagination.
+     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to
+     * navigate the result set, and `limit` and `order` to control page size and sort direction. The
+     * response includes cursor item IDs and a `has_more` flag for continuing pagination.
      *
      * List items that belong to a ChatKit thread.
      */
@@ -64,7 +71,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadItemListResource {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadItems(
             clientConfig,
@@ -73,14 +80,14 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the result
-     * set, and `limit` and `order` to control page size and sort direction. The response includes cursor item IDs and a
-     * `has_more` flag for continuing pagination.
+     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to
+     * navigate the result set, and `limit` and `order` to control page size and sort direction. The
+     * response includes cursor item IDs and a `has_more` flag for continuing pagination.
      *
      * List items that belong to a ChatKit thread.
      */
@@ -90,7 +97,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ThreadItem> {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadItemsPaginated(
             clientConfig,
@@ -99,14 +106,14 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the result
-     * set, and `limit` and `order` to control page size and sort direction. The response includes cursor item IDs and a
-     * `has_more` flag for continuing pagination.
+     * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to
+     * navigate the result set, and `limit` and `order` to control page size and sort direction. The
+     * response includes cursor item IDs and a `has_more` flag for continuing pagination.
      *
      * List items that belong to a ChatKit thread.
      */
@@ -116,7 +123,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ThreadItemListResource, ThreadItem>> {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadItemsPages(
             clientConfig,
@@ -125,37 +132,44 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             order,
             after,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a ChatKit thread by its identifier, including its creation time, current status, title, and user. Use
-     * `thread_id` to select the thread you want to inspect.
+     * Retrieves a ChatKit thread by its identifier, including its creation time, current status,
+     * title, and user. Use `thread_id` to select the thread you want to inspect.
      *
      * Retrieve a ChatKit thread by its identifier.
      */
     suspend fun retrieveThread(threadId: String, options: RequestOptions? = null): ThreadResource {
-        return dev.octri.showcase.openai.methods.Chatkit.retrieveChatkitThread(clientConfig, threadId, options)
+        return dev.octri.showcase.openai.methods.Chatkit.retrieveChatkitThread(
+            clientConfig,
+            threadId,
+            options,
+        )
     }
 
-    /**
-     * Delete a ChatKit thread along with its items and stored attachments.
-     */
-    suspend fun deleteThread(threadId: String, options: RequestOptions? = null): DeletedThreadResource {
-        return dev.octri.showcase.openai.methods.Chatkit.deleteChatkitThread(clientConfig, threadId, options)
+    /** Delete a ChatKit thread along with its items and stored attachments. */
+    suspend fun deleteThread(
+        threadId: String,
+        options: RequestOptions? = null,
+    ): DeletedThreadResource {
+        return dev.octri.showcase.openai.methods.Chatkit.deleteChatkitThread(
+            clientConfig,
+            threadId,
+            options,
+        )
     }
 
-    /**
-     * List ChatKit threads with optional pagination and user filters.
-     */
+    /** List ChatKit threads with optional pagination and user filters. */
     suspend fun listThreads(
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadListResource {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreads(
             clientConfig,
@@ -164,20 +178,18 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             after,
             before,
             user,
-            options
+            options,
         )
     }
 
-    /**
-     * List ChatKit threads with optional pagination and user filters.
-     */
+    /** List ChatKit threads with optional pagination and user filters. */
     fun listThreadsPaginated(
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ThreadResource> {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadsPaginated(
             clientConfig,
@@ -186,20 +198,18 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             after,
             before,
             user,
-            options
+            options,
         )
     }
 
-    /**
-     * List ChatKit threads with optional pagination and user filters.
-     */
+    /** List ChatKit threads with optional pagination and user filters. */
     fun listThreadsPages(
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
         before: String? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ThreadListResource, ThreadResource>> {
         return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadsPages(
             clientConfig,
@@ -208,34 +218,40 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             after,
             before,
             user,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ChatkitNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ChatkitNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from
-         * using the issued client secret.
+         * Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents
+         * new requests from using the issued client secret.
          */
         suspend fun cancelSession(
             sessionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ChatSessionResource> {
             return dev.octri.showcase.openai.methods.Chatkit.cancelChatkitSessionWithRawResponse(
                 clientConfig,
                 sessionId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and `user`; optionally
-         * configure session expiration, request limits, or ChatKit features. The response includes an ephemeral client
-         * secret and the resolved session configuration.
+         * Creates a ChatKit session for the specified workflow and end user. Supply `workflow` and
+         * `user`; optionally configure session expiration, request limits, or ChatKit features. The
+         * response includes an ephemeral client secret and the resolved session configuration.
          *
          * Create a ChatKit session.
          */
@@ -245,7 +261,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             expiresAfter: ExpiresAfterParam? = null,
             rateLimits: RateLimitsParam? = null,
             chatkitConfiguration: ChatkitConfigurationParam? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ChatSessionResource> {
             return dev.octri.showcase.openai.methods.Chatkit.createChatkitSessionWithRawResponse(
                 clientConfig,
@@ -254,14 +270,15 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
                 expiresAfter,
                 rateLimits,
                 chatkitConfiguration,
-                options
+                options,
             )
         }
 
         /**
-         * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before` to navigate the
-         * result set, and `limit` and `order` to control page size and sort direction. The response includes cursor
-         * item IDs and a `has_more` flag for continuing pagination.
+         * Lists items belonging to a ChatKit thread in creation-time order. Use `after` or `before`
+         * to navigate the result set, and `limit` and `order` to control page size and sort
+         * direction. The response includes cursor item IDs and a `has_more` flag for continuing
+         * pagination.
          *
          * List items that belong to a ChatKit thread.
          */
@@ -271,7 +288,7 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
             order: OrderEnum? = null,
             after: String? = null,
             before: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ThreadItemListResource> {
             return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadItemsWithRawResponse(
                 clientConfig,
@@ -280,48 +297,47 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
                 order,
                 after,
                 before,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a ChatKit thread by its identifier, including its creation time, current status, title, and user.
-         * Use `thread_id` to select the thread you want to inspect.
+         * Retrieves a ChatKit thread by its identifier, including its creation time, current
+         * status, title, and user. Use `thread_id` to select the thread you want to inspect.
          *
          * Retrieve a ChatKit thread by its identifier.
          */
-        suspend fun retrieveThread(threadId: String, options: RequestOptions? = null): SdkResponse<ThreadResource> {
+        suspend fun retrieveThread(
+            threadId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ThreadResource> {
             return dev.octri.showcase.openai.methods.Chatkit.retrieveChatkitThreadWithRawResponse(
                 clientConfig,
                 threadId,
-                options
+                options,
             )
         }
 
-        /**
-         * Delete a ChatKit thread along with its items and stored attachments.
-         */
+        /** Delete a ChatKit thread along with its items and stored attachments. */
         suspend fun deleteThread(
             threadId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedThreadResource> {
             return dev.octri.showcase.openai.methods.Chatkit.deleteChatkitThreadWithRawResponse(
                 clientConfig,
                 threadId,
-                options
+                options,
             )
         }
 
-        /**
-         * List ChatKit threads with optional pagination and user filters.
-         */
+        /** List ChatKit threads with optional pagination and user filters. */
         suspend fun listThreads(
             limit: Long? = null,
             order: OrderEnum? = null,
             after: String? = null,
             before: String? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ThreadListResource> {
             return dev.octri.showcase.openai.methods.Chatkit.listChatkitThreadsWithRawResponse(
                 clientConfig,
@@ -330,9 +346,8 @@ class ChatkitNamespace(private val clientConfig: ClientConfig) {
                 after,
                 before,
                 user,
-                options
+                options,
             )
         }
-
     }
 }

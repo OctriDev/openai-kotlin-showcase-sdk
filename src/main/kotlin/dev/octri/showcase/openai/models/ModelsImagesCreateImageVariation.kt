@@ -12,53 +12,53 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Legacy request for the retired image variations endpoint.
- */
+/** Legacy request for the retired image variations endpoint. */
 data class CreateImageVariationRequest(
     /**
-     * The image to use as the basis for the variation(s). Must be a valid PNG file, less than 4MB, and square.
+     * The image to use as the basis for the variation(s). Must be a valid PNG file, less than 4MB,
+     * and square.
      */
     val image: ByteArray,
     /**
-     * The legacy model used by the retired image variations endpoint. This endpoint no longer accepts requests.
+     * The legacy model used by the retired image variations endpoint. This endpoint no longer
+     * accepts requests.
      */
     val model: String? = null,
-    /**
-     * The number of images to generate. Must be between 1 and 10.
-     */
+    /** The number of images to generate. Must be between 1 and 10. */
     val n: Long? = null,
     /**
-     * The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid
-     * for 60 minutes after the image has been generated.
+     * The format in which the generated images are returned. Must be one of `url` or `b64_json`.
+     * URLs are only valid for 60 minutes after the image has been generated.
      */
-    @JsonProperty("response_format") val responseFormat: CreateImageVariationRequestResponseFormatEnum? = null,
-    /**
-     * The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`.
-     */
+    @JsonProperty("response_format")
+    val responseFormat: CreateImageVariationRequestResponseFormatEnum? = null,
+    /** The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`. */
     val size: CreateImageVariationRequestSizeEnum? = null,
     /**
-     * A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse. Learn more.
+     * A unique identifier representing your end-user, which can help OpenAI to monitor and detect
+     * abuse. Learn more.
      */
     val user: String? = null,
-    /** The fields to send as null, such as `CreateImageVariationRequest::model`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateImageVariationRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateImageVariationRequest::model`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateImageVariationRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid for 60
- * minutes after the image has been generated.
+ * The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs
+ * are only valid for 60 minutes after the image has been generated.
  */
-class CreateImageVariationRequestResponseFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateImageVariationRequestResponseFormatEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateImageVariationRequestResponseFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,18 +67,18 @@ class CreateImageVariationRequestResponseFormatEnum private constructor(
         @JvmField val B64_JSON = CreateImageVariationRequestResponseFormatEnum("b64_json")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageVariationRequestResponseFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageVariationRequestResponseFormatEnum(value)
     }
 }
 
-/**
- * The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`.
- */
-class CreateImageVariationRequestSizeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateImageVariationRequestSizeEnum && value == other.value
+/** The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`. */
+class CreateImageVariationRequestSizeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateImageVariationRequestSizeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,6 +88,7 @@ class CreateImageVariationRequestSizeEnum private constructor(
         @JvmField val V1024X1024 = CreateImageVariationRequestSizeEnum("1024x1024")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateImageVariationRequestSizeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateImageVariationRequestSizeEnum(value)
     }
 }

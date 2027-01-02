@@ -6,11 +6,12 @@ package dev.octri.showcase.openai.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class DeleteContainerResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteContainerResponseObjectEnum && value == other.value
+class DeleteContainerResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteContainerResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -18,22 +19,26 @@ class DeleteContainerResponseObjectEnum private constructor(
         @JvmField val CONTAINER_DELETED = DeleteContainerResponseObjectEnum("container.deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteContainerResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteContainerResponseObjectEnum(value)
     }
 }
 
-class DeleteContainerFileResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteContainerFileResponseObjectEnum && value == other.value
+class DeleteContainerFileResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteContainerFileResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTAINER_FILE_DELETED = DeleteContainerFileResponseObjectEnum("container.file.deleted")
+        @JvmField
+        val CONTAINER_FILE_DELETED = DeleteContainerFileResponseObjectEnum("container.file.deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteContainerFileResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteContainerFileResponseObjectEnum(value)
     }
 }

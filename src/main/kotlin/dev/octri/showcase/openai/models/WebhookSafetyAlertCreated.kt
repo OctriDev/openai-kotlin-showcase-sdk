@@ -9,38 +9,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class WebhookSafetyAlertCreatedData(
-    /**
-     * The safety alert ID to pass to `GET /v1/safety/alerts/{id}`.
-     */
+    /** The safety alert ID to pass to `GET /v1/safety/alerts/{id}`. */
     val id: String
 ) : SdkResource()
 
-/**
- * Sent when an approved safety alert is available for an API project.
- */
+/** Sent when an approved safety alert is available for an API project. */
 data class WebhookSafetyAlertCreated(
-    /**
-     * The unique ID of the webhook event.
-     */
+    /** The unique ID of the webhook event. */
     val id: String,
-    /**
-     * Always `event`.
-     */
+    /** Always `event`. */
     @JsonProperty("object") val `object`: WebhookSafetyAlertCreatedObjectEnum,
-    /**
-     * The Unix timestamp in seconds when the event was created.
-     */
+    /** The Unix timestamp in seconds when the event was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Always `safety.alert.created`.
-     */
+    /** Always `safety.alert.created`. */
     val type: WebhookSafetyAlertCreatedTypeEnum,
-    val data: WebhookSafetyAlertCreatedData
+    val data: WebhookSafetyAlertCreatedData,
 ) : SdkResource()
 
-/**
- * Always `event`.
- */
+/** Always `event`. */
 enum class WebhookSafetyAlertCreatedObjectEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -49,14 +35,13 @@ enum class WebhookSafetyAlertCreatedObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Always `safety.alert.created`.
- */
+/** Always `safety.alert.created`. */
 enum class WebhookSafetyAlertCreatedTypeEnum(@JsonValue val value: String) {
     SAFETY_ALERT_CREATED("safety.alert.created");
 
@@ -65,7 +50,8 @@ enum class WebhookSafetyAlertCreatedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

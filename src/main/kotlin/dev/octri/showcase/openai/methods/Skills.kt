@@ -24,8 +24,9 @@ import kotlinx.coroutines.flow.Flow
 object Skills {
 
     /**
-     * Creates a skill by uploading its files as a directory or a single ZIP archive. Include `files` as a multipart
-     * upload or in the JSON request body; directory uploads can contain up to 500 files.
+     * Creates a skill by uploading its files as a directory or a single ZIP archive. Include
+     * `files` as a multipart upload or in the JSON request body; directory uploads can contain up
+     * to 500 files.
      *
      * Create a new skill.
      *
@@ -35,17 +36,20 @@ object Skills {
         clientConfig: ClientConfig,
         files: List<ByteArray>,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillResource {
         return createSkillWithRawResponse(clientConfig, files, contentType, options).data
     }
 
-    /** [createSkill], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSkill], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createSkillWithRawResponse(
         clientConfig: ClientConfig,
         files: List<ByteArray>,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillResource> {
         Validation.validateItems("files", files, Validation.LengthOpts(max = 500))
 
@@ -55,27 +59,30 @@ object Skills {
                 "/skills",
                 config = clientConfig,
                 body = SdkClient.bodyMap("files" to files),
-                contentType = contentType ?: if (files.isNotEmpty()) "multipart/form-data" else "application/json",
+                contentType =
+                    contentType
+                        ?: if (files.isNotEmpty()) "multipart/form-data" else "application/json",
                 operationId = "createSkill",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-     * `limit` and `order` to control the results.
+     * Lists skills available to the current project. Use `after` to continue from a skill in a
+     * previous page and `limit` and `order` to control the results.
      *
      * List all skills for the current project.
      *
      * @param limit Number of items to retrieve
-     * @param order Sort order of results by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
+     * @param order Sort order of results by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
      * @param after Identifier for the last item from the previous pagination request
      */
     suspend fun listSkills(
@@ -83,18 +90,21 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillListResource {
         return listSkillsWithRawResponse(clientConfig, limit, order, after, options).data
     }
 
-    /** [listSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSkills], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listSkillsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -105,27 +115,29 @@ object Skills {
                 "GET",
                 "/skills",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listSkills",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Lists skills available to the current project. Use `after` to continue from a skill in a previous page and
-     * `limit` and `order` to control the results.
+     * Lists skills available to the current project. Use `after` to continue from a skill in a
+     * previous page and `limit` and `order` to control the results.
      *
      * List all skills for the current project.
      *
      * @param limit Number of items to retrieve
-     * @param order Sort order of results by timestamp. Use `asc` for ascending order
-     *   or `desc` for descending order.
+     * @param order Sort order of results by timestamp. Use `asc` for ascending order or `desc` for
+     *   descending order.
      * @param after Identifier for the last item from the previous pagination request
      */
     fun listSkillsPaginated(
@@ -133,9 +145,8 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SkillResource> =
-        sdkItems(listSkillsPages(clientConfig, limit, order, after, options))
+        options: RequestOptions? = null,
+    ): Flow<SkillResource> = sdkItems(listSkillsPages(clientConfig, limit, order, after, options))
 
     /** The pages of [listSkillsPaginated], each with the answer it came in. */
     fun listSkillsPages(
@@ -143,17 +154,19 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SkillListResource, SkillResource>> = sdkPages(after) { position ->
-        val answer = listSkills(clientConfig, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SkillListResource, SkillResource>> =
+        sdkPages(after) { position ->
+            val answer = listSkills(clientConfig, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from the project.
+     * Deletes a skill using its identifier. Use `skill_id` to specify the skill to remove from the
+     * project.
      *
      * Delete a skill by its ID.
      *
@@ -162,16 +175,19 @@ object Skills {
     suspend fun deleteSkill(
         clientConfig: ClientConfig,
         skillId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSkillResource {
         return deleteSkillWithRawResponse(clientConfig, skillId, options).data
     }
 
-    /** [deleteSkill], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSkill], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteSkillWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedSkillResource> {
         return SdkClient.request<DeletedSkillResource>(
             SdkClient.RequestSpec(
@@ -180,27 +196,36 @@ object Skills {
                 config = clientConfig,
                 operationId = "deleteSkill",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you want to inspect.
+     * Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you
+     * want to inspect.
      *
      * Get a skill by its ID.
      *
      * @param skillId The identifier of the skill to retrieve.
      */
-    suspend fun getSkill(clientConfig: ClientConfig, skillId: String, options: RequestOptions? = null): SkillResource {
+    suspend fun getSkill(
+        clientConfig: ClientConfig,
+        skillId: String,
+        options: RequestOptions? = null,
+    ): SkillResource {
         return getSkillWithRawResponse(clientConfig, skillId, options).data
     }
 
-    /** [getSkill], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSkill], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSkillWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillResource> {
         return SdkClient.request<SkillResource>(
             SdkClient.RequestSpec(
@@ -209,14 +234,15 @@ object Skills {
                 config = clientConfig,
                 operationId = "getSkill",
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Updates the default version pointer for a skill. Provide `default_version` to select the version that should be
-     * used as the skill's default.
+     * Updates the default version pointer for a skill. Provide `default_version` to select the
+     * version that should be used as the skill's default.
      *
      * Update the default version pointer for a skill.
      *
@@ -227,19 +253,26 @@ object Skills {
         clientConfig: ClientConfig,
         skillId: String,
         defaultVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillResource {
-        return updateSkillDefaultVersionWithRawResponse(clientConfig, skillId, defaultVersion, options).data
+        return updateSkillDefaultVersionWithRawResponse(
+                clientConfig,
+                skillId,
+                defaultVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateSkillDefaultVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateSkillDefaultVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateSkillDefaultVersionWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         defaultVersion: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillResource> {
         return SdkClient.request<SkillResource>(
             SdkClient.RequestSpec(
@@ -249,17 +282,19 @@ object Skills {
                 body = SdkClient.bodyMap("default_version" to defaultVersion),
                 operationId = "updateSkillDefaultVersion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you want to retrieve.
+     * Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose files you want
+     * to retrieve.
      *
      * Download a skill zip bundle by its ID.
      *
@@ -268,16 +303,19 @@ object Skills {
     suspend fun getSkillContent(
         clientConfig: ClientConfig,
         skillId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return getSkillContentWithRawResponse(clientConfig, skillId, options).data
     }
 
-    /** [getSkillContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSkillContent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSkillContentWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -287,14 +325,16 @@ object Skills {
                 operationId = "getSkillContent",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java)
+                errors =
+                    mapOf("404" to ErrorResponse::class.java, "429" to ErrorResponse::class.java),
             )
         )
     }
 
     /**
-     * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP archive. Include
-     * `files` and optionally set `default` to make the new version the skill's default.
+     * Creates a new immutable version of a skill by uploading its files as a directory or a ZIP
+     * archive. Include `files` and optionally set `default` to make the new version the skill's
+     * default.
      *
      * Create a new immutable skill version.
      *
@@ -308,19 +348,30 @@ object Skills {
         files: List<ByteArray>,
         default: Boolean? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillVersionResource {
-        return createSkillVersionWithRawResponse(clientConfig, skillId, files, default, contentType, options).data
+        return createSkillVersionWithRawResponse(
+                clientConfig,
+                skillId,
+                files,
+                default,
+                contentType,
+                options,
+            )
+            .data
     }
 
-    /** [createSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSkillVersionWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         files: List<ByteArray>,
         default: Boolean? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillVersionResource> {
         Validation.validateItems("files", files, Validation.LengthOpts(max = 500))
 
@@ -329,23 +380,27 @@ object Skills {
                 "POST",
                 "/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions",
                 config = clientConfig,
-                body = SdkClient.bodyMap("files" to files, "default" to SdkClient.omitIfNull(default)),
-                contentType = contentType ?: if (files.isNotEmpty()) "multipart/form-data" else "application/json",
+                body =
+                    SdkClient.bodyMap("files" to files, "default" to SdkClient.omitIfNull(default)),
+                contentType =
+                    contentType
+                        ?: if (files.isNotEmpty()) "multipart/form-data" else "application/json",
                 operationId = "createSkillVersion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java,
-                    "500" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                        "500" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use `limit`
-     * and `order` to control the results.
+     * Lists versions created for a skill. Use `after` to continue from a version in a previous
+     * page, and use `limit` and `order` to control the results.
      *
      * List skill versions for a skill.
      *
@@ -360,19 +415,23 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillVersionListResource {
-        return listSkillVersionsWithRawResponse(clientConfig, skillId, limit, order, after, options).data
+        return listSkillVersionsWithRawResponse(clientConfig, skillId, limit, order, after, options)
+            .data
     }
 
-    /** [listSkillVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSkillVersions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listSkillVersionsWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillVersionListResource> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 0.0, max = 100.0))
@@ -383,25 +442,27 @@ object Skills {
                 "GET",
                 "/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "order" to SdkClient.queryValue(order),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "order" to SdkClient.queryValue(order),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "listSkillVersions",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists versions created for a skill. Use `after` to continue from a version in a previous page, and use `limit`
-     * and `order` to control the results.
+     * Lists versions created for a skill. Use `after` to continue from a version in a previous
+     * page, and use `limit` and `order` to control the results.
      *
      * List skill versions for a skill.
      *
@@ -416,7 +477,7 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SkillVersionResource> =
         sdkItems(listSkillVersionsPages(clientConfig, skillId, limit, order, after, options))
 
@@ -427,18 +488,19 @@ object Skills {
         limit: Long? = null,
         order: OrderEnum? = null,
         after: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SkillVersionListResource, SkillVersionResource>> = sdkPages(after) { position ->
-        val answer = listSkillVersions(clientConfig, skillId, limit, order, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SkillVersionListResource, SkillVersionResource>> =
+        sdkPages(after) { position ->
+            val answer = listSkillVersions(clientConfig, skillId, limit, order, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.lastId?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific version of a skill, including its name, description, and creation time. Use `skill_id` and
-     * `version` to select the skill version to inspect.
+     * Retrieves a specific version of a skill, including its name, description, and creation time.
+     * Use `skill_id` and `version` to select the skill version to inspect.
      *
      * Get a specific skill version.
      *
@@ -449,17 +511,20 @@ object Skills {
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SkillVersionResource {
         return getSkillVersionWithRawResponse(clientConfig, skillId, version, options).data
     }
 
-    /** [getSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getSkillVersionWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SkillVersionResource> {
         return SdkClient.request<SkillVersionResource>(
             SdkClient.RequestSpec(
@@ -469,18 +534,19 @@ object Skills {
                 config = clientConfig,
                 operationId = "getSkillVersion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a specific version of a skill. Use `skill_id` and `version` to select the version; the default version
-     * cannot be deleted while other versions remain.
+     * Deletes a specific version of a skill. Use `skill_id` and `version` to select the version;
+     * the default version cannot be deleted while other versions remain.
      *
      * Delete a skill version.
      *
@@ -491,17 +557,20 @@ object Skills {
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedSkillVersionResource {
         return deleteSkillVersionWithRawResponse(clientConfig, skillId, version, options).data
     }
 
-    /** [deleteSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSkillVersion], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteSkillVersionWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedSkillVersionResource> {
         return SdkClient.request<DeletedSkillVersionResource>(
             SdkClient.RequestSpec(
@@ -511,18 +580,19 @@ object Skills {
                 config = clientConfig,
                 operationId = "deleteSkillVersion",
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to select the bundle; the
-     * response provides the version content as a downloadable archive.
+     * Downloads the ZIP bundle for a specific skill version. Use `skill_id` and `version` to select
+     * the bundle; the response provides the version content as a downloadable archive.
      *
      * Download a skill version zip bundle.
      *
@@ -533,17 +603,20 @@ object Skills {
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return getSkillVersionContentWithRawResponse(clientConfig, skillId, version, options).data
     }
 
-    /** [getSkillVersionContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSkillVersionContent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getSkillVersionContentWithRawResponse(
         clientConfig: ClientConfig,
         skillId: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -554,13 +627,13 @@ object Skills {
                 operationId = "getSkillVersionContent",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf(
-                    "400" to ErrorResponse::class.java,
-                    "404" to ErrorResponse::class.java,
-                    "429" to ErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ErrorResponse::class.java,
+                        "404" to ErrorResponse::class.java,
+                        "429" to ErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

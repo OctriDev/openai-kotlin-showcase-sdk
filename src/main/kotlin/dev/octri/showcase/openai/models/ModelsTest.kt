@@ -9,42 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.openai.SdkResource
 
 data class OrganizationTestEndpointBody(
-    /**
-     * The event type to send as a sample delivery.
-     */
+    /** The event type to send as a sample delivery. */
     @JsonProperty("event_type") val eventType: String
 ) : SdkResource()
 
-/**
- * The destination response for an organization webhook test delivery.
- */
+/** The destination response for an organization webhook test delivery. */
 data class OrganizationWebhookEndpointTestResultResource(
-    /**
-     * The object type, which is always webhook_endpoint.test.
-     */
+    /** The object type, which is always webhook_endpoint.test. */
     @JsonProperty("object") val `object`: OrganizationWebhookEndpointTestResultResourceObjectEnum,
-    /**
-     * The ID of the webhook endpoint that received the test.
-     */
+    /** The ID of the webhook endpoint that received the test. */
     @JsonProperty("webhook_endpoint_id") val webhookEndpointId: String,
-    /**
-     * The event type sent in the test.
-     */
+    /** The event type sent in the test. */
     @JsonProperty("event_type") val eventType: String,
-    /**
-     * The HTTP status code returned by the endpoint.
-     */
+    /** The HTTP status code returned by the endpoint. */
     @JsonProperty("status_code") val statusCode: Long,
     /**
-     * Whether the test request completed. Always true for returned results; use status_code to determine the endpoint
-     * response.
+     * Whether the test request completed. Always true for returned results; use status_code to
+     * determine the endpoint response.
      */
-    val success: Boolean
+    val success: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.test.
- */
+/** The object type, which is always webhook_endpoint.test. */
 enum class OrganizationWebhookEndpointTestResultResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT_TEST("webhook_endpoint.test");
 
@@ -53,23 +39,23 @@ enum class OrganizationWebhookEndpointTestResultResourceObjectEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class PublicTestEndpointBody(
-    /**
-     * The event type to send as a sample delivery.
-     */
+    /** The event type to send as a sample delivery. */
     @JsonProperty("event_type") val eventType: ProjectEventTypeEnum
 ) : SdkResource()
 
-class ProjectEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectEventTypeEnum && value == other.value
+class ProjectEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,50 +81,44 @@ class ProjectEventTypeEnum private constructor(
         @JvmField val VIDEO_FAILED = ProjectEventTypeEnum("video.failed")
         @JvmField val AGENT_ENVIRONMENT_READY = ProjectEventTypeEnum("agent.environment.ready")
         @JvmField val AGENT_ENVIRONMENT_FAILED = ProjectEventTypeEnum("agent.environment.failed")
-        @JvmField val AGENT_ENVIRONMENT_SUSPENDED = ProjectEventTypeEnum("agent.environment.suspended")
+        @JvmField
+        val AGENT_ENVIRONMENT_SUSPENDED = ProjectEventTypeEnum("agent.environment.suspended")
         @JvmField val AGENT_ENVIRONMENT_EXPIRED = ProjectEventTypeEnum("agent.environment.expired")
         @JvmField val AGENT_FLEET_FINISHED = ProjectEventTypeEnum("agent.fleet.finished")
         @JvmField val AGENT_SESSION_CREATED = ProjectEventTypeEnum("agent.session.created")
-        @JvmField val AGENT_SESSION_ACTION_REQUIRED = ProjectEventTypeEnum("agent.session.action_required")
         @JvmField
-        val AGENT_SESSION_ASYNC_ACTION_REQUESTED = ProjectEventTypeEnum("agent.session.async_action_requested")
+        val AGENT_SESSION_ACTION_REQUIRED = ProjectEventTypeEnum("agent.session.action_required")
+        @JvmField
+        val AGENT_SESSION_ASYNC_ACTION_REQUESTED =
+            ProjectEventTypeEnum("agent.session.async_action_requested")
         @JvmField val AGENT_SESSION_IN_PROGRESS = ProjectEventTypeEnum("agent.session.in_progress")
         @JvmField val AGENT_SESSION_IDLE = ProjectEventTypeEnum("agent.session.idle")
         @JvmField val AGENT_SESSION_FAILED = ProjectEventTypeEnum("agent.session.failed")
         @JvmField val SAFETY_ALERT_CREATED = ProjectEventTypeEnum("safety.alert.created")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectEventTypeEnum(value)
     }
 }
 
 data class WebhookEndpointTestResultResource(
-    /**
-     * The object type, which is always webhook_endpoint.test.
-     */
+    /** The object type, which is always webhook_endpoint.test. */
     @JsonProperty("object") val `object`: WebhookEndpointTestResultResourceObjectEnum,
-    /**
-     * The ID of the webhook endpoint that received the test.
-     */
+    /** The ID of the webhook endpoint that received the test. */
     @JsonProperty("webhook_endpoint_id") val webhookEndpointId: String,
-    /**
-     * The event type sent in the test.
-     */
+    /** The event type sent in the test. */
     @JsonProperty("event_type") val eventType: String,
-    /**
-     * The HTTP status code returned by the endpoint.
-     */
+    /** The HTTP status code returned by the endpoint. */
     @JsonProperty("status_code") val statusCode: Long,
     /**
-     * Whether the test request completed. Always true for returned results; use status_code to determine the endpoint
-     * response.
+     * Whether the test request completed. Always true for returned results; use status_code to
+     * determine the endpoint response.
      */
-    val success: Boolean
+    val success: Boolean,
 ) : SdkResource()
 
-/**
- * The object type, which is always webhook_endpoint.test.
- */
+/** The object type, which is always webhook_endpoint.test. */
 enum class WebhookEndpointTestResultResourceObjectEnum(@JsonValue val value: String) {
     WEBHOOK_ENDPOINT_TEST("webhook_endpoint.test");
 
@@ -147,7 +127,8 @@ enum class WebhookEndpointTestResultResourceObjectEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

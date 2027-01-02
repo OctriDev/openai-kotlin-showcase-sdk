@@ -11,15 +11,13 @@ import dev.octri.showcase.openai.SdkResource
 
 data class TypedOrganizationResource(
     @JsonProperty("object") val `object`: TypedOrganizationResourceObjectEnum,
-    /**
-     * The public organization ID.
-     */
+    /** The public organization ID. */
     val id: String,
     @JsonProperty("created_at") val createdAt: Long,
     @get:JsonInclude val title: String?,
     @get:JsonInclude val name: String?,
     @get:JsonInclude val description: String?,
-    val personal: Boolean
+    val personal: Boolean,
 ) : SdkResource()
 
 enum class TypedOrganizationResourceObjectEnum(@JsonValue val value: String) {
@@ -30,18 +28,15 @@ enum class TypedOrganizationResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class UpdateOrganizationProfileBody(
-    /**
-     * Organization display name, with at least one non-whitespace character.
-     */
+    /** Organization display name, with at least one non-whitespace character. */
     val title: String? = null,
-    /**
-     * Organization description. Send an empty string to clear it.
-     */
-    val description: String? = null
+    /** Organization description. Send an empty string to clear it. */
+    val description: String? = null,
 ) : SdkResource()

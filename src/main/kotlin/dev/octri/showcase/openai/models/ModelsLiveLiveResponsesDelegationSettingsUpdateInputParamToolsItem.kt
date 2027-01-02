@@ -16,7 +16,7 @@ import dev.octri.showcase.openai.SdkResource
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolsItem.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsUpdateInputParamToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolInputParam::class, name = "function"),
@@ -29,32 +29,38 @@ import dev.octri.showcase.openai.SdkResource
     JsonSubTypes.Type(value = LiveCustomToolInputParam::class, name = "custom"),
     JsonSubTypes.Type(value = LiveNamespaceToolInputParam::class, name = "namespace"),
     JsonSubTypes.Type(value = LiveToolSearchToolInputParam::class, name = "tool_search"),
-    JsonSubTypes.Type(value = LiveProgrammaticToolInputParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveProgrammaticToolInputParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveComputerToolInputParam::class, name = "computer"),
-    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch"),
 )
 sealed interface LiveResponsesDelegationSettingsUpdateInputParamToolsItem {
     /**
-     * A [LiveResponsesDelegationSettingsUpdateInputParamToolsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveResponsesDelegationSettingsUpdateInputParamToolsItem] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsUpdateInputParamToolsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsUpdateInputParamToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveToolSearchToolInputParam(
-    val type: LiveToolSearchToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveToolSearchToolInputParam(val type: LiveToolSearchToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveToolSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH("tool_search");
@@ -64,29 +70,26 @@ enum class LiveToolSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A web search tool available to the Live session’s Responses backend.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A web search tool available to the Live session’s Responses backend. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveWebSearchToolInputParam(
-    /**
-     * The tool type. Always `web_search`.
-     */
+    /** The tool type. Always `web_search`. */
     val type: LiveWebSearchToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
-/**
- * The tool type. Always `web_search`.
- */
+/** The tool type. Always `web_search`. */
 enum class LiveWebSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -95,7 +98,8 @@ enum class LiveWebSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

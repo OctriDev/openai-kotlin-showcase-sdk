@@ -15,46 +15,41 @@ import kotlin.reflect.KProperty1
 data class UpdateProjectApiKeyBody(
     @JsonProperty("spend_limit") val spendLimit: UpdateProjectKeySpendLimitParams? = null,
     /**
-     * Number of seconds from this request until the API key expires. Must comply with the organization and project
-     * expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to
-     * keep the current expiration.
+     * Number of seconds from this request until the API key expires. Must comply with the
+     * organization and project expiry policies. Expired keys cannot be updated. Retrying resets the
+     * expiry relative to the new request. Omit to keep the current expiration.
      */
     @JsonProperty("expires_in_seconds") val expiresInSeconds: Long? = null,
     /**
-     * Replace the API key scope restrictions. Omit to leave scopes unchanged. An empty array removes key restrictions
-     * (All permissions), subject to the owner's effective permissions. Use \["api.all.read"\] for read-only access.
-     * Scopes do not change the owner's roles or grant administrative permissions.
+     * Replace the API key scope restrictions. Omit to leave scopes unchanged. An empty array
+     * removes key restrictions (All permissions), subject to the owner's effective permissions. Use
+     * \["api.all.read"\] for read-only access. Scopes do not change the owner's roles or grant
+     * administrative permissions.
      */
     val scopes: List<String>? = null,
-    /** The fields to send as null, such as `UpdateProjectApiKeyBody::spendLimit`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateProjectApiKeyBody, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UpdateProjectApiKeyBody::spendLimit`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateProjectApiKeyBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The monthly hard spend limit for this API key. Set to `null` to remove the limit.
- */
+/** The monthly hard spend limit for this API key. Set to `null` to remove the limit. */
 data class UpdateProjectKeySpendLimitParams(
-    /**
-     * The monthly hard spend limit amount, in USD cents.
-     */
+    /** The monthly hard spend limit amount, in USD cents. */
     @JsonProperty("threshold_amount") val thresholdAmount: Long,
-    /**
-     * The currency for the threshold amount. Currently, only `USD` is supported.
-     */
+    /** The currency for the threshold amount. Currently, only `USD` is supported. */
     val currency: UpdateProjectKeySpendLimitParamsCurrencyEnum,
     /**
-     * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+     * The time interval for evaluating spend against the threshold. Currently, only `month` is
+     * supported.
      */
-    val interval: UpdateProjectKeySpendLimitParamsIntervalEnum
+    val interval: UpdateProjectKeySpendLimitParamsIntervalEnum,
 ) : SdkResource()
 
-/**
- * The currency for the threshold amount. Currently, only `USD` is supported.
- */
+/** The currency for the threshold amount. Currently, only `USD` is supported. */
 enum class UpdateProjectKeySpendLimitParamsCurrencyEnum(@JsonValue val value: String) {
     USD("USD");
 
@@ -63,13 +58,15 @@ enum class UpdateProjectKeySpendLimitParamsCurrencyEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+ * The time interval for evaluating spend against the threshold. Currently, only `month` is
+ * supported.
  */
 enum class UpdateProjectKeySpendLimitParamsIntervalEnum(@JsonValue val value: String) {
     MONTH("month");
@@ -79,7 +76,8 @@ enum class UpdateProjectKeySpendLimitParamsIntervalEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -22,173 +22,141 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Parameters for creating an execution environment before its sessions.
- */
+/** Parameters for creating an execution environment before its sessions. */
 data class CreateAgentEnvironmentParams(
-    /**
-     * The required hosting type and its configuration.
-     */
+    /** The required hosting type and its configuration. */
     val environment: CreateEnvironmentParam,
-    /**
-     * The IDs of up to 10 vaults made available to an OpenAI-hosted environment.
-     */
+    /** The IDs of up to 10 vaults made available to an OpenAI-hosted environment. */
     @JsonProperty("vault_ids") val vaultIds: List<String>? = null,
-    /** The fields to send as null, such as `CreateAgentEnvironmentParams::vaultIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateAgentEnvironmentParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateAgentEnvironmentParams::vaultIds`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateAgentEnvironmentParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Parameters for creating a reusable agent.
- */
+/** Parameters for creating a reusable agent. */
 data class CreateAgentParams(
-    /**
-     * The model to use for the agent. The requested model name is preserved.
-     */
+    /** The model to use for the agent. The requested model name is preserved. */
     val model: String,
     /**
-     * The default environment for new sessions. Omit it to choose an environment at session creation.
+     * The default environment for new sessions. Omit it to choose an environment at session
+     * creation.
      */
     @JsonProperty("default_environment") val defaultEnvironment: AgentEnvironmentParam? = null,
-    /**
-     * Experimental agent settings. All experimental features default to disabled.
-     */
+    /** Experimental agent settings. All experimental features default to disabled. */
     val experimental: ExperimentalConfigParam? = null,
     /**
-     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to
-     * an empty map.
+     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission
+     * or null defaults to an empty map.
      */
     val metadata: Map<String, String>? = null,
-    /**
-     * A human-readable name for the agent. Omission or null leaves the agent unnamed.
-     */
+    /** A human-readable name for the agent. Omission or null leaves the agent unnamed. */
     val name: String? = null,
-    /**
-     * Configuration for model reasoning. Omission uses the model's default effort.
-     */
+    /** Configuration for model reasoning. Omission uses the model's default effort. */
     val reasoning: ReasoningParam? = null,
-    /**
-     * Configuration for generated text. Defaults to the `text` format and medium verbosity.
-     */
+    /** Configuration for generated text. Defaults to the `text` format and medium verbosity. */
     val text: TextParam? = null,
-    /**
-     * The service tier used for model requests. Defaults to `auto`.
-     */
+    /** The service tier used for model requests. Defaults to `auto`. */
     @JsonProperty("service_tier") val serviceTier: ServiceTierParam? = null,
     /**
-     * Additional instructions appended to the agent's default base instructions. Omit or set to null to add no custom
-     * instructions.
+     * Additional instructions appended to the agent's default base instructions. Omit or set to
+     * null to add no custom instructions.
      */
     val instructions: String? = null,
     /**
-     * Tools available to the agent. Defaults to an empty list. The tool list must fit within 3 MiB (3,145,728 bytes) of
-     * compact UTF-8 JSON.
+     * Tools available to the agent. Defaults to an empty list. The tool list must fit within 3 MiB
+     * (3,145,728 bytes) of compact UTF-8 JSON.
      */
     val tools: List<PersistedAgentToolConfigParam>? = null,
     /**
-     * Configuration for creating and coordinating subagents. Subagent tools are disabled by default.
+     * Configuration for creating and coordinating subagents. Subagent tools are disabled by
+     * default.
      */
     @JsonProperty("multi_agent") val multiAgent: MultiAgentConfigCurrentParam? = null,
-    /**
-     * Context compaction settings.
-     */
+    /** Context compaction settings. */
     val compaction: CompactionParam? = null,
-    /** The fields to send as null, such as `CreateAgentParams::defaultEnvironment`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateAgentParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateAgentParams::defaultEnvironment`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateAgentParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Parameters for creating a Managed Agents session.
- */
+/** Parameters for creating a Managed Agents session. */
 data class CreateAgentSessionParams(
     /**
-     * An execution environment or template for this session. Omit to use the agent's default environment. When
-     * overriding that default inline with the same type, omitted or null fields keep their saved values. Each supplied
-     * value replaces the whole field. Supply at most one of `environment` and `agent.default_environment`.
+     * An execution environment or template for this session. Omit to use the agent's default
+     * environment. When overriding that default inline with the same type, omitted or null fields
+     * keep their saved values. Each supplied value replaces the whole field. Supply at most one of
+     * `environment` and `agent.default_environment`.
      */
     val environment: EnvironmentParam? = null,
     /**
-     * Initial events may contain a set_outcome command, a message, or both in that order. Supply a message in either
-     * input or events, never both.
+     * Initial events may contain a set_outcome command, a message, or both in that order. Supply a
+     * message in either input or events, never both.
      */
     val events: List<SessionInputParam>? = null,
     /**
-     * Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even
-     * null is rejected.
+     * Inactivity timeout. Send null to disable expiration. If session expiration is unavailable,
+     * omit this field. Even null is rejected.
      */
     @JsonProperty("expires_after") val expiresAfter: SessionExpirationParam? = null,
-    /**
-     * Action review mode. Omit to use none.
-     */
+    /** Action review mode. Omit to use none. */
     val review: SessionReviewParam? = null,
-    /**
-     * Optional spending limit in USD cents. Omission or null creates an unlimited session.
-     */
+    /** Optional spending limit in USD cents. Omission or null creates an unlimited session. */
     @JsonProperty("spend_control") val spendControl: SessionBudgetControlParams? = null,
     /**
-     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to
-     * an empty map.
+     * Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission
+     * or null defaults to an empty map.
      */
     val metadata: Map<String, String>? = null,
     /**
-     * Pass an inline agent with a model, overrides alongside `agent_id`, or an edited agent returned by GET. Changes
-     * apply only to this session.
+     * Pass an inline agent with a model, overrides alongside `agent_id`, or an edited agent
+     * returned by GET. Changes apply only to this session.
      */
     val agent: BetaSessionAgentParam? = null,
     /**
-     * The ID of an agent saved in your project or published by OpenAI. Omit `agent` to use its settings unchanged.
+     * The ID of an agent saved in your project or published by OpenAI. Omit `agent` to use its
+     * settings unchanged.
      */
     @JsonProperty("agent_id") val agentId: String? = null,
-    /**
-     * The IDs of vaults made available to the session.
-     */
+    /** The IDs of vaults made available to the session. */
     @JsonProperty("vault_ids") val vaultIds: List<String>? = null,
     /**
-     * Initial input to submit when the session is created. A string is shorthand for a single user message. Required
-     * when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`;
-     * optional for self-hosted and non-streaming execution environments.
+     * Initial input to submit when the session is created. A string is shorthand for a single user
+     * message. Required when `environment.type` is `none`, or when `stream` is `true` for an
+     * environment that is not `self_hosted`; optional for self-hosted and non-streaming execution
+     * environments.
      */
     val input: CreateSessionInputParam? = null,
-    /**
-     * Cyber access program for all turns in this session. Omit to use the model default.
-     */
+    /** Cyber access program for all turns in this session. Omit to use the model default. */
     @JsonProperty("access_programs") val accessPrograms: AccessProgramsParam2? = null,
-    /**
-     * Default prompt cache lifetime for turns in this session. Omit to use the model default.
-     */
+    /** Default prompt cache lifetime for turns in this session. Omit to use the model default. */
     @JsonProperty("prompt_cache_options") val promptCacheOptions: PromptCacheOptionsParam2? = null,
-    /**
-     * Whether to stream session events as server-sent events. Defaults to `false`.
-     */
+    /** Whether to stream session events as server-sent events. Defaults to `false`. */
     val stream: Boolean? = null,
-    /**
-     * Options for the event stream. Only allowed when `stream` is `true`.
-     */
+    /** Options for the event stream. Only allowed when `stream` is `true`. */
     @JsonProperty("stream_options") val streamOptions: SessionStreamOptionsParam? = null,
-    /** The fields to send as null, such as `CreateAgentSessionParams::events`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateAgentSessionParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateAgentSessionParams::events`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateAgentSessionParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Review applied to eligible actions in a session.
- */
-class SessionReviewParam private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Review applied to eligible actions in a session. */
+class SessionReviewParam private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SessionReviewParam && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -197,58 +165,50 @@ class SessionReviewParam private constructor(
         @JvmField val AUTO_REVIEW = SessionReviewParam("auto_review")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionReviewParam(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionReviewParam(value)
     }
 }
 
-/**
- * Creates an automation without invoking it immediately.
- */
+/** Creates an automation without invoking it immediately. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateAutomationParams.Unknown::class
+    defaultImpl = CreateAutomationParams.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateAutomationParamsPeriodic::class, name = "periodic"),
-    JsonSubTypes.Type(value = CreateAutomationParamsOnce::class, name = "once")
+    JsonSubTypes.Type(value = CreateAutomationParamsOnce::class, name = "once"),
 )
 sealed interface CreateAutomationParams {
     /** A [CreateAutomationParams] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateAutomationParams {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateAutomationParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateAutomationParamsOnce(
-    /**
-     * The type of the object. Always `once`.
-     */
+    /** The type of the object. Always `once`. */
     val type: CreateAutomationParamsOnceTypeEnum,
-    /**
-     * A human-readable name for the automation.
-     */
+    /** A human-readable name for the automation. */
     val name: String,
-    /**
-     * The session an automation invocation targets.
-     */
+    /** The session an automation invocation targets. */
     val target: AutomationTargetParam,
-    /**
-     * A future Unix timestamp in seconds.
-     */
+    /** A future Unix timestamp in seconds. */
     @JsonProperty("run_at") val runAt: Long,
-    val metadata: Map<String, String>? = null
+    val metadata: Map<String, String>? = null,
 ) : SdkResource(), CreateAutomationParams
 
-/**
- * The type of the object. Always `once`.
- */
+/** The type of the object. Always `once`. */
 enum class CreateAutomationParamsOnceTypeEnum(@JsonValue val value: String) {
     ONCE("once");
 
@@ -257,39 +217,29 @@ enum class CreateAutomationParamsOnceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateAutomationParamsPeriodic(
-    /**
-     * The type of the object. Always `periodic`.
-     */
+    /** The type of the object. Always `periodic`. */
     val type: CreateAutomationParamsPeriodicTypeEnum,
-    /**
-     * A human-readable name for the automation.
-     */
+    /** A human-readable name for the automation. */
     val name: String,
-    /**
-     * The session an automation invocation targets.
-     */
+    /** The session an automation invocation targets. */
     val target: AutomationTargetParam,
-    /**
-     * A standard five-field cron expression defining scheduled occurrences.
-     */
+    /** A standard five-field cron expression defining scheduled occurrences. */
     val expression: String,
-    /**
-     * The IANA timezone used to interpret the cron expression.
-     */
+    /** The IANA timezone used to interpret the cron expression. */
     val timezone: String,
-    val metadata: Map<String, String>? = null
+    val metadata: Map<String, String>? = null,
 ) : SdkResource(), CreateAutomationParams
 
-/**
- * The type of the object. Always `periodic`.
- */
+/** The type of the object. Always `periodic`. */
 enum class CreateAutomationParamsPeriodicTypeEnum(@JsonValue val value: String) {
     PERIODIC("periodic");
 
@@ -298,98 +248,81 @@ enum class CreateAutomationParamsPeriodicTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration for a new prewarmed OpenAI-hosted environment.
- */
+/** Configuration for a new prewarmed OpenAI-hosted environment. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEnvironmentParam.Unknown::class
+    defaultImpl = CreateEnvironmentParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateEnvironmentParamOpenaiHosted::class, name = "openai_hosted")
 )
 sealed interface CreateEnvironmentParam {
     /** A [CreateEnvironmentParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEnvironmentParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEnvironmentParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Provision an OpenAI-hosted environment from inline configuration or a template.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Provision an OpenAI-hosted environment from inline configuration or a template. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEnvironmentParamOpenaiHosted(
-    /**
-     * The type of the object. Always `openai_hosted`.
-     */
+    /** The type of the object. Always `openai_hosted`. */
     val type: CreateEnvironmentParamOpenaiHostedTypeEnum,
-    /**
-     * Packages to install in the environment. Defaults to empty package lists.
-     */
+    /** Packages to install in the environment. Defaults to empty package lists. */
     val packages: EnvironmentPackagesParam? = null,
-    /**
-     * Ordered, confidential setup commands. Command bodies are never returned.
-     */
+    /** Ordered, confidential setup commands. Command bodies are never returned. */
     @JsonProperty("setup_commands") val setupCommands: List<SetupCommandParam>? = null,
     /**
-     * Network access policy for the environment. If omitted, the API version determines whether network access is
-     * enabled or disabled.
+     * Network access policy for the environment. If omitted, the API version determines whether
+     * network access is enabled or disabled.
      */
     val network: NetworkPolicyParam? = null,
     /**
-     * Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+     * Desktop provisioning. Omission or null inherits the template setting, or defaults to
+     * disabled.
      */
     val desktop: DesktopParam? = null,
-    /**
-     * Environment variables made available to the agent.
-     */
+    /** Environment variables made available to the agent. */
     val env: Map<String, String>? = null,
-    /**
-     * Directories that contain capabilities exposed to the agent. Defaults to an empty list.
-     */
+    /** Directories that contain capabilities exposed to the agent. Defaults to an empty list. */
     @JsonProperty("capability_directories") val capabilityDirectories: List<String>? = null,
-    /**
-     * Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list. */
     val skills: List<HostedSkillParam>? = null,
-    /**
-     * Plugins provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Plugins provided as inline ZIP archives. Defaults to an empty list. */
     val plugins: List<HostedPluginParam>? = null,
-    /**
-     * Files available before the agent starts. Defaults to an empty list.
-     */
+    /** Files available before the agent starts. Defaults to an empty list. */
     val files: List<HostedEnvironmentFileParam>? = null,
     /**
-     * A reusable hosted template applied before inline configuration. Omitted fields inherit the template; network
-     * overrides cannot broaden its policy.
+     * A reusable hosted template applied before inline configuration. Omitted fields inherit the
+     * template; network overrides cannot broaden its policy.
      */
     @JsonProperty("environment_template_id") val environmentTemplateId: String? = null,
     /**
-     * The fields to send as null, such as `CreateEnvironmentParamOpenaiHosted::packages`. Any other null is left out.
+     * The fields to send as null, such as `CreateEnvironmentParamOpenaiHosted::packages`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateEnvironmentParamOpenaiHosted, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateEnvironmentParamOpenaiHosted, Any?>> = emptySet(),
 ) : SdkResource(), CreateEnvironmentParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the object. Always `openai_hosted`.
- */
+/** The type of the object. Always `openai_hosted`. */
 enum class CreateEnvironmentParamOpenaiHostedTypeEnum(@JsonValue val value: String) {
     OPENAI_HOSTED("openai_hosted");
 
@@ -398,82 +331,61 @@ enum class CreateEnvironmentParamOpenaiHostedTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Parameters for creating a reusable, project-scoped OpenAI-hosted environment template.
- */
+/** Parameters for creating a reusable, project-scoped OpenAI-hosted environment template. */
 data class CreateEnvironmentTemplateParams(
-    /**
-     * Packages to install in the environment. Defaults to empty package lists.
-     */
+    /** Packages to install in the environment. Defaults to empty package lists. */
     val packages: EnvironmentPackagesParam? = null,
-    /**
-     * Ordered, confidential setup commands. Command bodies are never returned.
-     */
+    /** Ordered, confidential setup commands. Command bodies are never returned. */
     @JsonProperty("setup_commands") val setupCommands: List<SetupCommandParam>? = null,
     /**
-     * Network access policy for the environment. If omitted, the API version determines whether network access is
-     * enabled or disabled.
+     * Network access policy for the environment. If omitted, the API version determines whether
+     * network access is enabled or disabled.
      */
     val network: NetworkPolicyParam? = null,
     /**
-     * Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+     * Desktop provisioning. Omission or null inherits the template setting, or defaults to
+     * disabled.
      */
     val desktop: DesktopParam? = null,
-    /**
-     * Environment variables made available to the agent.
-     */
+    /** Environment variables made available to the agent. */
     val env: Map<String, String>? = null,
-    /**
-     * Directories that contain capabilities exposed to the agent. Defaults to an empty list.
-     */
+    /** Directories that contain capabilities exposed to the agent. Defaults to an empty list. */
     @JsonProperty("capability_directories") val capabilityDirectories: List<String>? = null,
-    /**
-     * Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list. */
     val skills: List<HostedSkillParam>? = null,
-    /**
-     * Plugins provided as inline ZIP archives. Defaults to an empty list.
-     */
+    /** Plugins provided as inline ZIP archives. Defaults to an empty list. */
     val plugins: List<HostedPluginParam>? = null,
-    /**
-     * Files available before the agent starts. Defaults to an empty list.
-     */
+    /** Files available before the agent starts. Defaults to an empty list. */
     val files: List<HostedEnvironmentFileParam>? = null,
-    /**
-     * An optional human-readable display name for the template.
-     */
+    /** An optional human-readable display name for the template. */
     val name: String? = null,
-    /** The fields to send as null, such as `CreateEnvironmentTemplateParams::packages`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateEnvironmentTemplateParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateEnvironmentTemplateParams::packages`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateEnvironmentTemplateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class CreateNoteParams(
     val path: String,
-    val content: String
+    val content: String,
 ) : SdkResource()
 
-/**
- * Input events submitted to an existing session.
- */
+/** Input events submitted to an existing session. */
 data class CreateSessionEventsParams(
-    /**
-     * The input events to submit to the session.
-     */
+    /** The input events to submit to the session. */
     val events: List<SessionInputParam>
 ) : SdkResource()
 
-/**
- * Initial input submitted when creating a session.
- */
+/** Initial input submitted when creating a session. */
 @JsonDeserialize(using = CreateSessionInputParam.Deserializer::class)
 sealed interface CreateSessionInputParam {
     /** Chooses the branch this payload is shaped like. */
@@ -485,26 +397,37 @@ sealed interface CreateSessionInputParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<CreateSessionItemParam>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateSessionInputParam::class.java,
-                    "no CreateSessionInputParam branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<CreateSessionItemParam>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateSessionInputParam::class.java,
+                        "no CreateSessionInputParam branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateSessionInputParam
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<CreateSessionItemParam>) : CreateSessionInputParam
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<CreateSessionItemParam>) :
+        CreateSessionInputParam
 
     companion object {
         fun of(value: String): CreateSessionInputParam = StringValue(value)
+
         fun of(value: List<CreateSessionItemParam>): CreateSessionInputParam = ListValue(value)
     }
 }
@@ -519,22 +442,24 @@ sealed interface CreateSessionItemParam {
         ): CreateSessionItemParam {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out CreateSessionItemParam>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call" -> SessionFunctionParamFunctionCall::class.java
-                "function_call_output" -> SessionFunctionParamFunctionCallOutput::class.java
-                "message" -> SessionMessageParam::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out CreateSessionItemParam>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call" -> SessionFunctionParamFunctionCall::class.java
+                    "function_call_output" -> SessionFunctionParamFunctionCallOutput::class.java
+                    "message" -> SessionMessageParam::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out CreateSessionItemParam>> = listOf(
-                SessionFunctionParamFunctionCall::class.java,
-                SessionFunctionParamFunctionCallOutput::class.java,
-                SessionMessageParam::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out CreateSessionItemParam>> =
+                listOf(
+                    SessionFunctionParamFunctionCall::class.java,
+                    SessionFunctionParamFunctionCallOutput::class.java,
+                    SessionMessageParam::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
@@ -542,32 +467,29 @@ sealed interface CreateSessionItemParam {
     }
 
     /** A [CreateSessionItemParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateSessionItemParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateSessionItemParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A historical call. If a result is supplied, it must follow the call and use its ID.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A historical call. If a result is supplied, it must follow the call and use its ID. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionFunctionParamFunctionCall(
-    /**
-     * The type of the object. Always `function_call`.
-     */
+    /** The type of the object. Always `function_call`. */
     val type: SessionFunctionParamFunctionCallTypeEnum,
     @JsonProperty("call_id") val callId: String,
     val name: String,
-    val arguments: String
+    val arguments: String,
 ) : SdkResource(), CreateSessionItemParam
 
-/**
- * The type of the object. Always `function_call`.
- */
+/** The type of the object. Always `function_call`. */
 enum class SessionFunctionParamFunctionCallTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL("function_call");
 
@@ -576,24 +498,22 @@ enum class SessionFunctionParamFunctionCallTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SessionFunctionParamFunctionCallOutput(
-    /**
-     * The type of the object. Always `function_call_output`.
-     */
+    /** The type of the object. Always `function_call_output`. */
     val type: SessionFunctionParamFunctionCallOutputTypeEnum,
     @JsonProperty("call_id") val callId: String,
-    val output: String
+    val output: String,
 ) : SdkResource(), CreateSessionItemParam
 
-/**
- * The type of the object. Always `function_call_output`.
- */
+/** The type of the object. Always `function_call_output`. */
 enum class SessionFunctionParamFunctionCallOutputTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -602,8 +522,9 @@ enum class SessionFunctionParamFunctionCallOutputTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -611,20 +532,22 @@ enum class SessionFunctionParamFunctionCallOutputTypeEnum(@JsonValue val value: 
     use = JsonTypeInfo.Id.NAME,
     property = "role",
     visible = true,
-    defaultImpl = SessionMessageParam.Unknown::class
+    defaultImpl = SessionMessageParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = SessionMessageParamUser::class, name = "user"),
     JsonSubTypes.Type(value = SessionMessageParamDeveloper::class, name = "developer"),
-    JsonSubTypes.Type(value = SessionMessageParamAssistant::class, name = "assistant")
+    JsonSubTypes.Type(value = SessionMessageParamAssistant::class, name = "assistant"),
 )
 sealed interface SessionMessageParam : CreateSessionItemParam {
     /** A [SessionMessageParam] whose `role` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionMessageParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionMessageParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("role").asText()
+        val tag: String
+            get() = raw.path("role").asText()
     }
 }

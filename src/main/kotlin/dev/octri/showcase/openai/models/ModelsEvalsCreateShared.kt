@@ -21,23 +21,23 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(
-    /**
-     * The type of input messages. Always `template`.
-     */
+    /** The type of input messages. Always `template`. */
     val type: CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTypeEnum,
     /**
-     * A list of chat messages forming the prompt or context. May include variable references to the `item` namespace,
-     * ie {{item.name}}.
+     * A list of chat messages forming the prompt or context. May include variable references to the
+     * `item` namespace, ie {{item.name}}.
      */
-    val template: List<CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem>
+    val template:
+        List<CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem>,
 ) : SdkResource(), CreateEvalCompletionsRunDataSourceInputMessages
 
-/**
- * The type of input messages. Always `template`.
- */
-enum class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTypeEnum(@JsonValue val value: String) {
+/** The type of input messages. Always `template`. */
+enum class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTypeEnum(
+    @JsonValue val value: String
+) {
     TEMPLATE("template");
 
     override fun toString() = value
@@ -45,27 +45,25 @@ enum class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesT
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(
-    /**
-     * The type of input messages. Always `item_reference`.
-     */
+    /** The type of input messages. Always `item_reference`. */
     val type: CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesTypeEnum,
-    /**
-     * A reference to a variable in the `item` namespace. Ie, "item.input_trajectory"
-     */
-    @JsonProperty("item_reference") val itemReference: String
+    /** A reference to a variable in the `item` namespace. Ie, "item.input_trajectory" */
+    @JsonProperty("item_reference") val itemReference: String,
 ) : SdkResource(), CreateEvalCompletionsRunDataSourceInputMessages
 
-/**
- * The type of input messages. Always `item_reference`.
- */
-enum class CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesTypeEnum(@JsonValue val value: String) {
+/** The type of input messages. Always `item_reference`. */
+enum class CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesTypeEnum(
+    @JsonValue val value: String
+) {
     ITEM_REFERENCE("item_reference");
 
     override fun toString() = value
@@ -73,168 +71,203 @@ enum class CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMess
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
- * reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
- * `item` namespace.
+ * Used when sampling from a model. Dictates the structure of the messages passed into the model.
+ * Can either be a reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template
+ * with variable references to the `item` namespace.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages::class,
-        name = "template"
+        name = "template",
     ),
     JsonSubTypes.Type(
         value = CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages::class,
-        name = "item_reference"
-    )
+        name = "item_reference",
+    ),
 )
 sealed interface CreateEvalCompletionsRunDataSourceInputMessages
 
 @JsonDeserialize(
-    using = CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem.Deserializer::class
+    using =
+        CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem
+            .Deserializer::class
 )
 sealed interface CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem>> =
+            val ownedType =
+                CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem
+                    >
+                > =
                 listOf(
-                EasyInputMessage::class.java,
-                EvalItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    EasyInputMessage::class.java,
+                    EvalItem::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem::class.java,
-                    "no CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem::class
+                            .java,
+                        "no CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemOwnedTypes:
-    List<Pair<List<String>, Class<out CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem>>> =
-    listOf(
-    listOf("phase") to EasyInputMessage::class.java,
-)
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem
+            >,
+        >
+    > =
+    listOf(listOf("phase") to EasyInputMessage::class.java)
 
 /**
- * An object specifying the format that the model must output. Setting to `{ "type": "json_schema", "json_schema": {...}
- * }` enables Structured Outputs which ensures the model will match your supplied JSON schema. Learn more in the
- * \[Structured Outputs guide\](developers.openai.com). Setting to `{ "type": "json_object" }` enables the older JSON
- * mode, which ensures the message the model generates is valid JSON. Using `json_schema` is preferred for models that
- * support it.
+ * An object specifying the format that the model must output. Setting to `{ "type": "json_schema",
+ * "json_schema": {...} }` enables Structured Outputs which ensures the model will match your
+ * supplied JSON schema. Learn more in the \[Structured Outputs guide\](developers.openai.com).
+ * Setting to `{ "type": "json_object" }` enables the older JSON mode, which ensures the message the
+ * model generates is valid JSON. Using `json_schema` is preferred for models that support it.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat.Unknown::class
+    defaultImpl = CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseFormatText::class, name = "text"),
     JsonSubTypes.Type(value = ResponseFormatJsonSchema::class, name = "json_schema"),
-    JsonSubTypes.Type(value = ResponseFormatJsonObject::class, name = "json_object")
+    JsonSubTypes.Type(value = ResponseFormatJsonObject::class, name = "json_object"),
 )
 sealed interface CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
     /**
-     * A [CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat] whose `type` names no branch this SDK knows,
-     * kept as received.
+     * A [CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat] whose `type` names no
+     * branch this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Determines what populates the `item` namespace in this run's data source.
- */
+/** Determines what populates the `item` namespace in this run's data source. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalCompletionsRunDataSourceSource.Unknown::class
+    defaultImpl = CreateEvalCompletionsRunDataSourceSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = EvalJsonlFileContentSource::class, name = "file_content"),
     JsonSubTypes.Type(value = EvalJsonlFileIdSource::class, name = "file_id"),
-    JsonSubTypes.Type(value = EvalStoredCompletionsSource::class, name = "stored_completions")
+    JsonSubTypes.Type(value = EvalStoredCompletionsSource::class, name = "stored_completions"),
 )
 sealed interface CreateEvalCompletionsRunDataSourceSource {
-    /** A [CreateEvalCompletionsRunDataSourceSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalCompletionsRunDataSourceSource {
+    /**
+     * A [CreateEvalCompletionsRunDataSourceSource] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalCompletionsRunDataSourceSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Determines what populates the `item` namespace in the data source.
- */
+/** Determines what populates the `item` namespace in the data source. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalJsonlRunDataSourceSource.Unknown::class
+    defaultImpl = CreateEvalJsonlRunDataSourceSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = EvalJsonlFileContentSource::class, name = "file_content"),
-    JsonSubTypes.Type(value = EvalJsonlFileIdSource::class, name = "file_id")
+    JsonSubTypes.Type(value = EvalJsonlFileIdSource::class, name = "file_id"),
 )
 sealed interface CreateEvalJsonlRunDataSourceSource {
-    /** A [CreateEvalJsonlRunDataSourceSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalJsonlRunDataSourceSource {
+    /**
+     * A [CreateEvalJsonlRunDataSourceSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalJsonlRunDataSourceSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(
-    /**
-     * The type of input messages. Always `template`.
-     */
+    /** The type of input messages. Always `template`. */
     val type: CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTypeEnum,
     /**
-     * A list of chat messages forming the prompt or context. May include variable references to the `item` namespace,
-     * ie {{item.name}}.
+     * A list of chat messages forming the prompt or context. May include variable references to the
+     * `item` namespace, ie {{item.name}}.
      */
-    val template: List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>
+    val template:
+        List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>,
 ) : SdkResource(), CreateEvalResponsesRunDataSourceInputMessages
 
-/**
- * The type of input messages. Always `template`.
- */
-enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTypeEnum(@JsonValue val value: String) {
+/** The type of input messages. Always `template`. */
+enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTypeEnum(
+    @JsonValue val value: String
+) {
     TEMPLATE("template");
 
     override fun toString() = value
@@ -242,27 +275,25 @@ enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTyp
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(
-    /**
-     * The type of input messages. Always `item_reference`.
-     */
+    /** The type of input messages. Always `item_reference`. */
     val type: CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceTypeEnum,
-    /**
-     * A reference to a variable in the `item` namespace. Ie, "item.name"
-     */
-    @JsonProperty("item_reference") val itemReference: String
+    /** A reference to a variable in the `item` namespace. Ie, "item.name" */
+    @JsonProperty("item_reference") val itemReference: String,
 ) : SdkResource(), CreateEvalResponsesRunDataSourceInputMessages
 
-/**
- * The type of input messages. Always `item_reference`.
- */
-enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceTypeEnum(@JsonValue val value: String) {
+/** The type of input messages. Always `item_reference`. */
+enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceTypeEnum(
+    @JsonValue val value: String
+) {
     ITEM_REFERENCE("item_reference");
 
     override fun toString() = value
@@ -270,134 +301,150 @@ enum class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferen
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
- * reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
- * `item` namespace.
+ * Used when sampling from a model. Dictates the structure of the messages passed into the model.
+ * Can either be a reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template
+ * with variable references to the `item` namespace.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate::class,
-        name = "template"
+        name = "template",
     ),
     JsonSubTypes.Type(
         value = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference::class,
-        name = "item_reference"
-    )
+        name = "item_reference",
+    ),
 )
 sealed interface CreateEvalResponsesRunDataSourceInputMessages
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(
-    /**
-     * The role of the message (e.g. "system", "assistant", "user").
-     */
+    /** The role of the message (e.g. "system", "assistant", "user"). */
     val role: String,
-    /**
-     * The content of the message.
-     */
-    val content: String
+    /** The content of the message. */
+    val content: String,
 ) : SdkResource(), CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
 
 @JsonDeserialize(
-    using = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem.Deserializer::class
+    using =
+        CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+            .Deserializer::class
 )
 sealed interface CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>> =
+            val ownedType =
+                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemOwnedTypes
+                    .firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes:
+                List<
+                    Class<
+                        out CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+                    >
+                > =
                 listOf(
-                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage::class.java,
-                EvalItem::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+                    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage::class
+                        .java,
+                    EvalItem::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem::class.java,
-                    "no CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem::class
+                            .java,
+                        "no CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 internal val CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemOwnedTypes:
-    List<Pair<List<String>, Class<out CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>>> =
-    listOf(
-    listOf("type") to EvalItem::class.java,
-)
+    List<
+        Pair<
+            List<String>,
+            Class<
+                out CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+            >,
+        >
+    > =
+    listOf(listOf("type") to EvalItem::class.java)
 
-/**
- * Determines what populates the `item` namespace in this run's data source.
- */
+/** Determines what populates the `item` namespace in this run's data source. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateEvalResponsesRunDataSourceSource.Unknown::class
+    defaultImpl = CreateEvalResponsesRunDataSourceSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = EvalJsonlFileContentSource::class, name = "file_content"),
     JsonSubTypes.Type(value = EvalJsonlFileIdSource::class, name = "file_id"),
-    JsonSubTypes.Type(value = EvalResponsesSource::class, name = "responses")
+    JsonSubTypes.Type(value = EvalResponsesSource::class, name = "responses"),
 )
 sealed interface CreateEvalResponsesRunDataSourceSource {
-    /** A [CreateEvalResponsesRunDataSourceSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateEvalResponsesRunDataSourceSource {
+    /**
+     * A [CreateEvalResponsesRunDataSourceSource] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateEvalResponsesRunDataSourceSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalGraderPython(
-    /**
-     * The object type, which is always `python`.
-     */
+    /** The object type, which is always `python`. */
     val type: GraderPythonTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The source code of the python script.
-     */
+    /** The source code of the python script. */
     val source: String,
-    /**
-     * The image tag to use for the python script.
-     */
+    /** The image tag to use for the python script. */
     @JsonProperty("image_tag") val imageTag: String? = null,
-    /**
-     * The threshold for the score.
-     */
-    @JsonProperty("pass_threshold") val passThreshold: Double? = null
+    /** The threshold for the score. */
+    @JsonProperty("pass_threshold") val passThreshold: Double? = null,
 ) : SdkResource(), CreateEvalRequestTestingCriteriaItem, EvalTestingCriteriaItem
 
-/**
- * The object type, which is always `python`.
- */
+/** The object type, which is always `python`. */
 enum class GraderPythonTypeEnum(@JsonValue val value: String) {
     PYTHON("python");
 
@@ -406,64 +453,51 @@ enum class GraderPythonTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The sampling parameters for the model.
- */
+/** The sampling parameters for the model. */
 data class GraderScoreModelSamplingParams(
     val seed: Long? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     val temperature: Double? = null,
     @JsonProperty("max_completions_tokens") val maxCompletionsTokens: Long? = null,
     @JsonProperty("reasoning_effort") val reasoningEffort: ReasoningEffort? = null,
-    /** The fields to send as null, such as `GraderScoreModelSamplingParams::seed`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<GraderScoreModelSamplingParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `GraderScoreModelSamplingParams::seed`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<GraderScoreModelSamplingParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalGraderScoreModel(
-    /**
-     * The object type, which is always `score_model`.
-     */
+    /** The object type, which is always `score_model`. */
     val type: GraderScoreModelTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The model to use for the evaluation.
-     */
+    /** The model to use for the evaluation. */
     val model: String,
     /**
-     * The input messages evaluated by the grader. Supports text, output text, input image, and input audio content
-     * blocks, and may include template strings.
+     * The input messages evaluated by the grader. Supports text, output text, input image, and
+     * input audio content blocks, and may include template strings.
      */
     val input: List<EvalItem>,
-    /**
-     * The sampling parameters for the model.
-     */
+    /** The sampling parameters for the model. */
     @JsonProperty("sampling_params") val samplingParams: GraderScoreModelSamplingParams? = null,
-    /**
-     * The service requires two numbers for the score range. Defaults to `[0, 1]`.
-     */
+    /** The service requires two numbers for the score range. Defaults to `[0, 1]`. */
     val range: List<Double>? = null,
-    /**
-     * The threshold for the score.
-     */
-    @JsonProperty("pass_threshold") val passThreshold: Double? = null
+    /** The threshold for the score. */
+    @JsonProperty("pass_threshold") val passThreshold: Double? = null,
 ) : SdkResource(), CreateEvalRequestTestingCriteriaItem, EvalTestingCriteriaItem
 
-/**
- * The object type, which is always `score_model`.
- */
+/** The object type, which is always `score_model`. */
 enum class GraderScoreModelTypeEnum(@JsonValue val value: String) {
     SCORE_MODEL("score_model");
 
@@ -472,38 +506,28 @@ enum class GraderScoreModelTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalGraderStringCheck(
-    /**
-     * The object type, which is always `string_check`.
-     */
+    /** The object type, which is always `string_check`. */
     val type: GraderStringCheckTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The input text. This may include template strings.
-     */
+    /** The input text. This may include template strings. */
     val input: String,
-    /**
-     * The reference text. This may include template strings.
-     */
+    /** The reference text. This may include template strings. */
     val reference: String,
-    /**
-     * The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`.
-     */
-    val operation: GraderStringCheckOperationEnum
+    /** The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`. */
+    val operation: GraderStringCheckOperationEnum,
 ) : SdkResource(), CreateEvalRequestTestingCriteriaItem, EvalTestingCriteriaItem
 
-/**
- * The object type, which is always `string_check`.
- */
+/** The object type, which is always `string_check`. */
 enum class GraderStringCheckTypeEnum(@JsonValue val value: String) {
     STRING_CHECK("string_check");
 
@@ -512,19 +536,19 @@ enum class GraderStringCheckTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`.
- */
-class GraderStringCheckOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GraderStringCheckOperationEnum && value == other.value
+/** The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`. */
+class GraderStringCheckOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GraderStringCheckOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -535,42 +559,33 @@ class GraderStringCheckOperationEnum private constructor(
         @JvmField val ILIKE = GraderStringCheckOperationEnum("ilike")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GraderStringCheckOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GraderStringCheckOperationEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalGraderTextSimilarity(
-    /**
-     * The type of grader.
-     */
+    /** The type of grader. */
     val type: GraderTextSimilarityTypeEnum,
-    /**
-     * The name of the grader.
-     */
+    /** The name of the grader. */
     val name: String,
-    /**
-     * The text being graded.
-     */
+    /** The text being graded. */
     val input: String,
-    /**
-     * The text being graded against.
-     */
+    /** The text being graded against. */
     val reference: String,
     /**
-     * The evaluation metric to use. One of `cosine`, `fuzzy_match`, `bleu`, `gleu`, `meteor`, `rouge_1`, `rouge_2`,
-     * `rouge_3`, `rouge_4`, `rouge_5`, or `rouge_l`.
+     * The evaluation metric to use. One of `cosine`, `fuzzy_match`, `bleu`, `gleu`, `meteor`,
+     * `rouge_1`, `rouge_2`, `rouge_3`, `rouge_4`, `rouge_5`, or `rouge_l`.
      */
-    @JsonProperty("evaluation_metric") val evaluationMetric: GraderTextSimilarityEvaluationMetricEnum,
-    /**
-     * The threshold for the score.
-     */
-    @JsonProperty("pass_threshold") val passThreshold: Double
+    @JsonProperty("evaluation_metric")
+    val evaluationMetric: GraderTextSimilarityEvaluationMetricEnum,
+    /** The threshold for the score. */
+    @JsonProperty("pass_threshold") val passThreshold: Double,
 ) : SdkResource(), CreateEvalRequestTestingCriteriaItem, EvalTestingCriteriaItem
 
-/**
- * The type of grader.
- */
+/** The type of grader. */
 enum class GraderTextSimilarityTypeEnum(@JsonValue val value: String) {
     TEXT_SIMILARITY("text_similarity");
 
@@ -579,21 +594,23 @@ enum class GraderTextSimilarityTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The evaluation metric to use. One of `cosine`, `fuzzy_match`, `bleu`, `gleu`, `meteor`, `rouge_1`, `rouge_2`,
- * `rouge_3`, `rouge_4`, `rouge_5`, or `rouge_l`.
+ * The evaluation metric to use. One of `cosine`, `fuzzy_match`, `bleu`, `gleu`, `meteor`,
+ * `rouge_1`, `rouge_2`, `rouge_3`, `rouge_4`, `rouge_5`, or `rouge_l`.
  */
-class GraderTextSimilarityEvaluationMetricEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GraderTextSimilarityEvaluationMetricEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GraderTextSimilarityEvaluationMetricEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -611,43 +628,41 @@ class GraderTextSimilarityEvaluationMetricEnum private constructor(
         @JvmField val ROUGE_L = GraderTextSimilarityEvaluationMetricEnum("rouge_l")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GraderTextSimilarityEvaluationMetricEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GraderTextSimilarityEvaluationMetricEnum(value)
     }
 }
 
 /**
- * A message input to the model with a role indicating instruction following hierarchy. Instructions given with the
- * `developer` or `system` role take precedence over instructions given with the `user` role. Messages with the
- * `assistant` role are presumed to have been generated by the model in previous interactions.
+ * A message input to the model with a role indicating instruction following hierarchy. Instructions
+ * given with the `developer` or `system` role take precedence over instructions given with the
+ * `user` role. Messages with the `assistant` role are presumed to have been generated by the model
+ * in previous interactions.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalItem(
-    /**
-     * The role of the message input. One of `user`, `assistant`, `system`, or `developer`.
-     */
+    /** The role of the message input. One of `user`, `assistant`, `system`, or `developer`. */
     val role: EvalItemRoleEnum,
     /**
-     * Inputs to the model - can contain template strings. Supports text, output text, input images, and input audio,
-     * either as a single item or an array of items.
+     * Inputs to the model - can contain template strings. Supports text, output text, input images,
+     * and input audio, either as a single item or an array of items.
      */
     val content: EvalItemContent,
-    /**
-     * The type of the message input. Always `message`.
-     */
-    val type: EvalItemTypeEnum? = null
-) : SdkResource(),
-CreateEvalItem,
-CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem,
-CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+    /** The type of the message input. Always `message`. */
+    val type: EvalItemTypeEnum? = null,
+) :
+    SdkResource(),
+    CreateEvalItem,
+    CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem,
+    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
 
-/**
- * The role of the message input. One of `user`, `assistant`, `system`, or `developer`.
- */
-class EvalItemRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role of the message input. One of `user`, `assistant`, `system`, or `developer`. */
+class EvalItemRoleEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is EvalItemRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -658,13 +673,12 @@ class EvalItemRoleEnum private constructor(
         @JvmField val DEVELOPER = EvalItemRoleEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EvalItemRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EvalItemRoleEnum(value)
     }
 }
 
-/**
- * The type of the message input. Always `message`.
- */
+/** The type of the message input. Always `message`. */
 enum class EvalItemTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -673,34 +687,31 @@ enum class EvalItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class EvalJsonlFileContentSourceContentItem(
     val item: Map<String, Any>,
-    val sample: Map<String, Any>? = null
+    val sample: Map<String, Any>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class EvalJsonlFileContentSource(
-    /**
-     * The type of jsonl source. Always `file_content`.
-     */
+    /** The type of jsonl source. Always `file_content`. */
     val type: EvalJsonlFileContentSourceTypeEnum,
-    /**
-     * The content of the jsonl file.
-     */
-    val content: List<EvalJsonlFileContentSourceContentItem>
-) : SdkResource(),
-CreateEvalCompletionsRunDataSourceSource,
-CreateEvalJsonlRunDataSourceSource,
-CreateEvalResponsesRunDataSourceSource
+    /** The content of the jsonl file. */
+    val content: List<EvalJsonlFileContentSourceContentItem>,
+) :
+    SdkResource(),
+    CreateEvalCompletionsRunDataSourceSource,
+    CreateEvalJsonlRunDataSourceSource,
+    CreateEvalResponsesRunDataSourceSource
 
-/**
- * The type of jsonl source. Always `file_content`.
- */
+/** The type of jsonl source. Always `file_content`. */
 enum class EvalJsonlFileContentSourceTypeEnum(@JsonValue val value: String) {
     FILE_CONTENT("file_content");
 
@@ -709,7 +720,8 @@ enum class EvalJsonlFileContentSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

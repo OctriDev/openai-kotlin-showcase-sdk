@@ -9,17 +9,18 @@ import dev.octri.showcase.openai.SdkResource
 
 data class ApiKeySpendLimitEnforcementBody(
     /**
-     * The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive`
-     * otherwise.
+     * The status is `enforcing` while the spend limit is blocking requests made with this API key,
+     * and `inactive` otherwise.
      */
     val status: ApiKeySpendLimitEnforcementStatus
 ) : SdkResource()
 
-class ApiKeySpendLimitEnforcementStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiKeySpendLimitEnforcementStatus && value == other.value
+class ApiKeySpendLimitEnforcementStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiKeySpendLimitEnforcementStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,6 +29,7 @@ class ApiKeySpendLimitEnforcementStatus private constructor(
         @JvmField val ENFORCING = ApiKeySpendLimitEnforcementStatus("enforcing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiKeySpendLimitEnforcementStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiKeySpendLimitEnforcementStatus(value)
     }
 }

@@ -24,10 +24,10 @@ import kotlinx.coroutines.flow.Flow
 
 class EvalsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -36,16 +36,23 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalList {
-        return dev.octri.showcase.openai.methods.Evals.listEvals(clientConfig, after, limit, order, orderBy, options)
+        return dev.octri.showcase.openai.methods.Evals.listEvals(
+            clientConfig,
+            after,
+            limit,
+            order,
+            orderBy,
+            options,
+        )
     }
 
     /**
-     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -54,7 +61,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Eval> {
         return dev.octri.showcase.openai.methods.Evals.listEvalsPaginated(
             clientConfig,
@@ -62,15 +69,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             orderBy,
-            options
+            options,
         )
     }
 
     /**
-     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -79,7 +86,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: ListEvalsOrder? = null,
         orderBy: ListEvalsOrderBy? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EvalList, Eval>> {
         return dev.octri.showcase.openai.methods.Evals.listEvalsPages(
             clientConfig,
@@ -87,24 +94,24 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             orderBy,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an evaluation definition that you can use to test model performance with configured data sources and
-     * testing criteria. Provide `data_source_config` to define the evaluation data schema and `testing_criteria` to
-     * specify its graders; you can add a name and metadata. This operation is closing down and will be removed on
-     * November 30, 2026.
+     * Creates an evaluation definition that you can use to test model performance with configured
+     * data sources and testing criteria. Provide `data_source_config` to define the evaluation data
+     * schema and `testing_criteria` to specify its graders; you can add a name and metadata. This
+     * operation is closing down and will be removed on November 30, 2026.
      *
-     * Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of
-     * testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation.
-     * After creating an evaluation, you can run it on different models and model parameters. We support several types
-     * of graders and datasources. For more information, see the Evals guide. The Evals API shut down on November 30, 2026.
+     * Create the structure of an evaluation that can be used to test a model's performance. An
+     * evaluation is a set of testing criteria and the config for a data source, which dictates the
+     * schema of the data used in the evaluation. After creating an evaluation, you can run it on
+     * different models and model parameters. We support several types of graders and datasources.
+     * For more information, see the Evals guide. The Evals API shut down on November 30, 2026.
      * Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -113,7 +120,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Eval {
         return dev.octri.showcase.openai.methods.Evals.createEval(
             clientConfig,
@@ -121,15 +128,14 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             testingCriteria,
             name,
             metadata,
-            options
+            options,
         )
     }
 
     /**
      * Get an evaluation by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -138,13 +144,14 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Updates the name or metadata of an existing evaluation. Supply either or both fields to change the corresponding
-     * evaluation properties. This operation is closing down and will be removed on November 30, 2026.
+     * Updates the name or metadata of an existing evaluation. Supply either or both fields to
+     * change the corresponding evaluation properties. This operation is closing down and will be
+     * removed on November 30, 2026.
      *
-     * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026.
+     * Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -152,31 +159,36 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         evalId: String,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Eval {
-        return dev.octri.showcase.openai.methods.Evals.updateEval(clientConfig, evalId, name, metadata, options)
+        return dev.octri.showcase.openai.methods.Evals.updateEval(
+            clientConfig,
+            evalId,
+            name,
+            metadata,
+            options,
+        )
     }
 
     /**
      * Delete an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun delete(
         evalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Evals.DeleteEvalResponse {
         return dev.octri.showcase.openai.methods.Evals.deleteEval(clientConfig, evalId, options)
     }
 
     /**
-     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate
+     * to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -186,7 +198,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunList {
         return dev.octri.showcase.openai.methods.Evals.getEvalRuns(
             clientConfig,
@@ -195,15 +207,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate
+     * to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -213,7 +225,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EvalRun> {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunsPaginated(
             clientConfig,
@@ -222,15 +234,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate
+     * to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -240,7 +252,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         order: GetEvalRunsOrder? = null,
         status: GetEvalRunsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EvalRunList, EvalRun>> {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunsPages(
             clientConfig,
@@ -249,21 +261,22 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             order,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Creates and starts a run for an evaluation using a specified data source and model configuration. Provide
-     * `data_source` with a source configuration that matches the schema defined by the evaluation; you can also set a
-     * run name and metadata. This operation is closing down and will be removed on November 30, 2026.
+     * Creates and starts a run for an evaluation using a specified data source and model
+     * configuration. Provide `data_source` with a source configuration that matches the schema
+     * defined by the evaluation; you can also set a run name and metadata. This operation is
+     * closing down and will be removed on November 30, 2026.
      *
-     * Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to
-     * test. The datasource will be validated against the schema specified in the config of the evaluation. The Evals
-     * API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Kicks off a new run for a given evaluation, specifying the data source, and what model
+     * configuration to use to test. The datasource will be validated against the schema specified
+     * in the config of the evaluation. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -272,7 +285,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         dataSource: CreateEvalRunRequestDataSourceRequest,
         name: String? = null,
         metadata: Metadata? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRun {
         return dev.octri.showcase.openai.methods.Evals.createEvalRun(
             clientConfig,
@@ -280,56 +293,69 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             dataSource,
             name,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getRun(evalId: String, runId: String, options: RequestOptions? = null): EvalRun {
-        return dev.octri.showcase.openai.methods.Evals.getEvalRun(clientConfig, evalId, runId, options)
+        return dev.octri.showcase.openai.methods.Evals.getEvalRun(
+            clientConfig,
+            evalId,
+            runId,
+            options,
+        )
     }
 
     /**
      * Delete an eval run. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteRun(
         evalId: String,
         runId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.openai.methods.Evals.DeleteEvalRunResponse {
-        return dev.octri.showcase.openai.methods.Evals.deleteEvalRun(clientConfig, evalId, runId, options)
+        return dev.octri.showcase.openai.methods.Evals.deleteEvalRun(
+            clientConfig,
+            evalId,
+            runId,
+            options,
+        )
     }
 
     /**
-     * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate to
+     * Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun cancelRun(evalId: String, runId: String, options: RequestOptions? = null): EvalRun {
-        return dev.octri.showcase.openai.methods.Evals.cancelEvalRun(clientConfig, evalId, runId, options)
+        return dev.octri.showcase.openai.methods.Evals.cancelEvalRun(
+            clientConfig,
+            evalId,
+            runId,
+            options,
+        )
     }
 
     /**
-     * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-     * Promptfoo.
+     * Get a list of output items for an evaluation run. The Evals API shut down on November
+     * 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -340,7 +366,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunOutputItemList {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItems(
             clientConfig,
@@ -350,16 +376,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             status,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-     * Promptfoo.
+     * Get a list of output items for an evaluation run. The Evals API shut down on November
+     * 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -370,7 +395,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EvalRunOutputItem> {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItemsPaginated(
             clientConfig,
@@ -380,16 +405,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             status,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-     * Promptfoo.
+     * Get a list of output items for an evaluation run. The Evals API shut down on November
+     * 30, 2026. Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -400,7 +424,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         status: GetEvalRunOutputItemsStatus? = null,
         order: GetEvalRunOutputItemsOrder? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EvalRunOutputItemList, EvalRunOutputItem>> {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItemsPages(
             clientConfig,
@@ -410,15 +434,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit,
             status,
             order,
-            options
+            options,
         )
     }
 
     /**
-     * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+     * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026.
+     * Migrate to Promptfoo.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -426,27 +450,32 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
         evalId: String,
         runId: String,
         outputItemId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EvalRunOutputItem {
         return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItem(
             clientConfig,
             evalId,
             runId,
             outputItemId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EvalsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EvalsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * List evaluations for a project. The Evals API shut down on November 30, 2026. Migrate to
+         * Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -455,7 +484,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: ListEvalsOrder? = null,
             orderBy: ListEvalsOrderBy? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EvalList> {
             return dev.octri.showcase.openai.methods.Evals.listEvalsWithRawResponse(
                 clientConfig,
@@ -463,24 +492,24 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 order,
                 orderBy,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an evaluation definition that you can use to test model performance with configured data sources and
-         * testing criteria. Provide `data_source_config` to define the evaluation data schema and `testing_criteria` to
-         * specify its graders; you can add a name and metadata. This operation is closing down and will be removed on
-         * November 30, 2026.
+         * Creates an evaluation definition that you can use to test model performance with
+         * configured data sources and testing criteria. Provide `data_source_config` to define the
+         * evaluation data schema and `testing_criteria` to specify its graders; you can add a name
+         * and metadata. This operation is closing down and will be removed on November 30, 2026.
          *
-         * Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set
-         * of testing criteria and the config for a data source, which dictates the schema of the data used in the
-         * evaluation. After creating an evaluation, you can run it on different models and model parameters. We support
-         * several types of graders and datasources. For more information, see the Evals guide. The Evals API shut down
-         * on November 30, 2026. Migrate to Promptfoo.
+         * Create the structure of an evaluation that can be used to test a model's performance. An
+         * evaluation is a set of testing criteria and the config for a data source, which dictates
+         * the schema of the data used in the evaluation. After creating an evaluation, you can run
+         * it on different models and model parameters. We support several types of graders and
+         * datasources. For more information, see the Evals guide. The Evals API shut down on
+         * November 30, 2026. Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -489,7 +518,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             testingCriteria: List<CreateEvalRequestTestingCriteriaItem>,
             name: String? = null,
             metadata: Metadata? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Eval> {
             return dev.octri.showcase.openai.methods.Evals.createEvalWithRawResponse(
                 clientConfig,
@@ -497,31 +526,35 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
                 testingCriteria,
                 name,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Get an evaluation by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Get an evaluation by ID. The Evals API shut down on November 30, 2026. Migrate to
+         * Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun get(evalId: String, options: RequestOptions? = null): SdkResponse<Eval> {
-            return dev.octri.showcase.openai.methods.Evals.getEvalWithRawResponse(clientConfig, evalId, options)
+            return dev.octri.showcase.openai.methods.Evals.getEvalWithRawResponse(
+                clientConfig,
+                evalId,
+                options,
+            )
         }
 
         /**
-         * Updates the name or metadata of an existing evaluation. Supply either or both fields to change the
-         * corresponding evaluation properties. This operation is closing down and will be removed on November 30, 2026.
+         * Updates the name or metadata of an existing evaluation. Supply either or both fields to
+         * change the corresponding evaluation properties. This operation is closing down and will
+         * be removed on November 30, 2026.
          *
-         * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026. Migrate to
-         * Promptfoo.
+         * Update certain properties of an evaluation. The Evals API shut down on November 30, 2026.
+         * Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -529,37 +562,40 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             evalId: String,
             name: String? = null,
             metadata: Metadata? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Eval> {
             return dev.octri.showcase.openai.methods.Evals.updateEvalWithRawResponse(
                 clientConfig,
                 evalId,
                 name,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
          * Delete an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun delete(
             evalId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Evals.DeleteEvalResponse> {
-            return dev.octri.showcase.openai.methods.Evals.deleteEvalWithRawResponse(clientConfig, evalId, options)
+            return dev.octri.showcase.openai.methods.Evals.deleteEvalWithRawResponse(
+                clientConfig,
+                evalId,
+                options,
+            )
         }
 
         /**
-         * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026.
+         * Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -569,7 +605,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             order: GetEvalRunsOrder? = null,
             status: GetEvalRunsStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EvalRunList> {
             return dev.octri.showcase.openai.methods.Evals.getEvalRunsWithRawResponse(
                 clientConfig,
@@ -578,21 +614,22 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 order,
                 status,
-                options
+                options,
             )
         }
 
         /**
-         * Creates and starts a run for an evaluation using a specified data source and model configuration. Provide
-         * `data_source` with a source configuration that matches the schema defined by the evaluation; you can also set
-         * a run name and metadata. This operation is closing down and will be removed on November 30, 2026.
+         * Creates and starts a run for an evaluation using a specified data source and model
+         * configuration. Provide `data_source` with a source configuration that matches the schema
+         * defined by the evaluation; you can also set a run name and metadata. This operation is
+         * closing down and will be removed on November 30, 2026.
          *
-         * Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use
-         * to test. The datasource will be validated against the schema specified in the config of the evaluation. The
-         * Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Kicks off a new run for a given evaluation, specifying the data source, and what model
+         * configuration to use to test. The datasource will be validated against the schema
+         * specified in the config of the evaluation. The Evals API shut down on November 30, 2026.
+         * Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -601,7 +638,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             dataSource: CreateEvalRunRequestDataSourceRequest,
             name: String? = null,
             metadata: Metadata? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EvalRun> {
             return dev.octri.showcase.openai.methods.Evals.createEvalRunWithRawResponse(
                 clientConfig,
@@ -609,71 +646,77 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
                 dataSource,
                 name,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Get an evaluation run by ID. The Evals API shut down on November 30, 2026. Migrate to
+         * Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun getRun(evalId: String, runId: String, options: RequestOptions? = null): SdkResponse<EvalRun> {
+        suspend fun getRun(
+            evalId: String,
+            runId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<EvalRun> {
             return dev.octri.showcase.openai.methods.Evals.getEvalRunWithRawResponse(
                 clientConfig,
                 evalId,
                 runId,
-                options
+                options,
             )
         }
 
         /**
          * Delete an eval run. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun deleteRun(
             evalId: String,
             runId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.openai.methods.Evals.DeleteEvalRunResponse> {
             return dev.octri.showcase.openai.methods.Evals.deleteEvalRunWithRawResponse(
                 clientConfig,
                 evalId,
                 runId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026. Migrate
+         * to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun cancelRun(evalId: String, runId: String, options: RequestOptions? = null): SdkResponse<EvalRun> {
+        suspend fun cancelRun(
+            evalId: String,
+            runId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<EvalRun> {
             return dev.octri.showcase.openai.methods.Evals.cancelEvalRunWithRawResponse(
                 clientConfig,
                 evalId,
                 runId,
-                options
+                options,
             )
         }
 
         /**
-         * Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026. Migrate to
-         * Promptfoo.
+         * Get a list of output items for an evaluation run. The Evals API shut down on November
+         * 30, 2026. Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -684,7 +727,7 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             status: GetEvalRunOutputItemsStatus? = null,
             order: GetEvalRunOutputItemsOrder? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EvalRunOutputItemList> {
             return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItemsWithRawResponse(
                 clientConfig,
@@ -694,15 +737,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 status,
                 order,
-                options
+                options,
             )
         }
 
         /**
-         * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026. Migrate to Promptfoo.
+         * Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026.
+         * Migrate to Promptfoo.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -710,16 +753,15 @@ class EvalsNamespace(private val clientConfig: ClientConfig) {
             evalId: String,
             runId: String,
             outputItemId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EvalRunOutputItem> {
             return dev.octri.showcase.openai.methods.Evals.getEvalRunOutputItemWithRawResponse(
                 clientConfig,
                 evalId,
                 runId,
                 outputItemId,
-                options
+                options,
             )
         }
-
     }
 }

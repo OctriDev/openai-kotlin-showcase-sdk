@@ -11,7 +11,7 @@ import dev.octri.showcase.openai.SdkResource
 data class DeleteAssistantResponse(
     val id: String,
     val deleted: Boolean,
-    @JsonProperty("object") val `object`: DeleteAssistantResponseObjectEnum
+    @JsonProperty("object") val `object`: DeleteAssistantResponseObjectEnum,
 ) : SdkResource()
 
 enum class DeleteAssistantResponseObjectEnum(@JsonValue val value: String) {
@@ -22,15 +22,16 @@ enum class DeleteAssistantResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeleteMessageResponse(
     val id: String,
     val deleted: Boolean,
-    @JsonProperty("object") val `object`: DeleteMessageResponseObjectEnum
+    @JsonProperty("object") val `object`: DeleteMessageResponseObjectEnum,
 ) : SdkResource()
 
 enum class DeleteMessageResponseObjectEnum(@JsonValue val value: String) {
@@ -41,15 +42,16 @@ enum class DeleteMessageResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class DeleteThreadResponse(
     val id: String,
     val deleted: Boolean,
-    @JsonProperty("object") val `object`: DeleteThreadResponseObjectEnum
+    @JsonProperty("object") val `object`: DeleteThreadResponseObjectEnum,
 ) : SdkResource()
 
 enum class DeleteThreadResponseObjectEnum(@JsonValue val value: String) {
@@ -60,7 +62,8 @@ enum class DeleteThreadResponseObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

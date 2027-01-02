@@ -5,6 +5,4 @@ package dev.octri.showcase.openai.models
 
 import dev.octri.showcase.openai.SdkResource
 
-data class ValidateExternalKeyResource(
-    val status: String
-) : SdkResource()
+data class ValidateExternalKeyResource(val status: String) : SdkResource()

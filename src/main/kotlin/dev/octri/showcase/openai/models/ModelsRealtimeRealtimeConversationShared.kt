@@ -15,9 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A single item within a Realtime conversation.
- */
+/** A single item within a Realtime conversation. */
 @JsonDeserialize(using = RealtimeConversationItem.Deserializer::class)
 sealed interface RealtimeConversationItem {
     /** Chooses the branch this payload is shaped like. */
@@ -28,85 +26,79 @@ sealed interface RealtimeConversationItem {
         ): RealtimeConversationItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out RealtimeConversationItem>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "function_call" -> RealtimeConversationItemFunctionCall::class.java
-                "function_call_output" -> RealtimeConversationItemFunctionCallOutput::class.java
-                "mcp_approval_response" -> RealtimeMCPApprovalResponse::class.java
-                "mcp_list_tools" -> RealtimeMCPListTools::class.java
-                "mcp_call" -> RealtimeMCPToolCall::class.java
-                "mcp_approval_request" -> RealtimeMCPApprovalRequest::class.java
-                else -> null
-            }
+            val taggedType: Class<out RealtimeConversationItem>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "function_call" -> RealtimeConversationItemFunctionCall::class.java
+                    "function_call_output" -> RealtimeConversationItemFunctionCallOutput::class.java
+                    "mcp_approval_response" -> RealtimeMCPApprovalResponse::class.java
+                    "mcp_list_tools" -> RealtimeMCPListTools::class.java
+                    "mcp_call" -> RealtimeMCPToolCall::class.java
+                    "mcp_approval_request" -> RealtimeMCPApprovalRequest::class.java
+                    else -> null
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out RealtimeConversationItem>> = listOf(
-                RealtimeConversationItemMessageSystem::class.java,
-                RealtimeConversationItemMessageUser::class.java,
-                RealtimeConversationItemMessageAssistant::class.java,
-                RealtimeConversationItemFunctionCall::class.java,
-                RealtimeConversationItemFunctionCallOutput::class.java,
-                RealtimeMCPApprovalResponse::class.java,
-                RealtimeMCPListTools::class.java,
-                RealtimeMCPToolCall::class.java,
-                RealtimeMCPApprovalRequest::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out RealtimeConversationItem>> =
+                listOf(
+                    RealtimeConversationItemMessageSystem::class.java,
+                    RealtimeConversationItemMessageUser::class.java,
+                    RealtimeConversationItemMessageAssistant::class.java,
+                    RealtimeConversationItemFunctionCall::class.java,
+                    RealtimeConversationItemFunctionCallOutput::class.java,
+                    RealtimeMCPApprovalResponse::class.java,
+                    RealtimeMCPListTools::class.java,
+                    RealtimeMCPToolCall::class.java,
+                    RealtimeMCPApprovalRequest::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [RealtimeConversationItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RealtimeConversationItem {
+    /**
+     * A [RealtimeConversationItem] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RealtimeConversationItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A function call item in a Realtime conversation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function call item in a Realtime conversation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeConversationItemFunctionCall(
-    /**
-     * The type of the item. Always `function_call`.
-     */
+    /** The type of the item. Always `function_call`. */
     val type: RealtimeConversationItemFunctionCallTypeEnum,
-    /**
-     * The name of the function being called.
-     */
+    /** The name of the function being called. */
     val name: String,
     /**
-     * The arguments of the function call. This is a JSON-encoded string representing the arguments passed to the
-     * function, for example `{"arg1": "value1", "arg2": 42}`.
+     * The arguments of the function call. This is a JSON-encoded string representing the arguments
+     * passed to the function, for example `{"arg1": "value1", "arg2": 42}`.
      */
     val arguments: String,
-    /**
-     * The unique ID of the item. This may be provided by the client or generated by the server.
-     */
+    /** The unique ID of the item. This may be provided by the client or generated by the server. */
     val id: String? = null,
     /**
-     * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+     * Identifier for the API object being returned - always `realtime.item`. Optional when creating
+     * a new item.
      */
     @JsonProperty("object") val `object`: RealtimeConversationItemFunctionCallObjectEnum? = null,
-    /**
-     * The status of the item. Has no effect on the conversation.
-     */
+    /** The status of the item. Has no effect on the conversation. */
     val status: RealtimeConversationItemFunctionCallStatusEnum? = null,
-    /**
-     * The ID of the function call.
-     */
-    @JsonProperty("call_id") val callId: String? = null
+    /** The ID of the function call. */
+    @JsonProperty("call_id") val callId: String? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `function_call`.
- */
+/** The type of the item. Always `function_call`. */
 enum class RealtimeConversationItemFunctionCallTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL("function_call");
 
@@ -115,13 +107,15 @@ enum class RealtimeConversationItemFunctionCallTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+ * Identifier for the API object being returned - always `realtime.item`. Optional when creating a
+ * new item.
  */
 enum class RealtimeConversationItemFunctionCallObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
@@ -131,20 +125,20 @@ enum class RealtimeConversationItemFunctionCallObjectEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item. Has no effect on the conversation.
- */
-class RealtimeConversationItemFunctionCallStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item. Has no effect on the conversation. */
+class RealtimeConversationItemFunctionCallStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemFunctionCallStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,44 +148,37 @@ class RealtimeConversationItemFunctionCallStatusEnum private constructor(
         @JvmField val IN_PROGRESS = RealtimeConversationItemFunctionCallStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemFunctionCallStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemFunctionCallStatusEnum(value)
     }
 }
 
-/**
- * A function call output item in a Realtime conversation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function call output item in a Realtime conversation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeConversationItemFunctionCallOutput(
-    /**
-     * The type of the item. Always `function_call_output`.
-     */
+    /** The type of the item. Always `function_call_output`. */
     val type: RealtimeConversationItemFunctionCallOutputTypeEnum,
-    /**
-     * The ID of the function call this output is for.
-     */
+    /** The ID of the function call this output is for. */
     @JsonProperty("call_id") val callId: String,
     /**
-     * The output of the function call, this is free text and can contain any information or simply be empty.
+     * The output of the function call, this is free text and can contain any information or simply
+     * be empty.
      */
     val output: String,
-    /**
-     * The unique ID of the item. This may be provided by the client or generated by the server.
-     */
+    /** The unique ID of the item. This may be provided by the client or generated by the server. */
     val id: String? = null,
     /**
-     * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+     * Identifier for the API object being returned - always `realtime.item`. Optional when creating
+     * a new item.
      */
-    @JsonProperty("object") val `object`: RealtimeConversationItemFunctionCallOutputObjectEnum? = null,
-    /**
-     * The status of the item. Has no effect on the conversation.
-     */
-    val status: RealtimeConversationItemFunctionCallOutputStatusEnum? = null
+    @JsonProperty("object")
+    val `object`: RealtimeConversationItemFunctionCallOutputObjectEnum? = null,
+    /** The status of the item. Has no effect on the conversation. */
+    val status: RealtimeConversationItemFunctionCallOutputStatusEnum? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `function_call_output`.
- */
+/** The type of the item. Always `function_call_output`. */
 enum class RealtimeConversationItemFunctionCallOutputTypeEnum(@JsonValue val value: String) {
     FUNCTION_CALL_OUTPUT("function_call_output");
 
@@ -200,13 +187,15 @@ enum class RealtimeConversationItemFunctionCallOutputTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+ * Identifier for the API object being returned - always `realtime.item`. Optional when creating a
+ * new item.
  */
 enum class RealtimeConversationItemFunctionCallOutputObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
@@ -216,108 +205,107 @@ enum class RealtimeConversationItemFunctionCallOutputObjectEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item. Has no effect on the conversation.
- */
-class RealtimeConversationItemFunctionCallOutputStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item. Has no effect on the conversation. */
+class RealtimeConversationItemFunctionCallOutputStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemFunctionCallOutputStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMPLETED = RealtimeConversationItemFunctionCallOutputStatusEnum("completed")
-        @JvmField val INCOMPLETE = RealtimeConversationItemFunctionCallOutputStatusEnum("incomplete")
-        @JvmField val IN_PROGRESS = RealtimeConversationItemFunctionCallOutputStatusEnum("in_progress")
+        @JvmField
+        val INCOMPLETE = RealtimeConversationItemFunctionCallOutputStatusEnum("incomplete")
+        @JvmField
+        val IN_PROGRESS = RealtimeConversationItemFunctionCallOutputStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemFunctionCallOutputStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemFunctionCallOutputStatusEnum(value)
     }
 }
 
 data class RealtimeConversationItemMessageAssistantContentItem(
     /**
-     * The content type, `output_text` or `output_audio` depending on the session `output_modalities` configuration.
+     * The content type, `output_text` or `output_audio` depending on the session
+     * `output_modalities` configuration.
      */
     val type: RealtimeConversationItemMessageAssistantContentItemTypeEnum? = null,
-    /**
-     * The text content.
-     */
+    /** The text content. */
     val text: String? = null,
     /**
-     * Base64-encoded audio bytes, these will be parsed as the format specified in the session output audio type
-     * configuration. This defaults to PCM 16-bit 24kHz mono if not specified.
+     * Base64-encoded audio bytes, these will be parsed as the format specified in the session
+     * output audio type configuration. This defaults to PCM 16-bit 24kHz mono if not specified.
      */
     val audio: String? = null,
     /**
-     * The transcript of the audio content, this will always be present if the output type is `audio`.
+     * The transcript of the audio content, this will always be present if the output type is
+     * `audio`.
      */
-    val transcript: String? = null
+    val transcript: String? = null,
 ) : SdkResource()
 
 /**
- * The content type, `output_text` or `output_audio` depending on the session `output_modalities` configuration.
+ * The content type, `output_text` or `output_audio` depending on the session `output_modalities`
+ * configuration.
  */
-class RealtimeConversationItemMessageAssistantContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RealtimeConversationItemMessageAssistantContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageAssistantContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OUTPUT_TEXT = RealtimeConversationItemMessageAssistantContentItemTypeEnum("output_text")
-        @JvmField val OUTPUT_AUDIO = RealtimeConversationItemMessageAssistantContentItemTypeEnum("output_audio")
+        @JvmField
+        val OUTPUT_TEXT = RealtimeConversationItemMessageAssistantContentItemTypeEnum("output_text")
+        @JvmField
+        val OUTPUT_AUDIO =
+            RealtimeConversationItemMessageAssistantContentItemTypeEnum("output_audio")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageAssistantContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeConversationItemMessageAssistantContentItemTypeEnum(value)
     }
 }
 
-/**
- * An assistant message item in a Realtime conversation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An assistant message item in a Realtime conversation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeConversationItemMessageAssistant(
-    /**
-     * The type of the item. Always `message`.
-     */
+    /** The type of the item. Always `message`. */
     val type: RealtimeConversationItemMessageAssistantTypeEnum,
-    /**
-     * The role of the message sender. Always `assistant`.
-     */
+    /** The role of the message sender. Always `assistant`. */
     val role: RealtimeConversationItemMessageAssistantRoleEnum,
-    /**
-     * The content of the message.
-     */
+    /** The content of the message. */
     val content: List<RealtimeConversationItemMessageAssistantContentItem>,
-    /**
-     * The unique ID of the item. This may be provided by the client or generated by the server.
-     */
+    /** The unique ID of the item. This may be provided by the client or generated by the server. */
     val id: String? = null,
     /**
-     * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+     * Identifier for the API object being returned - always `realtime.item`. Optional when creating
+     * a new item.
      */
-    @JsonProperty("object") val `object`: RealtimeConversationItemMessageAssistantObjectEnum? = null,
-    /**
-     * The status of the item. Has no effect on the conversation.
-     */
-    val status: RealtimeConversationItemMessageAssistantStatusEnum? = null
+    @JsonProperty("object")
+    val `object`: RealtimeConversationItemMessageAssistantObjectEnum? = null,
+    /** The status of the item. Has no effect on the conversation. */
+    val status: RealtimeConversationItemMessageAssistantStatusEnum? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `message`.
- */
+/** The type of the item. Always `message`. */
 enum class RealtimeConversationItemMessageAssistantTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -326,14 +314,13 @@ enum class RealtimeConversationItemMessageAssistantTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the message sender. Always `assistant`.
- */
+/** The role of the message sender. Always `assistant`. */
 enum class RealtimeConversationItemMessageAssistantRoleEnum(@JsonValue val value: String) {
     ASSISTANT("assistant");
 
@@ -342,13 +329,15 @@ enum class RealtimeConversationItemMessageAssistantRoleEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+ * Identifier for the API object being returned - always `realtime.item`. Optional when creating a
+ * new item.
  */
 enum class RealtimeConversationItemMessageAssistantObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
@@ -358,47 +347,43 @@ enum class RealtimeConversationItemMessageAssistantObjectEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item. Has no effect on the conversation.
- */
-class RealtimeConversationItemMessageAssistantStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item. Has no effect on the conversation. */
+class RealtimeConversationItemMessageAssistantStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageAssistantStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val COMPLETED = RealtimeConversationItemMessageAssistantStatusEnum("completed")
         @JvmField val INCOMPLETE = RealtimeConversationItemMessageAssistantStatusEnum("incomplete")
-        @JvmField val IN_PROGRESS = RealtimeConversationItemMessageAssistantStatusEnum("in_progress")
+        @JvmField
+        val IN_PROGRESS = RealtimeConversationItemMessageAssistantStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageAssistantStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemMessageAssistantStatusEnum(value)
     }
 }
 
 data class RealtimeConversationItemMessageSystemContentItem(
-    /**
-     * The content type. Always `input_text` for system messages.
-     */
+    /** The content type. Always `input_text` for system messages. */
     val type: RealtimeConversationItemMessageSystemContentItemTypeEnum? = null,
-    /**
-     * The text content.
-     */
-    val text: String? = null
+    /** The text content. */
+    val text: String? = null,
 ) : SdkResource()
 
-/**
- * The content type. Always `input_text` for system messages.
- */
+/** The content type. Always `input_text` for system messages. */
 enum class RealtimeConversationItemMessageSystemContentItemTypeEnum(@JsonValue val value: String) {
     INPUT_TEXT("input_text");
 
@@ -407,48 +392,40 @@ enum class RealtimeConversationItemMessageSystemContentItemTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A system message in a Realtime conversation can be used to provide additional context or instructions to the model.
- * This is similar but distinct from the instruction prompt provided at the start of a conversation, as system messages
- * can be added at any point in the conversation. For major changes to the conversation's behavior, use instructions,
- * but for smaller updates (e.g. "the user is now asking about a different topic"), use system messages.
+ * A system message in a Realtime conversation can be used to provide additional context or
+ * instructions to the model. This is similar but distinct from the instruction prompt provided at
+ * the start of a conversation, as system messages can be added at any point in the conversation.
+ * For major changes to the conversation's behavior, use instructions, but for smaller updates (e.g.
+ * "the user is now asking about a different topic"), use system messages.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeConversationItemMessageSystem(
-    /**
-     * The type of the item. Always `message`.
-     */
+    /** The type of the item. Always `message`. */
     val type: RealtimeConversationItemMessageSystemTypeEnum,
-    /**
-     * The role of the message sender. Always `system`.
-     */
+    /** The role of the message sender. Always `system`. */
     val role: RealtimeConversationItemMessageSystemRoleEnum,
-    /**
-     * The content of the message.
-     */
+    /** The content of the message. */
     val content: List<RealtimeConversationItemMessageSystemContentItem>,
-    /**
-     * The unique ID of the item. This may be provided by the client or generated by the server.
-     */
+    /** The unique ID of the item. This may be provided by the client or generated by the server. */
     val id: String? = null,
     /**
-     * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+     * Identifier for the API object being returned - always `realtime.item`. Optional when creating
+     * a new item.
      */
     @JsonProperty("object") val `object`: RealtimeConversationItemMessageSystemObjectEnum? = null,
-    /**
-     * The status of the item. Has no effect on the conversation.
-     */
-    val status: RealtimeConversationItemMessageSystemStatusEnum? = null
+    /** The status of the item. Has no effect on the conversation. */
+    val status: RealtimeConversationItemMessageSystemStatusEnum? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `message`.
- */
+/** The type of the item. Always `message`. */
 enum class RealtimeConversationItemMessageSystemTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -457,14 +434,13 @@ enum class RealtimeConversationItemMessageSystemTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the message sender. Always `system`.
- */
+/** The role of the message sender. Always `system`. */
 enum class RealtimeConversationItemMessageSystemRoleEnum(@JsonValue val value: String) {
     SYSTEM("system");
 
@@ -473,13 +449,15 @@ enum class RealtimeConversationItemMessageSystemRoleEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+ * Identifier for the API object being returned - always `realtime.item`. Optional when creating a
+ * new item.
  */
 enum class RealtimeConversationItemMessageSystemObjectEnum(@JsonValue val value: String) {
     REALTIME_ITEM("realtime.item");
@@ -489,20 +467,20 @@ enum class RealtimeConversationItemMessageSystemObjectEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The status of the item. Has no effect on the conversation.
- */
-class RealtimeConversationItemMessageSystemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the item. Has no effect on the conversation. */
+class RealtimeConversationItemMessageSystemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageSystemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -512,22 +490,20 @@ class RealtimeConversationItemMessageSystemStatusEnum private constructor(
         @JvmField val IN_PROGRESS = RealtimeConversationItemMessageSystemStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageSystemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemMessageSystemStatusEnum(value)
     }
 }
 
 data class RealtimeConversationItemMessageUserContentItem(
-    /**
-     * The content type (`input_text`, `input_audio`, or `input_image`).
-     */
+    /** The content type (`input_text`, `input_audio`, or `input_image`). */
     val type: RealtimeConversationItemMessageUserContentItemTypeEnum? = null,
-    /**
-     * The text content (for `input_text`).
-     */
+    /** The text content (for `input_text`). */
     val text: String? = null,
     /**
-     * Base64-encoded audio bytes (for `input_audio`), these will be parsed as the format specified in the session input
-     * audio type configuration. This defaults to PCM 16-bit 24kHz mono if not specified.
+     * Base64-encoded audio bytes (for `input_audio`), these will be parsed as the format specified
+     * in the session input audio type configuration. This defaults to PCM 16-bit 24kHz mono if not
+     * specified.
      */
     val audio: String? = null,
     /**
@@ -535,48 +511,48 @@ data class RealtimeConversationItemMessageUserContentItem(
      * `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...`. Supported formats are PNG and JPEG.
      */
     @JsonProperty("image_url") val imageUrl: String? = null,
-    /**
-     * The detail level of the image (for `input_image`). `auto` will default to `high`.
-     */
+    /** The detail level of the image (for `input_image`). `auto` will default to `high`. */
     val detail: RealtimeConversationItemMessageUserContentItemDetailEnum? = null,
     /**
-     * Transcript of the audio (for `input_audio`). This is not sent to the model, but will be attached to the message
-     * item for reference.
+     * Transcript of the audio (for `input_audio`). This is not sent to the model, but will be
+     * attached to the message item for reference.
      */
-    val transcript: String? = null
+    val transcript: String? = null,
 ) : SdkResource()
 
-/**
- * The content type (`input_text`, `input_audio`, or `input_image`).
- */
-class RealtimeConversationItemMessageUserContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The content type (`input_text`, `input_audio`, or `input_image`). */
+class RealtimeConversationItemMessageUserContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageUserContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INPUT_TEXT = RealtimeConversationItemMessageUserContentItemTypeEnum("input_text")
-        @JvmField val INPUT_AUDIO = RealtimeConversationItemMessageUserContentItemTypeEnum("input_audio")
-        @JvmField val INPUT_IMAGE = RealtimeConversationItemMessageUserContentItemTypeEnum("input_image")
+        @JvmField
+        val INPUT_TEXT = RealtimeConversationItemMessageUserContentItemTypeEnum("input_text")
+        @JvmField
+        val INPUT_AUDIO = RealtimeConversationItemMessageUserContentItemTypeEnum("input_audio")
+        @JvmField
+        val INPUT_IMAGE = RealtimeConversationItemMessageUserContentItemTypeEnum("input_image")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageUserContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RealtimeConversationItemMessageUserContentItemTypeEnum(value)
     }
 }
 
-/**
- * The detail level of the image (for `input_image`). `auto` will default to `high`.
- */
-class RealtimeConversationItemMessageUserContentItemDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The detail level of the image (for `input_image`). `auto` will default to `high`. */
+class RealtimeConversationItemMessageUserContentItemDetailEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RealtimeConversationItemMessageUserContentItemDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -586,44 +562,34 @@ class RealtimeConversationItemMessageUserContentItemDetailEnum private construct
         @JvmField val HIGH = RealtimeConversationItemMessageUserContentItemDetailEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RealtimeConversationItemMessageUserContentItemDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RealtimeConversationItemMessageUserContentItemDetailEnum(value)
     }
 }
 
-/**
- * A user message item in a Realtime conversation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A user message item in a Realtime conversation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RealtimeConversationItemMessageUser(
-    /**
-     * The type of the item. Always `message`.
-     */
+    /** The type of the item. Always `message`. */
     val type: RealtimeConversationItemMessageUserTypeEnum,
-    /**
-     * The role of the message sender. Always `user`.
-     */
+    /** The role of the message sender. Always `user`. */
     val role: RealtimeConversationItemMessageUserRoleEnum,
-    /**
-     * The content of the message.
-     */
+    /** The content of the message. */
     val content: List<RealtimeConversationItemMessageUserContentItem>,
-    /**
-     * The unique ID of the item. This may be provided by the client or generated by the server.
-     */
+    /** The unique ID of the item. This may be provided by the client or generated by the server. */
     val id: String? = null,
     /**
-     * Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
+     * Identifier for the API object being returned - always `realtime.item`. Optional when creating
+     * a new item.
      */
     @JsonProperty("object") val `object`: RealtimeConversationItemMessageUserObjectEnum? = null,
-    /**
-     * The status of the item. Has no effect on the conversation.
-     */
-    val status: RealtimeConversationItemMessageUserStatusEnum? = null
+    /** The status of the item. Has no effect on the conversation. */
+    val status: RealtimeConversationItemMessageUserStatusEnum? = null,
 ) : SdkResource(), RealtimeConversationItem
 
-/**
- * The type of the item. Always `message`.
- */
+/** The type of the item. Always `message`. */
 enum class RealtimeConversationItemMessageUserTypeEnum(@JsonValue val value: String) {
     MESSAGE("message");
 
@@ -632,14 +598,13 @@ enum class RealtimeConversationItemMessageUserTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role of the message sender. Always `user`.
- */
+/** The role of the message sender. Always `user`. */
 enum class RealtimeConversationItemMessageUserRoleEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -648,7 +613,8 @@ enum class RealtimeConversationItemMessageUserRoleEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

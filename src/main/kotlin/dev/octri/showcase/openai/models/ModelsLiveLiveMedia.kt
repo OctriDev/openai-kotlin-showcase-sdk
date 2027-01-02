@@ -11,179 +11,174 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Startup audio output configuration. WebRTC and SIP negotiate the media format; audio.format is only accepted for
- * primary WebSockets. Voice cannot change after startup.
+ * Startup audio output configuration. WebRTC and SIP negotiate the media format; audio.format is
+ * only accepted for primary WebSockets. Voice cannot change after startup.
  */
 data class LiveMediaSessionAudioParam(
-    /**
-     * Choose the voice and output gain before starting the Live session.
-     */
+    /** Choose the voice and output gain before starting the Live session. */
     val output: LiveInitialSessionAudioOutputParam? = null
 ) : SdkResource()
 
 /**
- * Startup configuration for a Live media session. Follow the Live prompting guide when writing frontend instructions
- * and the backend prompt under delegation.responses.instructions.
+ * Startup configuration for a Live media session. Follow the Live prompting guide when writing
+ * frontend instructions and the backend prompt under delegation.responses.instructions.
  */
 data class LiveMediaSessionCreateParams(
     /**
-     * The Live model. Required in the session configuration for every transport; do not pass it as a URL query
-     * parameter.
+     * The Live model. Required in the session configuration for every transport; do not pass it as
+     * a URL query parameter.
      */
     val model: ModelIdsLive,
     @JsonProperty("safety_identifier") val safetyIdentifier: SafetyIdentifier? = null,
     val instructions: Instructions? = null,
     /**
-     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the
-     * caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses
-     * to think. Immutable after startup.
+     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the
+     * model gives the caller more time to continue speaking. With `high`, the model may reply
+     * sooner or interrupt a caller who pauses to think. Immutable after startup.
      */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness? = null,
     /**
-     * Startup audio configuration. WebRTC and SIP negotiate their audio format on the media transport.
+     * Startup audio configuration. WebRTC and SIP negotiate their audio format on the media
+     * transport.
      */
     val audio: LiveMediaSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: Delegation? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: Triggers? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Store? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
     val input: Input? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
     val client: LiveClientConfigParam? = null,
-    /**
-     * Starts inference when microphone speech is detected.
-     */
+    /** Starts inference when microphone speech is detected. */
     @JsonProperty("wake_policy") val wakePolicy: LiveSpeechWakePolicyParam? = null,
     /**
-     * Whole seconds of inactivity after which a Live WebRTC or SIP session with a speech wake policy pauses inference.
-     * The connection and conversation history are retained. Omit to keep inference active after the first wake until
-     * the session ends.
+     * Whole seconds of inactivity after which a Live WebRTC or SIP session with a speech wake
+     * policy pauses inference. The connection and conversation history are retained. Omit to keep
+     * inference active after the first wake until the session ends.
      */
-    @JsonProperty("idle_timeout_s") val idleTimeoutS: IdleTimeoutS? = null
+    @JsonProperty("idle_timeout_s") val idleTimeoutS: IdleTimeoutS? = null,
 ) : SdkResource()
 
-/**
- * Startup configuration for the Live session.
- */
+/** Startup configuration for the Live session. */
 data class LiveMediaSessionCreateParamsRequest(
     /**
-     * The Live model. Required in the session configuration for every transport; do not pass it as a URL query
-     * parameter.
+     * The Live model. Required in the session configuration for every transport; do not pass it as
+     * a URL query parameter.
      */
     val model: ModelIdsLive,
     @JsonProperty("safety_identifier") val safetyIdentifier: SafetyIdentifier? = null,
     val instructions: Instructions? = null,
     /**
-     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the
-     * caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses
-     * to think. Immutable after startup.
+     * How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the
+     * model gives the caller more time to continue speaking. With `high`, the model may reply
+     * sooner or interrupt a caller who pauses to think. Immutable after startup.
      */
     @JsonProperty("speech_eagerness") val speechEagerness: LiveSpeechEagerness? = null,
     /**
-     * Startup audio configuration. WebRTC and SIP negotiate their audio format on the media transport.
+     * Startup audio configuration. WebRTC and SIP negotiate their audio format on the media
+     * transport.
      */
     val audio: LiveMediaSessionAudioParam? = null,
     /**
-     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
-     * `decisions` to delegate to the corresponding API.
+     * Who handles tasks delegated by the Live model. Omitted or null selects your application; use
+     * `responses` or `decisions` to delegate to the corresponding API.
      */
     val delegation: DelegationRequest? = null,
     /**
-     * At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
-     * omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable
-     * triggers.
+     * At most one Decisions trigger per transcript event type. Triggers run independently of
+     * delegation. On update, omit triggers to keep the current configuration, send a list to
+     * replace it, or send an empty list to disable triggers.
      */
     val triggers: Triggers? = null,
     /**
-     * Whether to store the session for later forking and recording download. Defaults to false for new sessions.
+     * Whether to store the session for later forking and recording download. Defaults to false for
+     * new sessions.
      */
     val store: Store? = null,
     /**
-     * Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
-     * part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
+     * Ordered text-only history supplied before startup. Supports developer, user, and assistant
+     * messages with one text part each; at most 128 messages and a configured rendered-token limit
+     * (8,192 by default).
      */
     val input: Input? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
     val client: LiveClientConfigParam? = null,
-    /**
-     * Starts inference when microphone speech is detected.
-     */
+    /** Starts inference when microphone speech is detected. */
     @JsonProperty("wake_policy") val wakePolicy: LiveSpeechWakePolicyParam? = null,
     /**
-     * Whole seconds of inactivity after which a Live WebRTC or SIP session with a speech wake policy pauses inference.
-     * The connection and conversation history are retained. Omit to keep inference active after the first wake until
-     * the session ends.
+     * Whole seconds of inactivity after which a Live WebRTC or SIP session with a speech wake
+     * policy pauses inference. The connection and conversation history are retained. Omit to keep
+     * inference active after the first wake until the session ends.
      */
     @JsonProperty("idle_timeout_s") val idleTimeoutS: IdleTimeoutS? = null,
     /**
-     * The fields to send as null, such as `LiveMediaSessionCreateParamsRequest::safetyIdentifier`. Any other null is
-     * left out.
+     * The fields to send as null, such as `LiveMediaSessionCreateParamsRequest::safetyIdentifier`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveMediaSessionCreateParamsRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveMediaSessionCreateParamsRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Optional overrides for a stored Live session. Omitted settings are inherited. The model, voice, frontend
- * instructions, and prior conversation come from the stored session. WebRTC negotiates its audio format; audio.format
- * is only supported on WebSocket forks.
+ * Optional overrides for a stored Live session. Omitted settings are inherited. The model, voice,
+ * frontend instructions, and prior conversation come from the stored session. WebRTC negotiates its
+ * audio format; audio.format is only supported on WebSocket forks.
  */
 data class LiveMediaSessionForkParams(
-    /**
-     * Whether to store the forked session. Omission inherits the stored session's setting.
-     */
+    /** Whether to store the forked session. Omission inherits the stored session's setting. */
     val store: PropertiesStore? = null,
     /**
-     * Update the Responses backend for an existing Live session without changing delegation ownership.
+     * Update the Responses backend for an existing Live session without changing delegation
+     * ownership.
      */
     val delegation: LiveResponsesDelegationUpdateParam? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
-    val client: LiveClientConfigParam? = null
+    val client: LiveClientConfigParam? = null,
 ) : SdkResource()
 
 /**
- * Optional configuration overrides for the new Live session. Omit this object or send an empty object to inherit the
- * stored session's settings.
+ * Optional configuration overrides for the new Live session. Omit this object or send an empty
+ * object to inherit the stored session's settings.
  */
 data class LiveMediaSessionForkParamsRequest(
-    /**
-     * Whether to store the forked session. Omission inherits the stored session's setting.
-     */
+    /** Whether to store the forked session. Omission inherits the stored session's setting. */
     val store: PropertiesStore? = null,
     /**
-     * Update the Responses backend for an existing Live session without changing delegation ownership.
+     * Update the Responses backend for an existing Live session without changing delegation
+     * ownership.
      */
     val delegation: LiveResponsesDelegationUpdateParamRequest? = null,
     /**
-     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
-     * connections are unaffected.
+     * Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session.
+     * Trusted sideband connections are unaffected.
      */
-    val client: LiveClientConfigParam? = null
+    val client: LiveClientConfigParam? = null,
 ) : SdkResource()

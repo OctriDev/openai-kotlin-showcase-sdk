@@ -11,28 +11,22 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * Usage statistics for models billed by audio input duration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Usage statistics for models billed by audio input duration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TranscriptTextUsageDuration(
-    /**
-     * The type of the usage object. Always `duration` for this variant.
-     */
+    /** The type of the usage object. Always `duration` for this variant. */
     val type: TranscriptTextUsageDurationTypeEnum,
-    /**
-     * Duration of the input audio in seconds.
-     */
-    val seconds: Double
-) : SdkResource(),
-CreateTranscriptionResponseDiarizedJsonUsage,
-CreateTranscriptionResponseJsonUsage,
-RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage,
-RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+    /** Duration of the input audio in seconds. */
+    val seconds: Double,
+) :
+    SdkResource(),
+    CreateTranscriptionResponseDiarizedJsonUsage,
+    CreateTranscriptionResponseJsonUsage,
+    RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage,
+    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
 
-/**
- * The type of the usage object. Always `duration` for this variant.
- */
+/** The type of the usage object. Always `duration` for this variant. */
 enum class TranscriptTextUsageDurationTypeEnum(@JsonValue val value: String) {
     DURATION("duration");
 
@@ -41,59 +35,43 @@ enum class TranscriptTextUsageDurationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Details about the input tokens billed for this request.
- */
+/** Details about the input tokens billed for this request. */
 data class TranscriptTextUsageTokensInputTokenDetails(
-    /**
-     * Number of text tokens billed for this request.
-     */
+    /** Number of text tokens billed for this request. */
     @JsonProperty("text_tokens") val textTokens: Long? = null,
-    /**
-     * Number of audio tokens billed for this request.
-     */
-    @JsonProperty("audio_tokens") val audioTokens: Long? = null
+    /** Number of audio tokens billed for this request. */
+    @JsonProperty("audio_tokens") val audioTokens: Long? = null,
 ) : SdkResource()
 
-/**
- * Usage statistics for models billed by token usage.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Usage statistics for models billed by token usage. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TranscriptTextUsageTokens(
-    /**
-     * The type of the usage object. Always `tokens` for this variant.
-     */
+    /** The type of the usage object. Always `tokens` for this variant. */
     val type: TranscriptTextUsageTokensTypeEnum,
-    /**
-     * Number of input tokens billed for this request.
-     */
+    /** Number of input tokens billed for this request. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * Number of output tokens generated.
-     */
+    /** Number of output tokens generated. */
     @JsonProperty("output_tokens") val outputTokens: Long,
-    /**
-     * Total number of tokens used (input + output).
-     */
+    /** Total number of tokens used (input + output). */
     @JsonProperty("total_tokens") val totalTokens: Long,
-    /**
-     * Details about the input tokens billed for this request.
-     */
-    @JsonProperty("input_token_details") val inputTokenDetails: TranscriptTextUsageTokensInputTokenDetails? = null
-) : SdkResource(),
-CreateTranscriptionResponseDiarizedJsonUsage,
-CreateTranscriptionResponseJsonUsage,
-RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage,
-RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+    /** Details about the input tokens billed for this request. */
+    @JsonProperty("input_token_details")
+    val inputTokenDetails: TranscriptTextUsageTokensInputTokenDetails? = null,
+) :
+    SdkResource(),
+    CreateTranscriptionResponseDiarizedJsonUsage,
+    CreateTranscriptionResponseJsonUsage,
+    RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage,
+    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
 
-/**
- * The type of the usage object. Always `tokens` for this variant.
- */
+/** The type of the usage object. Always `tokens` for this variant. */
 enum class TranscriptTextUsageTokensTypeEnum(@JsonValue val value: String) {
     TOKENS("tokens");
 
@@ -102,7 +80,8 @@ enum class TranscriptTextUsageTokensTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -22,14 +22,14 @@ data class AlertRuleFilters(
     @JsonProperty("project_ids") val projectIds: List<String>,
     val models: List<String>,
     @JsonProperty("service_tiers") val serviceTiers: List<ServiceTier2>,
-    @JsonProperty("observability_tags") val observabilityTags: List<String>
+    @JsonProperty("observability_tags") val observabilityTags: List<String>,
 ) : SdkResource()
 
-class ServiceTier2 private constructor(
-    @get:JsonValue val value: String,
-) {
+class ServiceTier2 private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ServiceTier2 && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,7 +40,8 @@ class ServiceTier2 private constructor(
         @JvmField val SCALE = ServiceTier2("scale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ServiceTier2(value)
+        @JvmStatic
+        fun fromValue(value: String) = ServiceTier2(value)
     }
 }
 
@@ -49,22 +50,23 @@ data class AlertRuleFiltersParams(
     val models: List<String>? = null,
     @JsonProperty("service_tiers") val serviceTiers: List<ServiceTier2>? = null,
     @JsonProperty("observability_tags") val observabilityTags: List<String>? = null,
-    /** The fields to send as null, such as `AlertRuleFiltersParams::projectIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<AlertRuleFiltersParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `AlertRuleFiltersParams::projectIds`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<AlertRuleFiltersParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class AlertRuleNotifications(
     val webhook: Webhook,
-    val email: Email
+    val email: Email,
 ) : SdkResource()
 
 data class AlertRuleNotificationsParams(
     val webhook: WebhookParams? = null,
-    val email: EmailParams? = null
+    val email: EmailParams? = null,
 ) : SdkResource()
 
 data class CreateHealthAlertRuleBody(
@@ -73,41 +75,56 @@ data class CreateHealthAlertRuleBody(
     val enabled: Boolean? = null,
     val filters: AlertRuleFiltersParams? = null,
     val notifications: AlertRuleNotificationsParams? = null,
-    /** The fields to send as null, such as `CreateHealthAlertRuleBody::enabled`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateHealthAlertRuleBody, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateHealthAlertRuleBody::enabled`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateHealthAlertRuleBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateHealthAlertRuleBodyCondition.Unknown::class
+    defaultImpl = CreateHealthAlertRuleBodyCondition.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ErrorRateConditionParams::class, name = "error_rate"),
-    JsonSubTypes.Type(value = PromptCacheHitRateConditionParams::class, name = "prompt_cache_hit_rate"),
-    JsonSubTypes.Type(value = RateLimitUtilizationConditionParams::class, name = "rate_limit_utilization"),
-    JsonSubTypes.Type(value = ServiceTierFallbackConditionParams::class, name = "service_tier_fallback_rate")
+    JsonSubTypes.Type(
+        value = PromptCacheHitRateConditionParams::class,
+        name = "prompt_cache_hit_rate",
+    ),
+    JsonSubTypes.Type(
+        value = RateLimitUtilizationConditionParams::class,
+        name = "rate_limit_utilization",
+    ),
+    JsonSubTypes.Type(
+        value = ServiceTierFallbackConditionParams::class,
+        name = "service_tier_fallback_rate",
+    ),
 )
 sealed interface CreateHealthAlertRuleBodyCondition {
-    /** A [CreateHealthAlertRuleBodyCondition] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateHealthAlertRuleBodyCondition {
+    /**
+     * A [CreateHealthAlertRuleBodyCondition] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateHealthAlertRuleBodyCondition {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class DeletedHealthAlertRuleResource(
     val id: String,
     @JsonProperty("object") val `object`: DeletedHealthAlertRuleResourceObjectEnum,
-    val deleted: Boolean
+    val deleted: Boolean,
 ) : SdkResource()
 
 enum class DeletedHealthAlertRuleResourceObjectEnum(@JsonValue val value: String) {
@@ -118,8 +135,9 @@ enum class DeletedHealthAlertRuleResourceObjectEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -127,23 +145,24 @@ data class Email(
     val enabled: Boolean,
     @JsonProperty("org_owners") val orgOwners: Boolean,
     @JsonProperty("project_owners") val projectOwners: Boolean,
-    val addresses: List<String>
+    val addresses: List<String>,
 ) : SdkResource()
 
 data class EmailParams(
     val enabled: Boolean? = null,
     @JsonProperty("org_owners") val orgOwners: Boolean? = null,
     @JsonProperty("project_owners") val projectOwners: Boolean? = null,
-    val addresses: List<String>? = null
+    val addresses: List<String>? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ErrorRateCondition(
     val type: ErrorRateConditionTypeEnum,
     val threshold: Double,
     @JsonProperty("window_seconds") val windowSeconds: Long,
     @JsonProperty("status_class") val statusClass: ErrorStatusClass,
-    @get:JsonInclude @JsonProperty("status_codes") val statusCodes: List<Long>?
+    @get:JsonInclude @JsonProperty("status_codes") val statusCodes: List<Long>?,
 ) : SdkResource(), HealthAlertRuleResourceCondition
 
 enum class ErrorRateConditionTypeEnum(@JsonValue val value: String) {
@@ -154,16 +173,17 @@ enum class ErrorRateConditionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ErrorStatusClass private constructor(
-    @get:JsonValue val value: String,
-) {
+class ErrorStatusClass private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ErrorStatusClass && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,26 +193,27 @@ class ErrorStatusClass private constructor(
         @JvmField val V5XX = ErrorStatusClass("5xx")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ErrorStatusClass(value)
+        @JvmStatic
+        fun fromValue(value: String) = ErrorStatusClass(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ErrorRateConditionParams(
     val type: ErrorRateConditionParamsTypeEnum,
     val threshold: Double,
-    /**
-     * Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).
-     */
+    /** Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes). */
     @JsonProperty("window_seconds") val windowSeconds: Long,
     @JsonProperty("status_class") val statusClass: ErrorStatusClass? = null,
     @JsonProperty("status_codes") val statusCodes: List<Long>? = null,
-    /** The fields to send as null, such as `ErrorRateConditionParams::statusCodes`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ErrorRateConditionParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ErrorRateConditionParams::statusCodes`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ErrorRateConditionParams, Any?>> = emptySet(),
 ) : SdkResource(), CreateHealthAlertRuleBodyCondition, UpdateHealthAlertRuleBodyCondition {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class ErrorRateConditionParamsTypeEnum(@JsonValue val value: String) {
@@ -203,8 +224,9 @@ enum class ErrorRateConditionParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -212,7 +234,7 @@ data class HealthAlertRulePageResource(
     @JsonProperty("object") val `object`: HealthAlertRulePageResourceObjectEnum,
     val data: List<HealthAlertRuleResource>,
     @JsonProperty("has_more") val hasMore: Boolean,
-    @get:JsonInclude val next: String?
+    @get:JsonInclude val next: String?,
 ) : SdkResource()
 
 enum class HealthAlertRulePageResourceObjectEnum(@JsonValue val value: String) {
@@ -223,8 +245,9 @@ enum class HealthAlertRulePageResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -239,7 +262,7 @@ data class HealthAlertRuleResource(
     val notifications: AlertRuleNotifications,
     val version: Long,
     @JsonProperty("created_at") val createdAt: Long,
-    @JsonProperty("updated_at") val updatedAt: Long
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
 enum class HealthAlertRuleResourceObjectEnum(@JsonValue val value: String) {
@@ -250,8 +273,9 @@ enum class HealthAlertRuleResourceObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -259,29 +283,41 @@ enum class HealthAlertRuleResourceObjectEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = HealthAlertRuleResourceCondition.Unknown::class
+    defaultImpl = HealthAlertRuleResourceCondition.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ErrorRateCondition::class, name = "error_rate"),
     JsonSubTypes.Type(value = PromptCacheHitRateCondition::class, name = "prompt_cache_hit_rate"),
-    JsonSubTypes.Type(value = RateLimitUtilizationCondition::class, name = "rate_limit_utilization"),
-    JsonSubTypes.Type(value = ServiceTierFallbackCondition::class, name = "service_tier_fallback_rate")
+    JsonSubTypes.Type(
+        value = RateLimitUtilizationCondition::class,
+        name = "rate_limit_utilization",
+    ),
+    JsonSubTypes.Type(
+        value = ServiceTierFallbackCondition::class,
+        name = "service_tier_fallback_rate",
+    ),
 )
 sealed interface HealthAlertRuleResourceCondition {
-    /** A [HealthAlertRuleResourceCondition] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : HealthAlertRuleResourceCondition {
+    /**
+     * A [HealthAlertRuleResourceCondition] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : HealthAlertRuleResourceCondition {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheHitRateCondition(
     val type: PromptCacheHitRateConditionTypeEnum,
-    val threshold: Double
+    val threshold: Double,
 ) : SdkResource(), HealthAlertRuleResourceCondition
 
 enum class PromptCacheHitRateConditionTypeEnum(@JsonValue val value: String) {
@@ -292,15 +328,17 @@ enum class PromptCacheHitRateConditionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PromptCacheHitRateConditionParams(
     val type: PromptCacheHitRateConditionParamsTypeEnum,
-    val threshold: Double
+    val threshold: Double,
 ) : SdkResource(), CreateHealthAlertRuleBodyCondition, UpdateHealthAlertRuleBodyCondition
 
 enum class PromptCacheHitRateConditionParamsTypeEnum(@JsonValue val value: String) {
@@ -311,17 +349,19 @@ enum class PromptCacheHitRateConditionParamsTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RateLimitUtilizationCondition(
     val type: RateLimitUtilizationConditionTypeEnum,
     val threshold: Double,
     val metric: RateLimitMetric1,
-    @JsonProperty("consecutive_minutes") val consecutiveMinutes: Long
+    @JsonProperty("consecutive_minutes") val consecutiveMinutes: Long,
 ) : SdkResource(), HealthAlertRuleResourceCondition
 
 enum class RateLimitUtilizationConditionTypeEnum(@JsonValue val value: String) {
@@ -332,16 +372,17 @@ enum class RateLimitUtilizationConditionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class RateLimitMetric1 private constructor(
-    @get:JsonValue val value: String,
-) {
+class RateLimitMetric1 private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RateLimitMetric1 && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,24 +391,26 @@ class RateLimitMetric1 private constructor(
         @JvmField val TPM = RateLimitMetric1("tpm")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RateLimitMetric1(value)
+        @JvmStatic
+        fun fromValue(value: String) = RateLimitMetric1(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RateLimitUtilizationConditionParams(
     val type: RateLimitUtilizationConditionParamsTypeEnum,
     val metric: RateLimitMetric1,
     val threshold: Double? = null,
     @JsonProperty("consecutive_minutes") val consecutiveMinutes: Long? = null,
     /**
-     * The fields to send as null, such as `RateLimitUtilizationConditionParams::threshold`. Any other null is left out.
+     * The fields to send as null, such as `RateLimitUtilizationConditionParams::threshold`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<RateLimitUtilizationConditionParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<RateLimitUtilizationConditionParams, Any?>> = emptySet(),
 ) : SdkResource(), CreateHealthAlertRuleBodyCondition, UpdateHealthAlertRuleBodyCondition {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class RateLimitUtilizationConditionParamsTypeEnum(@JsonValue val value: String) {
@@ -378,16 +421,18 @@ enum class RateLimitUtilizationConditionParamsTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ServiceTierFallbackCondition(
     val type: ServiceTierFallbackConditionTypeEnum,
     val threshold: Double,
-    @JsonProperty("source_tier") val sourceTier: SourceTier
+    @JsonProperty("source_tier") val sourceTier: SourceTier,
 ) : SdkResource(), HealthAlertRuleResourceCondition
 
 enum class ServiceTierFallbackConditionTypeEnum(@JsonValue val value: String) {
@@ -398,16 +443,17 @@ enum class ServiceTierFallbackConditionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class SourceTier private constructor(
-    @get:JsonValue val value: String,
-) {
+class SourceTier private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SourceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -415,23 +461,25 @@ class SourceTier private constructor(
         @JvmField val FAST = SourceTier("fast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SourceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = SourceTier(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ServiceTierFallbackConditionParams(
     val type: ServiceTierFallbackConditionParamsTypeEnum,
     val threshold: Double,
     @JsonProperty("source_tier") val sourceTier: SourceTier? = null,
     /**
-     * The fields to send as null, such as `ServiceTierFallbackConditionParams::sourceTier`. Any other null is left out.
+     * The fields to send as null, such as `ServiceTierFallbackConditionParams::sourceTier`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<ServiceTierFallbackConditionParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<ServiceTierFallbackConditionParams, Any?>> = emptySet(),
 ) : SdkResource(), CreateHealthAlertRuleBodyCondition, UpdateHealthAlertRuleBodyCondition {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class ServiceTierFallbackConditionParamsTypeEnum(@JsonValue val value: String) {
@@ -442,25 +490,26 @@ enum class ServiceTierFallbackConditionParamsTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Partially update notification settings. Omitted channels and fields retain their current values. An empty object
- * resets both channels to disabled.
+ * Partially update notification settings. Omitted channels and fields retain their current values.
+ * An empty object resets both channels to disabled.
  */
 data class UpdateAlertRuleNotificationsParams(
     val webhook: UpdateWebhookParams? = null,
-    val email: UpdateEmailParams? = null
+    val email: UpdateEmailParams? = null,
 ) : SdkResource()
 
 data class UpdateEmailParams(
     val enabled: Boolean? = null,
     @JsonProperty("org_owners") val orgOwners: Boolean? = null,
     @JsonProperty("project_owners") val projectOwners: Boolean? = null,
-    val addresses: List<String>? = null
+    val addresses: List<String>? = null,
 ) : SdkResource()
 
 data class UpdateHealthAlertRuleBody(
@@ -473,46 +522,52 @@ data class UpdateHealthAlertRuleBody(
     val condition: UpdateHealthAlertRuleBodyCondition? = null,
     val filters: AlertRuleFiltersParams? = null,
     /**
-     * Partially update notification settings. Omitted channels and fields retain their current values. An empty object
-     * resets both channels to disabled.
+     * Partially update notification settings. Omitted channels and fields retain their current
+     * values. An empty object resets both channels to disabled.
      */
-    val notifications: UpdateAlertRuleNotificationsParams? = null
+    val notifications: UpdateAlertRuleNotificationsParams? = null,
 ) : SdkResource()
 
-/**
- * Update settings for the current condition type. To change the type, create a new alert rule.
- */
+/** Update settings for the current condition type. To change the type, create a new alert rule. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = UpdateHealthAlertRuleBodyCondition.Unknown::class
+    defaultImpl = UpdateHealthAlertRuleBodyCondition.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ErrorRateConditionParams::class, name = "error_rate"),
-    JsonSubTypes.Type(value = PromptCacheHitRateConditionParams::class, name = "prompt_cache_hit_rate"),
-    JsonSubTypes.Type(value = RateLimitUtilizationConditionParams::class, name = "rate_limit_utilization"),
-    JsonSubTypes.Type(value = ServiceTierFallbackConditionParams::class, name = "service_tier_fallback_rate")
+    JsonSubTypes.Type(
+        value = PromptCacheHitRateConditionParams::class,
+        name = "prompt_cache_hit_rate",
+    ),
+    JsonSubTypes.Type(
+        value = RateLimitUtilizationConditionParams::class,
+        name = "rate_limit_utilization",
+    ),
+    JsonSubTypes.Type(
+        value = ServiceTierFallbackConditionParams::class,
+        name = "service_tier_fallback_rate",
+    ),
 )
 sealed interface UpdateHealthAlertRuleBodyCondition {
-    /** A [UpdateHealthAlertRuleBodyCondition] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UpdateHealthAlertRuleBodyCondition {
+    /**
+     * A [UpdateHealthAlertRuleBodyCondition] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UpdateHealthAlertRuleBodyCondition {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-data class UpdateWebhookParams(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class UpdateWebhookParams(val enabled: Boolean? = null) : SdkResource()
 
-data class Webhook(
-    val enabled: Boolean
-) : SdkResource()
+data class Webhook(val enabled: Boolean) : SdkResource()
 
-data class WebhookParams(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class WebhookParams(val enabled: Boolean? = null) : SdkResource()

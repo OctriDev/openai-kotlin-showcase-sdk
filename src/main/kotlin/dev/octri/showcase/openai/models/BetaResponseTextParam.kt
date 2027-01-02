@@ -10,23 +10,25 @@ import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
- * Text inputs and outputs - Structured Outputs
+ * Configuration options for a text response from the model. Can be plain text or structured JSON
+ * data. Learn more: - Text inputs and outputs - Structured Outputs
  */
 data class BetaResponseTextParam(
     /**
-     * An object specifying the format that the model must output. Configuring `{ "type": "json_schema" }` enables
-     * Structured Outputs, which ensures the model will match your supplied JSON schema. Learn more in the Structured
-     * Outputs guide. The default format is `{ "type": "text" }` with no additional options. Setting to `{ "type":
-     * "json_object" }` enables the older JSON mode, which ensures the message the model generates is valid JSON. Using
+     * An object specifying the format that the model must output. Configuring `{ "type":
+     * "json_schema" }` enables Structured Outputs, which ensures the model will match your supplied
+     * JSON schema. Learn more in the Structured Outputs guide. The default format is `{ "type":
+     * "text" }` with no additional options. Setting to `{ "type": "json_object" }` enables the
+     * older JSON mode, which ensures the message the model generates is valid JSON. Using
      * `json_schema` is preferred for models…
      */
     val format: BetaTextResponseFormatConfiguration? = null,
     val verbosity: BetaVerbosity? = null,
-    /** The fields to send as null, such as `BetaResponseTextParam::verbosity`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaResponseTextParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaResponseTextParam::verbosity`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaResponseTextParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

@@ -9,24 +9,16 @@ import dev.octri.showcase.openai.SdkResource
 typealias BetaMisalignmentErrorType = String
 
 data class BetaMisalignmentSteer(
-    /**
-     * The public continuation instruction.
-     */
+    /** The public continuation instruction. */
     val message: String
 ) : SdkResource()
 
 data class BetaMisalignmentErrorDetailsResource(
     @JsonProperty("review_target") val reviewTarget: String? = null,
-    /**
-     * An optional classification; clients must accept additional values.
-     */
+    /** An optional classification; clients must accept additional values. */
     @JsonProperty("error_type") val errorType: BetaMisalignmentErrorType? = null,
-    /**
-     * The public explanation for this block.
-     */
+    /** The public explanation for this block. */
     @JsonProperty("detailed_explanation") val detailedExplanation: String? = null,
-    /**
-     * An optional public continuation instruction.
-     */
-    val steer: BetaMisalignmentSteer? = null
+    /** An optional public continuation instruction. */
+    val steer: BetaMisalignmentSteer? = null,
 ) : SdkResource()

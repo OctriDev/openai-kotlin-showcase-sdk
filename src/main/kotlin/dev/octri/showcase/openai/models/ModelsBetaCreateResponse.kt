@@ -10,23 +10,24 @@ import dev.octri.showcase.openai.SdkResource
 
 class BetaCreateResponse(
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: BetaMetadata? = null,
     /**
-     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position,
-     * each with an associated log probability. In some cases, the number of returned tokens may be fewer than
-     * requested.
+     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at
+     * each token position, each with an associated log probability. In some cases, the number of
+     * returned tokens may be fewer than requested.
      */
     @JsonProperty("top_logprobs") val topLogprobs: Long? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     /**
-     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
-     * maintain caching optimizations. A stable identifier for your end-users. Used to boost cache hit rates by better
-     * bucketing similar requests and to help OpenAI detect and prevent abuse. Learn more.
+     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use
+     * `prompt_cache_key` instead to maintain caching optimizations. A stable identifier for your
+     * end-users. Used to boost cache hit rates by better bucketing similar requests and to help
+     * OpenAI detect and prevent abuse. Learn more.
      */
     val user: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
@@ -35,70 +36,71 @@ class BetaCreateResponse(
     val promptCacheRetention: BetaModelResponsePropertiesPromptCacheRetentionPresetEnum? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project. Set `access_programs.cyber`
-     * to match your approved access.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project. Set `access_programs.cyber` to match your approved access.
      */
     val model: BetaModelIdsResponses? = null,
     val background: Boolean? = null,
     @JsonProperty("max_tool_calls") val maxToolCalls: Long? = null,
     /**
-     * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
-     * Text inputs and outputs - Structured Outputs
+     * Configuration options for a text response from the model. Can be plain text or structured
+     * JSON data. Learn more: - Text inputs and outputs - Structured Outputs
      */
     val text: BetaResponseTextParam? = null,
     /**
-     * An array of tools the model may call while generating a response. You can specify which tool to use by setting
-     * the `tool_choice` parameter. We support the following categories of tools: - **Built-in tools**: Tools that are
-     * provided by OpenAI that extend the model's capabilities, like web search or file search. Learn more about
-     * built-in tools. - **MCP Tools**: Integrations with third-party systems via custom MCP servers or predefined
+     * An array of tools the model may call while generating a response. You can specify which tool
+     * to use by setting the `tool_choice` parameter. We support the following categories of
+     * tools: - **Built-in tools**: Tools that are provided by OpenAI that extend the model's
+     * capabilities, like web search or file search. Learn more about built-in tools. - **MCP
+     * Tools**: Integrations with third-party systems via custom MCP servers or predefined
      * connectors such as Google Drive and…
      */
     val tools: BetaToolsArray? = null,
     /**
-     * How the model should select which tool (or tools) to use when generating a response. See the `tools` parameter to
-     * see how to specify which tools the model can call.
+     * How the model should select which tool (or tools) to use when generating a response. See the
+     * `tools` parameter to see how to specify which tools the model can call.
      */
     @JsonProperty("tool_choice") val toolChoice: BetaToolChoiceParam? = null,
     /**
-     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with `error.code` set to
-     * `saved_prompts_deprecated` and `error.param` set to `prompt`, move the prompt into your application. Remove
-     * `prompt`, fill in the template variables, and send `model` and `input` explicitly. Preserve the message roles,
-     * instructions, tools, and other settings.
+     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with
+     * `error.code` set to `saved_prompts_deprecated` and `error.param` set to `prompt`, move the
+     * prompt into your application. Remove `prompt`, fill in the template variables, and send
+     * `model` and `input` explicitly. Preserve the message roles, instructions, tools, and other
+     * settings.
      */
     val prompt: BetaPrompt? = null,
     /**
-     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows require `background:
-     * true`, Standard processing, and `stream: false` or omitted.
+     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows
+     * require `background: true`, Standard processing, and `stream: false` or omitted.
      */
     @JsonProperty("background_options") val backgroundOptions: BetaBackgroundOptionsParam? = null,
-    /**
-     * Domain-specific access programs to use for this request.
-     */
+    /** Domain-specific access programs to use for this request. */
     @JsonProperty("access_programs") val accessPrograms: BetaAccessProgramsParam? = null,
     @JsonProperty("storage_routing") val storageRouting: BetastorageRouting? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: BetaImageOptionsParam? = null,
     /**
-     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses
-     * one implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`.
-     * Each request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80
-     * breakpoints in the conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the
-     * implicit breakpoint. The `ttl`…
+     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+     * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to
+     * content blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints.
+     * For cache matching, OpenAI considers up to the latest 80 breakpoints in the conversation,
+     * without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit
+     * breakpoint. The `ttl`…
      */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: BetaResponsePromptCacheOptionsParam? = null,
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: BetaResponsePromptCacheOptionsParam? = null,
     @JsonProperty("service_tier") val serviceTier: BetaServiceTierResponses? = null,
     val truncation: BetaCreateResponsePropertiesTruncationPresetEnum? = null,
     val reasoning: BetaReasoning? = null,
     /**
-     * Specify additional output data to include in the model response. Currently supported values are: -
-     * `web_search_call.action.sources`: Include the sources of the web search tool call. -
-     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call
-     * items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. -
-     * `file_search_call.results`: Include the search results of the file search tool call.…
+     * Specify additional output data to include in the model response. Currently supported values
+     * are: - `web_search_call.action.sources`: Include the sources of the web search tool call. -
+     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code
+     * interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls
+     * from the computer call output. - `file_search_call.results`: Include the search results of
+     * the file search tool call.…
      */
     val include: List<BetaIncludeEnum>? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
@@ -106,57 +108,60 @@ class BetaCreateResponse(
     val instructions: String? = null,
     val moderation: BetaModerationParam? = null,
     val stream: Boolean? = null,
-    /**
-     * Options for streaming responses. Only set this when you set `stream: true`.
-     */
+    /** Options for streaming responses. Only set this when you set `stream: true`. */
     @JsonProperty("stream_options") val streamOptions: BetaResponseStreamOptions? = null,
     val conversation: BetaConversationParam? = null,
-    /**
-     * Context management configuration for this request.
-     */
-    @JsonProperty("context_management") val contextManagement: List<BetaContextManagementParam>? = null,
+    /** Context management configuration for this request. */
+    @JsonProperty("context_management")
+    val contextManagement: List<BetaContextManagementParam>? = null,
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
     @JsonProperty("multi_agent") val multiAgent: BetaMultiAgentParam? = null,
     /**
-     * Text, image, file, audio, or video inputs used to generate a response. You can include audio in user messages and
-     * in function and custom tool outputs. For each `input_audio` part, supply exactly one of `audio_url` (a base64
-     * data URL) or `file_id` (an uploaded audio file). Remote audio URLs are not supported. For video, set the same
-     * `execution` on `video_read` and each new `input_video_reference`. Use `file_id` for server execution or
-     * `video_id` for client execution.
+     * Text, image, file, audio, or video inputs used to generate a response. You can include audio
+     * in user messages and in function and custom tool outputs. For each `input_audio` part, supply
+     * exactly one of `audio_url` (a base64 data URL) or `file_id` (an uploaded audio file). Remote
+     * audio URLs are not supported. For video, set the same `execution` on `video_read` and each
+     * new `input_video_reference`. Use `file_id` for server execution or `video_id` for client
+     * execution.
      */
-    val input: BetaInputParam? = null
+    val input: BetaInputParam? = null,
 ) : SdkResource()
 
 /**
- * Deprecated. Use `prompt_cache_options.ttl` instead. The retention policy for the prompt cache. Set to `24h` to enable
- * extended prompt caching, which keeps cached prefixes active for longer, up to a maximum of 24 hours. Learn more. This
- * field expresses a maximum retention policy, while `prompt_cache_options.ttl` expresses a minimum cache lifetime. The
- * two fields are independent and do not interact. For `gpt-5.5`, `gpt-5.5-pro`, and future models, only `24h` is
- * supported. For…
+ * Deprecated. Use `prompt_cache_options.ttl` instead. The retention policy for the prompt cache.
+ * Set to `24h` to enable extended prompt caching, which keeps cached prefixes active for longer, up
+ * to a maximum of 24 hours. Learn more. This field expresses a maximum retention policy, while
+ * `prompt_cache_options.ttl` expresses a minimum cache lifetime. The two fields are independent and
+ * do not interact. For `gpt-5.5`, `gpt-5.5-pro`, and future models, only `24h` is supported. For…
  */
-class BetaModelResponsePropertiesPromptCacheRetentionPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaModelResponsePropertiesPromptCacheRetentionPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaModelResponsePropertiesPromptCacheRetentionPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val IN_MEMORY = BetaModelResponsePropertiesPromptCacheRetentionPresetEnum("in_memory")
+        @JvmField
+        val IN_MEMORY = BetaModelResponsePropertiesPromptCacheRetentionPresetEnum("in_memory")
         @JvmField val V24H = BetaModelResponsePropertiesPromptCacheRetentionPresetEnum("24h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaModelResponsePropertiesPromptCacheRetentionPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BetaModelResponsePropertiesPromptCacheRetentionPresetEnum(value)
     }
 }
 
-class BetaModelIdsResponses private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaModelIdsResponses && value == other.value
+class BetaModelIdsResponses private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaModelIdsResponses && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -166,11 +171,16 @@ class BetaModelIdsResponses private constructor(
         @JvmField val O3_PRO = BetaModelIdsResponses("o3-pro")
         @JvmField val O3_PRO_2025_06_10 = BetaModelIdsResponses("o3-pro-2025-06-10")
         @JvmField val O3_DEEP_RESEARCH = BetaModelIdsResponses("o3-deep-research")
-        @JvmField val O3_DEEP_RESEARCH_2025_06_26 = BetaModelIdsResponses("o3-deep-research-2025-06-26")
+        @JvmField
+        val O3_DEEP_RESEARCH_2025_06_26 = BetaModelIdsResponses("o3-deep-research-2025-06-26")
         @JvmField val O4_MINI_DEEP_RESEARCH = BetaModelIdsResponses("o4-mini-deep-research")
-        @JvmField val O4_MINI_DEEP_RESEARCH_2025_06_26 = BetaModelIdsResponses("o4-mini-deep-research-2025-06-26")
+        @JvmField
+        val O4_MINI_DEEP_RESEARCH_2025_06_26 =
+            BetaModelIdsResponses("o4-mini-deep-research-2025-06-26")
         @JvmField val COMPUTER_USE_PREVIEW = BetaModelIdsResponses("computer-use-preview")
-        @JvmField val COMPUTER_USE_PREVIEW_2025_03_11 = BetaModelIdsResponses("computer-use-preview-2025-03-11")
+        @JvmField
+        val COMPUTER_USE_PREVIEW_2025_03_11 =
+            BetaModelIdsResponses("computer-use-preview-2025-03-11")
         @JvmField val GPT_5_5_PRO = BetaModelIdsResponses("gpt-5.5-pro")
         @JvmField val GPT_5_5_PRO_2026_04_23 = BetaModelIdsResponses("gpt-5.5-pro-2026-04-23")
         @JvmField val GPT_5_CODEX = BetaModelIdsResponses("gpt-5-codex")
@@ -195,23 +205,26 @@ class BetaModelIdsResponses private constructor(
         @JvmField val GPT_6_LUNA_HEALTHCARE = BetaModelIdsResponses("gpt-6-luna-healthcare")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaModelIdsResponses(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaModelIdsResponses(value)
     }
 }
 
 /**
- * The truncation strategy to use for the model response. - `auto`: If the input to this Response exceeds the model's
- * context window size, the model will truncate the response to fit the context window by dropping items from the
- * beginning of the conversation. On some models, trimming can begin earlier because the API subtracts the model's
- * maximum output allowance from its input limit, even if you set a lower `max_output_tokens`. - `disabled` (default):
- * If the input size will…
+ * The truncation strategy to use for the model response. - `auto`: If the input to this Response
+ * exceeds the model's context window size, the model will truncate the response to fit the context
+ * window by dropping items from the beginning of the conversation. On some models, trimming can
+ * begin earlier because the API subtracts the model's maximum output allowance from its input
+ * limit, even if you set a lower `max_output_tokens`. - `disabled` (default): If the input size
+ * will…
  */
-class BetaCreateResponsePropertiesTruncationPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaCreateResponsePropertiesTruncationPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaCreateResponsePropertiesTruncationPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -220,59 +233,68 @@ class BetaCreateResponsePropertiesTruncationPresetEnum private constructor(
         @JvmField val DISABLED = BetaCreateResponsePropertiesTruncationPresetEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCreateResponsePropertiesTruncationPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCreateResponsePropertiesTruncationPresetEnum(value)
     }
 }
 
 /**
- * Specify additional output data to include in the model response. Currently supported values are: -
- * `web_search_call.results`: Include the search results of the web search tool call. -
- * `web_search_call.action.sources`: Include the sources of the web search tool call. - `code_interpreter_call.outputs`:
- * Includes the outputs of python code execution in code interpreter tool call items. -
- * `computer_call_output.output.image_url`: Include image urls from the computer call output. -…
+ * Specify additional output data to include in the model response. Currently supported values
+ * are: - `web_search_call.results`: Include the search results of the web search tool call. -
+ * `web_search_call.action.sources`: Include the sources of the web search tool call. -
+ * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code
+ * interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls from
+ * the computer call output. -…
  */
-class BetaIncludeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaIncludeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaIncludeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val FILE_SEARCH_CALL_RESULTS = BetaIncludeEnum("file_search_call.results")
         @JvmField val WEB_SEARCH_CALL_RESULTS = BetaIncludeEnum("web_search_call.results")
-        @JvmField val WEB_SEARCH_CALL_ACTION_SOURCES = BetaIncludeEnum("web_search_call.action.sources")
-        @JvmField val MESSAGE_INPUT_IMAGE_IMAGE_URL = BetaIncludeEnum("message.input_image.image_url")
-        @JvmField val COMPUTER_CALL_OUTPUT_OUTPUT_IMAGE_URL = BetaIncludeEnum("computer_call_output.output.image_url")
-        @JvmField val CODE_INTERPRETER_CALL_OUTPUTS = BetaIncludeEnum("code_interpreter_call.outputs")
+        @JvmField
+        val WEB_SEARCH_CALL_ACTION_SOURCES = BetaIncludeEnum("web_search_call.action.sources")
+        @JvmField
+        val MESSAGE_INPUT_IMAGE_IMAGE_URL = BetaIncludeEnum("message.input_image.image_url")
+        @JvmField
+        val COMPUTER_CALL_OUTPUT_OUTPUT_IMAGE_URL =
+            BetaIncludeEnum("computer_call_output.output.image_url")
+        @JvmField
+        val CODE_INTERPRETER_CALL_OUTPUTS = BetaIncludeEnum("code_interpreter_call.outputs")
         @JvmField val REASONING_ENCRYPTED_CONTENT = BetaIncludeEnum("reasoning.encrypted_content")
         @JvmField val MESSAGE_OUTPUT_TEXT_LOGPROBS = BetaIncludeEnum("message.output_text.logprobs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaIncludeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaIncludeEnum(value)
     }
 }
 
 class BetaCreateResponseProperties(
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: BetaMetadata? = null,
     /**
-     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at each token position,
-     * each with an associated log probability. In some cases, the number of returned tokens may be fewer than
-     * requested.
+     * An integer between 0 and 20 specifying the maximum number of most likely tokens to return at
+     * each token position, each with an associated log probability. In some cases, the number of
+     * returned tokens may be fewer than requested.
      */
     @JsonProperty("top_logprobs") val topLogprobs: Long? = null,
     val temperature: Double? = null,
     @JsonProperty("top_p") val topP: Double? = null,
     /**
-     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
-     * maintain caching optimizations. A stable identifier for your end-users. Used to boost cache hit rates by better
-     * bucketing similar requests and to help OpenAI detect and prevent abuse. Learn more.
+     * This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use
+     * `prompt_cache_key` instead to maintain caching optimizations. A stable identifier for your
+     * end-users. Used to boost cache hit rates by better bucketing similar requests and to help
+     * OpenAI detect and prevent abuse. Learn more.
      */
     val user: String? = null,
     @JsonProperty("safety_identifier") val safetyIdentifier: String? = null,
@@ -281,70 +303,71 @@ class BetaCreateResponseProperties(
     val promptCacheRetention: BetaModelResponsePropertiesPromptCacheRetentionPresetEnum? = null,
     @JsonProperty("previous_response_id") val previousResponseId: String? = null,
     /**
-     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different
-     * capabilities, performance characteristics, and price points. Refer to the model guide to browse and compare
-     * available models. For Daybreak, use an explicit model ID approved for your project. Set `access_programs.cyber`
-     * to match your approved access.
+     * Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of
+     * models with different capabilities, performance characteristics, and price points. Refer to
+     * the model guide to browse and compare available models. For Daybreak, use an explicit model
+     * ID approved for your project. Set `access_programs.cyber` to match your approved access.
      */
     val model: BetaModelIdsResponses? = null,
     val background: Boolean? = null,
     @JsonProperty("max_tool_calls") val maxToolCalls: Long? = null,
     /**
-     * Configuration options for a text response from the model. Can be plain text or structured JSON data. Learn more: -
-     * Text inputs and outputs - Structured Outputs
+     * Configuration options for a text response from the model. Can be plain text or structured
+     * JSON data. Learn more: - Text inputs and outputs - Structured Outputs
      */
     val text: BetaResponseTextParam? = null,
     /**
-     * An array of tools the model may call while generating a response. You can specify which tool to use by setting
-     * the `tool_choice` parameter. We support the following categories of tools: - **Built-in tools**: Tools that are
-     * provided by OpenAI that extend the model's capabilities, like web search or file search. Learn more about
-     * built-in tools. - **MCP Tools**: Integrations with third-party systems via custom MCP servers or predefined
+     * An array of tools the model may call while generating a response. You can specify which tool
+     * to use by setting the `tool_choice` parameter. We support the following categories of
+     * tools: - **Built-in tools**: Tools that are provided by OpenAI that extend the model's
+     * capabilities, like web search or file search. Learn more about built-in tools. - **MCP
+     * Tools**: Integrations with third-party systems via custom MCP servers or predefined
      * connectors such as Google Drive and…
      */
     val tools: BetaToolsArray? = null,
     /**
-     * How the model should select which tool (or tools) to use when generating a response. See the `tools` parameter to
-     * see how to specify which tools the model can call.
+     * How the model should select which tool (or tools) to use when generating a response. See the
+     * `tools` parameter to see how to specify which tools the model can call.
      */
     @JsonProperty("tool_choice") val toolChoice: BetaToolChoiceParam? = null,
     /**
-     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with `error.code` set to
-     * `saved_prompts_deprecated` and `error.param` set to `prompt`, move the prompt into your application. Remove
-     * `prompt`, fill in the template variables, and send `model` and `input` explicitly. Preserve the message roles,
-     * instructions, tools, and other settings.
+     * You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with
+     * `error.code` set to `saved_prompts_deprecated` and `error.param` set to `prompt`, move the
+     * prompt into your application. Remove `prompt`, fill in the template variables, and send
+     * `model` and `input` explicitly. Preserve the message roles, instructions, tools, and other
+     * settings.
      */
     val prompt: BetaPrompt? = null,
     /**
-     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows require `background:
-     * true`, Standard processing, and `stream: false` or omitted.
+     * Options for background execution on HTTP requests. The `2h` and `8h` completion windows
+     * require `background: true`, Standard processing, and `stream: false` or omitted.
      */
     @JsonProperty("background_options") val backgroundOptions: BetaBackgroundOptionsParam? = null,
-    /**
-     * Domain-specific access programs to use for this request.
-     */
+    /** Domain-specific access programs to use for this request. */
     @JsonProperty("access_programs") val accessPrograms: BetaAccessProgramsParam? = null,
     @JsonProperty("storage_routing") val storageRouting: BetastorageRouting? = null,
-    /**
-     * Request level image options.
-     */
+    /** Request level image options. */
     val image: BetaImageOptionsParam? = null,
     /**
-     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses
-     * one implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`.
-     * Each request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80
-     * breakpoints in the conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the
-     * implicit breakpoint. The `ttl`…
+     * Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI
+     * automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to
+     * content blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints.
+     * For cache matching, OpenAI considers up to the latest 80 breakpoints in the conversation,
+     * without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit
+     * breakpoint. The `ttl`…
      */
-    @JsonProperty("prompt_cache_options") val promptCacheOptions: BetaResponsePromptCacheOptionsParam? = null,
+    @JsonProperty("prompt_cache_options")
+    val promptCacheOptions: BetaResponsePromptCacheOptionsParam? = null,
     @JsonProperty("service_tier") val serviceTier: BetaServiceTierResponses? = null,
     val truncation: BetaCreateResponsePropertiesTruncationPresetEnum? = null,
     val reasoning: BetaReasoning? = null,
     /**
-     * Specify additional output data to include in the model response. Currently supported values are: -
-     * `web_search_call.action.sources`: Include the sources of the web search tool call. -
-     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call
-     * items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. -
-     * `file_search_call.results`: Include the search results of the file search tool call.…
+     * Specify additional output data to include in the model response. Currently supported values
+     * are: - `web_search_call.action.sources`: Include the sources of the web search tool call. -
+     * `code_interpreter_call.outputs`: Includes the outputs of python code execution in code
+     * interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls
+     * from the computer call output. - `file_search_call.results`: Include the search results of
+     * the file search tool call.…
      */
     val include: List<BetaIncludeEnum>? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
@@ -352,15 +375,12 @@ class BetaCreateResponseProperties(
     val instructions: String? = null,
     val moderation: BetaModerationParam? = null,
     val stream: Boolean? = null,
-    /**
-     * Options for streaming responses. Only set this when you set `stream: true`.
-     */
+    /** Options for streaming responses. Only set this when you set `stream: true`. */
     @JsonProperty("stream_options") val streamOptions: BetaResponseStreamOptions? = null,
     val conversation: BetaConversationParam? = null,
-    /**
-     * Context management configuration for this request.
-     */
-    @JsonProperty("context_management") val contextManagement: List<BetaContextManagementParam>? = null,
+    /** Context management configuration for this request. */
+    @JsonProperty("context_management")
+    val contextManagement: List<BetaContextManagementParam>? = null,
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
-    @JsonProperty("multi_agent") val multiAgent: BetaMultiAgentParam? = null
+    @JsonProperty("multi_agent") val multiAgent: BetaMultiAgentParam? = null,
 ) : SdkResource()

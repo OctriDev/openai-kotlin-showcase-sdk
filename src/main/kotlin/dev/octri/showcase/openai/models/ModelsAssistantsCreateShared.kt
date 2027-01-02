@@ -22,25 +22,23 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantToolsCode(
-    /**
-     * The type of tool being defined: `code_interpreter`
-     */
+    /** The type of tool being defined: `code_interpreter` */
     val type: AssistantToolsCodeTypeEnum
-) : SdkResource(),
-AssistantObjectToolsItem,
-RunObjectToolsItem,
-MessageObjectAttachmentsItemToolsItem,
-CreateAssistantRequestToolsItem,
-CreateMessageRequestAttachmentsItemToolsItem,
-CreateRunRequestToolsItem,
-CreateThreadAndRunRequestToolsItem,
-ModifyAssistantRequestToolsItem
+) :
+    SdkResource(),
+    AssistantObjectToolsItem,
+    RunObjectToolsItem,
+    MessageObjectAttachmentsItemToolsItem,
+    CreateAssistantRequestToolsItem,
+    CreateMessageRequestAttachmentsItemToolsItem,
+    CreateRunRequestToolsItem,
+    CreateThreadAndRunRequestToolsItem,
+    ModifyAssistantRequestToolsItem
 
-/**
- * The type of tool being defined: `code_interpreter`
- */
+/** The type of tool being defined: `code_interpreter` */
 enum class AssistantToolsCodeTypeEnum(@JsonValue val value: String) {
     CODE_INTERPRETER("code_interpreter");
 
@@ -49,49 +47,46 @@ enum class AssistantToolsCodeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Overrides for the file search tool.
- */
+/** Overrides for the file search tool. */
 data class AssistantToolsFileSearchFileSearch(
     /**
-     * The maximum number of results the file search tool should output. The default is 20 for `gpt-4*` models and 5 for
-     * `gpt-3.5-turbo`. This number should be between 1 and 50 inclusive. Note that the file search tool may output
-     * fewer than `max_num_results` results. See the file search tool documentation for more information.
+     * The maximum number of results the file search tool should output. The default is 20 for
+     * `gpt-4*` models and 5 for `gpt-3.5-turbo`. This number should be between 1 and 50 inclusive.
+     * Note that the file search tool may output fewer than `max_num_results` results. See the file
+     * search tool documentation for more information.
      */
     @JsonProperty("max_num_results") val maxNumResults: Long? = null,
     /**
-     * The ranking options for the file search. If not specified, the file search tool will use the `auto` ranker and a
-     * score_threshold of 0. See the file search tool documentation for more information.
+     * The ranking options for the file search. If not specified, the file search tool will use the
+     * `auto` ranker and a score_threshold of 0. See the file search tool documentation for more
+     * information.
      */
-    @JsonProperty("ranking_options") val rankingOptions: FileSearchRankingOptions? = null
+    @JsonProperty("ranking_options") val rankingOptions: FileSearchRankingOptions? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantToolsFileSearch(
-    /**
-     * The type of tool being defined: `file_search`
-     */
+    /** The type of tool being defined: `file_search` */
     val type: AssistantToolsFileSearchTypeEnum,
-    /**
-     * Overrides for the file search tool.
-     */
-    @JsonProperty("file_search") val fileSearch: AssistantToolsFileSearchFileSearch? = null
-) : SdkResource(),
-AssistantObjectToolsItem,
-RunObjectToolsItem,
-CreateAssistantRequestToolsItem,
-CreateRunRequestToolsItem,
-CreateThreadAndRunRequestToolsItem,
-ModifyAssistantRequestToolsItem
+    /** Overrides for the file search tool. */
+    @JsonProperty("file_search") val fileSearch: AssistantToolsFileSearchFileSearch? = null,
+) :
+    SdkResource(),
+    AssistantObjectToolsItem,
+    RunObjectToolsItem,
+    CreateAssistantRequestToolsItem,
+    CreateRunRequestToolsItem,
+    CreateThreadAndRunRequestToolsItem,
+    ModifyAssistantRequestToolsItem
 
-/**
- * The type of tool being defined: `file_search`
- */
+/** The type of tool being defined: `file_search` */
 enum class AssistantToolsFileSearchTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search");
 
@@ -100,22 +95,23 @@ enum class AssistantToolsFileSearchTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantToolsFileSearchTypeOnly(
-    /**
-     * The type of tool being defined: `file_search`
-     */
+    /** The type of tool being defined: `file_search` */
     val type: AssistantToolsFileSearchTypeOnlyTypeEnum
-) : SdkResource(), MessageObjectAttachmentsItemToolsItem, CreateMessageRequestAttachmentsItemToolsItem
+) :
+    SdkResource(),
+    MessageObjectAttachmentsItemToolsItem,
+    CreateMessageRequestAttachmentsItemToolsItem
 
-/**
- * The type of tool being defined: `file_search`
- */
+/** The type of tool being defined: `file_search` */
 enum class AssistantToolsFileSearchTypeOnlyTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search");
 
@@ -124,29 +120,28 @@ enum class AssistantToolsFileSearchTypeOnlyTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssistantToolsFunction(
-    /**
-     * The type of tool being defined: `function`
-     */
+    /** The type of tool being defined: `function` */
     val type: AssistantToolsFunctionTypeEnum,
-    val function: FunctionObject
-) : SdkResource(),
-AssistantObjectToolsItem,
-RunObjectToolsItem,
-CreateAssistantRequestToolsItem,
-CreateRunRequestToolsItem,
-CreateThreadAndRunRequestToolsItem,
-ModifyAssistantRequestToolsItem
+    val function: FunctionObject,
+) :
+    SdkResource(),
+    AssistantObjectToolsItem,
+    RunObjectToolsItem,
+    CreateAssistantRequestToolsItem,
+    CreateRunRequestToolsItem,
+    CreateThreadAndRunRequestToolsItem,
+    ModifyAssistantRequestToolsItem
 
-/**
- * The type of tool being defined: `function`
- */
+/** The type of tool being defined: `function` */
 enum class AssistantToolsFunctionTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -155,59 +150,57 @@ enum class AssistantToolsFunctionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateMessageRequestAttachmentsItem(
-    /**
-     * The ID of the file to attach to the message.
-     */
+    /** The ID of the file to attach to the message. */
     @JsonProperty("file_id") val fileId: String? = null,
-    /**
-     * The tools to add this file to.
-     */
-    val tools: List<CreateMessageRequestAttachmentsItemToolsItem>? = null
+    /** The tools to add this file to. */
+    val tools: List<CreateMessageRequestAttachmentsItemToolsItem>? = null,
 ) : SdkResource()
 
 data class CreateMessageRequest(
     /**
-     * The role of the entity that is creating the message. Allowed values include: - `user`: Indicates the message is
-     * sent by an actual user and should be used in most cases to represent user-generated messages. - `assistant`:
-     * Indicates the message is generated by the assistant. Use this value to insert messages from the assistant into
-     * the conversation.
+     * The role of the entity that is creating the message. Allowed values include: - `user`:
+     * Indicates the message is sent by an actual user and should be used in most cases to represent
+     * user-generated messages. - `assistant`: Indicates the message is generated by the assistant.
+     * Use this value to insert messages from the assistant into the conversation.
      */
     val role: CreateMessageRequestRoleEnum,
     val content: CreateMessageRequestContent,
-    /**
-     * A list of files attached to the message, and the tools they should be added to.
-     */
+    /** A list of files attached to the message, and the tools they should be added to. */
     val attachments: List<CreateMessageRequestAttachmentsItem>? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /** The fields to send as null, such as `CreateMessageRequest::attachments`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateMessageRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateMessageRequest::attachments`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateMessageRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The role of the entity that is creating the message. Allowed values include: - `user`: Indicates the message is sent
- * by an actual user and should be used in most cases to represent user-generated messages. - `assistant`: Indicates the
- * message is generated by the assistant. Use this value to insert messages from the assistant into the conversation.
+ * The role of the entity that is creating the message. Allowed values include: - `user`: Indicates
+ * the message is sent by an actual user and should be used in most cases to represent
+ * user-generated messages. - `assistant`: Indicates the message is generated by the assistant. Use
+ * this value to insert messages from the assistant into the conversation.
  */
-class CreateMessageRequestRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateMessageRequestRoleEnum && value == other.value
+class CreateMessageRequestRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateMessageRequestRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,7 +209,8 @@ class CreateMessageRequestRoleEnum private constructor(
         @JvmField val ASSISTANT = CreateMessageRequestRoleEnum("assistant")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateMessageRequestRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateMessageRequestRoleEnum(value)
     }
 }
 
@@ -224,22 +218,25 @@ class CreateMessageRequestRoleEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateMessageRequestAttachmentsItemToolsItem.Unknown::class
+    defaultImpl = CreateMessageRequestAttachmentsItemToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = AssistantToolsCode::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = AssistantToolsFileSearchTypeOnly::class, name = "file_search")
+    JsonSubTypes.Type(value = AssistantToolsFileSearchTypeOnly::class, name = "file_search"),
 )
 sealed interface CreateMessageRequestAttachmentsItemToolsItem {
     /**
-     * A [CreateMessageRequestAttachmentsItemToolsItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [CreateMessageRequestAttachmentsItemToolsItem] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateMessageRequestAttachmentsItemToolsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateMessageRequestAttachmentsItemToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -254,27 +251,39 @@ sealed interface CreateMessageRequestContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<CreateMessageRequestContentItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateMessageRequestContent::class.java,
-                    "no CreateMessageRequestContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<CreateMessageRequestContentItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageRequestContent::class.java,
+                        "no CreateMessageRequestContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CreateMessageRequestContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<CreateMessageRequestContentItem>) : CreateMessageRequestContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<CreateMessageRequestContentItem>) :
+        CreateMessageRequestContent
 
     companion object {
         fun of(value: String): CreateMessageRequestContent = StringValue(value)
-        fun of(value: List<CreateMessageRequestContentItem>): CreateMessageRequestContent = ListValue(value)
+
+        fun of(value: List<CreateMessageRequestContentItem>): CreateMessageRequestContent =
+            ListValue(value)
     }
 }
 
@@ -282,124 +291,134 @@ sealed interface CreateMessageRequestContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CreateMessageRequestContentItem.Unknown::class
+    defaultImpl = CreateMessageRequestContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MessageContentImageFileObject::class, name = "image_file"),
     JsonSubTypes.Type(value = MessageContentImageUrlObject::class, name = "image_url"),
-    JsonSubTypes.Type(value = MessageRequestContentTextObject::class, name = "text")
+    JsonSubTypes.Type(value = MessageRequestContentTextObject::class, name = "text"),
 )
 sealed interface CreateMessageRequestContentItem {
-    /** A [CreateMessageRequestContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CreateMessageRequestContentItem {
+    /**
+     * A [CreateMessageRequestContentItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CreateMessageRequestContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class CreateThreadRequestToolResourcesCodeInterpreter(
     /**
-     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of 20 files associated
-     * with the tool.
+     * A list of file IDs made available to the `code_interpreter` tool. There can be a maximum of
+     * 20 files associated with the tool.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null
 ) : SdkResource()
 
 data class CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
     /**
-     * A list of file IDs to add to the vector store. For vector stores created before Nov 2025, there can be a maximum
-     * of 10,000 files in a vector store. For vector stores created starting in Nov 2025, the limit is 100,000,000
-     * files.
+     * A list of file IDs to add to the vector store. For vector stores created before Nov 2025,
+     * there can be a maximum of 10,000 files in a vector store. For vector stores created starting
+     * in Nov 2025, the limit is 100,000,000 files.
      */
     @JsonProperty("file_ids") val fileIds: List<String>? = null,
     /**
      * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
      */
     @JsonProperty("chunking_strategy")
-    val chunkingStrategy: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? = null,
+    val chunkingStrategy:
+        CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? =
+        null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
     /**
-     * The fields to send as null, such as `CreateThreadRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `CreateThreadRequestToolResourcesFileSearchVectorStoresItem::metadata`. Any other null is
+     * left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<CreateThreadRequestToolResourcesFileSearchVectorStoresItem, Any?>> = emptySet()
+    val clear: Set<KProperty1<CreateThreadRequestToolResourcesFileSearchVectorStoresItem, Any?>> =
+        emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class CreateThreadRequestToolResourcesFileSearch(
     /**
-     * The vector store attached to this thread. There can be a maximum of 1 vector store attached to the thread.
+     * The vector store attached to this thread. There can be a maximum of 1 vector store attached
+     * to the thread.
      */
     @JsonProperty("vector_store_ids") val vectorStoreIds: List<String>? = null,
     /**
-     * A helper to create a vector store with file_ids and attach it to this thread. There can be a maximum of 1 vector
-     * store attached to the thread.
+     * A helper to create a vector store with file_ids and attach it to this thread. There can be a
+     * maximum of 1 vector store attached to the thread.
      */
     @JsonProperty("vector_stores")
-    val vectorStores: List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? = null
+    val vectorStores: List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? = null,
 ) : SdkResource()
 
 /**
- * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to the
- * type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool
- * requires a list of vector store IDs.
+ * A set of resources that are made available to the assistant's tools in this thread. The resources
+ * are specific to the type of tool. For example, the `code_interpreter` tool requires a list of
+ * file IDs, while the `file_search` tool requires a list of vector store IDs.
  */
 data class CreateThreadRequestToolResources(
-    @JsonProperty("code_interpreter") val codeInterpreter: CreateThreadRequestToolResourcesCodeInterpreter? = null,
-    @JsonProperty("file_search") val fileSearch: CreateThreadRequestToolResourcesFileSearch? = null
+    @JsonProperty("code_interpreter")
+    val codeInterpreter: CreateThreadRequestToolResourcesCodeInterpreter? = null,
+    @JsonProperty("file_search") val fileSearch: CreateThreadRequestToolResourcesFileSearch? = null,
 ) : SdkResource()
 
 /**
- * Options to create a new thread. If no thread is provided when running a request, an empty thread will be created.
+ * Options to create a new thread. If no thread is provided when running a request, an empty thread
+ * will be created.
  */
 data class CreateThreadRequest(
-    /**
-     * A list of messages to start the thread with.
-     */
+    /** A list of messages to start the thread with. */
     val messages: List<CreateMessageRequest>? = null,
     /**
-     * A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
-     * the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
-     * tool requires a list of vector store IDs.
+     * A set of resources that are made available to the assistant's tools in this thread. The
+     * resources are specific to the type of tool. For example, the `code_interpreter` tool requires
+     * a list of file IDs, while the `file_search` tool requires a list of vector store IDs.
      */
     @JsonProperty("tool_resources") val toolResources: CreateThreadRequestToolResources? = null,
     /**
-     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-     * information about the object in a structured format. Keys are strings with a maximum length of 64 characters.
-     * Values are strings with a maximum length of 512 characters.
+     * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
+     * additional information about the object in a structured format. Keys are strings with a
+     * maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
      */
     val metadata: Metadata? = null,
-    /** The fields to send as null, such as `CreateThreadRequest::toolResources`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateThreadRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateThreadRequest::toolResources`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateThreadRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
-    /**
-     * Always `auto`.
-     */
-    val type: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum
+    /** Always `auto`. */
+    val type:
+        CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum
 ) : SdkResource(), CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
-/**
- * Always `auto`.
- */
-enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum(@JsonValue val value: String) {
+/** Always `auto`. */
+enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyTypeEnum(
+    @JsonValue val value: String
+) {
     AUTO("auto");
 
     override fun toString() = value
@@ -407,37 +426,39 @@ enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStr
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
     /**
-     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is `100` and the
-     * maximum value is `4096`.
+     * The maximum number of tokens in each chunk. The default value is `800`. The minimum value is
+     * `100` and the maximum value is `4096`.
      */
     @JsonProperty("max_chunk_size_tokens") val maxChunkSizeTokens: Long,
     /**
-     * The number of tokens that overlap between chunks. The default value is `400`. Note that the overlap must not
-     * exceed half of `max_chunk_size_tokens`.
+     * The number of tokens that overlap between chunks. The default value is `400`. Note that the
+     * overlap must not exceed half of `max_chunk_size_tokens`.
      */
-    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long
+    @JsonProperty("chunk_overlap_tokens") val chunkOverlapTokens: Long,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
-    /**
-     * Always `static`.
-     */
-    val type: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum,
-    val static: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+    /** Always `static`. */
+    val type:
+        CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum,
+    val static:
+        CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic,
 ) : SdkResource(), CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
-/**
- * Always `static`.
- */
-enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum(@JsonValue val value: String) {
+/** Always `static`. */
+enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyTypeEnum(
+    @JsonValue val value: String
+) {
     STATIC("static");
 
     override fun toString() = value
@@ -445,50 +466,52 @@ enum class CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStr
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
- */
+/** The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy::class,
-        name = "auto"
+        value =
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy::class,
+        name = "auto",
     ),
     JsonSubTypes.Type(
-        value = CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy::class,
-        name = "static"
-    )
+        value =
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy::class,
+        name = "static",
+    ),
 )
 sealed interface CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
 
 data class MessageContentImageFileObjectImageFile(
     /**
-     * The File ID of the image in the message content. Set `purpose="vision"` when uploading the File if you need to
-     * later display the file content.
+     * The File ID of the image in the message content. Set `purpose="vision"` when uploading the
+     * File if you need to later display the file content.
      */
     @JsonProperty("file_id") val fileId: String,
     /**
-     * Specifies the detail level of the image if specified by the user. `low` uses fewer tokens, you can opt in to high
-     * resolution using `high`.
+     * Specifies the detail level of the image if specified by the user. `low` uses fewer tokens,
+     * you can opt in to high resolution using `high`.
      */
-    val detail: MessageContentImageFileObjectImageFileDetailEnum? = null
+    val detail: MessageContentImageFileObjectImageFileDetailEnum? = null,
 ) : SdkResource()
 
 /**
- * Specifies the detail level of the image if specified by the user. `low` uses fewer tokens, you can opt in to high
- * resolution using `high`.
+ * Specifies the detail level of the image if specified by the user. `low` uses fewer tokens, you
+ * can opt in to high resolution using `high`.
  */
-class MessageContentImageFileObjectImageFileDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class MessageContentImageFileObjectImageFileDetailEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MessageContentImageFileObjectImageFileDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -498,25 +521,21 @@ class MessageContentImageFileObjectImageFileDetailEnum private constructor(
         @JvmField val HIGH = MessageContentImageFileObjectImageFileDetailEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageContentImageFileObjectImageFileDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageContentImageFileObjectImageFileDetailEnum(value)
     }
 }
 
-/**
- * References an image File in the content of a message.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** References an image File in the content of a message. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageContentImageFileObject(
-    /**
-     * Always `image_file`.
-     */
+    /** Always `image_file`. */
     val type: MessageContentImageFileObjectTypeEnum,
-    @JsonProperty("image_file") val imageFile: MessageContentImageFileObjectImageFile
+    @JsonProperty("image_file") val imageFile: MessageContentImageFileObjectImageFile,
 ) : SdkResource(), MessageObjectContentItem, CreateMessageRequestContentItem
 
-/**
- * Always `image_file`.
- */
+/** Always `image_file`. */
 enum class MessageContentImageFileObjectTypeEnum(@JsonValue val value: String) {
     IMAGE_FILE("image_file");
 
@@ -525,8 +544,9 @@ enum class MessageContentImageFileObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -536,22 +556,23 @@ data class MessageContentImageUrlObjectImageUrl(
      */
     val url: String,
     /**
-     * Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high resolution using `high`.
-     * Default value is `auto`
+     * Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high
+     * resolution using `high`. Default value is `auto`
      */
-    val detail: MessageContentImageUrlObjectImageUrlDetailEnum? = null
+    val detail: MessageContentImageUrlObjectImageUrlDetailEnum? = null,
 ) : SdkResource()
 
 /**
- * Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high resolution using `high`.
- * Default value is `auto`
+ * Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high
+ * resolution using `high`. Default value is `auto`
  */
-class MessageContentImageUrlObjectImageUrlDetailEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class MessageContentImageUrlObjectImageUrlDetailEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MessageContentImageUrlObjectImageUrlDetailEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -561,25 +582,21 @@ class MessageContentImageUrlObjectImageUrlDetailEnum private constructor(
         @JvmField val HIGH = MessageContentImageUrlObjectImageUrlDetailEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageContentImageUrlObjectImageUrlDetailEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageContentImageUrlObjectImageUrlDetailEnum(value)
     }
 }
 
-/**
- * References an image URL in the content of a message.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** References an image URL in the content of a message. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageContentImageUrlObject(
-    /**
-     * The type of the content part.
-     */
+    /** The type of the content part. */
     val type: MessageContentImageUrlObjectTypeEnum,
-    @JsonProperty("image_url") val imageUrl: MessageContentImageUrlObjectImageUrl
+    @JsonProperty("image_url") val imageUrl: MessageContentImageUrlObjectImageUrl,
 ) : SdkResource(), MessageObjectContentItem, CreateMessageRequestContentItem
 
-/**
- * The type of the content part.
- */
+/** The type of the content part. */
 enum class MessageContentImageUrlObjectTypeEnum(@JsonValue val value: String) {
     IMAGE_URL("image_url");
 
@@ -588,29 +605,23 @@ enum class MessageContentImageUrlObjectTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The text content that is part of a message.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The text content that is part of a message. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageRequestContentTextObject(
-    /**
-     * Always `text`.
-     */
+    /** Always `text`. */
     val type: MessageRequestContentTextObjectTypeEnum,
-    /**
-     * Text content to be sent to the model
-     */
-    val text: String
+    /** Text content to be sent to the model */
+    val text: String,
 ) : SdkResource(), CreateMessageRequestContentItem
 
-/**
- * Always `text`.
- */
+/** Always `text`. */
 enum class MessageRequestContentTextObjectTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -619,7 +630,8 @@ enum class MessageRequestContentTextObjectTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

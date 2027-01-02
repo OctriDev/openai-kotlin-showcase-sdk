@@ -21,30 +21,27 @@ import dev.octri.showcase.openai.SdkResource
 import dev.octri.showcase.openai.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveAllowedToolsChoiceParam(
-    /**
-     * The tool choice type. Always `allowed_tools`.
-     */
+    /** The tool choice type. Always `allowed_tools`. */
     val type: LiveAllowedToolsChoiceParamTypeEnum,
-    /**
-     * The tools that the delegated Responses model may call.
-     */
+    /** The tools that the delegated Responses model may call. */
     val tools: List<LiveAllowedToolsChoiceParamToolsItem>,
     val mode: LiveToolChoiceValueEnum? = null,
-    /** The fields to send as null, such as `LiveAllowedToolsChoiceParam::mode`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveAllowedToolsChoiceParam, Any?>> = emptySet()
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolChoice,
-LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `LiveAllowedToolsChoiceParam::mode`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveAllowedToolsChoiceParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolChoice,
+    LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The tool choice type. Always `allowed_tools`.
- */
+/** The tool choice type. Always `allowed_tools`. */
 enum class LiveAllowedToolsChoiceParamTypeEnum(@JsonValue val value: String) {
     ALLOWED_TOOLS("allowed_tools");
 
@@ -53,16 +50,18 @@ enum class LiveAllowedToolsChoiceParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveToolChoiceValueEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveToolChoiceValueEnum && value == other.value
+class LiveToolChoiceValueEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveToolChoiceValueEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,18 +71,19 @@ class LiveToolChoiceValueEnum private constructor(
         @JvmField val REQUIRED = LiveToolChoiceValueEnum("required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveToolChoiceValueEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveToolChoiceValueEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveApplyPatchToolInputParam(
-    val type: LiveApplyPatchToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveApplyPatchToolInputParam(val type: LiveApplyPatchToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveApplyPatchToolInputParamTypeEnum(@JsonValue val value: String) {
     APPLY_PATCH("apply_patch");
@@ -93,19 +93,20 @@ enum class LiveApplyPatchToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveCodeInterpreterToolInputParam(
-    val type: LiveCodeInterpreterToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveCodeInterpreterToolInputParam(val type: LiveCodeInterpreterToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveCodeInterpreterToolInputParamTypeEnum(@JsonValue val value: String) {
     CODE_INTERPRETER("code_interpreter");
@@ -115,19 +116,20 @@ enum class LiveCodeInterpreterToolInputParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveComputerToolInputParam(
-    val type: LiveComputerToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveComputerToolInputParam(val type: LiveComputerToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveComputerToolInputParamTypeEnum(@JsonValue val value: String) {
     COMPUTER("computer");
@@ -137,19 +139,20 @@ enum class LiveComputerToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveCustomToolInputParam(
-    val type: LiveCustomToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveCustomToolInputParam(val type: LiveCustomToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveCustomToolInputParamTypeEnum(@JsonValue val value: String) {
     CUSTOM("custom");
@@ -159,19 +162,20 @@ enum class LiveCustomToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveFileSearchToolInputParam(
-    val type: LiveFileSearchToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveFileSearchToolInputParam(val type: LiveFileSearchToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveFileSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     FILE_SEARCH("file_search");
@@ -181,45 +185,39 @@ enum class LiveFileSearchToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A function tool available to the Responses backend when the Live model delegates a task.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A function tool available to the Responses backend when the Live model delegates a task. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveFunctionToolInputParam(
-    /**
-     * The tool type. Always `function`.
-     */
+    /** The tool type. Always `function`. */
     val type: LiveFunctionToolInputParamTypeEnum,
-    /**
-     * The name the delegated Responses model uses when calling this function.
-     */
+    /** The name the delegated Responses model uses when calling this function. */
     val name: String,
     val description: String? = null,
-    /**
-     * A JSON Schema object describing the arguments accepted by the function.
-     */
+    /** A JSON Schema object describing the arguments accepted by the function. */
     val parameters: Map<String, Any>? = null,
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `LiveFunctionToolInputParam::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveFunctionToolInputParam, Any?>> = emptySet()
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `LiveFunctionToolInputParam::description`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveFunctionToolInputParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The tool type. Always `function`.
- */
+/** The tool type. Always `function`. */
 enum class LiveFunctionToolInputParamTypeEnum(@JsonValue val value: String) {
     FUNCTION("function");
 
@@ -228,29 +226,33 @@ enum class LiveFunctionToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain
- * secrets are not supported.
+ * A Responses shell tool. Use a hosted container or return local shell results with
+ * response.item.create. Domain secrets are not supported.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveHostedShellToolInputParam(
     val type: LiveHostedShellToolInputParamTypeEnum,
     val environment: LiveHostedShellToolInputParamEnvironment? = null,
-    /** The fields to send as null, such as `LiveHostedShellToolInputParam::environment`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveHostedShellToolInputParam, Any?>> = emptySet()
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `LiveHostedShellToolInputParam::environment`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveHostedShellToolInputParam, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class LiveHostedShellToolInputParamTypeEnum(@JsonValue val value: String) {
@@ -261,19 +263,20 @@ enum class LiveHostedShellToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveImageGenerationToolInputParam(
-    val type: LiveImageGenerationToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveImageGenerationToolInputParam(val type: LiveImageGenerationToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveImageGenerationToolInputParamTypeEnum(@JsonValue val value: String) {
     IMAGE_GENERATION("image_generation");
@@ -283,32 +286,33 @@ enum class LiveImageGenerationToolInputParamTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveMCPToolInputParam(
     val type: LiveMCPToolInputParamTypeEnum,
-    /**
-     * A label used to identify the MCP server.
-     */
+    /** A label used to identify the MCP server. */
     @JsonProperty("server_label") val serverLabel: String? = null,
     @JsonProperty("server_url") val serverUrl: String? = null,
     @JsonProperty("server_description") val serverDescription: String? = null,
     @JsonProperty("allowed_tools") val allowedTools: LiveMCPToolInputParamAllowedTools? = null,
-    @JsonProperty("require_approval") val requireApproval: LiveMCPToolInputParamRequireApproval? = null,
+    @JsonProperty("require_approval")
+    val requireApproval: LiveMCPToolInputParamRequireApproval? = null,
     @JsonProperty("connector_id") val connectorId: String? = null,
     @JsonProperty("tunnel_id") val tunnelId: String? = null,
-    /**
-     * The tool invocation context(s).
-     */
-    @JsonProperty("allowed_callers") val allowedCallers: List<LiveCallableToolAllowedCaller>? = null,
-    @JsonProperty("defer_loading") val deferLoading: Boolean? = null
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+    /** The tool invocation context(s). */
+    @JsonProperty("allowed_callers")
+    val allowedCallers: List<LiveCallableToolAllowedCaller>? = null,
+    @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem
 
 enum class LiveMCPToolInputParamTypeEnum(@JsonValue val value: String) {
     MCP("mcp");
@@ -318,16 +322,18 @@ enum class LiveMCPToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class LiveCallableToolAllowedCaller private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveCallableToolAllowedCaller && value == other.value
+class LiveCallableToolAllowedCaller private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveCallableToolAllowedCaller && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -336,44 +342,43 @@ class LiveCallableToolAllowedCaller private constructor(
         @JvmField val PROGRAMMATIC = LiveCallableToolAllowedCaller("programmatic")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveCallableToolAllowedCaller(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveCallableToolAllowedCaller(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class LiveMCPToolInputParamRequest(
     val type: LiveMCPToolInputParamRequestTypeEnum,
-    /**
-     * A label used to identify the MCP server.
-     */
+    /** A label used to identify the MCP server. */
     @JsonProperty("server_label") val serverLabel: String? = null,
     @JsonProperty("server_url") val serverUrl: String? = null,
     @JsonProperty("server_description") val serverDescription: String? = null,
-    /**
-     * This value is omitted from returned Live session data.
-     */
+    /** This value is omitted from returned Live session data. */
     val authorization: String? = null,
-    /**
-     * This value is omitted from returned Live session data.
-     */
+    /** This value is omitted from returned Live session data. */
     val headers: Map<String, String>? = null,
-    @JsonProperty("allowed_tools") val allowedTools: LiveMCPToolInputParamRequestAllowedTools? = null,
-    @JsonProperty("require_approval") val requireApproval: LiveMCPToolInputParamRequestRequireApproval? = null,
+    @JsonProperty("allowed_tools")
+    val allowedTools: LiveMCPToolInputParamRequestAllowedTools? = null,
+    @JsonProperty("require_approval")
+    val requireApproval: LiveMCPToolInputParamRequestRequireApproval? = null,
     @JsonProperty("connector_id") val connectorId: String? = null,
     @JsonProperty("tunnel_id") val tunnelId: String? = null,
-    /**
-     * The tool invocation context(s).
-     */
-    @JsonProperty("allowed_callers") val allowedCallers: List<LiveCallableToolAllowedCaller>? = null,
+    /** The tool invocation context(s). */
+    @JsonProperty("allowed_callers")
+    val allowedCallers: List<LiveCallableToolAllowedCaller>? = null,
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /** The fields to send as null, such as `LiveMCPToolInputParamRequest::serverUrl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<LiveMCPToolInputParamRequest, Any?>> = emptySet()
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `LiveMCPToolInputParamRequest::serverUrl`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<LiveMCPToolInputParamRequest, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class LiveMCPToolInputParamRequestTypeEnum(@JsonValue val value: String) {
@@ -384,19 +389,20 @@ enum class LiveMCPToolInputParamRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveNamespaceToolInputParam(
-    val type: LiveNamespaceToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveNamespaceToolInputParam(val type: LiveNamespaceToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveNamespaceToolInputParamTypeEnum(@JsonValue val value: String) {
     NAMESPACE("namespace");
@@ -406,19 +412,20 @@ enum class LiveNamespaceToolInputParamTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class LiveProgrammaticToolInputParam(
-    val type: LiveProgrammaticToolInputParamTypeEnum
-) : SdkResource(),
-LiveResponsesDelegationSettingsInputParamToolsItem,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
-LiveResponsesDelegationSettingsInputParamToolsItemRequest,
-LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class LiveProgrammaticToolInputParam(val type: LiveProgrammaticToolInputParamTypeEnum) :
+    SdkResource(),
+    LiveResponsesDelegationSettingsInputParamToolsItem,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItem,
+    LiveResponsesDelegationSettingsInputParamToolsItemRequest,
+    LiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest
 
 enum class LiveProgrammaticToolInputParamTypeEnum(@JsonValue val value: String) {
     PROGRAMMATIC_TOOL_CALLING("programmatic_tool_calling");
@@ -428,8 +435,9 @@ enum class LiveProgrammaticToolInputParamTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -437,9 +445,7 @@ enum class LiveProgrammaticToolInputParamTypeEnum(@JsonValue val value: String) 
  * Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.
  */
 data class LiveResponsesDelegationSettingsInputParam(
-    /**
-     * The model used for server-owned Responses delegations.
-     */
+    /** The model used for server-owned Responses delegations. */
     val model: String,
     val instructions: String? = null,
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
@@ -451,22 +457,26 @@ data class LiveResponsesDelegationSettingsInputParam(
      */
     val tools: List<LiveResponsesDelegationSettingsInputParamToolsItem>? = null,
     /**
-     * Controls which tool the Responses backend uses when handling a task delegated by the Live model.
+     * Controls which tool the Responses backend uses when handling a task delegated by the Live
+     * model.
      */
-    @JsonProperty("tool_choice") val toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? = null,
+    @JsonProperty("tool_choice")
+    val toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
     /**
-     * Whether to include audio from the most recent user turn alongside the transcript in each delegated request.
-     * Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+     * Whether to include audio from the most recent user turn alongside the transcript in each
+     * delegated request. Requires a Responses model that supports audio input. Set only at session
+     * creation. Defaults to false.
      */
-    @JsonProperty("include_input_audio") val includeInputAudio: Boolean? = null
+    @JsonProperty("include_input_audio") val includeInputAudio: Boolean? = null,
 ) : SdkResource()
 
-class LiveResponsesServiceTier private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LiveResponsesServiceTier && value == other.value
+class LiveResponsesServiceTier private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LiveResponsesServiceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -479,17 +489,14 @@ class LiveResponsesServiceTier private constructor(
         @JvmField val ULTRAFAST = LiveResponsesServiceTier("ultrafast")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveResponsesServiceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveResponsesServiceTier(value)
     }
 }
 
-/**
- * Backend model, prompt, and tools used when the Live session delegates a task to Responses.
- */
+/** Backend model, prompt, and tools used when the Live session delegates a task to Responses. */
 data class LiveResponsesDelegationSettingsInputParamRequest(
-    /**
-     * The model used for server-owned Responses delegations.
-     */
+    /** The model used for server-owned Responses delegations. */
     val model: String,
     val instructions: String? = null,
     @JsonProperty("max_output_tokens") val maxOutputTokens: Long? = null,
@@ -501,24 +508,26 @@ data class LiveResponsesDelegationSettingsInputParamRequest(
      */
     val tools: List<LiveResponsesDelegationSettingsInputParamToolsItemRequest>? = null,
     /**
-     * Controls which tool the Responses backend uses when handling a task delegated by the Live model.
+     * Controls which tool the Responses backend uses when handling a task delegated by the Live
+     * model.
      */
-    @JsonProperty("tool_choice") val toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? = null,
+    @JsonProperty("tool_choice")
+    val toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? = null,
     @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
     /**
-     * Whether to include audio from the most recent user turn alongside the transcript in each delegated request.
-     * Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+     * Whether to include audio from the most recent user turn alongside the transcript in each
+     * delegated request. Requires a Responses model that supports audio input. Set only at session
+     * creation. Defaults to false.
      */
     @JsonProperty("include_input_audio") val includeInputAudio: Boolean? = null,
     /**
-     * The fields to send as null, such as `LiveResponsesDelegationSettingsInputParamRequest::instructions`. Any other
-     * null is left out.
+     * The fields to send as null, such as
+     * `LiveResponsesDelegationSettingsInputParamRequest::instructions`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<LiveResponsesDelegationSettingsInputParamRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<LiveResponsesDelegationSettingsInputParamRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
@@ -534,28 +543,35 @@ sealed interface LiveResponsesDelegationSettingsInputParamToolChoice {
         ): LiveResponsesDelegationSettingsInputParamToolChoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out LiveResponsesDelegationSettingsInputParamToolChoice>> = listOf(
-                LiveToolChoiceEnum::class.java,
-                LiveAllowedToolsChoiceParam::class.java,
-                LiveResponsesDelegationSettingsInputParamToolChoiceChoice::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out LiveResponsesDelegationSettingsInputParamToolChoice>> =
+                listOf(
+                    LiveToolChoiceEnum::class.java,
+                    LiveAllowedToolsChoiceParam::class.java,
+                    LiveResponsesDelegationSettingsInputParamToolChoiceChoice::class.java,
+                )
+            dev.octri.showcase.openai.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    LiveResponsesDelegationSettingsInputParamToolChoice::class.java,
-                    "no LiveResponsesDelegationSettingsInputParamToolChoice branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        LiveResponsesDelegationSettingsInputParamToolChoice::class.java,
+                        "no LiveResponsesDelegationSettingsInputParamToolChoice branch accepts this payload",
+                    )
             }
         }
     }
 }
 
 @JsonDeserialize(using = JsonDeserializer.None::class)
-class LiveToolChoiceEnum private constructor(
-    @get:JsonValue val value: String,
-) : LiveResponsesDelegationSettingsInputParamToolChoice, LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+class LiveToolChoiceEnum private constructor(@get:JsonValue val value: String) :
+    LiveResponsesDelegationSettingsInputParamToolChoice,
+    LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
     override fun equals(other: Any?): Boolean = other is LiveToolChoiceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -565,7 +581,8 @@ class LiveToolChoiceEnum private constructor(
         @JvmField val REQUIRED = LiveToolChoiceEnum("required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LiveToolChoiceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LiveToolChoiceEnum(value)
     }
 }
 
@@ -573,33 +590,43 @@ class LiveToolChoiceEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsInputParamToolChoiceChoice.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsInputParamToolChoiceChoice.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolChoiceParam::class, name = "function"),
     JsonSubTypes.Type(value = LiveMCPToolChoiceParam::class, name = "mcp"),
     JsonSubTypes.Type(value = LiveSpecificFileSearchParam::class, name = "file_search"),
     JsonSubTypes.Type(value = LiveSpecificWebSearchParam::class, name = "web_search"),
-    JsonSubTypes.Type(value = LiveSpecificWebSearchPreviewParam::class, name = "web_search_preview"),
+    JsonSubTypes.Type(
+        value = LiveSpecificWebSearchPreviewParam::class,
+        name = "web_search_preview",
+    ),
     JsonSubTypes.Type(value = LiveSpecificImageGenParam::class, name = "image_generation"),
     JsonSubTypes.Type(value = LiveSpecificComputerParam::class, name = "computer"),
     JsonSubTypes.Type(value = LiveSpecificCodeInterpreterParam::class, name = "code_interpreter"),
-    JsonSubTypes.Type(value = LiveSpecificProgrammaticToolCallingParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveSpecificProgrammaticToolCallingParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveSpecificFunctionShellParam::class, name = "shell"),
     JsonSubTypes.Type(value = LiveSpecificCustomToolParam::class, name = "custom"),
-    JsonSubTypes.Type(value = LiveSpecificApplyPatchParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveSpecificApplyPatchParam::class, name = "apply_patch"),
 )
-sealed interface LiveResponsesDelegationSettingsInputParamToolChoiceChoice : LiveResponsesDelegationSettingsInputParamToolChoice {
+sealed interface LiveResponsesDelegationSettingsInputParamToolChoiceChoice :
+    LiveResponsesDelegationSettingsInputParamToolChoice {
     /**
-     * A [LiveResponsesDelegationSettingsInputParamToolChoiceChoice] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [LiveResponsesDelegationSettingsInputParamToolChoiceChoice] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -607,7 +634,7 @@ sealed interface LiveResponsesDelegationSettingsInputParamToolChoiceChoice : Liv
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsInputParamToolsItem.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsInputParamToolsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolInputParam::class, name = "function"),
@@ -620,21 +647,27 @@ sealed interface LiveResponsesDelegationSettingsInputParamToolChoiceChoice : Liv
     JsonSubTypes.Type(value = LiveCustomToolInputParam::class, name = "custom"),
     JsonSubTypes.Type(value = LiveNamespaceToolInputParam::class, name = "namespace"),
     JsonSubTypes.Type(value = LiveToolSearchToolInputParam::class, name = "tool_search"),
-    JsonSubTypes.Type(value = LiveProgrammaticToolInputParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveProgrammaticToolInputParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveComputerToolInputParam::class, name = "computer"),
-    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch"),
 )
 sealed interface LiveResponsesDelegationSettingsInputParamToolsItem {
     /**
-     * A [LiveResponsesDelegationSettingsInputParamToolsItem] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [LiveResponsesDelegationSettingsInputParamToolsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsInputParamToolsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsInputParamToolsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -642,7 +675,7 @@ sealed interface LiveResponsesDelegationSettingsInputParamToolsItem {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = LiveResponsesDelegationSettingsInputParamToolsItemRequest.Unknown::class
+    defaultImpl = LiveResponsesDelegationSettingsInputParamToolsItemRequest.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = LiveFunctionToolInputParam::class, name = "function"),
@@ -655,30 +688,38 @@ sealed interface LiveResponsesDelegationSettingsInputParamToolsItem {
     JsonSubTypes.Type(value = LiveCustomToolInputParam::class, name = "custom"),
     JsonSubTypes.Type(value = LiveNamespaceToolInputParam::class, name = "namespace"),
     JsonSubTypes.Type(value = LiveToolSearchToolInputParam::class, name = "tool_search"),
-    JsonSubTypes.Type(value = LiveProgrammaticToolInputParam::class, name = "programmatic_tool_calling"),
+    JsonSubTypes.Type(
+        value = LiveProgrammaticToolInputParam::class,
+        name = "programmatic_tool_calling",
+    ),
     JsonSubTypes.Type(value = LiveComputerToolInputParam::class, name = "computer"),
-    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch")
+    JsonSubTypes.Type(value = LiveApplyPatchToolInputParam::class, name = "apply_patch"),
 )
 sealed interface LiveResponsesDelegationSettingsInputParamToolsItemRequest {
     /**
-     * A [LiveResponsesDelegationSettingsInputParamToolsItemRequest] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [LiveResponsesDelegationSettingsInputParamToolsItemRequest] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : LiveResponsesDelegationSettingsInputParamToolsItemRequest {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        LiveResponsesDelegationSettingsInputParamToolsItemRequest {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Updates to the Responses backend of an existing Live session. Omitted settings retain their current values.
+ * Updates to the Responses backend of an existing Live session. Omitted settings retain their
+ * current values.
  */
 data class LiveResponsesDelegationSettingsUpdateInputParam(
     /**
-     * The Responses backend model to use for subsequent delegated requests. Omit to keep the current backend model.
+     * The Responses backend model to use for subsequent delegated requests. Omit to keep the
+     * current backend model.
      */
     val model: String? = null,
     val instructions: String? = null,
@@ -691,8 +732,10 @@ data class LiveResponsesDelegationSettingsUpdateInputParam(
      */
     val tools: List<LiveResponsesDelegationSettingsUpdateInputParamToolsItem>? = null,
     /**
-     * Controls which tool the Responses backend uses when handling a task delegated by the Live model.
+     * Controls which tool the Responses backend uses when handling a task delegated by the Live
+     * model.
      */
-    @JsonProperty("tool_choice") val toolChoice: LiveResponsesDelegationSettingsUpdateInputParamToolChoice? = null,
-    @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null
+    @JsonProperty("tool_choice")
+    val toolChoice: LiveResponsesDelegationSettingsUpdateInputParamToolChoice? = null,
+    @JsonProperty("parallel_tool_calls") val parallelToolCalls: Boolean? = null,
 ) : SdkResource()

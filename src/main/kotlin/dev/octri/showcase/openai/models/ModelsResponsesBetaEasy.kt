@@ -16,7 +16,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * Text, image, or file input to the model, used to generate a response. Can also contain previous assistant responses.
+ * Text, image, or file input to the model, used to generate a response. Can also contain previous
+ * assistant responses.
  */
 @JsonDeserialize(using = BetaEasyInputMessageContent.Deserializer::class)
 sealed interface BetaEasyInputMessageContent {
@@ -38,16 +39,20 @@ sealed interface BetaEasyInputMessageContent {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaEasyInputMessageContent::class.java,
-                    "no BetaEasyInputMessageContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaEasyInputMessageContent::class.java,
+                        "no BetaEasyInputMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaEasyInputMessageContent
 
     companion object {
@@ -55,7 +60,8 @@ sealed interface BetaEasyInputMessageContent {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaInputMessageContentList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<BetaInputContent>
-) : BetaEasyInputMessageContent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaInputMessageContentList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<BetaInputContent>) : BetaEasyInputMessageContent

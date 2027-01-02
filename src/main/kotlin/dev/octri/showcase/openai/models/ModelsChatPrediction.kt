@@ -21,14 +21,15 @@ import dev.octri.showcase.openai.SdkResource
  */
 data class PredictionContent(
     /**
-     * The type of the predicted content you want to provide. This type is currently always `content`.
+     * The type of the predicted content you want to provide. This type is currently always
+     * `content`.
      */
     val type: PredictionContentTypeEnum,
     /**
-     * The content that should be matched when generating a model response. If generated tokens would match this
-     * content, the entire model response can be returned much more quickly.
+     * The content that should be matched when generating a model response. If generated tokens
+     * would match this content, the entire model response can be returned much more quickly.
      */
-    val content: PredictionContentContent
+    val content: PredictionContentContent,
 ) : SdkResource()
 
 /**
@@ -42,14 +43,15 @@ enum class PredictionContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The content that should be matched when generating a model response. If generated tokens would match this content,
- * the entire model response can be returned much more quickly.
+ * The content that should be matched when generating a model response. If generated tokens would
+ * match this content, the entire model response can be returned much more quickly.
  */
 @JsonDeserialize(using = PredictionContentContent.Deserializer::class)
 sealed interface PredictionContentContent {
@@ -62,31 +64,42 @@ sealed interface PredictionContentContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<ChatCompletionRequestMessageContentPartText>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<ChatCompletionRequestMessageContentPartText>
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PredictionContentContent::class.java,
-                    "no PredictionContentContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PredictionContentContent::class.java,
+                        "no PredictionContentContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PredictionContentContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
         @get:JsonValue val value: List<ChatCompletionRequestMessageContentPartText>
     ) : PredictionContentContent
 
     companion object {
         fun of(value: String): PredictionContentContent = StringValue(value)
-        fun of(value: List<ChatCompletionRequestMessageContentPartText>): PredictionContentContent = ListValue(value)
+
+        fun of(value: List<ChatCompletionRequestMessageContentPartText>): PredictionContentContent =
+            ListValue(value)
     }
 }

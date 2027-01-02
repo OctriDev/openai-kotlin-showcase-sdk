@@ -14,31 +14,34 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.openai.SdkResource
 
-/**
- * A screenshot of a computer.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A screenshot of a computer. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerScreenshotContent(
     /**
-     * Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.
+     * Specifies the event type. For a computer screenshot, this property is always set to
+     * `computer_screenshot`.
      */
     val type: ComputerScreenshotContentTypeEnum,
     @get:JsonInclude @JsonProperty("image_url") val imageUrl: String?,
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
     /**
-     * The detail level of the screenshot image to be sent to the model. One of `high`, `low`, `auto`, or `original`.
-     * Defaults to `auto`.
+     * The detail level of the screenshot image to be sent to the model. One of `high`, `low`,
+     * `auto`, or `original`. Defaults to `auto`.
      */
     val detail: ImageDetail,
     /**
-     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's
-     * `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+     * Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint
+     * inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token
+     * block.
      */
-    @JsonProperty("prompt_cache_breakpoint") val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null
+    @JsonProperty("prompt_cache_breakpoint")
+    val promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
 ) : SdkResource(), MessageContentItem
 
 /**
- * Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.
+ * Specifies the event type. For a computer screenshot, this property is always set to
+ * `computer_screenshot`.
  */
 enum class ComputerScreenshotContentTypeEnum(@JsonValue val value: String) {
     COMPUTER_SCREENSHOT("computer_screenshot");
@@ -48,19 +51,18 @@ enum class ComputerScreenshotContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A content part that makes up an input or output item.
- */
+/** A content part that makes up an input or output item. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageContentItem.Unknown::class
+    defaultImpl = MessageContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InputTextContent::class, name = "input_text"),
@@ -71,42 +73,35 @@ enum class ComputerScreenshotContentTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = RefusalContent::class, name = "refusal"),
     JsonSubTypes.Type(value = InputImageContent::class, name = "input_image"),
     JsonSubTypes.Type(value = ComputerScreenshotContent::class, name = "computer_screenshot"),
-    JsonSubTypes.Type(value = InputFileContent::class, name = "input_file")
+    JsonSubTypes.Type(value = InputFileContent::class, name = "input_file"),
 )
 sealed interface MessageContentItem {
     /** A [MessageContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageContentItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A text output from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A text output from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OutputTextContent(
-    /**
-     * The type of the output text. Always `output_text`.
-     */
+    /** The type of the output text. Always `output_text`. */
     val type: OutputTextContentTypeEnum,
-    /**
-     * The text output from the model.
-     */
+    /** The text output from the model. */
     val text: String,
-    /**
-     * The annotations of the text output.
-     */
+    /** The annotations of the text output. */
     val annotations: List<AnnotationModel>,
-    val logprobs: List<LogProb>
+    val logprobs: List<LogProb>,
 ) : SdkResource(), OutputContent, OutputMessageContent, MessageContentItem
 
-/**
- * The type of the output text. Always `output_text`.
- */
+/** The type of the output text. Always `output_text`. */
 enum class OutputTextContentTypeEnum(@JsonValue val value: String) {
     OUTPUT_TEXT("output_text");
 
@@ -115,29 +110,23 @@ enum class OutputTextContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Reasoning text from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Reasoning text from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReasoningTextContent(
-    /**
-     * The type of the reasoning text. Always `reasoning_text`.
-     */
+    /** The type of the reasoning text. Always `reasoning_text`. */
     val type: ReasoningTextContentTypeEnum,
-    /**
-     * The reasoning text from the model.
-     */
-    val text: String
+    /** The reasoning text from the model. */
+    val text: String,
 ) : SdkResource(), OutputContent, MessageContentItem
 
-/**
- * The type of the reasoning text. Always `reasoning_text`.
- */
+/** The type of the reasoning text. Always `reasoning_text`. */
 enum class ReasoningTextContentTypeEnum(@JsonValue val value: String) {
     REASONING_TEXT("reasoning_text");
 
@@ -146,29 +135,23 @@ enum class ReasoningTextContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A refusal from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A refusal from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RefusalContent(
-    /**
-     * The type of the refusal. Always `refusal`.
-     */
+    /** The type of the refusal. Always `refusal`. */
     val type: RefusalContentTypeEnum,
-    /**
-     * The refusal explanation from the model.
-     */
-    val refusal: String
+    /** The refusal explanation from the model. */
+    val refusal: String,
 ) : SdkResource(), OutputContent, OutputMessageContent, MessageContentItem
 
-/**
- * The type of the refusal. Always `refusal`.
- */
+/** The type of the refusal. Always `refusal`. */
 enum class RefusalContentTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 
@@ -177,29 +160,23 @@ enum class RefusalContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A summary text from the model.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A summary text from the model. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SummaryTextContent(
-    /**
-     * The type of the object. Always `summary_text`.
-     */
+    /** The type of the object. Always `summary_text`. */
     val type: SummaryTextContentTypeEnum,
-    /**
-     * A summary of the reasoning output from the model so far.
-     */
-    val text: String
+    /** A summary of the reasoning output from the model so far. */
+    val text: String,
 ) : SdkResource(), MessageContentItem
 
-/**
- * The type of the object. Always `summary_text`.
- */
+/** The type of the object. Always `summary_text`. */
 enum class SummaryTextContentTypeEnum(@JsonValue val value: String) {
     SUMMARY_TEXT("summary_text");
 
@@ -208,18 +185,18 @@ enum class SummaryTextContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A text content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A text content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextContent(
     val type: TextContentTypeEnum,
-    val text: String
+    val text: String,
 ) : SdkResource(), MessageContentItem
 
 enum class TextContentTypeEnum(@JsonValue val value: String) {
@@ -230,7 +207,8 @@ enum class TextContentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -13,17 +13,14 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.openai.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VoiceIdsOrCustomVoiceObject(
-    /**
-     * The custom voice ID, e.g. `voice_1234`.
-     */
+    /** The custom voice ID, e.g. `voice_1234`. */
     val id: String
 ) : SdkResource(), VoiceIdsOrCustomVoice
 
-/**
- * A built-in voice name or a custom voice reference.
- */
+/** A built-in voice name or a custom voice reference. */
 @JsonDeserialize(using = VoiceIdsOrCustomVoice.Deserializer::class)
 sealed interface VoiceIdsOrCustomVoice {
     /** Chooses the branch this payload is shaped like. */
@@ -34,24 +31,35 @@ sealed interface VoiceIdsOrCustomVoice {
         ): VoiceIdsOrCustomVoice {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = VoiceIdsOrCustomVoiceOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out VoiceIdsOrCustomVoice>> = listOf(
-                VoiceIdsShared::class.java,
-                VoiceIdsOrCustomVoiceObject::class.java
-            )
-            dev.octri.showcase.openai.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                VoiceIdsOrCustomVoiceOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out VoiceIdsOrCustomVoice>> =
+                listOf(
+                    VoiceIdsShared::class.java,
+                    VoiceIdsOrCustomVoiceObject::class.java,
+                )
+            dev.octri.showcase.openai
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, VoiceIdsOrCustomVoice::class.java, "no VoiceIdsOrCustomVoice branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VoiceIdsOrCustomVoice::class.java,
+                        "no VoiceIdsOrCustomVoice branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val VoiceIdsOrCustomVoiceOwnedTypes: List<Pair<List<String>, Class<out VoiceIdsOrCustomVoice>>> = listOf(
-    listOf("id") to VoiceIdsOrCustomVoiceObject::class.java,
-)
+internal val VoiceIdsOrCustomVoiceOwnedTypes:
+    List<Pair<List<String>, Class<out VoiceIdsOrCustomVoice>>> =
+    listOf(listOf("id") to VoiceIdsOrCustomVoiceObject::class.java)
